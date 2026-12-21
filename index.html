@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Fecha a Fecha</title>
+<title>Master Fútbol</title>
 <meta name="description" content="Simulador de campeonatos de fútbol sudamericano: ligas con ascensos y descensos, copas que armás vos y palmarés de muchas temporadas.">
 <meta name="theme-color" content="#0E1A36">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,10 +11,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Fecha a Fecha">
+<meta name="apple-mobile-web-app-title" content="Master Fútbol">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-/* Fecha a Fecha, dirección A: los gráficos de un partido por TV.
+/* Master Fútbol, dirección A: los gráficos de un partido por TV.
    Horizontal (celular acostado y tablet). Cancha de noche, paneles planos, lima solo para la acción
    principal y lo que acaba de pasar. Saira Condensed para números y títulos; la letra del celular para el resto. */
 @font-face{font-family:'Saira Condensed';font-weight:600;font-display:swap;src:url(fuentes/saira-condensed-latin-600-normal.woff2) format('woff2')}
@@ -554,7 +554,7 @@ function vTop(){
   const se=S.se,pct=se.fin?100:se.fecha/se.total*100;
   const prog=se.fin?'Terminada':se.fecha===0?`Por empezar, ${se.total} fechas`:`Fecha ${se.fecha} de ${se.total}`;
   const acc=ui.ocupado?`<button class="btn prim" disabled>Simulando…</button>`:se.fin?`<button class="btn prim" data-act="nueva">Empezar temporada ${se.year+1}</button>`:`<button class="btn" data-act="hastaFin">Hasta el final</button><button class="btn prim" data-act="jugar">Jugar fecha ${se.fecha+1}</button>`;
-  return `<div class="marca">Fecha a Fecha</div><div class="bug"><span class="bug-f num">${se.fin?'FIN':'F'+Math.max(1,se.fecha)}</span><div class="estado"><div class="temp">Temporada ${se.year}</div><div class="prog num">${prog}</div><div class="barra"><i style="width:${pct}%"></i></div></div></div><div class="acciones">${acc}</div>`;
+  return `<div class="marca">Master Fútbol</div><div class="bug"><span class="bug-f num">${se.fin?'FIN':'F'+Math.max(1,se.fecha)}</span><div class="estado"><div class="temp">Temporada ${se.year}</div><div class="prog num">${prog}</div><div class="barra"><i style="width:${pct}%"></i></div></div></div><div class="acciones">${acc}</div>`;
 }
 const simVarias=()=>`<div class="simvarias"><span>Simular</span><select data-ch="nVarias" aria-label="Cantidad de temporadas">${[1,5,10,20,50].map(n=>`<option ${n==ui.nVarias?'selected':''}>${n}</option>`).join('')}</select><span>temporadas de una, sin ver los partidos</span><button class="btn riesgo chico" data-act="varias" ${ui.ocupado?'disabled':''}>${ui.conf==='varias'?'Tocá de nuevo para confirmar':'Simular'}</button></div>`;
 const TABS=[['temporada','Temporada'],['ligas','Ligas'],['copas','Copas'],['palmares','Palmarés'],['equipos','Equipos'],['armado','Armado']];
@@ -953,7 +953,7 @@ document.addEventListener('click',e=>{
     case'borrarCopa':return confirmar('borrarCopa',()=>{S.comps=S.comps.filter(c=>c!==C);S.comps.forEach(c=>{if(c.fuentes)c.fuentes=c.fuentes.filter(f=>f.copa!==C.id);});ui.panel=null;cambioDeArmado();});
     case'datos':return abrir('datos');
     case'copiar':{const ta=$('#datosTxt');ta.select();(navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>$('#datosMsg').textContent='Copiado.',()=>$('#datosMsg').textContent='No se pudo copiar solo: el texto quedó seleccionado, copialo a mano.');return;}
-    case'cargar':{try{const s=JSON.parse($('#datosTxt').value);if(!s||s.v!==1||!s.teams||!s.se)throw 0;S=normalizar(s);guardarYa();ui.panel=null;ui.rev=null;ui.tab='temporada';}catch(err){$('#datosMsg').textContent='Ese texto no es una partida de Fecha a Fecha.';return;}break;}
+    case'cargar':{try{const s=JSON.parse($('#datosTxt').value);if(!s||s.v!==1||!s.teams||!s.se)throw 0;S=normalizar(s);guardarYa();ui.panel=null;ui.rev=null;ui.tab='temporada';}catch(err){$('#datosMsg').textContent='Ese texto no es una partida de Master Fútbol.';return;}break;}
     case'reset':return confirmar('reset',()=>{S=inicial();armarTemporada();guardarYa();ui.rev=null;ui.tab='temporada';});
   }
   render();

@@ -1,6 +1,6 @@
 {
-  "name": "Fecha a Fecha",
-  "short_name": "Fecha a Fecha",
+  "name": "Master Fútbol",
+  "short_name": "Master Fútbol",
   "description": "Simulador de campeonatos de fútbol sudamericano: ligas, ascensos, copas y palmarés.",
   "lang": "es",
   "start_url": "./",
