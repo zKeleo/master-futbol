@@ -1007,6 +1007,8 @@ function entrantes(L,e){
   if((!e.entran||!e.entran.length)&&!e.total)return e.tipo==='llave'?(hayAnual(L)&&e.desde?anualDe(L).map(r=>r.id):L.teams.slice().sort((a,b)=>S.teams[b].lv-S.teams[a].lv)):L.teams.slice();
   const o=[];for(const x of e.entran||[])for(const t of puestosDe(L,x))if(!o.includes(t))o.push(t);
   if(e.total)for(const r of anualDe(L)){if(o.length>=e.total)break;if(!o.includes(r.id))o.push(r.id);}
+  // si un club clasificó por dos lados, entra el que sigue (salvo que quede uno solo: ese ya ganó)
+  if(e.n0&&o.length>1&&o.length<e.n0)for(const t of hayAnual(L)?anualDe(L).map(r=>r.id):L.teams.slice().sort((a,b)=>S.teams[b].lv-S.teams[a].lv)){if(o.length>=e.n0)break;if(!o.includes(t))o.push(t);}
   return e.n0?o.slice(0,e.n0):o;
 }
 function empezarEtapa(L,e){
