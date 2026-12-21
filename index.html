@@ -2,173 +2,197 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fecha a Fecha</title>
 <meta name="description" content="Simulador de campeonatos de fútbol sudamericano: ligas con ascensos y descensos, copas que armás vos y palmarés de muchas temporadas.">
-<meta name="theme-color" content="#F1EEE6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#15171A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0E1A36">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icono-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fecha a Fecha">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-/* VOICE: sección deportiva del diario del lunes, ordenada y densa, sin show.
-   IDEA: la tabla de posiciones y el fixture impresos; cada sección abre con una raya gruesa.
-   PICTURE: la tabla misma, con su barrita de zona (campeón, copa, ascenso, descenso).
-   COLOUR/TYPE: papel y tinta; un azul tinta para la acción y el campeón; letra del sistema, números tabulares.
-   LAYOUT: tabla a la izquierda, la fecha a la derecha; en celular, una columna. */
-:root{color-scheme:light dark;
---fondo:light-dark(#F1EEE6,#15171A);--sup:light-dark(#FAF8F3,#1D2024);--hover:light-dark(#E9E5DA,#262A2F);
---texto:light-dark(#1D2023,#ECE9E2);--texto2:light-dark(#585D5B,#A9ADAA);--texto3:light-dark(#83877F,#7C807D);
---borde:light-dark(#D9D3C5,#30343A);--regla:light-dark(#1D2023,#ECE9E2);
---acento:light-dark(#1B4E8E,#7FA9E0);--sobre-acento:light-dark(#FFFFFF,#0F1620);--acento-suave:light-dark(#DCE4EF,#1F2C3D);
---asc:light-dark(#2B7547,#5BBE7F);--desc:light-dark(#AE2A20,#E36A5F);--z1:light-dark(#A8761F,#D9A548);--z2:light-dark(#22717F,#5BB7C6);--z3:light-dark(#71489A,#AE88D6);--z4:light-dark(#8A5A2B,#C8945F);
---s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--r:3px;
+/* Fecha a Fecha, dirección A: los gráficos de un partido por TV.
+   Horizontal (celular acostado y tablet). Cancha de noche, paneles planos, lima solo para la acción
+   principal y lo que acaba de pasar. Saira Condensed para números y títulos; la letra del celular para el resto. */
+@font-face{font-family:'Saira Condensed';font-weight:600;font-display:swap;src:url(fuentes/saira-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Saira Condensed';font-weight:700;font-display:swap;src:url(fuentes/saira-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Saira Condensed';font-weight:800;font-display:swap;src:url(fuentes/saira-condensed-latin-800-normal.woff2) format('woff2')}
+:root{color-scheme:dark;
+--fondo:#0E1A36;--panel:#172548;--panel2:#22345F;--resalta:#2A3F70;--marca:#34508A;--hondo:#0B1530;--linea:#26355C;
+--texto:#F2F4F8;--texto2:#A7B2C8;--texto3:#7D89A3;
+--lima:#C6F04D;--campeon:#F2C230;--asc:#7BE08F;--desc:#FF6B5E;--sube:#7BE08F;--baja:#FF8A80;
+--z1:#4FB3F0;--z2:#5BD1C2;--z3:#B49CFF;--z4:#FFB25B;
+--acento:var(--lima);--sup:var(--panel);--borde:var(--linea);--regla:var(--texto);--hover:var(--panel2);
+--tit:'Saira Condensed',system-ui,sans-serif;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--r:6px;
 --rapida:120ms;--normal:200ms;--salida:cubic-bezier(.2,.8,.2,1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--fondo);color:var(--texto);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{background:var(--fondo)}
+body{margin:0;background:var(--fondo);color:var(--texto);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .n,.num{font-variant-numeric:tabular-nums}
 button,select,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+:focus-visible{outline:2px solid var(--texto);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);padding:var(--s4) max(4vw,16px);background:var(--sup);border-bottom:1px solid var(--borde)}
-.marca{font-weight:900;font-size:20px;letter-spacing:-.01em;font-style:italic}
-.estado{display:grid;gap:2px;min-width:150px}
-.estado .temp{font-weight:800}
-.estado .prog{color:var(--texto2);font-size:13px}
-.barra{height:3px;background:var(--borde);width:160px}
-.barra i{display:block;height:100%;background:var(--acento);transition:width var(--normal) var(--salida)}
-.acciones{display:flex;gap:var(--s2);flex-wrap:wrap}
-.aparte{margin-left:auto;display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;color:var(--texto2);font-size:14px}
-.aparte select{min-height:36px;padding:0 6px;border:1px solid var(--borde);background:var(--sup);border-radius:var(--r)}
-.btn{min-height:40px;padding:0 var(--s4);border:1px solid var(--regla);background:transparent;border-radius:var(--r);cursor:pointer;font-weight:600;transition:transform var(--rapida) var(--salida),background var(--rapida)}
-.btn:hover{background:var(--hover)}
-.btn:active{transform:scale(.97)}
-.btn.prim{background:var(--acento);border-color:var(--acento);color:var(--sobre-acento)}
-.btn.prim:hover{filter:brightness(1.08);background:var(--acento)}
-.btn.riesgo{border-color:var(--desc);color:var(--desc)}
-.btn.chico{min-height:32px;padding:0 var(--s3);font-size:13px}
-.btn:disabled{opacity:.45;cursor:default;transform:none}
-.tabs{display:flex;gap:var(--s1);padding:0 max(4vw,16px);border-bottom:2px solid var(--regla);overflow-x:auto;scrollbar-width:none}
-.tabs button{flex:none;min-height:44px;padding:0 var(--s3);border:0;background:none;cursor:pointer;font-weight:600;color:var(--texto2);border-bottom:3px solid transparent;margin-bottom:-2px}
-.tabs button[aria-current=true]{color:var(--texto);border-bottom-color:var(--acento)}
-main{padding:var(--s5) max(4vw,16px) var(--s7);max-width:1240px}
-@media(max-width:700px){.aparte{margin-left:0;width:100%}.barra{width:120px}}
-</style>
-<header class="top" id="top"></header>
-<nav class="tabs" id="tabs" aria-label="Secciones"></nav>
 
-<style>
-h1{font-size:30px;line-height:1.1;margin:0 0 var(--s1);font-weight:850;letter-spacing:-.015em;text-wrap:balance}
-h2{font-size:17px;font-weight:800;margin:var(--s6) 0 var(--s3);padding-top:6px;border-top:3px solid var(--regla)}
-h3{font-size:14px;font-weight:800;margin:0 0 var(--s2)}
-.sub{color:var(--texto2);margin:0 0 var(--s4)}
+/* barra de arriba */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding:10px max(3vw,16px) 8px}
+.marca{font:800 22px/1 var(--tit)}
+.bug{display:flex;align-items:stretch;background:var(--panel);border-radius:var(--r);overflow:hidden;min-height:44px}
+.bug-f{background:var(--lima);color:var(--fondo);font:800 22px/1 var(--tit);padding:0 12px;display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.estado{display:grid;align-content:center;gap:1px;padding:4px 12px;min-width:150px}
+.estado .temp{font:700 18px/1.05 var(--tit)}
+.estado .prog{color:var(--texto2);font-size:12px}
+.barra{height:3px;background:var(--linea);width:100%;margin-top:3px;border-radius:2px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--lima);transition:width var(--normal) var(--salida)}
+.acciones{display:flex;gap:var(--s2);flex-wrap:wrap;margin-left:auto}
+.btn{min-height:44px;padding:0 var(--s4);border:1.5px solid var(--texto);background:transparent;border-radius:var(--r);cursor:pointer;font-weight:600;font-size:14px;transition:transform var(--rapida) var(--salida),background var(--rapida)}
+.btn:hover{background:var(--panel2)}
+.btn:active{transform:scale(.97)}
+.btn.prim{background:var(--lima);border-color:var(--lima);color:var(--fondo);font:800 19px/1 var(--tit)}
+.btn.prim:hover{filter:brightness(1.06);background:var(--lima)}
+.btn.prim.chico{font-size:15px}
+.btn.riesgo{border-color:var(--desc);color:var(--desc)}
+.btn.chico{min-height:34px;padding:0 var(--s3);font-size:13px}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.tabs{display:flex;gap:var(--s1);padding:0 max(3vw,16px);border-bottom:1px solid var(--linea);overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;min-height:40px;padding:0 var(--s3);border:0;background:none;cursor:pointer;font:700 17px/1 var(--tit);color:var(--texto2);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-current=true]{color:var(--texto);border-bottom-color:var(--texto)}
+main{padding:var(--s4) max(3vw,16px) var(--s7)}
+.simvarias{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);font-size:14px;color:var(--texto2);margin:0 0 var(--s4);padding:8px 12px;background:var(--panel);border-radius:var(--r)}
+.simvarias select{min-height:34px;padding:0 6px;border:1px solid var(--marca);background:var(--hondo);border-radius:var(--r)}
+.simvarias .btn{margin-left:auto}
+@media(max-width:899px){.marca{display:none}}
+
+/* textos y tablas */
+h1{font:800 28px/1.05 var(--tit);margin:0 0 var(--s1);text-wrap:balance}
+h2{font:700 20px/1.1 var(--tit);margin:var(--s5) 0 var(--s2)}
+h3{font:700 16px/1.1 var(--tit);margin:0 0 var(--s2)}
+.sub{color:var(--texto2);margin:0 0 var(--s4);font-size:13px}
 .muted{color:var(--texto3)}
-.scroll{overflow-x:auto}
-table.t{border-collapse:collapse;width:100%;background:var(--sup)}
-.t th{font-size:12px;font-weight:600;color:var(--texto2);text-align:left;padding:6px 8px;border-bottom:1px solid var(--regla);white-space:nowrap}
-.t td{padding:5px 8px;border-bottom:1px solid var(--borde);white-space:nowrap}
+.scroll{overflow-x:auto;border-radius:var(--r)}
+table.t{border-collapse:collapse;width:100%;background:var(--panel)}
+.t th{font-size:11px;font-weight:600;color:var(--texto2);text-align:left;padding:6px 8px;border-bottom:1px solid var(--linea);white-space:nowrap}
+.t td{padding:4px 8px;border-bottom:1px solid var(--linea);white-space:nowrap;height:30px}
+.t tbody tr:last-child td{border-bottom:0}
 .t th.n,.t td.n{text-align:right}
-.t td.pts{font-weight:800}
-.t tr.link{cursor:pointer}.t tr.link:hover td{background:var(--hover)}
-.pos{width:34px;text-align:right;font-weight:700;box-shadow:inset 4px 0 0 var(--z,transparent)}
+.t td.pts{font:800 18px/1 var(--tit)}
+.t tr.link{cursor:pointer}.t tr.link:hover td{background:var(--panel2)}
+.t td.pos{width:34px;text-align:center;font:800 16px/1 var(--tit);background:var(--z,transparent)}
+.t td.pos[style*="var("]{color:var(--fondo)}
 .eq{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:2px 0;cursor:pointer;text-align:left;max-width:100%}
 .eq span{overflow:hidden;text-overflow:ellipsis}
 .eq:hover span{text-decoration:underline;text-underline-offset:2px}
-.dot{flex:none;width:11px;height:11px;border-radius:50%;background:linear-gradient(90deg,var(--c1,#999) 50%,var(--c2,#999) 50%);box-shadow:0 0 0 1px light-dark(rgba(0,0,0,.25),rgba(255,255,255,.25))}
+.dot{flex:none;width:14px;height:17px;border-radius:2px 2px 7px 7px;background:repeating-linear-gradient(90deg,var(--c1,#888) 0 3.5px,var(--c2,#888) 3.5px 7px);box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
 .forma{display:inline-flex;gap:2px}
-.forma b{width:16px;height:16px;font-size:10px;display:grid;place-items:center;border-radius:2px;color:#fff;font-weight:700}
-.forma .G{background:var(--asc)}.forma .E{background:var(--texto3)}.forma .P{background:var(--desc)}
+.forma b{width:16px;height:16px;font-size:10px;display:grid;place-items:center;border-radius:3px;color:#fff;font-weight:700}
+.forma .G{background:#2E8B57}.forma .E{background:#56627E}.forma .P{background:#C2453B}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s3)}
-.chip{min-height:36px;padding:0 var(--s3);border:1px solid var(--borde);background:var(--sup);border-radius:var(--r);cursor:pointer;font-weight:600;font-size:14px}
-.chip[aria-pressed=true]{background:var(--regla);border-color:var(--regla);color:var(--fondo)}
-.leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--texto2);margin:var(--s2) 0 0}
+.chip{min-height:36px;padding:0 var(--s3);border:1px solid var(--linea);background:var(--panel);border-radius:var(--r);cursor:pointer;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--texto);border-color:var(--texto);color:var(--fondo)}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--texto2);margin:var(--s2) 0 0}
 .leyenda span{display:inline-flex;align-items:center;gap:6px}
-.leyenda i{width:4px;height:14px;background:var(--z)}
+.leyenda i{width:10px;height:10px;border-radius:2px;background:var(--z)}
 .vacio{padding:var(--s5) 0;color:var(--texto2);max-width:60ch}
 .nota{font-size:13px;color:var(--texto2);margin:var(--s2) 0}
-@media(max-width:600px){.opt{display:none}h1{font-size:24px}.t td,.t th{padding:5px 4px}.t{font-size:14px}.nivel .b{width:50px}.liga-grid .t td:nth-child(2){max-width:42vw;overflow:hidden}.liga-grid .t td:nth-child(2) .eq{max-width:calc(100% - 30px)}.mov{min-width:0;margin-left:2px}}
-</style>
-<main id="vista"></main>
+@media(max-width:999px){.opt{display:none}}
+@media(max-width:600px){h1{font-size:24px}.t td,.t th{padding:4px 5px}.t{font-size:14px}.nivel .b{width:50px}}
 
-<style>
-.liga-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--s6);align-items:start}
-@media(max-width:900px){.liga-grid{grid-template-columns:minmax(0,1fr);gap:var(--s5)}.fecha-col{order:-1}}
-@media(max-width:700px){.chips.linea{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*max(4vw,16px));padding-right:16px}.chips.linea .chip{flex:none}}
+/* la fecha: resultados a la izquierda, tabla a la derecha */
+.liga-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr);gap:var(--s5);align-items:start}
+.fecha-col{order:-1}
+.liga-grid{grid-template-columns:minmax(270px,1fr) minmax(0,1.55fr)}
+@media(max-width:640px){.liga-grid{grid-template-columns:minmax(0,1fr)}}
+.liga-grid .t td:nth-child(2){max-width:220px;overflow:hidden}
+.chips.linea{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips.linea .chip{flex:none}
 .t tbody tr{position:relative}
-.t tr.ult td{background:var(--acento-suave);transition:background var(--normal)}
-.mov{display:inline-block;min-width:26px;font-size:11px;font-weight:700;text-align:left;margin-left:4px}
-.mov.s{color:var(--asc)}.mov.b{color:var(--desc)}
+.t tr.ult td{background:var(--marca);transition:background var(--normal)}
+.t tr.ult td.pos[style*="var("]{background:var(--z)}
+.mov{display:inline-block;min-width:24px;font-size:11px;font-weight:700;text-align:left;margin-left:4px}
+.mov.s{color:var(--sube)}.mov.b{color:var(--baja)}
 .revctl{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin:0 0 var(--s2)}
-.revctl .cuenta{font-size:13px;color:var(--texto2);margin-right:auto}
-.partido.oculto .res{color:var(--texto3);font-weight:400;letter-spacing:.1em}
-.partido.ultimo{background:var(--acento-suave)}
-.ritmo{margin-top:var(--s4);display:grid;gap:6px;font-size:13px;color:var(--texto2)}.ritmo .seg{display:flex}.ritmo .seg button{flex:1 1 auto}
-.fecha-cab{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);border-top:3px solid var(--regla);padding-top:6px;margin-bottom:var(--s2)}
-.fecha-cab b{font-size:17px}
-.flecha{width:40px;height:40px;border:1px solid var(--borde);background:var(--sup);border-radius:var(--r);cursor:pointer;font-size:18px}
-.partido{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--borde)}
+.revctl .cuenta{font-size:12px;color:var(--texto2);margin-right:auto}
+.ritmo{margin-top:var(--s4);display:grid;gap:6px;font-size:12px;color:var(--texto2)}.ritmo .seg{display:flex}.ritmo .seg button{flex:1 1 auto}
+.fecha-cab{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s2)}
+.fecha-cab b{font:700 20px/1 var(--tit)}
+.flecha{width:40px;height:40px;border:1px solid var(--linea);background:var(--panel);border-radius:var(--r);cursor:pointer;font-size:18px}
+.flecha:disabled{opacity:.4;cursor:default}
+.partido{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;gap:8px;padding:5px 10px;min-height:42px;margin-bottom:5px;background:var(--panel);border-radius:5px}
 .partido .loc{justify-self:end}.partido .loc .eq{flex-direction:row-reverse;text-align:right}
-.partido .res{text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
-.partido .res.pend{color:var(--texto3);font-weight:400}
+.partido .eq{font-size:14px}
+.partido .res{text-align:center;font:800 20px/30px var(--tit);background:var(--hondo);border-radius:4px;font-variant-numeric:tabular-nums}
+.partido .res.pend,.partido.oculto .res{font:12px/28px system-ui,sans-serif;color:var(--texto2);background:transparent;border:1px solid var(--linea)}
 .partido .gana span{font-weight:700}
+.partido.ultimo{box-shadow:inset 0 0 0 2px var(--lima)}
 .nuevo{animation:entra 180ms var(--salida) both}
 @keyframes entra{from{opacity:0;transform:translateY(3px)}}
-.grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:var(--s5)}
+.grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:var(--s4)}
 .grupos .t td:nth-child(2){max-width:160px;overflow:hidden}.grupos .eq{max-width:100%}.grupos .eq span{white-space:nowrap}
-.llaves{display:flex;gap:var(--s5);overflow-x:auto;padding-bottom:var(--s2);align-items:flex-start}
-.ronda{flex:none;width:270px}
-.ronda h3{border-top:3px solid var(--regla);padding-top:6px}
-.llave{padding:6px 0;border-bottom:1px solid var(--borde)}
-.lf{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto);gap:10px;align-items:center;font-variant-numeric:tabular-nums}
-.lf .tot{font-weight:800;min-width:16px;text-align:right}
+.llaves{display:flex;gap:var(--s4);overflow-x:auto;padding-bottom:var(--s2);align-items:flex-start}
+.ronda{flex:none;width:260px}
+.llave{padding:6px 10px;margin-bottom:5px;background:var(--panel);border-radius:5px}
+.lf{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto);gap:10px;align-items:center;font-variant-numeric:tabular-nums;min-height:26px}
+.lf>span{font:700 16px/1 var(--tit)}
+.lf .tot{font-weight:800;min-width:16px;text-align:right;color:var(--texto)}
 .lf.gana .eq span{font-weight:700}
 .pen{font-size:12px;color:var(--texto2)}
-.campeon{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--borde);font-size:18px}
+.campeon{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);margin:var(--s2) 0;background:var(--panel);border-radius:var(--r);font:700 20px/1.2 var(--tit);box-shadow:inset 4px 0 0 var(--campeon)}
 .campeon .eq span{font-weight:800}
 .nivel{display:flex;align-items:center;gap:8px}
-.nivel .b{width:90px;height:6px;background:var(--borde)}
+.nivel .b{width:90px;height:6px;background:var(--linea);border-radius:3px;overflow:hidden}
 .nivel .b i{display:block;height:100%;background:var(--texto2)}
 .campo>.seg{justify-self:start}
-.seg{display:inline-flex;border:1px solid var(--regla);border-radius:var(--r);overflow:hidden;flex-wrap:wrap}
-.seg button{min-height:36px;padding:0 var(--s3);border:0;background:var(--sup);cursor:pointer;font-weight:600;font-size:14px}
-.seg button+button{border-left:1px solid var(--borde)}
-.seg button[aria-pressed=true]{background:var(--regla);color:var(--fondo)}
-</style>
+.seg{display:inline-flex;border:1px solid var(--linea);border-radius:var(--r);overflow:hidden;flex-wrap:wrap}
+.seg button{min-height:36px;padding:0 var(--s3);border:0;background:var(--panel);cursor:pointer;font-weight:600;font-size:14px}
+.seg button+button{border-left:1px solid var(--linea)}
+.seg button[aria-pressed=true]{background:var(--texto);color:var(--fondo)}
 
-<style>
-#velo{position:fixed;inset:0;background:rgba(10,12,14,.35);opacity:0;pointer-events:none;transition:opacity var(--normal)}
+/* panel lateral */
+#velo{position:fixed;inset:0;background:rgba(5,10,22,.55);opacity:0;pointer-events:none;transition:opacity var(--normal)}
 #velo.ab{opacity:1;pointer-events:auto}
-#panel{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--sup);border-left:1px solid var(--borde);box-shadow:0 8px 40px rgba(0,0,0,.2);transform:translateX(102%);visibility:hidden;transition:transform 160ms ease-in,visibility 0s linear 160ms;overflow-y:auto;z-index:5;padding:var(--s4) var(--s5) var(--s7)}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--panel);border-left:1px solid var(--marca);transform:translateX(102%);visibility:hidden;transition:transform 160ms ease-in,visibility 0s linear 160ms;overflow-y:auto;z-index:5;padding:var(--s4) var(--s5) var(--s7)}
 #panel.ab{transform:none;visibility:visible;transition:transform 220ms var(--salida),visibility 0s}
-@media(max-width:700px){#panel{top:auto;width:100vw;height:88vh;border-left:0;border-top:3px solid var(--regla);transform:translateY(102%)}}
+#panel .t{background:var(--hondo)}
 .pcab{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s3)}
-.cerrar{width:44px;height:44px;border:1px solid var(--borde);background:none;border-radius:var(--r);cursor:pointer;font-size:20px}
+.cerrar{width:44px;height:44px;border:1px solid var(--marca);background:none;border-radius:var(--r);cursor:pointer;font-size:20px}
 .campo{display:grid;gap:4px;margin:0 0 var(--s4)}
-.campo>span{font-size:13px;color:var(--texto2);font-weight:600}
-.campo input[type=text],.campo input[type=number],.campo select,textarea{min-height:40px;padding:6px 10px;border:1px solid var(--borde);background:var(--fondo);border-radius:var(--r);font-size:16px;width:100%}
+.campo>span{font-size:12px;color:var(--texto2);font-weight:600}
+.campo input[type=text],.campo input[type=number],.campo select,textarea{min-height:40px;padding:6px 10px;border:1px solid var(--marca);background:var(--hondo);border-radius:var(--r);font-size:16px;width:100%}
 .fila{display:flex;gap:var(--s3);flex-wrap:wrap;align-items:end}
 .fila .campo{flex:1 1 120px}
-input[type=range]{width:100%;accent-color:var(--acento);height:32px}
-.eqfila{display:grid;grid-template-columns:minmax(0,1fr) 64px 132px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--borde)}
-.eqfila input,.eqfila select{min-height:36px;padding:0 6px;border:1px solid var(--borde);background:var(--fondo);border-radius:var(--r);width:100%;font-size:14px}
-.fuente{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--borde)}
-.fuente select,.fuente input{min-height:36px;padding:0 6px;border:1px solid var(--borde);background:var(--fondo);border-radius:var(--r);font-size:14px}
-.fuente input{width:52px}.fuente .lbl{font-size:13px;color:var(--texto2)}
-.aviso{font-size:13px;padding:8px 10px;border-left:3px solid var(--z1);background:var(--fondo);margin:var(--s2) 0 var(--s4)}
-.promo{display:flex;align-items:center;gap:var(--s2);padding:6px 0;border-bottom:1px solid var(--borde)}
+input[type=range]{width:100%;accent-color:var(--texto);height:32px}
+.eqfila{display:grid;grid-template-columns:minmax(0,1fr) 64px 132px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--linea)}
+.eqfila input,.eqfila select{min-height:36px;padding:0 6px;border:1px solid var(--marca);background:var(--hondo);border-radius:var(--r);width:100%;font-size:14px}
+.fuente{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--linea)}
+.fuente select,.fuente input{min-height:36px;padding:0 6px;border:1px solid var(--marca);background:var(--hondo);border-radius:var(--r);font-size:14px}
+.fuente input{width:52px}.fuente .lbl{font-size:12px;color:var(--texto2)}
+.aviso{font-size:13px;padding:8px 10px;border-radius:var(--r);background:var(--hondo);box-shadow:inset 3px 0 0 var(--campeon);margin:var(--s2) 0 var(--s4)}
+.promo{display:flex;align-items:center;gap:var(--s2);padding:6px 0;border-bottom:1px solid var(--linea)}
 .promo b{margin-right:auto}.fuente select{flex:1 1 140px;min-width:0}
-.x{width:36px;height:36px;border:1px solid var(--borde);background:none;border-radius:var(--r);cursor:pointer;margin-left:auto}
+.x{width:36px;height:36px;border:1px solid var(--marca);background:none;border-radius:var(--r);cursor:pointer;margin-left:auto}
 textarea{min-height:140px;font:12px/1.4 ui-monospace,monospace}
+
+/* celular parado: pedir que lo gire */
+#girar{display:none}
+@media (orientation:portrait) and (max-width:600px){
+#girar{display:flex;position:fixed;inset:0;z-index:20;background:var(--fondo);flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+#girar b{font:800 26px/1.1 var(--tit)}
+#girar span{color:var(--texto2);font-size:14px;max-width:260px}
+#girar svg{animation:gira 1.6s var(--salida) infinite alternate}
+@keyframes gira{from{transform:rotate(0)}to{transform:rotate(-90deg)}}
+}
 </style>
+</head>
+<body>
+<div id="girar" role="dialog" aria-label="Girá el celular"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#C6F04D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b>Girá el celular</b><span>El juego se juega acostado, para ver los resultados y la tabla a la vez.</span></div>
+<header class="top" id="top"></header>
+<nav class="tabs" id="tabs" aria-label="Secciones"></nav>
+
+<main id="vista"></main>
+
+
 <div id="velo" data-act="cerrar"></div>
 <aside id="panel" aria-label="Detalle"></aside>
 
@@ -491,7 +515,7 @@ function zonas(id,n){
   const poner=(i,c,l)=>{if(i>=0&&i<n&&!z[i]){z[i]=c;if(!ley.some(x=>x[1]===l))ley.push([c,l]);}};
   const sube=ligas().filter(u=>{const b=bajaDe(u.id);return b&&b.a===id;});
   sube.forEach(u=>{const b=bajaDe(u.id),up=b.up==null?b.n:b.up;for(let i=0;i<up;i++)poner(i,'var(--asc)','Asciende a '+u.name);});
-  if(!sube.length)poner(0,'var(--acento)','Campeón');
+  if(!sube.length)poner(0,'var(--campeon)','Campeón');
   copas().forEach((c,k)=>c.fuentes.forEach(f=>{
     if(f.liga!==id)return;const[a,b]=f.abajo?[n-f.hasta,n-f.desde]:[f.desde-1,f.hasta-1];
     const l=c.efecto?'Juega el '+c.name:c.cuando==='durante'?`Clasifica a la ${c.name} ${S.year+1}`:'Juega la '+c.name;
@@ -507,7 +531,7 @@ function filaTabla(r,i,z,mov,marca){
 }
 function partido(m,o={}){
   const j=m[2]!=null&&!o.oculto;
-  return`<div class="partido${o.nuevo?' nuevo':''}${o.oculto?' oculto':''}${o.ultimo?' ultimo':''}" ${o.nuevo&&o.i?`style="animation-delay:${Math.min(o.i*18,220)}ms"`:''}><div class="loc ${j&&m[2]>m[3]?'gana':''}">${eq(m[0])}</div><div class="res ${j||o.oculto?'':'pend'}">${o.oculto?'· ·':j?m[2]+' – '+m[3]:'vs'}</div><div class="${j&&m[3]>m[2]?'gana':''}">${eq(m[1])}</div></div>`;
+  return`<div class="partido${o.nuevo?' nuevo':''}${o.oculto?' oculto':''}${o.ultimo?' ultimo':''}" ${o.nuevo&&o.i?`style="animation-delay:${Math.min(o.i*18,220)}ms"`:''}><div class="loc ${j&&m[2]>m[3]?'gana':''}">${eq(m[0])}</div><div class="res ${j||o.oculto?'':'pend'}">${o.oculto?'por jugar':j?m[2]+' – '+m[3]:'vs'}</div><div class="${j&&m[3]>m[2]?'gana':''}">${eq(m[1])}</div></div>`;
 }
 
 /* ---------- resultados de a uno ---------- */
@@ -529,10 +553,10 @@ function tick(){
 function vTop(){
   const se=S.se,pct=se.fin?100:se.fecha/se.total*100;
   const prog=se.fin?'Terminada':se.fecha===0?`Por empezar, ${se.total} fechas`:`Fecha ${se.fecha} de ${se.total}`;
-  const acc=ui.ocupado?`<button class="btn prim" disabled>Simulando…</button>`:se.fin?`<button class="btn prim" data-act="nueva">Empezar temporada ${se.year+1}</button>`:`<button class="btn prim" data-act="jugar">Jugar fecha ${se.fecha+1}</button><button class="btn" data-act="hastaFin">Jugar hasta el final</button>`;
-  return `<div class="marca">Fecha a Fecha</div><div class="estado"><div class="temp">Temporada ${se.year}</div><div class="prog num">${prog}</div><div class="barra"><i style="width:${pct}%"></i></div></div><div class="acciones">${acc}</div>
-  <div class="aparte"><span>Simular</span><select data-ch="nVarias" aria-label="Cantidad de temporadas">${[1,5,10,20,50].map(n=>`<option ${n==ui.nVarias?'selected':''}>${n}</option>`).join('')}</select><span>temporadas de una</span><button class="btn riesgo chico" data-act="varias" ${ui.ocupado?'disabled':''}>${ui.conf==='varias'?'Tocá de nuevo para confirmar':'Simular'}</button></div>`;
+  const acc=ui.ocupado?`<button class="btn prim" disabled>Simulando…</button>`:se.fin?`<button class="btn prim" data-act="nueva">Empezar temporada ${se.year+1}</button>`:`<button class="btn" data-act="hastaFin">Hasta el final</button><button class="btn prim" data-act="jugar">Jugar fecha ${se.fecha+1}</button>`;
+  return `<div class="marca">Fecha a Fecha</div><div class="bug"><span class="bug-f num">${se.fin?'FIN':'F'+Math.max(1,se.fecha)}</span><div class="estado"><div class="temp">Temporada ${se.year}</div><div class="prog num">${prog}</div><div class="barra"><i style="width:${pct}%"></i></div></div></div><div class="acciones">${acc}</div>`;
 }
+const simVarias=()=>`<div class="simvarias"><span>Simular</span><select data-ch="nVarias" aria-label="Cantidad de temporadas">${[1,5,10,20,50].map(n=>`<option ${n==ui.nVarias?'selected':''}>${n}</option>`).join('')}</select><span>temporadas de una, sin ver los partidos</span><button class="btn riesgo chico" data-act="varias" ${ui.ocupado?'disabled':''}>${ui.conf==='varias'?'Tocá de nuevo para confirmar':'Simular'}</button></div>`;
 const TABS=[['temporada','Temporada'],['ligas','Ligas'],['copas','Copas'],['palmares','Palmarés'],['equipos','Equipos'],['armado','Armado']];
 const vTabs=()=>TABS.map(([k,t])=>`<button data-act="tab" data-v="${k}" aria-current="${ui.tab===k}">${t}</button>`).join('');
 
@@ -548,7 +572,7 @@ function estadoCopa(cup){
 function vTemporada(){
   const se=S.se;if(se.fin)return vResumen();
   const ls=ligas().filter(l=>se.ligas[l.id]);
-  let h=`<h1>Temporada ${se.year}</h1><p class="sub">${se.fecha===0?`Todo listo: ${ls.length} ligas y ${Object.keys(se.copas).length} copas. Arrancá con “Jugar fecha 1”.`:`Van ${se.fecha} de ${se.total} fechas.`}</p>`;
+  let h=`<h1>Temporada ${se.year}</h1><p class="sub">${se.fecha===0?`Todo listo: ${ls.length} ligas y ${Object.keys(se.copas).length} copas. Arrancá con “Jugar fecha 1”.`:`Van ${se.fecha} de ${se.total} fechas.`}</p>`+simVarias();
   h+=`<h2>Punteros</h2><div class="scroll"><table class="t"><thead><tr><th>Liga</th><th>Puntero</th><th class="n">Pts</th><th class="n">Ventaja</th><th class="n opt">Le quedan</th></tr></thead><tbody>`;
   for(const l of ls){const L=se.ligas[l.id],t=posiciones(l.id),q=Math.max(0,L.rounds.length-se.fecha);
     h+=`<tr class="link" data-act="irLiga" data-id="${l.id}"><td>${esc(l.name)} <span class="muted">${PAISES[l.p]}</span></td><td>${se.fecha?eq(t[0].id):'<span class="muted">—</span>'}</td><td class="n pts">${se.fecha?t[0].pts:''}</td><td class="n">${se.fecha&&t[1]?'+'+(t[0].pts-t[1].pts):''}</td><td class="n opt">${q?q+' fechas':'terminó'}</td></tr>`;}
@@ -564,7 +588,7 @@ function vTemporada(){
 }
 function vResumen(){
   const h=S.hist[S.hist.length-1];
-  let s=`<h1>Temporada ${h.year} terminada</h1><p class="sub">Los ascensos y descensos ya están aplicados. Cuando quieras, empezá la temporada ${h.year+1}.</p><h2>Campeones</h2><div class="scroll"><table class="t"><thead><tr><th>Competición</th><th>Campeón</th><th class="opt">Segundo</th><th class="n">Detalle</th></tr></thead><tbody>`;
+  let s=`<h1>Temporada ${h.year} terminada</h1><p class="sub">Los ascensos y descensos ya están aplicados. Cuando quieras, empezá la temporada ${h.year+1}.</p>${simVarias()}<h2>Campeones</h2><div class="scroll"><table class="t"><thead><tr><th>Competición</th><th>Campeón</th><th class="opt">Segundo</th><th class="n">Detalle</th></tr></thead><tbody>`;
   const ls=Object.entries(h.ligas).sort((a,b)=>a[1].tier-b[1].tier||ORDEN.indexOf(a[1].p)-ORDEN.indexOf(b[1].p));
   for(const[,c]of Object.entries(h.copas))if(!c.promo)s+=`<tr><td><b>${esc(c.name)}</b></td><td>${eq(c.champ)}</td><td class="opt">${eq(c.sub)}</td><td class="n">${esc(c.fin)}</td></tr>`;
   for(const[,l]of ls)s+=`<tr><td>${esc(l.name)} <span class="muted">${PAISES[l.p]}</span></td><td>${eq(l.tabla[0][0])}</td><td class="opt">${l.tabla[1]?eq(l.tabla[1][0]):''}</td><td class="n">${l.tabla[0][1]} pts</td></tr>`;
@@ -662,7 +686,7 @@ const tierDe=id=>{const d=comp(id);if(d&&d.type==='liga')return d.tier;for(const
 const esCopa=id=>{const d=comp(id);if(d)return d.type==='copa';return S.hist.some(h=>h.copas[id]);};
 function vPalmares(){
   let h=`<div style="margin-bottom:16px">${segm('pal',[['campeones','Campeones'],['titulos','Títulos'],['historica','Tabla histórica'],['records','Récords']],ui.pal)}</div>`;
-  if(!S.hist.length)return h+`<p class="vacio">Todavía no terminó ninguna temporada. Jugá la primera hasta el final, o simulá varias de una con el botón de arriba.</p>`;
+  if(!S.hist.length)return h+`<p class="vacio">Todavía no terminó ninguna temporada. Jugá la primera hasta el final, o simulá varias de una desde la pestaña Temporada.</p>`;
   return h+({campeones:pCampeones,titulos:pTitulos,historica:pHistorica,records:pRecords}[ui.pal])();
 }
 function selectorComps(act,cur,soloLigas){
