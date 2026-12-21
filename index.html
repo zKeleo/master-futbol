@@ -643,13 +643,14 @@ async function escCargar(){try{const db=await escDB();const ids=Object.keys(S.te
 function estadoDesdePack(pk,ritmo){
   const st={v:1,year:Math.round(+pk.anio)||2026,config:{sorpresas:'normal',evolucion:'real',localia:true,ritmo:ritmo||'auto'},teams:{},comps:[],hist:[],se:null,nid:1,
     pack:{nombre:String(pk.nombre),autor:String(pk.autor||''),descripcion:String(pk.descripcion||'')},paises:clone(pk.paises),clasicos:clone(pk.clasicos||[]),h2h:{}};
+  if(pk.campeones&&typeof pk.campeones==='object')st.campeones=clone(pk.campeones);
   const cf=pk.config||{};
   if(K[cf.sorpresas])st.config.sorpresas=cf.sorpresas;
   if(['fijos','real','suave','movido'].includes(cf.evolucion))st.config.evolucion=cf.evolucion;
   if(typeof cf.localia==='boolean')st.config.localia=cf.localia;
   for(const e of pk.equipos){
     const t={id:e.id,n:e.n.trim(),p:e.p,lv:+e.lv,base:+e.lv,c1:e.c1||null,c2:e.c2||null};
-    if(e.escudo){if(/^data:image\//.test(e.escudo)){(ESC_NUEVOS=ESC_NUEVOS||{})[t.id]=e.escudo;t.escudo='db';}else t.escudo=e.escudo;}if(e.loc!=null)t.loc=+e.loc;
+    if(e.escudo){if(/^data:image\//.test(e.escudo)){(ESC_NUEVOS=ESC_NUEVOS||{})[t.id]=e.escudo;t.escudo='db';}else t.escudo=e.escudo;}if(e.loc!=null)t.loc=+e.loc;if(e.info&&typeof e.info==='object')t.info=clone(e.info);
     st.teams[t.id]=t;
   }
   for(const c of pk.competiciones)st.comps.push(c.type==='copa'?{...clone(COPA0),...clone(c)}:clone(c));
@@ -662,11 +663,11 @@ function estadoDesdePack(pk,ritmo){
 function inicial(){const s=estadoDesdePack(packInventado());s.sinElegir=true;return s;}
 // paquete con los datos de esta partida (niveles = los que se pusieron a mano, no los que fueron cambiando)
 function exportarPack(){
-  const eqs=Object.values(S.teams).map(t=>{const e={id:t.id,n:t.n,p:t.p,lv:Math.round(t.base!=null?t.base:t.lv),c1:t.c1||null,c2:t.c2||null};if(t.escudo){const v=t.escudo==='db'?ESC[t.id]:t.escudo;if(v)e.escudo=v;}if(t.loc!=null)e.loc=t.loc;return e;});
+  const eqs=Object.values(S.teams).map(t=>{const e={id:t.id,n:t.n,p:t.p,lv:Math.round(t.base!=null?t.base:t.lv),c1:t.c1||null,c2:t.c2||null};if(t.escudo){const v=t.escudo==='db'?ESC[t.id]:t.escudo;if(v)e.escudo=v;}if(t.loc!=null)e.loc=t.loc;if(t.info)e.info=clone(t.info);return e;});
   const ps={};for(const k of ORDEN)if(k!=='INT'&&k!=='OTR')ps[k]=PAISES[k];
   return{formato:'master-futbol-pack',version:1,nombre:S.pack.nombre,autor:S.pack.autor,descripcion:S.pack.descripcion,anio:S.year,
     paises:ps,config:{sorpresas:S.config.sorpresas,evolucion:S.config.evolucion,localia:S.config.localia},
-    equipos:eqs,competiciones:clone(S.comps),clasicos:(S.clasicos||[]).filter(([a,b])=>S.teams[a]&&S.teams[b])};
+    equipos:eqs,competiciones:clone(S.comps),clasicos:(S.clasicos||[]).filter(([a,b])=>S.teams[a]&&S.teams[b]),...(S.campeones?{campeones:clone(S.campeones)}:{})};
 }
 // valida y, si sirve, reemplaza la partida por una nueva con ese paquete (quien llama confirma antes)
 function aplicarPack(pk){
