@@ -1019,7 +1019,7 @@ function columnaTemporada(id,V){
   else if(gap>3*q)s.push(`${nombre(L0.id)} ya es campeón: le saca ${gap} puntos a ${nombre(L1.id)} y ${quedan(q)}, así que nadie lo puede alcanzar.`);
   else{
     const N=q>=10?6:3,cerca=t.slice(1).filter(r=>L0.pts-r.pts<=N);
-    if(!cerca.length)s.push(`${nombre(L0.id)} se está escapando: le saca ${cant(gap,'punto')} a ${nombre(L1.id)} y ${quedan(q)}.`);
+    if(!cerca.length)s.push([`${nombre(L0.id)} se está escapando: le saca ${cant(gap,'punto')} a ${nombre(L1.id)} y ${quedan(q)}.`,`${Mayus(cant(gap,'punto'))} separan a ${nombre(L0.id)} de ${nombre(L1.id)}, su escolta, y ${quedan(q)}.`,`Con ${cant(gap,'punto')} de ventaja sobre ${nombre(L1.id)}, ${nombre(L0.id)} toma distancia; ${quedan(q)}.`][f%3]);
     else if(cerca.length===1)s.push(gap?`${nombre(L1.id)}, a ${cant(gap,'punto')}, es el único que le sigue el ritmo a ${nombre(L0.id)}; ${quedan(q)}.`:`${nombre(L0.id)} y ${nombre(L1.id)} van igualados en ${L0.pts} puntos (${nombre(L0.id)} queda primero por diferencia de gol) y ${quedan(q)}: mano a mano por el título.`);
     else if(cerca.length===2)s.push(`La pelea por el título está abierta: ${nombre(cerca[0].id)} está a ${cerca[0].pts===L0.pts?'igual puntaje':cant(L0.pts-cerca[0].pts,'punto')} de ${nombre(L0.id)} y ${nombre(cerca[1].id)}, a ${cant(L0.pts-cerca[1].pts,'punto')}; ${quedan(q)}.`.replace('está a igual puntaje de','tiene los mismos puntos que'));
     else if(f<8){const c3=t.slice(1).filter(r=>L0.pts-r.pts<=3).length;s.push(c3>=2?`Recién van ${cant(f,'fecha',0,1)} y la tabla está apretada: ${nombre(L0.id)} lidera con ${L0.pts} puntos y hay ${cant(c3,'equipo')} a tres puntos o menos.`:`${nombre(L0.id)} arrancó firme: lidera con ${L0.pts} puntos en ${cant(f,'fecha',0,1)}${gap?`, ${cant(gap,'punto')} más que ${nombre(L1.id)}`:''}.`);}
@@ -1040,7 +1040,7 @@ function columnaTemporada(id,V){
   }
   const c=ultimoCampeonLiga(id),pc=t.findIndex(r=>r.id===c);
   if(c&&pc>0&&q>0&&s.length<3)s.push(`El campeón ${S.se.year-1}, ${nombre(c)}, marcha ${pc+1}.º a ${cant(L0.pts-t[pc].pts,'punto')} de la punta.`);
-  else if(c&&pc===0&&q>0&&s.length<3)s.push(`El campeón defensor es el que manda.`);
+  else if(c&&pc===0&&q>0&&s.length<3)s.push([`El campeón defensor es el que manda.`,`El campeón ${S.se.year-1} no afloja.`,`Y el que manda es el mismo que dio la vuelta el año pasado.`][f%3]);
   return{tipo:'temporada',titulo:'Cómo viene la temporada',texto:s.join(' '),equipos:[...new Set(eqs)],peso:q===0?90:55};
 }
 function portalFecha(ligaId){
