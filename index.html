@@ -287,8 +287,9 @@ body.en-inicio .inicio{display:block;max-width:none}
 .modo2.activo svg{opacity:1;color:var(--lima)}
 .modo2.activo em{background:var(--texto);color:var(--fondo);border-color:var(--texto)}
 .ini-atajos{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
-.ini-atajos button{min-height:40px;padding:0 14px;border:0;border-radius:99px;background:rgba(14,26,54,.85);color:var(--texto);font-size:13px;font-weight:600;cursor:pointer}
-.ini-atajos button:hover{background:var(--panel2)}
+.ini-atajos button{min-height:40px;padding:0 16px;border:1px solid var(--marca);border-radius:99px;background:var(--panel2);color:var(--texto);font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 2px 0 var(--hondo);transition:background-color 120ms ease-out,transform 120ms ease-out}
+.ini-atajos button:hover{background:var(--resalta)}
+.ini-atajos button:active{transform:translateY(2px);box-shadow:none}
 .ini-pie{font-size:11px;color:var(--texto3)}
 @media(max-width:640px){.ini-capa{grid-template-columns:minmax(0,1fr)}.ini-der{align-items:stretch}.ini-modos2{width:100%}}
 
@@ -788,57 +789,107 @@ const icoCopa=ICO('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5c0 3 1.3 4.
 let ESTADIO=null;
 function escenaEstadio(){
   if(ESTADIO)return ESTADIO;
-  const W=1600,mid=800;
-  const curva=(x,yb,d)=>yb-d*(1-Math.pow((x-mid)/mid,2));
-  const arco=(yb,d)=>`M0 ${yb} Q${mid} ${yb-2*d} ${W} ${yb}`;
-  const banda=(y1,d1,y2,d2,fill,extra='')=>`<path d="${arco(y1,d1)} L${W} ${y2} Q${mid} ${y2-2*d2} 0 ${y2} Z" fill="${fill}" ${extra}/>`;
+  const W=1600,H=740,mid=800,HZ=300,F=507,CH=43,D0=53;
+  const P=(X,z,Y=0)=>{const d=D0+z;return[mid+F*X/d,HZ+F*(CH-Y)/d];};
+  const f1=v=>v.toFixed(1);
+  const pt=(X,z,Y=0)=>P(X,z,Y).map(f1).join(' ');
+  const poly=(pts,attr)=>`<polygon points="${pts.map(p=>pt(...p)).join(' ')}" ${attr}/>`;
+  const path=(pts,cerrar)=>`M${pts.map(p=>pt(...p)).join(' L')}${cerrar?'Z':''}`;
   let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
-  const cols=['#F2C230','#F2F4F8','#1D3F8F','#C8262B','#7FC4EA','#5B2D8E','#1E7A46','#1A1A1C','#F2F4F8','#C6F04D'];
-  let gente='';
-  const tribuna=(yIni,yFin,dIni,dFin,filas,paso,r)=>{
-    for(let f=0;f<filas;f++){const t=f/(filas-1),yb=yIni+(yFin-yIni)*t,d=dIni+(dFin-dIni)*t,off=(f%2)*paso/2;
-      for(let x=off;x<W;x+=paso){const y=curva(x,yb,d)+(rnd()-.5)*2,c=cols[Math.floor(rnd()*cols.length)],o=(.55+rnd()*.45).toFixed(2);
-        gente+=`<circle cx="${(x+(rnd()-.5)*4).toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}" opacity="${o}"/>`;}}
+  const cols=['#F2C230','#F2F4F8','#2C56B8','#C8262B','#7FC4EA','#7A4BC2','#2A9A5C','#F2F4F8','#C6F04D','#E8853A'];
+  // tribunas: superficies inclinadas, cada una con su gente
+  let tribunas='',gente='';
+  const tribuna=(a,b,c,d,filas,cols0,fondo,base)=>{ // a,b: borde de abajo; d,c: borde de arriba (esquinas 3D)
+    tribunas+=poly([a,b,c,d],`fill="${fondo}"`);
+    for(let i=0;i<filas;i++){const t=(i+.5)/filas;
+      const L=a.map((v,k)=>v+(d[k]-v)*t),R=b.map((v,k)=>v+(c[k]-v)*t);
+      const n=cols0;
+      for(let j=0;j<n;j++){const u=(j+.5+(i%2)*.5)/n;if(u>1)continue;
+        const p=L.map((v,k)=>v+(R[k]-v)*u);
+        const [x,y]=P(p[0],p[1],p[2]+.5);const r=Math.max(1.2,F*.34/(D0+p[1]));
+        if(rnd()<.06)continue;
+        gente+=`<circle cx="${f1(x+(rnd()-.5)*r*.6)}" cy="${f1(y+(rnd()-.5)*r*.4)}" r="${f1(r)}" fill="${cols[Math.floor(rnd()*cols.length)]}" opacity="${(.5+rnd()*.5).toFixed(2)}"/>`;}}
+    if(base)tribunas+=`<path d="${path([a,b])}" stroke="#0A1430" stroke-width="2"/>`;
   };
-  tribuna(262,348,27,22,6,15,3.6);
-  tribuna(382,440,18,5,4,17,4.2);
-  // cancha en perspectiva real: 105 x 68 m vista desde la tribuna lateral (cámara a 20 m de la línea cercana y unos 15 m de altura)
-  const HZ=380,F=660,FH=10032,D0=20;
-  const P=(X,z)=>{const d=D0+z;return[mid+F*X/d,HZ+FH/d];};
-  const pt=(X,z)=>P(X,z).map(v=>v.toFixed(1)).join(' ');
-  const zFondo=68,zCerca=FH/(740-HZ)-D0-2;
-  let pasto='';
-  for(let k=0;k<10;k++){const za=zFondo-6.8*k,zb=Math.max(zCerca,zFondo-6.8*(k+1));if(za<=zCerca)break;
-    if(k%2){const ya=P(0,za)[1],yb=P(0,zb)[1];pasto+=`<rect x="0" y="${ya.toFixed(1)}" width="1600" height="${(yb-ya).toFixed(1)}" fill="#1D7444"/>`;}}
-  const linea=(pts)=>`<path d="M${pts.map(([X,z])=>pt(X,z)).join(' L')}"/>`;
-  const caja=(lado,prof,ancho)=>{const g=52.5*lado,i=g-prof*lado,z1=34-ancho/2,z2=34+ancho/2;return linea([[g,z2],[i,z2],[i,z1],[g,z1]]);};
-  const circ=Array.from({length:49},(_,k)=>{const t=k/48*2*Math.PI;return pt(9.15*Math.cos(t),34+9.15*Math.sin(t));});
-  const lineasCancha=[linea([[-52.5,zCerca],[-52.5,68],[52.5,68],[52.5,zCerca]]),linea([[0,68],[0,zCerca]]),`<path d="M${circ.join(' L')}Z"/>`,
-    caja(-1,16.5,40.32),caja(1,16.5,40.32),caja(-1,5.5,18.32),caja(1,5.5,18.32)].join('');
-  const puntos=[[0,34],[-41.5,34],[41.5,34]].map(([X,z])=>{const[x,y]=P(X,z);return`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="2.2" fill="#F2F4F8" fill-opacity=".8"/>`;}).join('');
-  const torre=(x)=>`<g><rect x="${x-9}" y="120" width="18" height="270" fill="#162550"/><rect x="${x-70}" y="64" width="140" height="66" rx="8" fill="#0F1C3D"/>`+
-    [0,1,2].map(fy=>[0,1,2,3].map(fx=>`<rect x="${x-62+fx*32}" y="${70+fy*19}" width="28" height="15" rx="3" fill="#F4F9E2"/>`).join('')).join('')+`</g>`;
-  const luces=Array.from({length:40},(_,i)=>{const x=20+i*40;return`<circle cx="${x}" cy="${curva(x,236,29).toFixed(1)}" r="2.2" fill="#F4F9E2" opacity=".8"/>`;}).join('');
-  ESTADIO=`<svg class="estadio" viewBox="0 0 1600 740" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  // fondo (la principal enfrente), en dos bandejas
+  tribuna([-66,76,1.5],[66,76,1.5],[66,100,15],[-66,100,15],9,120,'#16295A',true);
+  tribuna([-66,103,17],[66,103,17],[66,124,33],[-66,124,33],8,128,'#122247',true);
+  // cabeceras detrás de cada arco
+  for(const s of [-1,1]){
+    tribuna([s*62,-12,1.5],[s*62,74,1.5],[s*84,74,15],[s*84,-12,15],8,110,'#152857',true);
+    tribuna([s*87,-12,17],[s*87,74,17],[s*104,74,30],[s*104,-12,30],7,96,'#112145',true);
+  }
+  // techo sobre la tribuna de enfrente, con su fila de luces
+  const techo=poly([[-70,122,38],[70,122,38],[70,132,41],[-70,132,41]],'fill="#0A1430"');
+  let lucesTecho='';for(let i=0;i<=28;i++){const X=-66+i*132/28,[x,y]=P(X,123,37.4);lucesTecho+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="1.8" fill="#F4F9E2" opacity=".85"/>`;}
+  // torres de luz en las esquinas del fondo
+  const torre=(X)=>{const z=128,[xb,yb]=P(X,z,0),[xt,yt]=P(X,z,62),w=F*1.4/(D0+z),cw=F*9/(D0+z),chh=F*5.5/(D0+z);
+    let s=`<rect x="${f1(xb-w/2)}" y="${f1(yt)}" width="${f1(w)}" height="${f1(yb-yt)}" fill="#13224A"/>`;
+    s+=`<rect x="${f1(xt-cw/2)}" y="${f1(yt-chh)}" width="${f1(cw)}" height="${f1(chh)}" rx="3" fill="#0D1838"/>`;
+    for(let fy=0;fy<3;fy++)for(let fx=0;fx<5;fx++)s+=`<rect x="${f1(xt-cw/2+cw*(.06+fx*.19))}" y="${f1(yt-chh+chh*(.12+fy*.29))}" width="${f1(cw*.15)}" height="${f1(chh*.22)}" rx="1.2" fill="#F6FAE6"/>`;
+    return {s,x:xt,y:yt-chh/2};};
+  const tI=torre(-96),tD=torre(96);
+  // piso: pista oscura alrededor y el pasto con su borde
+  const piso=poly([[-140,-40],[140,-40],[140,140],[-140,140]],'fill="#0B1733"');
+  const pasto=poly([[-59,-6],[59,-6],[59,73],[-59,73]],'fill="url(#ePasto)"');
+  let franjas='';const nF=22,ancho=118/nF;
+  for(let i=0;i<nF;i+=2){const x0=-59+i*ancho;franjas+=poly([[x0,-6],[x0+ancho,-6],[x0+ancho,73],[x0,73]],'fill="#FFFFFF" fill-opacity=".05"');}
+  // carteles LED alrededor
+  const led=(a,b)=>poly([[...a,0],[...b,0],[...b,.9],[...a,.9]],'fill="#0D1838"')+`<path d="${path([[...a,.9],[...b,.9]])}" stroke="#C6F04D" stroke-width="2" opacity=".9"/>`;
+  const carteles=led([-58,73.5],[58,73.5])+led([-61,-4],[-61,72])+led([61,-4],[61,72]);
+  // líneas reglamentarias
+  const L=[];
+  const rect=(x1,z1,x2,z2)=>L.push(path([[x1,z1],[x2,z1],[x2,z2],[x1,z2]],true));
+  rect(-52.5,0,52.5,68);
+  L.push(path([[0,0],[0,68]]));
+  const arcoC=(cx,cz,r,a0,a1,n=48)=>Array.from({length:n+1},(_,k)=>{const t=a0+(a1-a0)*k/n;return[cx+r*Math.cos(t),cz+r*Math.sin(t)];});
+  L.push(path(arcoC(0,34,9.15,0,2*Math.PI,64),true));
+  for(const s of [-1,1]){
+    const g=52.5*s;
+    L.push(path([[g,34-20.16],[g-16.5*s,34-20.16],[g-16.5*s,34+20.16],[g,34+20.16]]));
+    L.push(path([[g,34-9.16],[g-5.5*s,34-9.16],[g-5.5*s,34+9.16],[g,34+9.16]]));
+    const a=Math.acos(5.5/9.15); // medialuna: la parte del círculo de 9,15 m que queda afuera del área
+    const c=g-11*s;
+    L.push(path(s<0?arcoC(c,34,9.15,-a,a,20):arcoC(c,34,9.15,Math.PI-a,Math.PI+a,20)));
+    for(const z of [0,68]){const t0=s<0?(z?-Math.PI/2:0):(z?Math.PI:Math.PI/2);L.push(path(arcoC(g,z,1,t0+(s<0&&z?0:0),t0+Math.PI/2,6)));}
+  }
+  const puntos=[[0,34],[-41.5,34],[41.5,34]].map(([X,z])=>{const[x,y]=P(X,z),r=F*.25/(D0+z);return`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(r*1.6)}" ry="${f1(r*.8)}" fill="#F2F4F8" opacity=".9"/>`;}).join('');
+  // arcos con red (7,32 x 2,44 m, 2 m de fondo)
+  let arcos='';
+  for(const s of [-1,1]){const g=52.5*s,b=g+2*s,z1=34-3.66,z2=34+3.66,h=2.44;
+    arcos+=poly([[b,z1,0],[b,z2,0],[b,z2,h*.8],[b,z1,h*.8]],'fill="#DCE6F5" fill-opacity=".14"');
+    arcos+=poly([[g,z1,h],[g,z2,h],[b,z2,h*.8],[b,z1,h*.8]],'fill="#DCE6F5" fill-opacity=".12"');
+    arcos+=poly([[g,z1,0],[g,z1,h],[b,z1,h*.8],[b,z1,0]],'fill="#DCE6F5" fill-opacity=".1"');
+    arcos+=poly([[g,z2,0],[g,z2,h],[b,z2,h*.8],[b,z2,0]],'fill="#DCE6F5" fill-opacity=".1"');
+    let red='';for(let k=1;k<8;k++){const z=z1+(z2-z1)*k/8;red+=path([[g,z,h],[b,z,h*.8],[b,z,0]]);}
+    for(let k=1;k<4;k++){const y=h*.8*k/4;red+=path([[b,z1,y],[b,z2,y]]);}
+    arcos+=`<path d="${red}" fill="none" stroke="#E8EEF8" stroke-opacity=".28" stroke-width="1"/>`;
+    arcos+=`<path d="${path([[g,z1,0],[g,z1,h],[g,z2,h],[g,z2,0]])}" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>`;
+  }
+  // banderines del córner
+  let banderines='';
+  for(const X of [-52.5,52.5])for(const z of [0,68]){const[x0,y0]=P(X,z),[x1,y1]=P(X,z,1.6),w=F*.6/(D0+z);
+    banderines+=`<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="#F2F4F8" stroke-width="1.6"/><path d="M${f1(x1)} ${f1(y1)} l${f1(w)} ${f1(w*.4)} l${f1(-w)} ${f1(w*.4)}Z" fill="#C6F04D"/>`;}
+  ESTADIO=`<svg class="estadio" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
-<linearGradient id="eCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060D1F"/><stop offset=".6" stop-color="#13244D"/><stop offset="1" stop-color="#1A3263"/></linearGradient>
-<radialGradient id="eFoco"><stop offset="0" stop-color="#FBFFEE" stop-opacity=".75"/><stop offset=".35" stop-color="#E3F1B5" stop-opacity=".22"/><stop offset="1" stop-color="#C6F04D" stop-opacity="0"/></radialGradient>
-<linearGradient id="eHaz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F9E2" stop-opacity=".16"/><stop offset="1" stop-color="#F4F9E2" stop-opacity="0"/></linearGradient>
-<linearGradient id="ePasto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A6B3E"/><stop offset="1" stop-color="#1F8048"/></linearGradient>
-<radialGradient id="eVin" cx="50%" cy="45%" r="75%"><stop offset=".55" stop-color="#050A16" stop-opacity="0"/><stop offset="1" stop-color="#050A16" stop-opacity=".75"/></radialGradient>
+<linearGradient id="eCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050B1C"/><stop offset=".7" stop-color="#112249"/><stop offset="1" stop-color="#18305F"/></linearGradient>
+<radialGradient id="eFoco"><stop offset="0" stop-color="#FBFFEE" stop-opacity=".8"/><stop offset=".3" stop-color="#E3F1B5" stop-opacity=".2"/><stop offset="1" stop-color="#C6F04D" stop-opacity="0"/></radialGradient>
+<linearGradient id="ePasto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B6E40"/><stop offset="1" stop-color="#22874C"/></linearGradient>
+<radialGradient id="eLuz" cx="50%" cy="62%" r="55%"><stop offset="0" stop-color="#F4F9E2" stop-opacity=".1"/><stop offset="1" stop-color="#F4F9E2" stop-opacity="0"/></radialGradient>
+<radialGradient id="eVin" cx="50%" cy="55%" r="72%"><stop offset=".6" stop-color="#050A16" stop-opacity="0"/><stop offset="1" stop-color="#050A16" stop-opacity=".7"/></radialGradient>
 </defs>
-<rect width="1600" height="740" fill="url(#eCielo)"/>
-<circle cx="70" cy="96" r="300" fill="url(#eFoco)"/><circle cx="1530" cy="96" r="300" fill="url(#eFoco)"/>
-${torre(-30)}${torre(1630)}
-${banda(232,29,252,30,'#0A1430')}${luces}
-${banda(252,30,368,22,'#122247')}
-${banda(370,21,452,0,'#162A58')}
-${gente}
-<rect x="0" y="452" width="1600" height="26" fill="#0B1530"/><line x1="0" y1="453.5" x2="1600" y2="453.5" stroke="#C6F04D" stroke-width="3" opacity=".9"/>
-<rect x="0" y="478" width="1600" height="262" fill="url(#ePasto)"/>${pasto}
-<g fill="none" stroke="#F2F4F8" stroke-opacity=".8" stroke-width="3" stroke-linejoin="round">${lineasCancha}</g>${puntos}
-<polygon points="10,130 130,130 460,740 -120,740" fill="url(#eHaz)"/><polygon points="1470,130 1590,130 1720,740 1140,740" fill="url(#eHaz)"/>
-<rect width="1600" height="740" fill="url(#eVin)"/>
+<rect width="${W}" height="${H}" fill="url(#eCielo)"/>
+${piso}
+${tI.s}${tD.s}
+<circle cx="${f1(tI.x)}" cy="${f1(tI.y)}" r="210" fill="url(#eFoco)"/><circle cx="${f1(tD.x)}" cy="${f1(tD.y)}" r="210" fill="url(#eFoco)"/>
+${tribunas}${gente}
+${techo}${lucesTecho}
+${pasto}${franjas}
+${carteles}
+<g fill="none" stroke="#F2F4F8" stroke-opacity=".85" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="${L.join(' ')}"/></g>${puntos}
+${arcos}${banderines}
+<rect width="${W}" height="${H}" fill="url(#eLuz)"/>
+<rect width="${W}" height="${H}" fill="url(#eVin)"/>
 </svg>`;
   return ESTADIO;
 }
