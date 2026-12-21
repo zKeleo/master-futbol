@@ -126,6 +126,7 @@ table.t{border-collapse:collapse;width:100%;background:var(--panel)}
 .partido .res.pend,.partido.oculto .res{font:12px/28px system-ui,sans-serif;color:var(--texto2);background:transparent;border:1px solid var(--linea)}
 .partido .gana span{font-weight:700}
 .partido.ultimo{box-shadow:inset 0 0 0 2px var(--lima)}
+.partido .gl{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:8px;margin-top:-3px;font-size:11px;line-height:1.35;color:var(--texto2)}.partido .gl span:first-child{text-align:right}
 .nuevo{animation:entra 180ms var(--salida) both}
 @keyframes entra{from{opacity:0;transform:translateY(3px)}}
 .grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:var(--s4)}
@@ -390,6 +391,7 @@ function inicial(){
 function normalizar(s){
   s.config.ritmo=s.config.ritmo||'auto';
   if(!s.config.evoReal){if(s.config.evolucion==='suave')s.config.evolucion='real';s.config.evoReal=1;}
+  for(const h of s.hist||[]){if(!h.gol)h.gol={};if(!h.rec)h.rec={};}
   for(const c of s.comps){
     if(c.type==='liga'&&c.baja&&c.baja.up==null)c.baja.up=c.baja.n;
     if(c.type==='copa'){if(!c.orden)c.orden='puesto';if(c.efecto===undefined)c.efecto=null;}
@@ -639,6 +641,7 @@ function cerrarTemporada(){
     up.teams=orden.filter(arriba);low.teams=orden.filter(t=>!arriba(t));
     h.ligas[up.id].desc=viejosUp.filter(t=>low.teams.includes(t));h.ligas[low.id].asc=viejosLow.filter(t=>up.teams.includes(t));h.ligas[up.id].par=low.id;
   }
+  anotarTemporada(h);
   S.hist.push(h);evolucionar(h);se.fin=true;
 }
 // "Como en la realidad": los grandes casi siempre vuelven arriba; un chico que sale campeón
@@ -676,6 +679,112 @@ function evolucionar(h){
 function nuevaTemporada(){S.year++;armarTemporada();ui.ronda={};ui.rev=null;}
 function cambioDeArmado(){if(S.se.fecha===0&&!S.se.fin)armarTemporada();guardar();}
 
+/* ---------- goleadores, rachas y récords ----------
+   Nada de esto usa Math.random ni cambia un resultado: los goleadores y los minutos salen de un generador
+   aparte, sembrado con el partido (año, competición, equipos, marcador). Así no hace falta guardarlos:
+   el mismo partido da siempre los mismos goleadores, también en partidas viejas. */
+const NOM_ES='Matías,Nicolás,Agustín,Facundo,Santiago,Federico,Joaquín,Martín,Diego,Rodrigo,Gonzalo,Sebastián,Maximiliano,Franco,Lucas,Emiliano,Ignacio,Bruno,Gastón,Cristian,Leandro,Mauro,Brian,Thiago,Valentín,Lautaro,Enzo,Ezequiel,Tomás,Juan,Pablo,Andrés,Germán,Ramiro,Alexis,Kevin,Jonathan,Fabricio,Nahuel,Marcelo,Carlos,Luis,Jhon,Wilmer,Óscar,Edinson,Yeferson,Héctor,Washington,Darwin'.split(',');
+const APE_ES='González,Rodríguez,Fernández,López,Martínez,Pérez,Gómez,Díaz,Sánchez,Romero,Suárez,Álvarez,Benítez,Acosta,Medina,Herrera,Silva,Castro,Ramírez,Torres,Flores,Sosa,Núñez,Cabrera,Olivera,Méndez,Ríos,Ferreira,Vera,Correa,Giménez,Cardozo,Morales,Ortiz,Paredes,Villalba,Rojas,Molina,Aguirre,Peralta,Godoy,Ledesma,Quiroga,Cáceres,Arias,Bustos,Ojeda,Maidana,Viera,Pereyra,Duarte,Barrios,Espinoza,Valdez,Cuello,Insaurralde,Echeverría,Lugo,Salazar,Vargas'.split(',');
+const NOM_PT='João,Pedro,Gabriel,Lucas,Matheus,Rafael,Thiago,Bruno,Felipe,Gustavo,Vinícius,Caio,Rodrigo,Diego,Leonardo,André,Marcos,Paulo,Renan,Igor,Luan,Wesley,Everton,Alisson,Danilo,Fabrício,Henrique,Júnior,Wellington,Douglas,Breno,Cauã,Murilo,Ronaldo,Anderson'.split(',');
+const APE_PT='Silva,Santos,Oliveira,Souza,Lima,Pereira,Costa,Carvalho,Almeida,Ferreira,Ribeiro,Rodrigues,Gomes,Martins,Araújo,Barbosa,Rocha,Cardoso,Nascimento,Moreira,Mendes,Freitas,Teixeira,Correia,Vieira,Batista,Monteiro,Dias,Campos,Pinto,Machado,Nogueira,Cavalcanti,Moura,Andrade,Brito,Farias,Fonseca'.split(',');
+// cuánto pesa cada puesto del plantel a la hora de hacer goles: dos 9, dos extremos o enganches, un volante, "los demás"
+const PESO_GOL=[30,22,14,11,7,5];
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const PLANT=new Map();
+// los que hacen goles en un club un año dado; cada puesto cambia de jugador cada 4 a 8 temporadas
+function plantel(tid,year){
+  const t=S.teams[tid],br=!!t&&t.p==='BRA',k=tid+'|'+year+(br?'b':'');
+  let P=PLANT.get(k);if(P)return P;
+  const N=br?NOM_PT:NOM_ES,A=br?APE_PT:APE_ES,usados=new Set();P=[];
+  for(let s=0;s<PESO_GOL.length;s++){
+    const h0=hash(tid+'#'+s),span=4+h0%5,gen=Math.floor((year+h0%span)/span),r=rng(hash(tid+'#'+s+'#'+gen));
+    const nom=N[Math.floor(r()*N.length)];let ap=A[Math.floor(r()*A.length)],k2=0;
+    while(usados.has(ap)&&k2++<20)ap=A[Math.floor(r()*A.length)];usados.add(ap);
+    P.push({n:nom+' '+ap,ap,w:PESO_GOL[s]*(0.7+0.6*r())});
+  }
+  if(PLANT.size>3000)PLANT.clear();PLANT.set(k,P);return P;
+}
+// goles de un partido de esta temporada: [[puesto, minuto], ...] de cada equipo, por minuto
+function goles(cid,clave,a,b,ga,gb){
+  const y=S.se.year,r=rng(hash(`${y}|${cid}|${clave}|${a}|${b}|${ga}|${gb}`));
+  const lado=(tid,n)=>{const P=plantel(tid,y),tot=P.reduce((s,p)=>s+p.w,0),out=[];
+    for(let i=0;i<n;i++){let x=r()*tot,j=0;while(j<P.length-1&&(x-=P[j].w)>0)j++;out.push([j,1+Math.floor(r()*90)]);}
+    return out.sort((p,q)=>p[1]-q[1]);};
+  return[lado(a,ga),lado(b,gb)];
+}
+// partidos jugados de una competición esta temporada: [clave, a, b, goles a, goles b]
+function jugadosDe(cid,ocultos){
+  const se=S.se,out=[],L=se.ligas[cid];
+  if(L){for(const m of L.rounds.flat())if(m[2]!=null&&!(ocultos&&ocultos.has(m)))out.push(['',m[0],m[1],m[2],m[3]]);return out;}
+  const c=se.copas[cid];if(!c||!c.teams)return out;
+  if(c.groups)for(const g of c.groups)for(const m of g.rounds.flat())if(m[2]!=null)out.push(['g',m[0],m[1],m[2],m[3]]);
+  c.ko.forEach((ro,r)=>ro&&ro.ties.forEach(t=>{if(!t.bye)t.legs.forEach((l,k)=>out.push(['k'+r+'.'+k,t.a,t.b,l[0],l[1]]));}));
+  return out;
+}
+function tablaGoleadores(cid,ocultos){
+  const G={},sum=(t,arr)=>arr.forEach(([j])=>{const k=t+'.'+j;G[k]=(G[k]||0)+1;});
+  for(const[cl,a,b,ga,gb]of jugadosDe(cid,ocultos)){if(!ga&&!gb)continue;const[x,y]=goles(cid,cl,a,b,ga,gb);sum(a,x);sum(b,y);}
+  return Object.entries(G).map(([k,n])=>{const[t,j]=k.split('.');return{t,j:+j,n,nom:plantel(t,S.se.year)[+j].n};}).sort((p,q)=>q.n-p.n||p.nom.localeCompare(q.nom));
+}
+// "Pérez 23', 71'" debajo de cada equipo
+function lineaGoles(cid,clave,m){
+  if(m[2]==null||!(m[2]+m[3]))return'';
+  const g=goles(cid,clave,m[0],m[1],m[2],m[3]);
+  const txt=(tid,arr)=>{const P=plantel(tid,S.se.year),o=[];for(const[j,mi]of arr){const x=o.find(z=>z[0]===j);if(x)x[1].push(mi);else o.push([j,[mi]]);}return o.map(([j,ms])=>`${esc(P[j].ap)} ${ms.map(x=>x+"'").join(', ')}`).join(' · ');};
+  return`<div class="gl"><span>${txt(m[0],g[0])}</span><span></span><span>${txt(m[1],g[1])}</span></div>`;
+}
+// racha actual a partir de la forma (G/E/P en orden)
+function racha(f){
+  if(!f.length)return'';
+  const cuenta=ok=>{let n=0;for(let i=f.length-1;i>=0&&ok(f[i]);i--)n++;return n;};
+  const u=f[f.length-1],gan=cuenta(x=>x==='G'),inv=cuenta(x=>x!=='P'),sin=cuenta(x=>x!=='G'),per=cuenta(x=>x==='P');
+  if(u==='G')return gan>=2?`${gan} victorias seguidas`:inv>=3?`${inv} sin perder`:'Ganó el último';
+  if(u==='P')return per>=2?`${per} derrotas seguidas`:sin>=3?`${sin} sin ganar`:'Perdió el último';
+  return inv>=sin?(inv>=2?`${inv} sin perder`:'Empató el último'):`${sin} sin ganar`;
+}
+const maxSeguidas=(f,ok)=>{let m=0,n=0;for(const x of f){n=ok(x)?n+1:0;if(n>m)m=n;}return m;};
+const actualSeguidas=(f,ok)=>{let n=0;for(let i=f.length-1;i>=0&&ok(f[i]);i--)n++;return n;};
+// al cerrar la temporada: goleadores (solo los que terminaron arriba) y la racha más larga de cada liga
+function anotarTemporada(h){
+  h.gol={};h.rec={};
+  const top=cid=>{const t=tablaGoleadores(cid);if(!t.length)return null;return t.filter(x=>x.n===t[0].n).slice(0,3).map(x=>[x.nom,x.t,x.n]);};
+  for(const id in S.se.ligas){
+    const g=top(id);if(g)h.gol[id]=g;
+    let best=null;for(const r of posiciones(id)){const n=maxSeguidas(r.f,x=>x==='G');if(!best||n>best[1])best=[r.id,n];}
+    if(best&&best[1])h.rec[id]=best;
+  }
+  for(const id in S.se.copas){const c=S.se.copas[id];if(c.def.efecto||!c.champ)continue;const g=top(id);if(g)h.gol[id]=g;}
+}
+// mejor ataque y mejor defensa salen de la tabla que ya se guarda: [id, pts, g, e, p, gf, gc]
+const ataqueDef=tabla=>{let a=null,d=null;for(const r of tabla){if(!a||r[5]>a[1])a=[r[0],r[5]];if(!d||r[6]<d[1])d=[r[0],r[6]];}return{a,d};};
+// piezas de interfaz mínimas (clases que ya existen); se pueden reestilar sin tocar la lógica
+function cuadroGoleadores(cid,ocultos){
+  const g=tablaGoleadores(cid,ocultos).slice(0,10);if(!g.length)return'';
+  return`<h2>Goleadores</h2><div class="scroll"><table class="t"><thead><tr><th class="n">#</th><th>Jugador</th><th class="opt">Equipo</th><th class="n">Goles</th></tr></thead><tbody>${g.map((x,i)=>`<tr><td class="pos n">${i+1}</td><td><button class="eq" data-act="equipo" data-id="${x.t}">${dot(x.t)}<span>${esc(x.nom)}</span></button></td><td class="opt muted">${esc(nombre(x.t))}</td><td class="n pts">${x.n}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function cuadroRachas(t){
+  const R=[['Mejor racha',x=>x==='G','victorias seguidas',2],['Invicto',x=>x!=='P','sin perder',3],['Peor racha',x=>x!=='G','sin ganar',3]].map(([l,ok,s,min])=>{let b=null;for(const r of t){const n=actualSeguidas(r.f,ok);if(n>=min&&(!b||n>b[1]))b=[r.id,n];}return b&&[l,b,s];}).filter(Boolean);
+  if(!R.length)return'';
+  return`<h2>Rachas</h2><div class="scroll"><table class="t"><tbody>${R.map(([l,[id,n],s])=>`<tr><td class="muted">${l}</td><td>${eq(id)}</td><td class="n">${n} ${s}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function rachaEquipo(id){
+  const se=S.se,lid=se&&Object.keys(se.ligas).find(k=>se.ligas[k].teams.includes(id));if(!lid)return'';
+  const r=posiciones(lid).find(x=>x.id===id);if(!r||!r.pj)return'';
+  const g=tablaGoleadores(lid).filter(x=>x.t===id).slice(0,3);
+  return`<h2>Temporada ${se.year}</h2><p class="nota" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><span class="forma">${r.f.slice(-5).map(x=>`<b class="${x}">${x}</b>`).join('')}</span><span>${esc(racha(r.f))} en la liga.</span>${g.length?`<span>Goleadores: ${g.map(x=>`${esc(x.nom)} (${x.n})`).join(', ')}.</span>`:''}</p>`;
+}
+function resumenRecords(h,ls){
+  const nb=(x,v)=>x?`${esc(nombre(x[0]))} <b class="n">${v}</b>`:'';
+  let s=`<h2>Goleadores y récords</h2><div class="scroll"><table class="t"><thead><tr><th>Liga</th><th>Goleador</th><th class="opt">Mejor ataque</th><th class="opt">Menos goles en contra</th><th>Más victorias seguidas</th><th class="opt">Goleada</th></tr></thead><tbody>`;
+  for(const[id,l]of ls){const{a,d}=ataqueDef(l.tabla),rv=h.rec&&h.rec[id],b=h.big&&h.big[id];
+    s+=`<tr><td>${esc(l.name)} <span class="muted">${PAISES[l.p]}</span></td><td>${golTxt(h.gol&&h.gol[id])}</td><td class="opt">${nb(a,a&&a[1])}</td><td class="opt">${nb(d,d&&d[1])}</td><td>${nb(rv,rv&&rv[1])}</td><td class="opt">${b?`${esc(nombre(b[0]))} <b class="n">${b[2]}-${b[3]}</b> ${esc(nombre(b[1]))}`:''}</td></tr>`;}
+  s+=`</tbody></table></div>`;
+  const cg=Object.entries(h.copas).filter(([id,c])=>!c.promo&&h.gol&&h.gol[id]);
+  if(cg.length)s+=`<p class="nota">${cg.map(([id,c])=>`Goleador de la ${esc(c.name)}: ${h.gol[id].map(([n,t,k])=>`${esc(n)} (${esc(nombre(t))}), ${k} goles`).join('; ')}.`).join(' ')}</p>`;
+  return s;
+}
+const golTxt=g=>g&&g.length?g.map(([n,t,k])=>`${esc(n)} <span class="muted">${esc(nombre(t))}</span> <b class="n">${k}</b>`).join('<br>'):'';
+
 /* ---------- piezas de interfaz ---------- */
 function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h);}
 function colores(t){if(t.c1)return[t.c1,t.c2||t.c1];const h=hash(t.n+t.p)%360;return[`hsl(${h} 42% 40%)`,`hsl(${(h+40)%360} 30% 84%)`];}
@@ -710,7 +819,7 @@ function filaTabla(r,i,z,mov,marca,corte){
 }
 function partido(m,o={}){
   const j=m[2]!=null&&!o.oculto;
-  return`<div class="partido${o.nuevo?' nuevo':''}${o.oculto?' oculto':''}${o.ultimo?' ultimo':''}" ${o.nuevo&&o.i?`style="animation-delay:${Math.min(o.i*18,220)}ms"`:''}><div class="loc ${j&&m[2]>m[3]?'gana':''}">${eq(m[0])}</div><div class="res ${j||o.oculto?'':'pend'}">${o.oculto?'por jugar':j?m[2]+' – '+m[3]:'vs'}</div><div class="${j&&m[3]>m[2]?'gana':''}">${eq(m[1])}</div></div>`;
+  return`<div class="partido${o.nuevo?' nuevo':''}${o.oculto?' oculto':''}${o.ultimo?' ultimo':''}" ${o.nuevo&&o.i?`style="animation-delay:${Math.min(o.i*18,220)}ms"`:''}><div class="loc ${j&&m[2]>m[3]?'gana':''}">${eq(m[0])}</div><div class="res ${j||o.oculto?'':'pend'}">${o.oculto?'por jugar':j?m[2]+' – '+m[3]:'vs'}</div><div class="${j&&m[3]>m[2]?'gana':''}">${eq(m[1])}</div>${j&&o.gl?o.gl:''}</div>`;
 }
 
 /* ---------- resultados de a uno ---------- */
@@ -775,7 +884,7 @@ function vTemporada(){
   if(se.fecha){
     const ms=[];for(const id in se.ligas){const r=se.ligas[id].rounds[se.fecha-1];if(r)r.forEach(m=>ms.push([id,m]));}
     ms.sort((a,b)=>Math.abs(b[1][2]-b[1][3])-Math.abs(a[1][2]-a[1][3])||(b[1][2]+b[1][3])-(a[1][2]+a[1][3]));
-    if(ms.length)h+=`<h2>Lo más llamativo de la fecha ${se.fecha}</h2>${ms.slice(0,5).map(([id,m])=>`<div class="nota">${esc(comp(id)?comp(id).name:'')} <span class="muted">${PAISES[paisComp(id)]}</span></div>${partido(m)}`).join('')}`;
+    if(ms.length)h+=`<h2>Lo más llamativo de la fecha ${se.fecha}</h2>${ms.slice(0,5).map(([id,m])=>`<div class="nota">${esc(comp(id)?comp(id).name:'')} <span class="muted">${PAISES[paisComp(id)]}</span></div>${partido(m,{gl:lineaGoles(id,'',m)})}`).join('')}`;
   }
   return h;
 }
@@ -892,7 +1001,7 @@ function vResumen(){
   s+=`<div style="margin-top:16px">${simVarias()}</div>`;
   s+=`<h2>Todos los campeones</h2><div class="scroll"><table class="t"><thead><tr><th>Liga</th><th>Campeón</th><th class="opt">Segundo</th><th class="n">Puntos</th></tr></thead><tbody>`;
   for(const[id,l]of ls)s+=`<tr class="link" data-act="cierreLiga" data-v="${id}"><td>${esc(l.name)} <span class="muted">${PAISES[l.p]}</span></td><td>${eq(l.tabla[0][0])}</td><td class="opt">${l.tabla[1]?eq(l.tabla[1][0]):''}</td><td class="n pts">${l.tabla[0][1]}</td></tr>`;
-  s+=`</tbody></table></div>`;
+  s+=`</tbody></table></div>`+resumenRecords(h,ls);
   const mv=ls.filter(([,l])=>l.par&&h.ligas[l.par]);
   if(mv.length){s+=`<h2>Ascensos y descensos</h2><div class="scroll"><table class="t"><thead><tr><th>Liga</th><th>Bajan</th><th>Suben</th></tr></thead><tbody>`;
     for(const[id,l]of mv)s+=`<tr><td>${esc(l.name)} <span class="muted">${PAISES[l.p]}</span></td><td>${l.desc.map(eq).join('<br>')||'<span class="muted">nadie</span>'}</td><td>${h.ligas[l.par].asc.map(eq).join('<br>')||'<span class="muted">nadie</span>'}</td></tr>`;
@@ -919,7 +1028,7 @@ function vLigas(){
   const conMov=rondaAct&&se.fecha>1;let mov={};if(conMov){const antes=tabla(L.teams,L.rounds.slice(0,se.fecha-1).flat());antes.forEach((x,i)=>mov[x.id]=i);t.forEach((x,i)=>mov[x.id]=mov[x.id]-i);}
   const {z,ley}=zonas(ui.liga,t.length),fmt=d.formato==='iv'?'ida y vuelta':'solo ida';
   h+=`<div class="cab"><h1>${esc(d.name)}</h1><p class="sub">${PAISES[d.p]}, temporada ${se.year}. ${t.length} equipos, ${fmt}, ${nR} fechas.</p></div>`;
-  h+=`<div class="liga-grid"><div><div class="scroll"><table class="t">${cabTabla()}<tbody>${t.map((x,i)=>filaTabla(x,i,z[i],conMov?mov[x.id]:null,ultimo&&(ultimo[0]===x.id||ultimo[1]===x.id),i>0&&(z[i]||'')!==(z[i-1]||''))).join('')}</tbody></table></div><div class="leyenda">${ley.map(([c,l])=>`<span><i style="--z:${c}"></i>${esc(l)}</span>`).join('')}${conMov?'<span>▲▼ puestos que ganó o perdió en la última fecha</span>':''}</div></div>`;
+  h+=`<div class="liga-grid"><div><div class="scroll"><table class="t">${cabTabla()}<tbody>${t.map((x,i)=>filaTabla(x,i,z[i],conMov?mov[x.id]:null,ultimo&&(ultimo[0]===x.id||ultimo[1]===x.id),i>0&&(z[i]||'')!==(z[i-1]||''))).join('')}</tbody></table></div><div class="leyenda">${ley.map(([c,l])=>`<span><i style="--z:${c}"></i>${esc(l)}</span>`).join('')}${conMov?'<span>▲▼ puestos que ganó o perdió en la última fecha</span>':''}</div>${cuadroGoleadores(ui.liga,ocultos)}${cuadroRachas(t)}</div>`;
   const enVivo=rondaAct&&r===se.fecha&&ocultos.size>0;
   let ctl='';
   if(rondaAct&&r===se.fecha&&ui.rev&&ui.rev.f===se.fecha&&S.config.ritmo!=='todos'){
@@ -927,7 +1036,7 @@ function vLigas(){
     ctl=`<div class="revctl"><span class="cuenta num">Resultado ${k} de ${rondaAct.length}</span>${ocultos.size?`${S.config.ritmo==='toque'||ui.rev.pausa?`<button class="btn prim chico" data-act="sigRes">Siguiente resultado</button>`:''}${S.config.ritmo==='auto'?`<button class="btn chico" data-act="pausa">${ui.rev.pausa?'Seguir':'Pausa'}</button>`:''}<button class="btn chico" data-act="verTodos">Ver todos</button>`:''}</div>`;
   }
   h+=`<div class="fecha-col"><div class="fecha-cab"><button class="flecha" data-act="ronda" data-v="-1" aria-label="Fecha anterior" ${r<=1?'disabled':''}>‹</button><b>Fecha ${r}${r>jug?' <span class="muted" style="font-weight:400;font-size:14px">por jugar</span>':''}</b><button class="flecha" data-act="ronda" data-v="1" aria-label="Fecha siguiente" ${r>=nR?'disabled':''}>›</button></div>${ctl}`;
-  h+=L.rounds[r-1].map((m,i)=>partido(m,{oculto:r===se.fecha&&ocultos.has(m),ultimo:m===ultimo&&enVivo,nuevo:(m===ultimo&&ui.flip)||(ui.recien&&r===se.fecha&&S.config.ritmo==='todos'),i})).join('');
+  h+=L.rounds[r-1].map((m,i)=>partido(m,{oculto:r===se.fecha&&ocultos.has(m),ultimo:m===ultimo&&enVivo,nuevo:(m===ultimo&&ui.flip)||(ui.recien&&r===se.fecha&&S.config.ritmo==='todos'),i,gl:lineaGoles(ui.liga,'',m)})).join('');
   h+=`<div class="ritmo"><span>Al jugar una fecha, los resultados aparecen:</span>${segm('ritmo',[['auto','De a uno, solos'],['toque','De a uno, tocando'],['todos','Todos juntos']],S.config.ritmo)}</div></div></div>`;
   return h;
 }
@@ -947,7 +1056,7 @@ function vCopas(){
     const pasan=cup.def.formato==='todos'?0:Math.max(1,cup.def.pasan|0);
     h+=`<h2>${cup.def.formato==='todos'?(cup.groups.length>1?'Grupos':'Liguilla'):'Fase de grupos'}</h2><div class="grupos">${cup.groups.map(g=>{const t=tabla(g.t,g.rounds.flat());return`<div>${cup.groups.length>1?`<h3>Grupo ${g.n}</h3>`:''}<table class="t"><thead><tr><th class="n">#</th><th>Equipo</th><th class="n">PJ</th><th class="n">DG</th><th class="n">Pts</th></tr></thead><tbody>${t.map((r,i)=>`<tr><td class="pos n" style="--z:${i<pasan?'var(--asc)':'transparent'}">${i+1}</td><td>${eq(r.id)}</td><td class="n">${r.pj}</td><td class="n">${r.gf-r.gc}</td><td class="n pts">${r.pts}</td></tr>`).join('')}</tbody></table></div>`;}).join('')}</div>`;
     const gs=cup.plan.slots.map((s,i)=>[s,cup.fechas[i]]).filter(([s,f])=>s.k==='g'&&f<=se.fecha);
-    if(gs.length){const md=gs[gs.length-1][0].md;h+=`<h2>Fecha ${md+1} de grupos</h2>${cup.groups.flatMap(g=>g.rounds[md]||[]).map(m=>partido(m)).join('')}`;}
+    if(gs.length){const md=gs[gs.length-1][0].md;h+=`<h2>Fecha ${md+1} de grupos</h2>${cup.groups.flatMap(g=>g.rounds[md]||[]).map(m=>partido(m,{gl:lineaGoles(ui.copa,'g',m)})).join('')}`;}
   }
   if(cup.plan.R){
     h+=`<h2>Eliminatorias</h2><div class="llaves">`;
@@ -961,7 +1070,7 @@ function vCopas(){
     }
     h+=`</div>`;
   }
-  return h;
+  return h+cuadroGoleadores(ui.copa);
 }
 function resumenFormato(c,n){
   if(n<2)return'Faltan clasificados: necesita al menos 2 equipos.';
@@ -996,9 +1105,9 @@ function selectorComps(act,cur,soloLigas){
 function pCampeones(){
   const id=ui.palComp,copa=esCopa(id);let h=selectorComps('palComp',id,false);
   const filas=[],cuenta={};
-  for(const s of S.hist){const x=copa?s.copas[id]:s.ligas[id];if(!x)continue;const c=copa?x.champ:x.tabla[0][0];cuenta[c]=(cuenta[c]||0)+1;filas.push({y:s.year,c,n:cuenta[c],sub:copa?x.sub:(x.tabla[1]||[])[0],det:copa?x.fin:x.tabla[0][1]+' pts'});}
+  for(const s of S.hist){const x=copa?s.copas[id]:s.ligas[id];if(!x)continue;const c=copa?x.champ:x.tabla[0][0];cuenta[c]=(cuenta[c]||0)+1;filas.push({y:s.year,c,n:cuenta[c],sub:copa?x.sub:(x.tabla[1]||[])[0],det:copa?x.fin:x.tabla[0][1]+' pts',gol:s.gol&&s.gol[id]});}
   if(!filas.length)return h+`<p class="vacio">Esta competición todavía no tiene campeones.</p>`;
-  h+=`<div class="scroll"><table class="t"><thead><tr><th class="n">Año</th><th>Campeón</th><th class="n">Título</th><th class="n opt">Detalle</th><th class="opt">Segundo</th></tr></thead><tbody>${filas.reverse().map(f=>`<tr><td class="n">${f.y}</td><td>${eq(f.c)}</td><td class="n muted">${f.n}.º</td><td class="n opt">${esc(f.det)}</td><td class="opt">${eq(f.sub)}</td></tr>`).join('')}</tbody></table></div>`;
+  h+=`<div class="scroll"><table class="t"><thead><tr><th class="n">Año</th><th>Campeón</th><th class="n">Título</th><th class="n opt">Detalle</th><th class="opt">Segundo</th><th class="opt">Goleador</th></tr></thead><tbody>${filas.reverse().map(f=>`<tr><td class="n">${f.y}</td><td>${eq(f.c)}</td><td class="n muted">${f.n}.º</td><td class="n opt">${esc(f.det)}</td><td class="opt">${eq(f.sub)}</td><td class="opt">${golTxt(f.gol)}</td></tr>`).join('')}</tbody></table></div>`;
   const rk=Object.entries(cuenta).sort((a,b)=>b[1]-a[1]);
   h+=`<h2>Más ganadores</h2><div class="scroll"><table class="t"><tbody>${rk.slice(0,12).map(([t,n],i)=>`<tr><td class="pos n">${i+1}</td><td>${eq(t)}</td><td class="n pts">${n}</td></tr>`).join('')}</tbody></table></div>`;
   return h;
@@ -1025,13 +1134,14 @@ function pHistorica(){
 }
 function pRecords(){
   const R={};
-  for(const s of S.hist)for(const id in s.ligas){const l=s.ligas[id],t=l.tabla;if(!t.length)continue;const r=R[id]=R[id]||{max:null,minC:null,gol:null,big:null};
+  for(const s of S.hist)for(const id in s.ligas){const l=s.ligas[id],t=l.tabla;if(!t.length)continue;const r=R[id]=R[id]||{max:null,minC:null,gol:null,big:null,rv:null,gl:null};
+    const rv=s.rec&&s.rec[id],gl=s.gol&&s.gol[id]&&s.gol[id][0];if(rv&&(!r.rv||rv[1]>r.rv[1]))r.rv=[...rv,s.year];if(gl&&(!r.gl||gl[2]>r.gl[2]))r.gl=[...gl,s.year];
     if(!r.max||t[0][1]>r.max[1])r.max=[t[0][0],t[0][1],s.year];
     if(!r.minC||t[0][1]<r.minC[1])r.minC=[t[0][0],t[0][1],s.year];
     t.forEach(x=>{if(!r.gol||x[5]>r.gol[1])r.gol=[x[0],x[5],s.year];});
     const b=s.big&&s.big[id];if(b&&(!r.big||Math.abs(b[2]-b[3])>Math.abs(r.big[2]-r.big[3])))r.big=[...b,s.year];}
   const ids=Object.keys(R).sort((a,b)=>ORDEN.indexOf(paisComp(a))-ORDEN.indexOf(paisComp(b))||tierDe(a)-tierDe(b));
-  let h=`<h2>Ligas</h2><div class="scroll"><table class="t"><thead><tr><th>Liga</th><th>Más puntos</th><th class="opt">Campeón con menos puntos</th><th class="opt">Más goles</th><th>Goleada</th></tr></thead><tbody>${ids.map(id=>{const r=R[id];return`<tr><td>${esc(etiqueta(id))}</td><td>${eq(r.max[0])} <b class="n">${r.max[1]}</b> <span class="muted">${r.max[2]}</span></td><td class="opt">${eq(r.minC[0])} <b class="n">${r.minC[1]}</b> <span class="muted">${r.minC[2]}</span></td><td class="opt">${eq(r.gol[0])} <b class="n">${r.gol[1]}</b> <span class="muted">${r.gol[2]}</span></td><td>${r.big?`${esc(nombre(r.big[0]))} <b class="n">${r.big[2]}-${r.big[3]}</b> ${esc(nombre(r.big[1]))} <span class="muted">${r.big[4]}</span>`:''}</td></tr>`;}).join('')}</tbody></table></div>`;
+  let h=`<h2>Ligas</h2><div class="scroll"><table class="t"><thead><tr><th>Liga</th><th>Más puntos</th><th class="opt">Campeón con menos puntos</th><th class="opt">Más goles</th><th>Goleada</th><th class="opt">Racha más larga</th><th class="opt">Goleador de una temporada</th></tr></thead><tbody>${ids.map(id=>{const r=R[id];return`<tr><td>${esc(etiqueta(id))}</td><td>${eq(r.max[0])} <b class="n">${r.max[1]}</b> <span class="muted">${r.max[2]}</span></td><td class="opt">${eq(r.minC[0])} <b class="n">${r.minC[1]}</b> <span class="muted">${r.minC[2]}</span></td><td class="opt">${eq(r.gol[0])} <b class="n">${r.gol[1]}</b> <span class="muted">${r.gol[2]}</span></td><td>${r.big?`${esc(nombre(r.big[0]))} <b class="n">${r.big[2]}-${r.big[3]}</b> ${esc(nombre(r.big[1]))} <span class="muted">${r.big[4]}</span>`:''}</td><td class="opt">${r.rv?`${eq(r.rv[0])} <b class="n">${r.rv[1]}</b> <span class="muted">${r.rv[2]}</span>`:''}</td><td class="opt">${r.gl?`${esc(r.gl[0])} <span class="muted">${esc(nombre(r.gl[1]))}</span> <b class="n">${r.gl[2]}</b> <span class="muted">${r.gl[3]}</span>`:''}</td></tr>`;}).join('')}</tbody></table></div>`;
   const cps=[...new Set(S.hist.flatMap(s=>Object.keys(s.copas)))];
   for(const id of cps){
     const P={};for(const s of S.hist){const c=s.copas[id];if(!c||c.promo)continue;const a=S.teams[c.champ]&&S.teams[c.champ].p,b=S.teams[c.sub]&&S.teams[c.sub].p;if(a){(P[a]=P[a]||[0,0])[0]++;}if(b){(P[b]=P[b]||[0,0])[1]++;}}
@@ -1062,6 +1172,7 @@ function pEquipo(id){
   h+=`<div class="fila"><label class="campo"><span>Nombre</span><input type="text" value="${esc(t.n)}" data-ch="tNombre" data-id="${id}"></label></div>`;
   const[c1,c2]=colores(t);const hex=c=>c.startsWith('#')?c:'#888888';
   h+=`<div class="fila"><label class="campo"><span>Color 1</span><input type="color" value="${hex(c1)}" data-ch="tC1" data-id="${id}"></label><label class="campo"><span>Color 2</span><input type="color" value="${hex(c2)}" data-ch="tC2" data-id="${id}"></label><label class="campo"><span>País</span><select data-ch="tPais" data-id="${id}">${ORDEN.filter(p=>p!=='INT').map(p=>`<option value="${p}" ${p===t.p?'selected':''}>${PAISES[p]}</option>`).join('')}</select></label></div>`;
+  h+=rachaEquipo(id);
   const ks=Object.keys(T);
   h+=`<h2>Títulos</h2>${ks.length?`<table class="t"><tbody>${ks.map(k=>`<tr><td>${esc(etiqueta(k))}</td><td class="n pts">${T[k].length}</td><td class="muted" style="white-space:normal">${T[k].join(', ')}</td></tr>`).join('')}</tbody></table>`:'<p class="nota">Ninguno todavía.</p>'}`;
   const filas=[];for(const s of S.hist){for(const lid in s.ligas){const i=s.ligas[lid].tabla.findIndex(r=>r[0]===id);if(i>=0){const x=s.ligas[lid];const cps=Object.values(s.copas).filter(c=>c.champ===id||c.sub===id||(c.promo&&c.promo.g.includes(id))).map(c=>c.promo?(c.promo.g.includes(id)?'Ganó lugar en '+c.name:'Final '+c.name):(c.champ===id?'Campeón ':'Final ')+c.name);filas.push(`<tr><td class="n">${s.year}</td><td>${esc(x.name)}</td><td class="n pts">${i+1}.º</td><td class="n">${x.tabla[i][1]}</td><td class="muted" style="white-space:normal">${[x.asc.includes(id)?'Ascendió':'',x.desc.includes(id)?'Descendió':'',...cps].filter(Boolean).join(', ')}</td></tr>`);}}}
