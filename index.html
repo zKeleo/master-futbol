@@ -304,7 +304,7 @@ const LIGAS0=[
 ];
 const COPA0={type:'copa',p:'URU',cuando:'despues',formato:'eliminacion',grupos:2,pasan:2,gruposIV:false,llavesIV:false,finalUnica:true,cruces:'posicion',orden:'puesto',efecto:null,fuentes:[]};
 function inicial(){
-  const st={v:1,year:2026,config:{sorpresas:'normal',evolucion:'suave',localia:true,ritmo:'auto'},teams:{},comps:[],hist:[],se:null,nid:1};
+  const st={v:1,year:2026,config:{sorpresas:'normal',evolucion:'real',localia:true,ritmo:'auto'},teams:{},comps:[],hist:[],se:null,nid:1};
   for(const [id,p,tier,name,formato,bajaA,bajan,suben,str] of LIGAS0){
     const ids=str.split(';').map(s=>{const [n,lv,c1,c2]=s.split(':');const tid='t'+st.nid++;st.teams[tid]={id:tid,n:n.trim(),p,lv:+lv,base:+lv,c1:c1?'#'+c1:null,c2:c2?'#'+c2:null};return tid;});
     st.comps.push({id,type:'liga',name,p,tier,formato,baja:bajaA?{a:bajaA,n:bajan,up:suben}:null,teams:ids});
@@ -317,6 +317,7 @@ function inicial(){
 }
 function normalizar(s){
   s.config.ritmo=s.config.ritmo||'auto';
+  if(!s.config.evoReal){if(s.config.evolucion==='suave')s.config.evolucion='real';s.config.evoReal=1;}
   for(const c of s.comps){
     if(c.type==='liga'&&c.baja&&c.baja.up==null)c.baja.up=c.baja.n;
     if(c.type==='copa'){if(!c.orden)c.orden='puesto';if(c.efecto===undefined)c.efecto=null;}
@@ -568,8 +569,30 @@ function cerrarTemporada(){
   }
   S.hist.push(h);evolucionar(h);se.fin=true;
 }
+// "Como en la realidad": los grandes casi siempre vuelven arriba; un chico que sale campeón
+// suele desarmarse al año siguiente, pero a veces arma una época; y cada tanto un grande entra en crisis.
+function evolucionarReal(h){
+  const camp=new Set([...Object.values(h.ligas).map(l=>l.tabla[0]&&l.tabla[0][0]),...Object.values(h.copas).filter(c=>!c.promo).map(c=>c.champ)]);
+  const asc=new Set(Object.values(h.ligas).flatMap(l=>l.asc)),desc=new Set(Object.values(h.ligas).flatMap(l=>l.desc));
+  const grandes=new Set();
+  for(const d of ligas()){if(d.tier!==1)continue;[...d.teams].sort((a,b)=>(S.teams[b].base-S.teams[a].base)).slice(0,2).forEach(t=>grandes.add(t));}
+  for(const t of Object.values(S.teams)){
+    if(t.racha==null)t.racha=0;
+    const g=grandes.has(t.id);
+    t.racha=t.racha*0.65+gauss()*0.8;
+    if(camp.has(t.id)){
+      if(g)t.racha+=0.5;
+      else if(Math.random()<0.2)t.racha+=3;            // arma una época
+      else{t.racha-=3;t.lv-=3;}                       // vende a sus figuras
+    }
+    if(g&&Math.random()<0.03)t.racha-=4;               // crisis de un grande
+    const d=gauss()*2.2+(g?0.3:0.15)*(t.base-t.lv)+t.racha+(asc.has(t.id)?1.5:0)-(desc.has(t.id)?1.5:0);
+    t.lv=Math.max(1,Math.min(99,t.lv+d));
+  }
+}
 function evolucionar(h){
   const m=S.config.evolucion;if(m==='fijos')return;
+  if(m==='real')return evolucionarReal(h);
   const sd=m==='suave'?2:4,rev=m==='suave'?.2:.1;
   const camp=new Set([...Object.values(h.ligas).map(l=>l.tabla[0]&&l.tabla[0][0]),...Object.values(h.copas).filter(c=>!c.promo).map(c=>c.champ)]);
   const asc=new Set(Object.values(h.ligas).flatMap(l=>l.asc)),desc=new Set(Object.values(h.ligas).flatMap(l=>l.desc));
@@ -915,7 +938,7 @@ function vArmado(){
   h+=`<h2>Ligas</h2><div class="scroll"><table class="t"><thead><tr><th>Liga</th><th>País</th><th class="n">Equipos</th><th class="opt">Formato</th><th class="opt">Ascenso y descenso</th><th></th></tr></thead><tbody>${ligas().map(l=>`<tr><td><b>${esc(l.name)}</b></td><td>${PAISES[l.p]}</td><td class="n">${l.teams.length}</td><td class="opt">${l.formato==='iv'?'Ida y vuelta':'Solo ida'}</td><td class="opt" style="white-space:normal">${textoDescenso(l)}</td><td><button class="btn chico" data-act="edLiga" data-id="${l.id}">Editar</button></td></tr>`).join('')}</tbody></table></div><div style="margin-top:12px"><button class="btn" data-act="nuevaLiga">Nueva liga</button></div>`;
   h+=`<h2>Copas y promociones</h2><div class="scroll"><table class="t"><thead><tr><th>Nombre</th><th>Para qué</th><th class="opt">Formato</th><th class="n">Equipos</th><th></th></tr></thead><tbody>${copas().map(c=>`<tr><td><b>${esc(c.name)}</b> <span class="muted">${PAISES[c.p]}</span></td><td>${c.efecto?`Lugares en ${esc(nomComp(c.efecto.arriba))}`:'Título'}</td><td class="opt">${{eliminacion:'Eliminación directa',grupos:'Grupos y llaves',todos:'Solo grupos'}[c.formato]}</td><td class="n">${contar(c)}</td><td><button class="btn chico" data-act="edCopa" data-id="${c.id}">Editar</button></td></tr>`).join('')}</tbody></table></div><div class="acciones" style="margin-top:12px"><button class="btn" data-act="nuevaCopa">Nueva copa</button></div><p class="nota">Las promociones (playoffs o liguillas por un lugar) se crean desde la liga de arriba, en Editar.</p>`;
   h+=`<h2>Reglas</h2><div class="campo"><span>Sorpresas</span>${segm('cfgSorp',[['pocas','Pocas'],['normal','Normales'],['muchas','Muchas']],S.config.sorpresas)}</div><p class="nota" style="margin-top:-8px">Con “Muchas” la diferencia de nivel pesa menos y los partidos se emparejan.</p>
-  <div class="campo"><span>Niveles entre temporadas</span>${segm('cfgEvo',[['fijos','Fijos'],['suave','Cambian un poco'],['movido','Cambian bastante']],S.config.evolucion)}</div><p class="nota" style="margin-top:-8px">Si cambian, cada equipo sube o baja algo al terminar la temporada (el campeón y el que asciende suman, el que desciende resta) y con los años tiende a volver al nivel que le pusiste.</p>
+  <div class="campo"><span>Niveles entre temporadas</span>${segm('cfgEvo',[['fijos','Fijos'],['real','Como en la realidad'],['suave','Cambian un poco'],['movido','Cambian bastante']],S.config.evolucion)}</div><p class="nota" style="margin-top:-8px">Si cambian, cada equipo sube o baja algo al terminar la temporada (el campeón y el que asciende suman, el que desciende resta) y con los años tiende a volver al nivel que le pusiste. <b>Como en la realidad:</b> los dos grandes de cada liga casi siempre vuelven arriba; un chico que sale campeón suele desarmarse al año siguiente, aunque a veces arma una época; y cada tanto un grande entra en crisis.</p>
   <div class="campo"><span>Ventaja de local</span>${segm('cfgLoc',[['si','Sí'],['no','No']],S.config.localia?'si':'no')}</div>
   <div class="campo"><span>Al jugar una fecha, los resultados aparecen</span>${segm('ritmo',[['auto','De a uno, solos'],['toque','De a uno, tocando'],['todos','Todos juntos']],S.config.ritmo)}</div>`;
   h+=`<h2>Partida</h2><p class="nota">Se guarda sola en este navegador. Para pasarla a otro lado o tener una copia, usá Copiar y Pegar.</p><div class="acciones"><button class="btn" data-act="datos">Copiar o pegar partida</button></div><div class="acciones" style="margin-top:32px"><button class="btn riesgo" data-act="reset">${ui.conf==='reset'?'Tocá de nuevo: se borra todo':'Empezar de cero'}</button></div>`;
