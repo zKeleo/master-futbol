@@ -40,11 +40,21 @@ Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 21/12/
 - Paquetes en un repo aparte: `zKeleo/master-futbol-paquetes` (público). `sudamerica.json` es el que baja el juego; `paquetes.json` es la lista que lee la pantalla (peso, clubes, países); `para-armar.json` tiene links a los escudos que faltan y lo usa `bajar-escudos.html`.
 - Sudamérica completo: 352 clubes (primera y segunda de los diez países), copas nacionales, supercopas, Libertadores, Sudamericana, Recopa, ciudad, estadio, fundación, apodo, títulos reales y listas de campeones. 337 con escudo; faltan 15 (casi todos de la Copa Simón Bolívar) que no aparecieron en Wikipedia ni en FotMob.
 - Publicado: pantalla para elegir paquete (`vBienvenida`, `bvBajar`, `S.sinElegir`, `ui.cambiaPack`), clubes inventados (`packInventado`), ligas por etapas (`c.etapas`, `c.campeon`, `c.descenso`; explicado en el comentario del motor), editor con modelos y ficha del club. Los formatos reales están en `docs/formatos-2026.md`.
-- Rama `creador` (sin publicar, falta el ok del usuario sobre la página "Crear torneos" del lienzo): sin paquete se entra a crear los torneos propios (`ui.cr`, `vCrear`, `crPack`), con dibujo de cada formato (`dibujoTorneo`). El motor suma: eliminación directa sola, mejores terceros, tercer puesto, series al mejor de 3/5/7, gol de visitante, fase liga con pocos partidos, rondas sueltas (repechajes), hasta cuatro ruedas, tabla partida con arrastre entero, a la mitad o en cero, puntos por ganar y desempates.
+- Crear torneos propios (aprobado y publicado): sin paquete se entra a crear los torneos propios (`ui.cr`, `vCrear`, `crPack`), con dibujo de cada formato (`dibujoTorneo`). El motor suma: eliminación directa sola, mejores terceros, tercer puesto, series al mejor de 3/5/7, gol de visitante, fase liga con pocos partidos, rondas sueltas (repechajes), hasta cuatro ruedas, tabla partida con arrastre entero, a la mitad o en cero, puntos por ganar y desempates.
+
+## Plata: ideas anotadas (pedido del usuario, sin decidir)
+
+Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha y sin que el juego gratis se sienta trabado.
+
+- Varias partidas guardadas: una gratis y más lugares con un pago único (hoy hay una sola; se puede guardar en archivo desde Armado).
+- Crear torneos: libre siempre, porque es la gracia del juego. Lo pago podría ser guardar muchos diseños propios y compartirlos como paquete.
+- Personalizar: escudos dibujados, colores del juego.
+- Sacar los anuncios con un pago único.
+- Los paquetes con escudos y nombres reales no se venden: no son nuestros y es lo que más riesgo trae en Google Play.
 
 ## Lo que sigue
 
-1. Ok del usuario a la rama `creador` → pasarla a `main` (subir el número de caché en `sw.js`).
+1. Varias partidas guardadas (ver arriba): dibujar primero la pantalla.
 2. Más paquetes: Europa, Norteamérica y el resto. Con más de uno, la pantalla de bienvenida necesita una lista para elegir (dibujarla primero).
 3. Los clásicos de los clubes nuevos y sus colores (varios sin color cargado).
 4. Jugadores reales: esperar al mercado de pases de enero. Antes hay que darle al juego planteles de verdad (edad, retiro, pases).

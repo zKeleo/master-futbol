@@ -450,6 +450,14 @@ body.en-inicio .inicio{display:block;max-width:none}
 .fc-tit span{display:block;font-size:13px;line-height:1.25}.fc-tit small{display:block;font-size:12px;color:var(--lima)}
 .fc-ed{margin-top:var(--s5);border-top:1px solid var(--linea)}
 .fc-ed summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font:700 18px/1 var(--tit)}
+/* el inicio y la bienvenida quedan fijos: no se arrastran. Si algo no entra, se desplaza solo esa parte, no la pantalla */
+html{overscroll-behavior:none}
+html.fija,body.fija{overflow:hidden}
+body.fija{position:fixed;inset:0;width:100%;padding:0}
+body.fija .inicio{position:fixed;inset:0;min-height:0;overflow:hidden}
+body.fija .ini-capa,body.fija .bv,body.fija .cr{height:100%;min-height:0;overflow:hidden auto;overscroll-behavior:none;scrollbar-width:none;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom));padding-left:max(3vw,24px,env(safe-area-inset-left));padding-right:max(3vw,24px,env(safe-area-inset-right))}
+body.fija .elige{max-height:calc(100% - 12px);overflow:hidden auto;overscroll-behavior:none;scrollbar-width:none}
+@media(max-height:370px){.bv-izq{gap:7px}.bv h1{font-size:28px}.bv-izq>p{font-size:13px}.bv .btn.prim{min-height:50px;font-size:21px}.bv .btn.sec{min-height:44px;margin-top:2px}.bv-peso{margin-top:6px!important}}
 /* crear los torneos propios */
 .cr{position:relative;z-index:1;min-height:100vh;min-height:100dvh;padding:14px max(3vw,24px) 24px;display:flex;flex-direction:column;gap:14px}
 .cr h1{font:800 clamp(28px,3.8vw,42px)/1 var(--tit);margin:0}
@@ -2869,6 +2877,7 @@ function render(){
   const antes={};
   if(ui.flip)document.querySelectorAll('#vista tr[data-row]').forEach(tr=>antes[tr.dataset.row]=tr.getBoundingClientRect().top);
   const ini=ui.tab==='inicio';document.body.classList.toggle('en-inicio',ini);
+  const fija=ini&&!(ui.cr&&crSel()),dF=document.documentElement;if(fija!==document.body.classList.contains('fija')){document.body.classList.toggle('fija',fija);dF.classList.toggle('fija',fija);scrollTo(0,0);}
   $('#top').innerHTML=ini?'':vTop();$('#tabs').innerHTML=ini?'':vTabs();
   $('#vista').innerHTML=({inicio:vInicio,temporada:vTemporada,ligas:vLigas,copas:vCopas,palmares:vPalmares,equipos:vEquipos,armado:vArmado}[ui.tab])();
   if(ui.flip&&!reduceMov()){
