@@ -450,6 +450,47 @@ body.en-inicio .inicio{display:block;max-width:none}
 .fc-tit span{display:block;font-size:13px;line-height:1.25}.fc-tit small{display:block;font-size:12px;color:var(--lima)}
 .fc-ed{margin-top:var(--s5);border-top:1px solid var(--linea)}
 .fc-ed summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font:700 18px/1 var(--tit)}
+/* crear los torneos propios */
+.cr{position:relative;z-index:1;min-height:100vh;min-height:100dvh;padding:14px max(3vw,24px) 24px;display:flex;flex-direction:column;gap:14px}
+.cr h1{font:800 clamp(28px,3.8vw,42px)/1 var(--tit);margin:0}
+.cr-lista{display:grid;grid-template-columns:clamp(270px,33vw,350px) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start;margin:auto 0}
+.cr-izq{display:flex;flex-direction:column;gap:12px}.cr-izq p{margin:0;font-size:14px;line-height:1.45;color:var(--texto2)}
+.cr .btn.prim.g{min-height:56px;border-radius:14px;box-shadow:0 5px 0 #8FB22C;font-size:22px;width:100%}
+.cr .btn.prim.g:active{box-shadow:0 2px 0 #8FB22C;transform:translateY(3px)}.cr .btn.prim.g:disabled{opacity:1;background:var(--panel2);border-color:var(--panel2);color:var(--texto2);box-shadow:none}
+.cr-links{display:flex;gap:18px;flex-wrap:wrap}.cr-links button{min-height:44px;border:0;background:none;color:var(--texto2);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
+.cr-tor{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.cr-t{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;align-items:center;background:rgba(23,37,72,.95);border-radius:14px;padding:8px 8px 8px 12px}
+.cr-t svg{width:104px;height:48px;display:block}
+.cr-t .ab{border:0;background:none;color:var(--texto);text-align:left;cursor:pointer;min-height:52px;padding:4px 0;min-width:0}
+.cr-t b{display:block;font:700 20px/1.1 var(--tit)}.cr-t .ab span{display:block;font-size:12.5px;line-height:1.35;color:var(--texto2)}
+.cr-t .q{width:44px;height:44px;border:0;background:none;color:var(--texto2);font-size:20px;cursor:pointer;border-radius:10px}
+.cr-mas{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.cr-mas .btn{min-height:52px;border-radius:14px;flex:1 1 180px;border-color:rgba(242,244,248,.45);background:rgba(14,26,54,.7);font:700 17px/1.1 var(--tit)}
+.cr-cab{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cr-cab .casa{flex:none}
+.cr-nom{flex:1 1 200px;min-width:0;min-height:48px;background:transparent;border:0;border-bottom:2px solid var(--marca);color:var(--texto);font:800 28px/1 var(--tit);padding:4px 2px}
+.cr-nom:focus{outline:none;border-color:var(--texto)}
+.cr-n{display:flex;align-items:center;gap:4px;background:var(--panel);border-radius:12px;padding:3px}
+.cr-n button{width:44px;height:42px;border:0;border-radius:10px;background:var(--panel2);color:var(--texto);font:800 22px/1 var(--tit);cursor:pointer}.cr-n button:active{transform:scale(.95)}
+.cr-n input{width:52px;height:42px;border:0;background:none;color:var(--texto);text-align:center;font:800 24px/1 var(--tit);-moz-appearance:textfield}.cr-n input::-webkit-inner-spin-button{display:none}
+.cr-n span{font-size:13px;color:var(--texto2);padding-right:10px}
+.cr-dos{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,1fr);gap:20px;align-items:start}
+.cr-mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cr-m{display:flex;flex-direction:column;gap:8px;padding:10px;border:2px solid transparent;border-radius:14px;background:var(--panel);color:var(--texto);text-align:left;cursor:pointer;transition:transform var(--rapida) var(--salida)}
+.cr-m:active{transform:scale(.97)}.cr-m[aria-pressed=true]{border-color:var(--texto);background:var(--panel2)}
+.cr-m svg{width:100%;height:46px}.cr-m b{font:700 16.5px/1.08 var(--tit)}
+.cr-prev{background:var(--panel);border-radius:18px;padding:14px 16px 16px;position:sticky;top:10px}
+.cr-prev h2{margin:0 0 4px;font-size:22px}.cr-prev p{margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--texto2)}
+.cr-prev .dib{overflow-x:auto;scrollbar-width:thin;background:var(--hondo);border-radius:12px;padding:12px}
+.cr-prev .dib svg{display:block;height:auto;margin:0 auto}
+.cr-num{display:flex;gap:22px;margin:12px 0 0}.cr-num span{font-size:12.5px;color:var(--texto2)}.cr-num b{display:block;font:800 26px/1 var(--tit);color:var(--texto)}
+.cr-clubes{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:6px 22px}
+.cr-c{display:grid;grid-template-columns:20px 36px 36px minmax(0,1fr) 52px;gap:6px;align-items:center}
+.cr-c>span{font:700 15px/1 var(--tit);color:var(--texto3);text-align:right}
+.cr-c input[type=color]{width:36px;height:42px;padding:3px;border:1px solid var(--marca);border-radius:9px;background:var(--hondo);cursor:pointer}
+.cr-c input[type=text],.cr-c input[type=number]{min-height:42px;width:100%;padding:4px 10px;border:1px solid var(--marca);background:var(--hondo);border-radius:9px;font-size:16px}
+.cr-c input[type=number]{text-align:center;padding:4px}
+.cr textarea{min-height:150px}
+@media(max-width:700px){.cr-lista,.cr-dos{grid-template-columns:minmax(0,1fr)}}
 /* elegir paquete: lo primero que se ve en una partida nueva */
 .bv-velo{position:absolute;inset:0;background:rgba(8,15,34,.74)}
 .bv{position:relative;z-index:1;min-height:100vh;min-height:100dvh;padding:16px max(3vw,24px);display:grid;grid-template-columns:clamp(290px,37vw,370px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -736,6 +777,7 @@ function normalizar(s){
   if(!s.pack)s.pack=pb?{nombre:pb.nombre,autor:pb.autor,descripcion:pb.descripcion}:{nombre:'Sin nombre',autor:'',descripcion:''};
   if(!s.clasicos){const nm={};if(pb)for(const e of pb.equipos)nm[e.id]=e.n;s.clasicos=pb?pb.clasicos.filter(([a,b])=>s.teams[a]&&s.teams[b]&&s.teams[a].n===nm[a]&&s.teams[b].n===nm[b]).map(clone):[];}
   if(!s.h2h)s.h2h={};
+  for(const L of Object.values(s.se&&s.se.ligas||{}))for(const e of L.etapas||[])if(e.cup)e.cup.ko.forEach((ro,r)=>{if(ro.n!=null)return;ro.n=ro.iv?2:1;ro.fin=r===e.cup.plan.R-1;let k=0;ro.ties.forEach(t=>{if(!t.bye){t.ix=ro.iv?[k,k]:[k];k++;}});});
   usarPaises(s.paises);
   return s;
 }
@@ -842,36 +884,48 @@ function todosContraTodos(ids,iv){
   if(iv)R.push(...R.map(r=>r.map(([a,b])=>[b,a,null,null])));
   return R;
 }
-function tabla(ids,partidos,todo){
-  const R={};ids.forEach(id=>R[id]={id,pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,f:[]});
+// reg (opcional): {p:[ganado, empatado, perdido], d:'dg'|'victorias'|'entre'} = puntos por partido y cómo se desempata
+function tabla(ids,partidos,todo,reg){
+  const[pg,pe,pp]=reg&&reg.p||[3,1,0],R={};ids.forEach(id=>R[id]={id,pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,f:[]});
   for(const m of partidos){
     if(m[2]==null||(m[4]&&!todo))continue;const a=R[m[0]],b=R[m[1]];if(!a||!b)continue;
     a.pj++;b.pj++;a.gf+=m[2];a.gc+=m[3];b.gf+=m[3];b.gc+=m[2];
-    if(m[2]>m[3]){a.g++;b.p++;a.pts+=3;a.f.push('G');b.f.push('P');}
-    else if(m[2]<m[3]){b.g++;a.p++;b.pts+=3;b.f.push('G');a.f.push('P');}
-    else{a.e++;b.e++;a.pts++;b.pts++;a.f.push('E');b.f.push('E');}
+    if(m[2]>m[3]){a.g++;b.p++;a.pts+=pg;b.pts+=pp;a.f.push('G');b.f.push('P');}
+    else if(m[2]<m[3]){b.g++;a.p++;b.pts+=pg;a.pts+=pp;b.f.push('G');a.f.push('P');}
+    else{a.e++;b.e++;a.pts+=pe;b.pts+=pe;a.f.push('E');b.f.push('E');}
   }
-  return Object.values(R).sort(cmpFila);
+  const t=Object.values(R).sort(cmpFila),d=reg&&reg.d;
+  if(d==='victorias')return t.sort((a,b)=>b.pts-a.pts||b.g-a.g||cmpFila(a,b));
+  if(d==='entre'){const o=[];for(let i=0;i<t.length;){let j=i+1;while(j<t.length&&t[j].pts===t[i].pts)j++;const g=t.slice(i,j);
+    if(g.length>1&&g[0].pj){const x=tabla(g.map(r=>r.id),partidos,todo,{p:reg.p}),k=id=>x.findIndex(r=>r.id===id),v=id=>x[k(id)];g.sort((a,b)=>v(b.id).pts-v(a.id).pts||(v(b.id).gf-v(b.id).gc)-(v(a.id).gf-v(a.id).gc)||cmpFila(a,b));}
+    o.push(...g);i=j;}return o;}
+  return t;
 }
 const cmpFila=(a,b)=>b.pts-a.pts||(b.gf-b.gc)-(a.gf-a.gc)||b.gf-a.gf||b.g-a.g||nombre(a.id).localeCompare(nombre(b.id));
-const posiciones=id=>{const L=S.se.ligas[id];return tabla(L.teams,L.rounds.flat());};
+const posiciones=id=>{const L=S.se.ligas[id];return tabla(L.teams,L.rounds.flat(),false,L.reg);};
 /* ---------- ligas por etapas ----------
    Una liga puede tener c.etapas: una lista de partes que se juegan una atrás de la otra. Sin etapas es una liga
    común (todos contra todos). Dos tipos de etapa:
-   · 'todos': todos contra todos. vueltas 1|2; zonas (cuántos grupos); reparto 'sorteo' o 'orden' (serpentina según
-     quién llega mejor); puestos [[1,6],[7,10]…] arma los grupos por la tabla anual; extra (fechas entre zonas);
-     entran (quiénes la juegan; si no está, todos); suma false = no cuenta para la tabla anual.
-     cruza: con zonas impares, los que quedan libres juegan entre sí (interzonal).
-   · 'llave': eliminación directa. entran; total (completa con la tabla anual hasta ese número); iv (ida y vuelta);
-     finalIV; directo [etapas]: si las ganó todas el mismo, es el ganador sin jugar.
-   entran: lista de {e:'id de etapa'|'anual', desde, hasta}. Si la etapa tiene zonas, el puesto es de cada zona.
+   · 'todos': todos contra todos. vueltas 1 a 4; partidos (fase liga: cada uno juega solo esa cantidad);
+     zonas (cuántos grupos); reparto 'sorteo' o 'orden' (serpentina según quién llega mejor); extra (fechas entre
+     zonas); cruza (con zonas impares, los que quedan libres juegan entre sí); entran (quiénes; si no está, todos);
+     suma false = no cuenta para la tabla anual. puestos [[1,6],[7,10]…] arma los grupos por la tabla anual, con
+     arrastra 'todo' (por defecto), 'mitad' o 'nada' de los puntos.
+   · 'llave': eliminación directa. entran (si no está, todos); total (completa con la tabla anual hasta ese número);
+     iv / finalIV (ida y vuelta) o mejor / mejorF (serie al mejor de 3, 5 o 7); golVis (gol de visitante);
+     tercero (partido por el tercer puesto); cruces 'posicion' o 'sorteo'; rondas (jugar solo las primeras: quedan
+     varios ganadores); directo [etapas]: si las ganó todas el mismo, es el ganador sin jugar.
+   entran: lista de {e:'id de etapa'|'anual', desde, hasta, mejores}. Si la etapa tiene zonas, el puesto es de cada
+   zona, y mejores = solo los mejores tantos de esos puestos (los mejores terceros). En una llave el puesto 1 es el
+   ganador, el 2 el otro finalista, y siguen los que quedaron más cerca; con rondas, primero los que pasaron.
    titulo:'Torneo Apertura' = ganarla vale un título. c.campeon = id de la etapa que define al campeón, o 'anual',
    o 'titulos' (no hay campeón del año: valen los títulos de cada torneo).
-   c.descenso: 'anual', 'promedio' (últimas c.promTemp temporadas) o 'mixto' (el peor promedio y después la anual). */
+   c.descenso: 'anual', 'promedio' (últimas c.promTemp temporadas) o 'mixto' (el peor promedio y después la anual).
+   c.puntos [3,1,0] y c.desempate 'dg' | 'victorias' | 'entre' valen para toda la liga. */
 const etapaDe=(L,id)=>L.etapas&&L.etapas.find(e=>e.id===id);
-const cuantosDe=(x,c)=>{const n=Math.max(0,(x.hasta||x.desde||1)-(x.desde||1)+1),e=c.etapas.find(q=>q.id===x.e);return n*(e&&e.tipo==='todos'?gruposDe(e,c).length:1);};
+const cuantosDe=(x,c)=>{const n=Math.max(0,(x.hasta||x.desde||1)-(x.desde||1)+1),e=c.etapas.find(q=>q.id===x.e),t=n*(e&&e.tipo==='todos'?gruposDe(e,c).length:1);return x.mejores?Math.min(t,x.mejores):t;};
 function cantEtapa(e,c){
-  if(e.total)return e.total;
+  if(e.total)return Math.min(c.teams.length,e.total);
   if(e.puestos)return c.teams.length;
   if(!e.entran||!e.entran.length)return c.teams.length;
   return Math.min(c.teams.length,e.entran.reduce((s,x)=>s+cuantosDe(x,c),0));
@@ -881,26 +935,31 @@ function gruposDe(e,c){
   if(e.puestos)return e.puestos.map(([a,b])=>Math.max(0,Math.min(b,c.teams.length)-a+1)).filter(n=>n>1);
   const n=cantEtapa(e,c),z=Math.max(1,Math.min(e.zonas||1,Math.floor(n/2)));return tamGrupos(n,z);
 }
-const fechasLlave=(e,n)=>{const R=n>1?Math.ceil(Math.log2(n)):0;let k=0;for(let r=0;r<R;r++)k+=(r===R-1?e.finalIV:e.iv)?2:1;return k;};
+const rondasLl=n=>n>1?Math.ceil(Math.log2(n)):0;
+const rondasJug=(e,R)=>Math.min(R,e.rondas||R);
+const partidosRonda=(e,r,R)=>r===R-1?(e.mejorF||(e.finalIV?2:1)):(e.mejor||(e.iv?2:1));
+const fechasLlave=(e,n)=>{const R=rondasLl(n),J=rondasJug(e,R);let k=0;for(let r=0;r<J;r++)k+=partidosRonda(e,r,R);return k;};
 function fechasEtapa(e,c){
   if(e.tipo==='llave')return fechasLlave(e,cantEtapa(e,c));
-  const g=gruposDe(e,c);return Math.max(0,...g.map(n=>(n%2?n:n-1)*(e.vueltas===2?2:1)))+(g.length>1?(e.extra|0):0);
+  const g=gruposDe(e,c),rueda=n=>n%2?n:n-1;
+  if(e.partidos)return Math.max(0,...g.map(n=>Math.min(e.partidos,rueda(n))));
+  return Math.max(0,...g.map(n=>rueda(n)*(e.vueltas||1)))+(g.length>1?(e.extra|0):0);
 }
 // revisa que las etapas tengan sentido; devuelve problemas en castellano
 function revisarEtapas(c){
   const err=[],vistos=new Set();
-  if(!Array.isArray(c.etapas))return['las etapas no son una lista'];
+  if(!Array.isArray(c.etapas)||!c.etapas.length)return['no tiene ninguna etapa'];
   for(const e of c.etapas){
-    const q=`la etapa "${e&&(e.n||e.id)}"`;
+    const q=`la etapa “${e&&(e.n||e.id)}”`;
     if(!e||typeof e.id!=='string'||!e.id||vistos.has(e.id)||e.id==='anual'){err.push(`${q} no tiene un id propio`);continue;}
     if(typeof e.n!=='string'||!e.n.trim())err.push(`${q} no tiene nombre`);
     if(e.tipo!=='todos'&&e.tipo!=='llave')err.push(`${q} tiene un tipo que no existe`);
-    if(e.tipo==='llave'&&!(e.entran&&e.entran.length))err.push(`${q} no dice quiénes entran`);
+    if(e.puestos&&!Array.isArray(e.puestos))err.push(`${q} no dice cómo se parte la tabla`);
     for(const x of e.entran||[])if(!x||(x.e!=='anual'&&!vistos.has(x.e)))err.push(`${q} toma equipos de una etapa que no se jugó antes`);
     for(const d of e.directo||[])if(!vistos.has(d))err.push(`${q} mira una etapa que no se jugó antes`);
     vistos.add(e.id);
   }
-  if(!c.etapas.some(e=>e&&e.tipo==='todos'))err.push('hace falta al menos una etapa de todos contra todos');
+  if(!err.length)for(const e of c.etapas)if(cantEtapa(e,c)<2||(e.tipo==='todos'&&!gruposDe(e,c).length))err.push(`en la etapa “${e.n}” entra menos de dos equipos`);
   if(c.campeon&&!['anual','titulos'].includes(c.campeon)&&!vistos.has(c.campeon))err.push('el campeón sale de una etapa que no existe');
   return err;
 }
@@ -909,37 +968,56 @@ function armarEtapas(c){
   for(const e of c.etapas){const n=fechasEtapa(e,c),desde=L.rounds.length;for(let i=0;i<n;i++)L.rounds.push([]);L.etapas.push({...clone(e),desde,hasta:desde+n,n0:cantEtapa(e,c)});}
   return L;
 }
+const hayAnual=L=>L.etapas.some(e=>e.tipo==='todos'&&e.suma!==false);
 const rondasDe=(L,e)=>L.rounds.slice(e.desde,e.hasta);
-const anualDe=(L,oc)=>tabla(L.teams,oc?L.rounds.flat().filter(m=>!oc.has(m)):L.rounds.flat());
-// tablas de una etapa, una por zona. Si arrastra puntos (puestos), se ordena con la anual
+const anualDe=(L,oc)=>tabla(L.teams,oc?L.rounds.flat().filter(m=>!oc.has(m)):L.rounds.flat(),false,L.reg);
+// tablas de una etapa, una por zona
 function tablasEtapa(L,e,oc){
   if(e.tipo!=='todos'||!e.grupos)return[];
-  if(e.puestos){const an=anualDe(L,oc);return e.grupos.map(g=>an.filter(r=>g.includes(r.id)));}
-  const ms=rondasDe(L,e).flat().filter(m=>!oc||!oc.has(m));const t=tabla(e.grupos.flat(),ms,true);return e.grupos.map(g=>t.filter(r=>g.includes(r.id)));
+  const ve=m=>!oc||!oc.has(m);
+  if(e.puestos){
+    if(!e.arrastra||e.arrastra==='todo'){const an=anualDe(L,oc);return e.grupos.map(g=>an.filter(r=>g.includes(r.id)));}
+    const ms=rondasDe(L,e).flat().filter(ve),pre=tabla(L.teams,L.rounds.slice(0,e.desde).flat(),false,L.reg),mit=e.arrastra==='mitad';
+    return e.grupos.map(g=>tabla(g,ms,true,L.reg).map(r=>{const p=pre.find(x=>x.id===r.id);return mit&&p?{...r,pj:r.pj+p.pj,g:r.g+p.g,e:r.e+p.e,p:r.p+p.p,gf:r.gf+p.gf,gc:r.gc+p.gc,pts:r.pts+Math.ceil(p.pts/2),f:[...p.f,...r.f]}:r;}).sort(cmpFila));
+  }
+  const ms=rondasDe(L,e).flat().filter(ve);
+  if(e.grupos.length===1)return[tabla(e.grupos[0],ms,true,L.reg)];
+  const t=tabla(e.grupos.flat(),ms,true,L.reg);return e.grupos.map(g=>t.filter(r=>g.includes(r.id)));
+}
+// orden de una llave: ganador, finalista, tercero… Con rondas limitadas, primero los que pasaron
+function rankLlave(e){
+  if(!e.cup)return[e.gana,e.sub].filter(Boolean);
+  const o=[],add=t=>{if(t&&!o.includes(t))o.push(t);},sd=(a,b)=>e.cup.seed[a]-e.cup.seed[b],ko=e.cup.ko;
+  const u=ko[ko.length-1];if(u)u.ties.map(t=>t.w).filter(Boolean).sort(sd).forEach(add);
+  if(u&&e.cup.ter&&e.cup.ter.w){u.ties.flatMap(t=>[t.a,t.b]).forEach(add);add(e.cup.ter.w);add(e.cup.ter.w===e.cup.ter.a?e.cup.ter.b:e.cup.ter.a);}
+  for(let r=ko.length-1;r>=0;r--)ko[r].ties.filter(t=>!t.bye).map(t=>t.w===t.a?t.b:t.a).sort(sd).forEach(add);
+  return o;
 }
 // los que ocupan ciertos puestos en una etapa ya jugada; con zonas, 1.º de cada una, 2.º de cada una…
 function puestosDe(L,x){
   const a=x.desde||1,b=x.hasta||a;
   if(x.e==='anual')return anualDe(L).slice(a-1,b).map(r=>r.id);
   const e=etapaDe(L,x.e);if(!e)return[];
-  if(e.tipo==='llave')return[e.gana,e.sub].filter(Boolean).slice(a-1,b);
-  const ts=tablasEtapa(L,e),o=[];for(let i=a-1;i<b;i++)for(const t of ts)if(t[i])o.push(t[i].id);return o;
+  if(e.tipo==='llave')return rankLlave(e).slice(a-1,b);
+  const ts=tablasEtapa(L,e),o=[];for(let i=a-1;i<b;i++)for(const t of ts)if(t[i])o.push(t[i]);
+  if(x.mejores&&o.length>x.mejores)return o.sort((p,q)=>q.pts/(q.pj||1)-p.pts/(p.pj||1)||(q.gf-q.gc)-(p.gf-p.gc)||q.gf-p.gf).slice(0,x.mejores).map(r=>r.id);
+  return o.map(r=>r.id);
 }
 function entrantes(L,e){
-  if(!e.entran||!e.entran.length)return L.teams.slice();
-  const o=[];for(const x of e.entran)for(const t of puestosDe(L,x))if(!o.includes(t))o.push(t);
+  if((!e.entran||!e.entran.length)&&!e.total)return e.tipo==='llave'?(hayAnual(L)&&e.desde?anualDe(L).map(r=>r.id):L.teams.slice().sort((a,b)=>S.teams[b].lv-S.teams[a].lv)):L.teams.slice();
+  const o=[];for(const x of e.entran||[])for(const t of puestosDe(L,x))if(!o.includes(t))o.push(t);
   if(e.total)for(const r of anualDe(L)){if(o.length>=e.total)break;if(!o.includes(r.id))o.push(r.id);}
-  return o;
+  return e.n0?o.slice(0,e.n0):o;
 }
 function empezarEtapa(L,e){
   e.empezo=true;
   if(e.tipo==='llave'){
     if(e.directo&&e.directo.length){const g=[...new Set(e.directo.map(d=>puestosDe(L,{e:d,desde:1})[0]))];if(g.length===1&&g[0]){e.gana=g[0];e.dir=1;return;}}
     const ts=entrantes(L,e);e.teams=ts;if(ts.length<2){e.gana=ts[0]||null;e.dir=1;return;}
-    e.cup={def:{formato:'eliminacion',cruces:e.cruces||'posicion',fuentes:[]},teams:ts,seed:{},ko:[],plan:{R:Math.ceil(Math.log2(ts.length))}};
+    e.cup={def:{formato:'eliminacion',cruces:e.cruces||'posicion',fuentes:[]},teams:ts,seed:{},ko:[],plan:{R:rondasLl(ts.length)}};
     llaveRonda(L,e,0);return;
   }
-  const ts=entrantes(L,e),mitad=e.vueltas===2,tag=e.suma===false?2:0;let gs;
+  const ts=entrantes(L,e),tag=e.suma===false||(e.puestos&&e.arrastra&&e.arrastra!=='todo')?2:0;let gs;
   if(e.puestos){const an=anualDe(L).map(r=>r.id);gs=e.puestos.map(([a,b])=>an.slice(a-1,b)).filter(g=>g.length>1);}
   else{
     const z=Math.max(1,Math.min(e.zonas||1,Math.floor(ts.length/2)));gs=Array.from({length:z},()=>[]);
@@ -955,15 +1033,16 @@ function empezarEtapa(L,e){
     }
   }
   e.grupos=gs;
-  const rs=gs.map(g=>todosContraTodos(g,false));
-  // si hay dos zonas y sobra uno en cada una, los libres se cruzan
-  const largo=Math.max(...rs.map(r=>r.length)),ida=Array.from({length:largo},(_,i)=>{
+  const rs=gs.map(g=>todosContraTodos(g,false)),largo=Math.max(...rs.map(r=>r.length));
+  const ida=Array.from({length:largo},(_,i)=>{
     const ms=rs.flatMap(r=>r[i]||[]),libres=gs.map((g,k)=>rs[k][i]?g.find(t=>!rs[k][i].some(m=>m[0]===t||m[1]===t)):null).filter(Boolean);
     if(e.cruza)for(let k=0;k+1<libres.length;k+=2){const[a,b]=i%2?[libres[k+1],libres[k]]:[libres[k],libres[k+1]];ms.push([a,b,null,null]);}
     return ms;});
-  const fechas=mitad?[...ida,...ida.map(r=>r.map(([a,b])=>[b,a,null,null]))]:ida;
+  const fechas=[];
+  if(e.partidos)fechas.push(...ida.slice(0,e.partidos));
+  else for(let v=0;v<(e.vueltas||1);v++)fechas.push(...ida.map(r=>r.map(([a,b])=>v%2?[b,a,null,null]:[a,b,null,null])));
   // fechas extra entre zonas: primero los clásicos que quedaron separados
-  if(gs.length>1)for(let k=0;k<(e.extra|0);k++){
+  if(gs.length>1&&!e.partidos)for(let k=0;k<(e.extra|0);k++){
     const A=shuffle(gs.slice(0,Math.ceil(gs.length/2)).flat()),B=shuffle(gs.slice(Math.ceil(gs.length/2)).flat()),ms=[],us=new Set();
     if(!k)for(const a of A){const b=B.find(b=>!us.has(b)&&clasicoNombre(a,b));if(b){us.add(a);us.add(b);ms.push([a,b,null,null]);}}
     for(const a of A){if(us.has(a))continue;const b=B.find(b=>!us.has(b));if(!b)break;us.add(a);us.add(b);ms.push(k%2?[b,a,null,null]:[a,b,null,null]);}
@@ -971,34 +1050,54 @@ function empezarEtapa(L,e){
   }
   for(let i=0;i<fechas.length&&e.desde+i<e.hasta;i++)L.rounds[e.desde+i]=fechas[i].map(m=>tag?[...m.slice(0,4),tag]:m);
 }
-// arma los partidos de una ronda de la llave (ida, y vuelta si tiene)
-function llaveRonda(L,e,r){
-  const ro=e.cup.ko[r]=armarRonda(e.cup,r),fin=r===e.cup.plan.R-1,iv=fin?e.finalIV:e.iv;
-  let f=e.desde;for(let k=0;k<r;k++)f+=(k===e.cup.plan.R-1?e.finalIV:e.iv)?2:1;
-  ro.f=f;ro.iv=!!iv;
-  const js=ro.ties.filter(t=>!t.bye);
-  if(iv){L.rounds[f]=js.map(t=>[t.b,t.a,null,null,1]);L.rounds[f+1]=js.map(t=>[t.a,t.b,null,null,1]);}
-  else L.rounds[f]=js.map(t=>[t.a,t.b,null,null,1,fin&&!e.local?1:0]);
+// quién es local en cada partido de una serie: true = el mejor ubicado (a)
+const LOCAL_SERIE={1:[1],2:[0,1],3:[1,0,1],5:[1,1,0,0,1],7:[1,1,0,0,1,0,1]};
+// pone en el calendario el partido j de los cruces que siguen abiertos. t.ix guarda en qué lugar de cada fecha quedó
+function llavePartido(L,e,ro,j){
+  const fin=ro.fin&&ro.n===1&&!e.local?1:0,loc=(LOCAL_SERIE[ro.n]||[1])[j],ms=[];
+  const cruces=ro.ties.filter(t=>!t.bye&&!t.w);
+  if(e.cup.ter&&ro.fin&&j===0)cruces.push(e.cup.ter);
+  for(const t of cruces){(t.ix=t.ix||[])[j]=ms.length;const ter=t===e.cup.ter;ms.push(loc||ter?[t.a,t.b,null,null,1,ter?1:fin]:[t.b,t.a,null,null,1]);}
+  L.rounds[ro.f+j]=ms;
 }
-// después de cada fecha: cierra la ronda de la llave, cierra la etapa y deja armada la siguiente
+function llaveRonda(L,e,r){
+  const R=e.cup.plan.R,ro=e.cup.ko[r]=armarRonda(e.cup,r);
+  let f=e.desde;for(let k=0;k<r;k++)f+=partidosRonda(e,k,R);
+  ro.f=f;ro.n=partidosRonda(e,r,R);ro.fin=r===R-1;
+  if(ro.fin&&e.tercero&&r>0){const p=e.cup.ko[r-1].ties.filter(t=>!t.bye).map(t=>t.w===t.a?t.b:t.a);if(p.length===2)e.cup.ter={a:p[0],b:p[1],legs:[],w:null,pen:null};}
+  // ida y vuelta: las dos fechas se conocen desde el principio
+  llavePartido(L,e,ro,0);if(ro.n===2)llavePartido(L,e,ro,1);
+}
+const penales=(a,b)=>{const ga=Math.random()<.5+(S.teams[a].lv-S.teams[b].lv)/400,p=3+Math.floor(Math.random()*3),q=Math.max(0,p-1-Math.floor(Math.random()*2));return{w:ga?a:b,pen:ga?[p,q]:[q,p]};};
+// goles del cruce t en el partido j, vistos desde t.a
+const golesCruce=(L,ro,t,j)=>{const m=t.ix&&t.ix[j]!=null&&L.rounds[ro.f+j]&&L.rounds[ro.f+j][t.ix[j]];return m&&m[2]!=null?(m[0]===t.a?[m[2],m[3]]:[m[3],m[2]]):null;};
+function cerrarCruce(L,e,ro,t,j,solo){
+  const g=golesCruce(L,ro,t,j);if(!g)return;t.legs[j]=g;
+  if(solo||ro.n===1){if(g[0]!==g[1])t.w=g[0]>g[1]?t.a:t.b;else Object.assign(t,penales(t.a,t.b));return;}
+  if(ro.n===2){if(j<1)return;const[x,y]=t.legs,A=x[0]+y[0],B=x[1]+y[1];
+    if(A!==B)t.w=A>B?t.a:t.b;else if(e.golVis&&x[0]!==y[1]){t.w=x[0]>y[1]?t.a:t.b;t.gv=1;}else Object.assign(t,penales(t.a,t.b));return;}
+  // serie: cada partido tiene ganador (con penales si empatan) y se termina cuando uno llega a la mitad más uno
+  const gana=g[0]!==g[1]?(g[0]>g[1]?t.a:t.b):penales(t.a,t.b).w;t.sr=t.sr||[0,0];t.sr[gana===t.a?0:1]++;
+  const ya=(ro.n+1)/2;if(t.sr[0]>=ya)t.w=t.a;else if(t.sr[1]>=ya)t.w=t.b;
+}
+// después de cada fecha: resuelve cruces, cierra la ronda y la etapa, y deja armada la siguiente
 function avanzarEtapas(L,f){
   for(let i=0;i<L.etapas.length;i++){
     const e=L.etapas[i];
     if(e.empezo&&!e.cerro&&e.tipo==='llave'&&e.cup){
-      const r=e.cup.ko.length-1,ro=e.cup.ko[r],ult=ro.f+(ro.iv?1:0);
-      if(f===ult+1){
-        const js=ro.ties.filter(t=>!t.bye);
-        js.forEach((t,k)=>{const x=L.rounds[ro.f][k],y=ro.iv?L.rounds[ro.f+1][k]:null;
-          t.legs=y?[[x[3],x[2]],[y[2],y[3]]]:[[x[2],x[3]]];
-          const A=t.legs.reduce((s,l)=>s+l[0],0),B=t.legs.reduce((s,l)=>s+l[1],0);
-          if(A!==B)t.w=A>B?t.a:t.b;else{const pa=.5+(S.teams[t.a].lv-S.teams[t.b].lv)/400,ga=Math.random()<pa,p=3+Math.floor(Math.random()*3),q=Math.max(0,p-1-Math.floor(Math.random()*2));t.w=ga?t.a:t.b;t.pen=ga?[p,q]:[q,p];}});
-        if(r===e.cup.plan.R-1){const t=js[0];e.gana=t.w;e.sub=t.w===t.a?t.b:t.a;}
-        else llaveRonda(L,e,r+1);
+      const r=e.cup.ko.length-1,ro=e.cup.ko[r],j=f-1-ro.f;
+      if(j>=0&&j<ro.n){
+        ro.ties.forEach(t=>{if(!t.bye&&!t.w)cerrarCruce(L,e,ro,t,j);});
+        if(e.cup.ter&&ro.fin&&j===0)cerrarCruce(L,e,ro,e.cup.ter,0,true);
+        if(j<ro.n-1&&ro.n>2)llavePartido(L,e,ro,j+1);
+        if(j===ro.n-1){
+          if(r===e.cup.plan.R-1){const t=ro.ties.find(t=>!t.bye)||ro.ties[0];e.gana=t.w;e.sub=t.w===t.a?t.b:t.a;}
+          else if(r+1<rondasJug(e,e.cup.plan.R))llaveRonda(L,e,r+1);
+        }
       }
     }
     if(e.empezo&&!e.cerro&&f>=e.hasta){e.cerro=true;if(e.tipo==='todos'){const ts=tablasEtapa(L,e);if(ts.length===1||e.puestos)e.gana=ts[0][0]&&ts[0][0].id;}}
     const sig=L.etapas[i+1];if(e.cerro&&sig&&!sig.empezo)empezarEtapa(L,sig);
-    if(sig&&sig.dir&&sig.gana&&!sig.cerro&&f>=sig.hasta)sig.cerro=true;
   }
 }
 // quién es campeón y con qué título: [[nombre del título, equipo], …]
@@ -1008,10 +1107,13 @@ function titulosLiga(L){
   if(L.campeon!=='titulos'){const e=etapaDe(L,L.campeon),g=L.campeon==='anual'?(L.etapas.every(x=>x.cerro)?(baseFinal(L)[0]):null):e&&e.cerro?e.gana:null;if(g&&!(e&&e.titulo))o.push(['Campeón',g]);}
   return o;
 }
-// orden sin contar títulos: la anual, o los grupos por puestos uno abajo del otro
+// orden sin contar títulos: la anual, o los grupos por puestos uno abajo del otro; sin tabla, quién llegó más lejos
 function baseFinal(L){
-  const an=anualDe(L).map(r=>r.id),p=L.etapas&&[...L.etapas].reverse().find(e=>e.puestos&&e.grupos);
-  if(!p)return an;const o=p.grupos.flatMap(g=>an.filter(t=>g.includes(t)));return[...o,...an.filter(t=>!o.includes(t))];
+  const an=anualDe(L).map(r=>r.id);if(!L.etapas)return an;
+  const o=[],add=t=>{if(t&&!o.includes(t))o.push(t);};
+  if(!hayAnual(L)){for(const e of[...L.etapas].reverse()){if(e.tipo==='llave')rankLlave(e).forEach(add);else{const ts=tablasEtapa(L,e);for(let i=0;ts.some(t=>t[i]);i++)ts.forEach(t=>t[i]&&add(t[i].id));}}an.forEach(add);return o;}
+  const p=[...L.etapas].reverse().find(e=>e.puestos&&e.grupos);
+  if(p)tablasEtapa(L,p).flat().forEach(r=>add(r.id));an.forEach(add);return o;
 }
 // orden definitivo de la liga: campeón, los que ganaron torneos, el otro finalista y después la tabla
 function ordenFinal(id){
@@ -1019,7 +1121,7 @@ function ordenFinal(id){
   const base=baseFinal(L),T=titulosLiga(L),o=[],add=t=>{if(t&&!o.includes(t))o.push(t);};
   const c=T.find(x=>x[0]==='Campeón')||(etapaDe(L,L.campeon)&&T.find(x=>x[0]===etapaDe(L,L.campeon).titulo));if(c)add(c[1]);
   else T.map(x=>x[1]).sort((a,b)=>T.filter(x=>x[1]===b).length-T.filter(x=>x[1]===a).length||base.indexOf(a)-base.indexOf(b)).forEach(add);
-  const e=etapaDe(L,L.campeon);if(e&&e.sub)add(e.sub);T.map(x=>x[1]).forEach(add);
+  const e=etapaDe(L,L.campeon);if(e&&e.tipo==='llave')rankLlave(e).slice(0,e.cup&&e.cup.ter?4:2).forEach(add);T.map(x=>x[1]).forEach(add);
   base.forEach(add);return o;
 }
 // promedio de puntos por partido en las últimas temporadas de esta liga
@@ -1181,8 +1283,8 @@ const bajaDe=id=>{const x=S.se&&S.se.ligas[id];if(x&&x.baja!==undefined)return x
 function armarTemporada(){
   const se={year:S.year,fecha:0,ligas:{},copas:{},fin:false,big:{},L:1,total:1};
   S.se=se;
-  for(const c of ligas()){if(c.teams.length<2)continue;if(c.etapas&&c.etapas.length&&c.teams.length>=4&&!revisarEtapas(c).length){const L=se.ligas[c.id]=armarEtapas(c);L.baja=c.baja?clone(c.baja):null;empezarEtapa(L,L.etapas[0]);se.L=Math.max(se.L,L.rounds.length);continue;}
-    const rounds=todosContraTodos(c.teams,c.formato==='iv');se.ligas[c.id]={teams:c.teams.slice(),rounds,baja:c.baja?clone(c.baja):null};se.L=Math.max(se.L,rounds.length);}
+  for(const c of ligas()){if(c.teams.length<2)continue;if(c.etapas&&c.etapas.length&&!revisarEtapas(c).length){const L=se.ligas[c.id]=armarEtapas(c);L.baja=c.baja?clone(c.baja):null;if(c.puntos||c.desempate)L.reg={p:c.puntos||null,d:c.desempate||null};empezarEtapa(L,L.etapas[0]);se.L=Math.max(se.L,L.rounds.length);continue;}
+    const rounds=todosContraTodos(c.teams,c.formato==='iv');se.ligas[c.id]={teams:c.teams.slice(),rounds,baja:c.baja?clone(c.baja):null};if(c.puntos||c.desempate)se.ligas[c.id].reg={p:c.puntos||null,d:c.desempate||null};se.L=Math.max(se.L,rounds.length);}
   se.total=se.L;
   const alta=(c,n,fechas)=>{const pl=plan(c,n);se.copas[c.id]={def:clone(c),n,plan:pl,fechas,teams:null,groups:null,qual:null,ko:[],champ:null,sub:null};se.total=Math.max(se.total,fechas[fechas.length-1]);return se.copas[c.id];};
   for(const c of copas().filter(c=>c.cuando==='durante'&&!c.efecto)){
@@ -1267,7 +1369,7 @@ function evolucionar(h){
   }
 }
 function nuevaTemporada(){S.year++;podarCruces();armarTemporada();ui.ronda={};ui.rev=null;}
-function cambioDeArmado(){if(S.se.fecha===0&&!S.se.fin)armarTemporada();guardar();}
+function cambioDeArmado(){if(ui.cr)return crGuardar();if(S.se.fecha===0&&!S.se.fin)armarTemporada();guardar();}
 
 /* ---------- goleadores, rachas y récords ----------
    Nada de esto usa Math.random ni cambia un resultado: los goleadores y los minutos salen de un generador
@@ -1360,7 +1462,7 @@ function cuadroRachas(t){
 function rachaEquipo(id){
   const se=S.se,lid=se&&Object.keys(se.ligas).find(k=>se.ligas[k].teams.includes(id));if(!lid)return'';
   const L=se.ligas[lid],rA=L.rounds[se.fecha-1],vis=visibles(lid),oc=new Set(rA&&vis<rA.length?rA.slice(vis):[]);
-  const r=tabla(L.teams,L.rounds.flat().filter(m=>!oc.has(m))).find(x=>x.id===id);if(!r||!r.pj)return'';
+  const r=tabla(L.teams,L.rounds.flat().filter(m=>!oc.has(m)),false,L.reg).find(x=>x.id===id);if(!r||!r.pj)return'';
   const g=tablaGoleadores(lid,oc).filter(x=>x.t===id).slice(0,3);
   return`<h2>Temporada ${se.year}</h2><p class="nota" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><span class="forma">${r.f.slice(-5).map(x=>`<b class="${x}">${x}</b>`).join('')}</span><span>${esc(racha(r.f))} en la liga.</span>${g.length?`<span>Goleadores: ${g.map(x=>`${esc(x.nom)} (${x.n})`).join(', ')}.</span>`:''}</p>`;
 }
@@ -1399,10 +1501,10 @@ function vistaLiga(id){
   if(L.etapas){
     const oc=new Set(L.rounds.slice(f).flat()),F=pasada?se.fecha:f,ronda=f?L.rounds[f-1]:[];
     const e=f?L.etapas.find(e=>f>e.desde&&f<=e.hasta):L.etapas[0],rs=e.tipo==='todos'&&e.grupos&&e.grupos.length===1&&!pasada?rondasDe(L,e):null;
-    if(rs){const g=e.grupos[0],k=f-e.desde;return{id,L:{...L,rounds:rs,baja:null},nR:rs.length,f:k,F,fg:f,ronda,t:tabla(g,rs.slice(0,k).flat(),true),t0:tabla(g,rs.slice(0,Math.max(0,k-1)).flat(),true),oc,et:e,pasada};}
-    return{id,L:{...L,baja:null},nR,f,F,fg:f,ronda,t:tabla(L.teams,L.rounds.slice(0,f).flat()),t0:tabla(L.teams,L.rounds.slice(0,Math.max(0,f-1)).flat()),oc,et:e,corto:true,pasada};
+    if(rs){const g=e.grupos[0],k=f-e.desde;return{id,L:{...L,rounds:rs,baja:null},nR:rs.length,f:k,F,fg:f,ronda,t:tabla(g,rs.slice(0,k).flat(),true,L.reg),t0:tabla(g,rs.slice(0,Math.max(0,k-1)).flat(),true,L.reg),oc,et:e,pasada};}
+    return{id,L:{...L,baja:null},nR,f,F,fg:f,ronda,t:tabla(L.teams,L.rounds.slice(0,f).flat(),false,L.reg),t0:tabla(L.teams,L.rounds.slice(0,Math.max(0,f-1)).flat(),false,L.reg),oc,et:e,corto:true,pasada};
   }
-  return{id,L,nR,f,pasada,F:se.fecha<=nR?f:se.fecha,ronda:f?L.rounds[f-1]:[],t:tabla(L.teams,L.rounds.slice(0,f).flat()),t0:tabla(L.teams,L.rounds.slice(0,Math.max(0,f-1)).flat()),oc:new Set(L.rounds.slice(f).flat())};
+  return{id,L,nR,f,pasada,F:se.fecha<=nR?f:se.fecha,ronda:f?L.rounds[f-1]:[],t:tabla(L.teams,L.rounds.slice(0,f).flat(),false,L.reg),t0:tabla(L.teams,L.rounds.slice(0,Math.max(0,f-1)).flat(),false,L.reg),oc:new Set(L.rounds.slice(f).flat())};
 }
 // un partido visto desde un equipo
 function deEquipo(id,ms){
@@ -1996,6 +2098,7 @@ ${arcos}${banderines}
   return ESTADIO;
 }
 function vInicio(){
+  if(ui.cr)return vCrear();
   if(enBienvenida()){setTimeout(bvPreguntar);return vBienvenida();}
   const se=S.se,d=comp(ui.liga),L=se.ligas[ui.liga],nh=S.hist.length;
   const estado=se.fin?`Temporada ${se.year} terminada`:se.fecha===0?`Temporada ${se.year}, por empezar`:`Temporada ${se.year}, fecha ${se.fecha} de ${se.total}`;
@@ -2059,6 +2162,7 @@ function vResumen(){
 /* ---------- tu país y portal de la fecha ---------- */
 const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 function chipsPais(ps){
+  if(ps.length<2)return'';
   const mio=S.miPais&&ps.includes(S.miPais)?S.miPais:null;
   if(!mio)return`<div class="chips linea">${ps.map(p=>chip('pais',p,PAISES[p],p===ui.pais)).join('')}</div>`;
   const otros=ps.filter(p=>p!==mio),ver=ui.miOtros?otros:otros.filter(p=>p===ui.pais);
@@ -2099,9 +2203,112 @@ function vElegirPais(){
   const pk=S.pack||{};
   return`<div class="elige-velo"></div><section class="elige" role="dialog" aria-label="Elegí tu país"><h2>¿De qué país es tu partida?</h2><p>Vas a seguir sus ligas y la copa en la que juegan sus clubes. Los demás países se juegan igual, por detrás.</p><div class="paises">${ps.map(card).join('')}</div><footer><span class="pack">Paquete: ${esc(pk.nombre||'Sin nombre')}<button data-act="cambiarPack">Cambiar paquete</button></span><button class="btn prim" data-act="miPais" data-v="${sel}">Empezar con ${esc(PAISES[sel]||sel)}</button></footer></section>`;
 }
+/* ---------- crear los torneos propios (jugar sin paquete) ----------
+   ui.cr es el borrador: {torneos:[…], clubes:{id:{…}}, sel, tab}. Un torneo es una liga común (con o sin etapas) o una
+   copa entre los clubes de otro torneo. Al empezar se convierte en un paquete y se usa el mismo camino que los demás. */
+const CR_CLAVE='master-futbol.borrador';
+const AVISO_NUEVA='Vas a empezar una partida nueva y la actual se pierde. Si la querés conservar, guardala antes en un archivo desde Armado.';
+function crNuevo(){return{torneos:[],clubes:{},sel:null,tab:'formato',nid:1,tid:1};}
+function crCargar(){try{const x=JSON.parse(localStorage.getItem(CR_CLAVE));if(x&&Array.isArray(x.torneos)&&x.clubes)return{...x,sel:null,tab:'formato'};}catch(e){}return crNuevo();}
+function crGuardar(){try{localStorage.setItem(CR_CLAVE,JSON.stringify(ui.cr));}catch(e){}}
+const crSel=()=>ui.cr&&ui.cr.torneos.find(t=>t.id===ui.cr.sel);
+function crNombre(){
+  const us=new Set(Object.values(ui.cr.clubes).map(c=>c.n.toLowerCase())),re=new Set(PACK_BASE.equipos.map(t=>t.n.toLowerCase())),L=Object.values(LUGARES).flatMap(x=>x.split(','));
+  for(let k=0;k<300;k++){const n=MOLDES_ES[Math.floor(Math.random()*MOLDES_ES.length)].replace('{}',L[Math.floor(Math.random()*L.length)]);if(!us.has(n.toLowerCase())&&!re.has(n.toLowerCase()))return n;}
+  return'Club '+ui.cr.nid;
+}
+function crClub(n){const C=ui.cr,id='t'+C.nid++,a=TINTAS[Math.floor(Math.random()*TINTAS.length)];let b=a;while(b===a)b=TINTAS[Math.floor(Math.random()*TINTAS.length)];C.clubes[id]={id,n:n||crNombre(),c1:a,c2:b,lv:45+Math.floor(Math.random()*31)};return id;}
+function crCantidad(t,n){n=Math.max(2,Math.min(64,n));while(t.teams.length<n)t.teams.push(crClub());while(t.teams.length>n)delete ui.cr.clubes[t.teams.pop()];crReajustar(t);}
+// al cambiar la cantidad de clubes, el modelo elegido se vuelve a armar a medida
+function crReajustar(t){if(t.modelo&&t.modelo!=='medida'){const m=MODELOS.find(x=>x[0]===t.modelo);ponerModelo(t,m&&t.teams.length>=m[4]?t.modelo:'iv');}}
+function crTorneo(){const C=ui.cr,k=C.torneos.filter(t=>t.tipo==='liga').length+1,t={id:'mio'+C.tid++,tipo:'liga',name:k>1?`Torneo ${k}`:'Mi torneo',teams:[],formato:'iv',modelo:'iv',baja:null};C.torneos.push(t);crCantidad(t,8);C.sel=t.id;C.tab='formato';}
+function crCopa(){const C=ui.cr,b=C.torneos.filter(t=>t.tipo==='liga');if(!b.length)return;const k=C.torneos.filter(t=>t.tipo==='copa').length+1;C.torneos.push({id:'cop'+C.tid++,tipo:'copa',name:k>1?`Copa ${k}`:'Mi copa',cupos:b.map(t=>({t:t.id,n:t.teams.length})),formato:'eliminacion',grupos:2,pasan:2,iv:false,finalUnica:true,cruces:'sorteo'});C.sel=C.torneos[C.torneos.length-1].id;}
+const crCopaN=c=>c.cupos.reduce((s,q)=>{const t=ui.cr.torneos.find(x=>x.id===q.t);return s+(t?Math.min(q.n,t.teams.length):0);},0);
+// para dibujar y contar, todo torneo se mira como una lista de etapas
+function comoEtapas(t){
+  if(t.tipo==='copa'){const n=crCopaN(t),X={teams:Array(n).fill(0)};if(t.formato==='grupos'){const g=Math.max(1,Math.min(t.grupos,Math.floor(n/2)));X.etapas=[{id:'g',n:'Grupos',tipo:'todos',vueltas:t.iv?2:1,zonas:g},{id:'f',n:'Eliminatoria',tipo:'llave',iv:t.iv,finalIV:t.iv&&!t.finalUnica,entran:[E1('g',1,t.pasan)]}];}else X.etapas=[{id:'f',n:'Eliminatoria',tipo:'llave',iv:t.iv,finalIV:t.iv&&!t.finalUnica}];return X;}
+  return t.etapas?t:{teams:t.teams,etapas:[{id:'l',n:'Liga',tipo:'todos',vueltas:t.formato==='iv'?2:1}]};
+}
+function crPartidos(c){return c.etapas.reduce((s,e)=>{const n=cantEtapa(e,c);if(e.tipo==='llave'){const R=rondasLl(n),J=rondasJug(e,R);let k=0,q=n;for(let r=0;r<J;r++){const sg=1<<(R-r-1),j=q-sg;k+=j*partidosRonda(e,r,R);q=sg;}return s+k+(e.tercero&&J===R&&R>1?1:0);}
+  const g=gruposDe(e,c);return s+(e.partidos?g.reduce((x,m)=>x+Math.floor(m/2)*Math.min(e.partidos,m%2?m:m-1),0):g.reduce((x,m)=>x+m*(m-1)/2,0)*(e.vueltas||1)+(g.length>1?(e.extra|0)*Math.floor(n/2):0));},0);}
+/* el dibujo de un torneo: cada etapa es una columna, con sus tablas o sus cruces. En celeste, los que siguen. */
+function dibujoTorneo(c,mini){
+  const H=mini?58:150,alto=mini?H:H-38,gap=mini?12:30;let x=0,o='';const cols=[];
+  for(const e of c.etapas){
+    const n=cantEtapa(e,c);let g='',w=0;
+    if(e.tipo==='todos'){
+      const G=gruposDe(e,c),z=G.length,cx=z>6?4:z>4?3:z>1?2:1,fy=Math.ceil(Math.min(z,cx*(mini?2:4))/cx),gw=mini?20:z>1?34:58,sx=mini?4:8,sy=mini?5:9;
+      const hh=(alto-(fy-1)*sy)/fy;w=cx*gw+(cx-1)*sx;
+      const pasa=k=>c.etapas.some(q=>(q.entran||[]).some(y=>y.e===e.id&&k>=(y.desde||1)&&k<=(y.hasta||y.desde||1)));
+      const gana=e.titulo||(e===c.etapas[c.etapas.length-1]&&(!c.campeon||c.campeon==='anual'||c.campeon===e.id||c.campeon==='titulos'));
+      for(let i=0;i<Math.min(z,cx*fy);i++){
+        const filas=Math.min(G[i]||1,mini?(fy>1?4:7):Math.max(3,Math.floor((hh+2)/7))),fh=Math.min(mini?6:9,(hh-(filas-1)*(mini?2:2.5))/filas),tt=filas*fh+(filas-1)*(mini?2:2.5),X=(i%cx)*(gw+sx),Y=Math.floor(i/cx)*(hh+sy)+(hh-tt)/2;
+        for(let k=0;k<filas;k++)g+=`<rect x="${X.toFixed(1)}" y="${(Y+k*(fh+(mini?2:2.5))).toFixed(1)}" width="${gw}" height="${Math.max(1.5,fh).toFixed(1)}" rx="1.5" fill="${pasa(k+1)?'#4FB3F0':gana&&k===0&&!i?'#F2C230':'#34508A'}"/>`;
+      }
+    }else{
+      const R=rondasLl(n),J=rondasJug(e,R),D=Math.min(J,mini?3:4),ini=J-D,cw=mini?13:30,s2=mini?7:16;w=D*cw+(D-1)*s2;const cen=[];
+      for(let r=0;r<D;r++){const q=Math.max(1,1<<(R-1-ini-r)),v=Math.min(q,mini?4:8);cen[r]=[];
+        for(let k=0;k<v;k++){const Y=alto*(k+.5)/v,X=r*(cw+s2),bh=Math.min(mini?4.5:7,alto/v/2-1.5),ult=R-1-ini-r===0;
+          cen[r].push(Y);g+=`<rect x="${X}" y="${(Y-bh-.8).toFixed(1)}" width="${cw}" height="${bh.toFixed(1)}" rx="1.5" fill="${ult?'#F2C230':'#4FB3F0'}"/><rect x="${X}" y="${(Y+.8).toFixed(1)}" width="${cw}" height="${bh.toFixed(1)}" rx="1.5" fill="#34508A"/>`;
+          if(r&&cen[r-1].length===v*2){const a=cen[r-1][k*2],b=cen[r-1][k*2+1],m=X-s2/2;g+=`<path d="M${X-s2} ${a.toFixed(1)}H${m}V${b.toFixed(1)}H${X-s2}M${m} ${Y.toFixed(1)}H${X}" fill="none" stroke="#7D89A3" stroke-width="1"/>`;}
+        }}
+    }
+    if(!w)w=10;
+    const et=mini?0:Math.max(w,54,Math.min(124,e.n.length*6.8)),dx=mini?0:(et-w)/2;cols.push([x,et||w]);
+    o+=`<g transform="translate(${(x+dx).toFixed(1)} 0)">${g}</g>`;
+    if(!mini){const f=fechasEtapa(e,c),nm=e.n.length>19?e.n.slice(0,18)+'…':e.n;o+=`<text x="${x+et/2}" y="${H-20}" text-anchor="middle" fill="#F2F4F8" font-size="12.5" font-weight="600">${esc(nm)}</text><text x="${x+et/2}" y="${H-5}" text-anchor="middle" fill="#A7B2C8" font-size="11">${f} ${f===1?'fecha':'fechas'}</text>`;}
+    x+=(et||w)+gap;
+  }
+  for(let i=1;i<cols.length;i++){const a=cols[i-1][0]+cols[i-1][1]+(mini?2:7),b=cols[i][0]-(mini?2:7);o+=`<path d="M${a} ${alto/2}H${b}m${mini?-3:-5} ${mini?-3:-4}l${mini?3:5} ${mini?3:4}l${mini?-3:-5} ${mini?3:4}" fill="none" stroke="#A7B2C8" stroke-width="${mini?1.2:1.6}" stroke-linecap="round" stroke-linejoin="round"/>`;}
+  const W=Math.max(10,x-gap);
+  return`<svg viewBox="-2 0 ${W+4} ${H}" ${mini?'preserveAspectRatio="xMinYMid meet"':`style="width:min(100%,${Math.round(W+4)}px);min-width:${Math.round((W+4)*.66)}px"`} aria-hidden="true">${o}</svg>`;
+}
+function crResumen(t){
+  if(t.tipo==='copa')return`${crCopaN(t)} clubes, ${t.formato==='grupos'?`${t.grupos} grupos y cruces`:'eliminación directa'}`;
+  const m=MODELOS.find(x=>x[0]===modeloDe(t)),b=t.baja&&ui.cr.torneos.find(x=>x.id===t.baja.a);
+  return`${t.teams.length} clubes, ${(m?m[1]:'formato propio').toLowerCase()}${b?`. Bajan ${t.baja.n} a ${b.name}`:''}`;
+}
+function vCrear(){
+  const C=ui.cr,t=crSel();if(t)return vCrearUno(t);
+  const ligs=C.torneos.filter(x=>x.tipo==='liga');
+  return`<div class="inicio">${escenaEstadio()}<div class="bv-velo"></div><div class="cr"><div class="cr-lista"><section class="cr-izq"><h1>Armá tus torneos</h1><p>${C.torneos.length?'Podés sumar todos los que quieras. Después, con la partida empezada, los seguís cambiando desde Armado.':'Una liga con tus amigos, un Mundial, una copa: elegís el formato, los clubes y sus nombres.'}</p>
+${ligs.length?'<button class="btn prim g" data-act="crEmpezar">Empezar a jugar</button>':'<button class="btn prim g" data-act="crMas">Crear un torneo</button>'}<div class="cr-links"><button data-act="crSalir">Volver</button><button data-act="crAzar">Que lo arme el juego</button></div></section>
+<section>${C.torneos.length?'':`<h2 style="margin:0 0 10px">O arrancá con uno de estos</h2><div class="cr-mods">${[['iv',10,'Una liga'],['grupos',16,'Un Mundial'],['elim',8,'Una copa'],['dos',12,'Apertura y Clausura'],['zonas',20,'Zonas y playoffs'],['suiza',24,'Estilo Champions']].map(([k,n,a])=>{const x={teams:Array(n).fill(0),tipo:'liga'};ponerModelo(x,k);return`<button class="cr-m" data-act="crMas" data-v="${k}" data-n="${n}">${dibujoTorneo(comoEtapas(x),true)}<b>${a}</b></button>`;}).join('')}</div>`}${C.torneos.length?`<ul class="cr-tor">${C.torneos.map(x=>`<li class="cr-t">${dibujoTorneo(comoEtapas(x),true)}<button class="ab" data-act="crAbrir" data-v="${x.id}"><b>${esc(x.name)}</b><span>${esc(crResumen(x))}</span></button><button class="q" data-act="crQuitar" data-v="${x.id}" aria-label="Quitar ${esc(x.name)}">×</button></li>`).join('')}</ul>`:''}<div class="cr-mas">${ligs.length?'<button class="btn" data-act="crMas">Crear otro torneo</button>':''}${ligs.length?`<button class="btn" data-act="crMasCopa">Copa entre mis clubes</button>`:''}</div></section></div></div></div>`;
+}
+function vCrearUno(t){
+  const C=ui.cr,copa=t.tipo==='copa',E=comoEtapas(t),err=copa?(crCopaN(t)<2?['Hacen falta al menos dos clubes']:[]):t.etapas?revisarEtapas(t):[],F=err.length?0:E.etapas.reduce((s,e)=>s+fechasEtapa(e,E),0),P=err.length?0:crPartidos(E);
+  const cab=`<div class="cr-cab"><button class="casa" data-act="crListo" aria-label="Volver a mis torneos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><input class="cr-nom" type="text" value="${esc(t.name)}" data-ch="crNom" aria-label="Nombre del torneo" maxlength="40">${copa?'':`<div class="cr-n"><button data-act="crN" data-v="-1" aria-label="Un club menos">−</button><input type="number" min="2" max="64" value="${t.teams.length}" data-ch="crN" aria-label="Cantidad de clubes"><button data-act="crN" data-v="1" aria-label="Un club más">+</button><span>clubes</span></div>`}<button class="btn prim" data-act="crListo">Listo</button></div>`;
+  const prev=`<aside class="cr-prev"><h2>Así se juega</h2>${err.length?`<p class="aviso">Así no se puede jugar: ${esc(err.join('; '))}.</p>`:`<div class="dib">${dibujoTorneo(E)}</div><div class="cr-num"><span><b class="num">${F}</b>${F===1?'fecha':'fechas'}</span><span><b class="num">${P}</b>${P===1?'partido':'partidos'}</span></div>`}</aside>`;
+  if(copa){
+    const ls=C.torneos.filter(x=>x.tipo==='liga');
+    return`<div class="cr">${cab}<div class="cr-dos"><div>
+<h2 style="margin-top:4px">Quiénes la juegan</h2>${ls.map(x=>{const q=t.cupos.find(y=>y.t===x.id),n=q?q.n:0;return`<div class="em-entra" style="margin-bottom:8px"><b style="flex:1 1 150px">${esc(x.name)}</b>${segm('crCupo',[['0','Nadie'],['m','Los mejores'],['t','Todos']],!n?'0':n>=x.teams.length?'t':'m',`data-id="${x.id}"`)}${n&&n<x.teams.length?`<input type="number" min="1" max="${x.teams.length}" value="${n}" data-ch="crCupoN" data-id="${x.id}" aria-label="Cuántos">`:''}</div>`;}).join('')}<p class="nota">Los mejores salen de la tabla de la temporada anterior.</p>
+<h2>Formato</h2><div class="campo">${segm('crCF',[['eliminacion','Eliminación directa'],['grupos','Grupos y eliminatoria']],t.formato)}</div>${t.formato==='grupos'?`<div class="fila"><label class="campo"><span>Grupos</span><input type="number" min="1" max="16" value="${t.grupos}" data-ch="crCG"></label><label class="campo"><span>Pasan de cada uno</span><input type="number" min="1" max="8" value="${t.pasan}" data-ch="crCP"></label></div>`:''}
+<div class="campo"><span>Cruces</span>${segm('crCI',[['no','Un partido'],['si','Ida y vuelta']],t.iv?'si':'no')}</div><div class="campo"><span>Final</span>${segm('crCU',[['si','Única, en cancha neutral'],['no','Igual que los cruces']],t.finalUnica?'si':'no')}</div><div class="campo"><span>Se cruzan</span>${segm('crCZ',[['sorteo','Por sorteo'],['posicion','El mejor con el peor']],t.cruces)}</div></div>${prev}</div></div>`;
+  }
+  const n=t.teams.length,mod=modeloDe(t),tab=C.tab;
+  let c='';
+  if(tab==='formato'&&mod==='medida'&&!ui.crMod)c=`<div class="cr-dos"><div><div class="acciones" style="justify-content:flex-start;margin:0 0 14px"><button class="btn chico" data-act="crModelos">Volver a los modelos</button></div>${editorEtapas(t,true)}</div>${prev}</div>`;
+  else if(tab==='formato')c=`<div class="cr-dos"><div class="cr-mods">${MODELOS.filter(m=>n>=m[4]).map(([k,a])=>{const x={teams:t.teams,formato:k==='i'?'i':'iv',tipo:'liga'};ponerModelo(x,k);return`<button class="cr-m" data-act="emModelo" data-v="${k}" aria-pressed="${k===mod}">${dibujoTorneo(comoEtapas(x),true)}<b>${a}</b></button>`;}).join('')}<button class="cr-m" data-act="crMedida" aria-pressed="${mod==='medida'}"><svg viewBox="0 0 90 46" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><g fill="none" stroke="#7D89A3" stroke-width="1.6" stroke-dasharray="4 3"><rect x="1" y="6" width="22" height="34" rx="3"/><rect x="34" y="6" width="22" height="34" rx="3"/><rect x="67" y="6" width="22" height="34" rx="3"/></g><path d="M45 17v12M39 23h12" stroke="#F2F4F8" stroke-width="2" stroke-linecap="round"/></svg><b>Inventar el mío</b></button></div>
+<div>${prev.replace('</h2>',`</h2><p>${esc(mod==='medida'?'Tu propio formato, parte por parte.':(MODELOS.find(x=>x[0]===mod)||[])[2]||'')}</p>`).replace('</aside>',`${mod==='medida'?'':'<button class="btn chico" style="margin-top:14px" data-act="crMedida">Cambiarle cosas</button>'}</aside>`)}</div></div>`;
+  if(tab==='clubes')c=ui.crPegar?`<label class="campo" style="max-width:520px"><span>Un nombre por renglón. Se arma con esa cantidad de clubes.</span><textarea id="crTxt" spellcheck="false">${esc(t.teams.map(k=>C.clubes[k].n).join('\n'))}</textarea></label><div class="acciones"><button class="btn prim" data-act="crPegarOk">Usar esta lista</button><button class="btn" data-act="crPegar">Cancelar</button></div>`:
+`<div class="acciones" style="margin:0 0 12px;justify-content:flex-start"><button class="btn chico" data-act="crPegar">Escribir la lista de una</button><button class="btn chico" data-act="crInventa">Inventar otros nombres</button><button class="btn chico" data-act="crParejo">Todos del mismo nivel</button><button class="btn chico" data-act="crNivel">Niveles al azar</button></div>
+<div class="cr-clubes">${t.teams.map((k,i)=>{const q=C.clubes[k];return`<div class="cr-c"><span class="num">${i+1}</span><input type="color" value="${q.c1}" data-ch="crC1" data-id="${k}" aria-label="Color 1 de ${esc(q.n)}"><input type="color" value="${q.c2}" data-ch="crC2" data-id="${k}" aria-label="Color 2 de ${esc(q.n)}"><input type="text" value="${esc(q.n)}" data-ch="crCN" data-id="${k}" aria-label="Nombre del club ${i+1}" maxlength="32"><input type="number" min="0" max="100" value="${q.lv}" data-ch="crCL" data-id="${k}" aria-label="Nivel de ${esc(q.n)}"></div>`;}).join('')}</div><p class="nota">El número es el nivel, de 0 a 100: cuanto más alto, más gana. Con todos iguales, puede salir campeón cualquiera.</p>`;
+  if(tab==='reglas'){const ot=C.torneos.filter(x=>x.tipo==='liga'&&x!==t&&!(x.baja&&x.baja.a===t.id));
+    c=`<div style="max-width:560px">${reglasTabla(t)}<label class="campo"><span>Los últimos bajan a</span><select data-ch="crB"><option value="">Nadie desciende</option>${ot.map(x=>`<option value="${x.id}" ${t.baja&&t.baja.a===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}<option value="__nueva">Una división nueva…</option></select></label>${t.baja?`<div class="fila"><label class="campo"><span>Cuántos bajan</span><input type="number" min="0" max="${Math.max(1,n-2)}" value="${t.baja.n}" data-ch="crBN"></label><label class="campo"><span>Cuántos suben</span><input type="number" min="0" max="20" value="${t.baja.up}" data-ch="crBU"></label></div>`:''}</div>`;}
+  return`<div class="cr">${cab}<div>${segm('crTab',[['formato','Formato'],['clubes','Clubes'],['reglas','Reglas']],tab)}</div>${c}</div>`;
+}
+function crPack(){
+  const C=ui.cr,us=new Set(C.torneos.flatMap(t=>t.teams||[]));
+  const pk={formato:'master-futbol-pack',version:1,nombre:'Mis torneos',autor:'',descripcion:'Torneos y clubes propios.',anio:PACK_BASE.anio,paises:{MIO:'Mis torneos'},equipos:Object.values(C.clubes).filter(c=>us.has(c.id)).map(c=>({id:c.id,n:c.n,p:'MIO',lv:c.lv,c1:c.c1,c2:c.c2})),competiciones:[],clasicos:[]};
+  const L=C.torneos.filter(t=>t.tipo==='liga'),tier=t=>{const u=L.find(x=>x.baja&&x.baja.a===t.id);return u?Math.min(4,tier(u)+1):1;};
+  for(const t of L){const o={id:t.id,type:'liga',name:t.name,p:'MIO',tier:tier(t),formato:t.formato==='i'?'i':'iv',baja:t.baja&&L.some(x=>x.id===t.baja.a)?{...t.baja}:null,teams:t.teams.slice()};for(const k of['etapas','campeon','modelo','puntos','desempate','descenso','promTemp'])if(t[k]!=null)o[k]=clone(t[k]);if(o.etapas&&revisarEtapas(o).length){delete o.etapas;delete o.campeon;}pk.competiciones.push(o);}
+  for(const t of C.torneos.filter(t=>t.tipo==='copa'&&crCopaN(t)>=2))pk.competiciones.push({...COPA0,id:t.id,name:t.name,p:'MIO',cuando:'durante',formato:t.formato,grupos:t.grupos,pasan:t.pasan,gruposIV:t.iv,llavesIV:t.iv,finalUnica:t.finalUnica,cruces:t.cruces,fuentes:t.cupos.filter(q=>q.n>0&&L.some(x=>x.id===q.t)).map(q=>({liga:q.t,desde:1,hasta:q.n}))});
+  return pk;
+}
 /* ---------- elegir paquete ---------- */
 const PAQUETES='https://raw.githubusercontent.com/zKeleo/master-futbol-paquetes/main/';
-const PAQUETE={archivo:'sudamerica.json',bytes:1406076,clubes:232,paises:10};
+const PAQUETE={archivo:'sudamerica.json',bytes:2122891,clubes:352,paises:10};
 // el muro: colores de camiseta y dibujo (l lisa, f franjas, b banda, m mitades, h horizontales)
 const MURO=[['#f2c200','#1c1c1c','f'],['#ffffff','#1f3f91','h'],['#ffffff','#d0102e','b'],['#0b3d91','#f2c200','h'],['#d0102e','#1c1c1c','h'],['#0f6b3a','#ffffff','l'],['#7fc4ea','#ffffff','f'],['#ffffff','#1c1c1c','f'],
 ['#5b2d8e','#ffffff','l'],['#d0102e','#ffffff','f'],['#1c1c1c','#ffffff','m'],['#1f3f91','#d0102e','f'],['#f2c200','#1f3f91','l'],['#1d7a3e','#ffffff','m'],['#ffffff','#7fc4ea','b'],
@@ -2118,7 +2325,7 @@ function vBienvenida(){
   const reales=B.fase==='listo'?B.reales:null;
   let i=0;const muro=FILAS_MURO.map(k=>`<div class="bv-fila">${Array.from({length:k},()=>{const j=i++,r=reales&&reales[j];return`<span class="bv-esc${j>=on?' falta':''}${r?' llega':''}"${r?` style="animation-delay:${j*18}ms"`:''}>${r?`<img src="${esc(r)}" alt="">`:escudoMuro(MURO[j],j)}</span>`;}).join('')}</div>`).join('');
   const mb=b=>(b/1048576).toFixed(1).replace('.',','),Q=ui.bvInfo||PAQUETE;
-  const sin=`<button class="btn sec" data-act="bvSin"><b>Jugar sin paquete</b><span>Con clubes inventados</span></button>`;
+  const sin=`<button class="btn sec" data-act="bvSin"><b>Crear mis torneos</b><span>Tus clubes, tus reglas</span></button>`;
   const cont={
     oferta:()=>`<h1>Sudamérica, con sus clubes de verdad</h1><p>${Q.clubes} clubes de ${Q.paises} países, con sus escudos, sus ligas, sus copas y sus clásicos.</p>
 <div><button class="btn prim" data-act="bvBajar">${ICO('<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',26)}Descargar el paquete</button><p class="bv-peso">Pesa ${mb(Q.bytes)} MB y se baja una sola vez</p></div>${sin}`,
@@ -2177,30 +2384,27 @@ const etapaActual=(L,f)=>{let k=null;for(const e of L.etapas)if(f>e.desde||(!k))
 const nomRondaLl=(e,r)=>{const s=1<<(e.cup.plan.R-r);return{2:'Final',4:'Semifinales',8:'Cuartos de final',16:'Octavos de final',32:'Dieciseisavos'}[s]||`Ronda de ${s}`;};
 function nomRondaPrev(e,r){const R=Math.ceil(Math.log2(Math.max(2,e.n0)));const s=1<<(R-r);return{2:'Final',4:'Semifinales',8:'Cuartos de final',16:'Octavos de final',32:'Dieciseisavos'}[s]||`Ronda de ${s}`;}
 // "Clausura, fecha 4" / "Playoffs: semifinales, vuelta"
+const nomPartido=(n,j)=>n===1?'':n===2?(j?', vuelta':', ida'):`, partido ${j+1}`;
 function nomFecha(L,r){
   if(!L.etapas)return'Fecha '+r;
   const e=L.etapas.find(e=>r>e.desde&&r<=e.hasta);if(!e)return'Fecha '+r;
   if(e.tipo==='todos')return`${e.n}, fecha ${r-e.desde}`;
-  const R=Math.ceil(Math.log2(Math.max(2,e.n0)));let f=e.desde;
-  for(let k=0;k<R;k++){const iv=k===R-1?e.finalIV:e.iv,n=iv?2:1;if(r<=f+n){const v=iv?(r===f+1?', ida':', vuelta'):'';return R===1?e.n+v:`${e.n}: ${nomRondaPrev(e,k).toLowerCase()}${v}`;}f+=n;}
+  const R=e.cup?e.cup.plan.R:rondasLl(e.n0);let f=e.desde;
+  for(let k=0;k<R;k++){const n=partidosRonda(e,k,R);if(r<=f+n)return(R===1||rondasJug(e,R)===1?e.n:`${e.n}: ${nomRondaPrev(e,k).toLowerCase()}`)+nomPartido(n,r-f-1);f+=n;}
   return e.n;
 }
 function resumenEtapas(L){return lista(L.etapas.map(e=>e.n));}
 function llaveEtapa(e,ocultos,L){
   if(e.dir)return e.gana?`<p class="et-nota">No hizo falta jugar: ${esc(nombre(e.gana))} ya había ganado lo que daba el pase.</p>`:'';
-  if(!e.cup)return'';let h='<div class="llaves">';
-  for(let r=0;r<e.cup.plan.R;r++){
-    const ro=e.cup.ko[r];h+=`<div class="ronda"><h3>${nomRondaLl(e,r)}</h3>`;
-    if(!ro)h+='<p class="nota">Se define más adelante.</p>';
-    else{let k=0;h+=ro.ties.map(t=>{
-      if(t.bye)return`<div class="llave"><div class="lf">${eq(t.a)}<span class="muted" style="grid-column:2/5">pasa directo</span></div></div>`;
-      const x=L.rounds[ro.f][k],y=ro.iv?L.rounds[ro.f+1][k]:null;k++;
-      const legs=[];const ver=m=>m&&m[2]!=null&&!ocultos.has(m);
-      if(ro.iv){if(ver(x))legs.push([x[3],x[2]]);if(ver(y))legs.push([y[2],y[3]]);}else if(ver(x))legs.push([x[2],x[3]]);
-      const fin=t.w&&legs.length===(ro.iv?2:1);
-      return`<div class="llave">${[t.a,t.b].map((id,q)=>`<div class="lf ${fin&&t.w===id?'gana':''}">${eq(id)}${legs.map(l=>`<span>${l[q]}</span>`).join('')}${legs.length===2?`<span class="tot">${legs[0][q]+legs[1][q]}</span>`:''}</div>`).join('')}${fin&&t.pen?`<div class="pen">Penales ${t.pen[0]}-${t.pen[1]}</div>`:''}</div>`;}).join('');}
-    h+='</div>';
-  }
+  if(!e.cup)return'';const R=e.cup.plan.R,J=rondasJug(e,R);
+  const cruce=(t,ro,n)=>{
+    if(t.bye)return`<div class="llave"><div class="lf">${eq(t.a)}<span class="muted" style="grid-column:2/5">pasa directo</span></div></div>`;
+    const legs=[];let tapado=false;for(let j=0;j<n;j++){const m=t.ix&&t.ix[j]!=null&&L.rounds[ro.f+j]&&L.rounds[ro.f+j][t.ix[j]];if(!m||m[2]==null)continue;if(ocultos.has(m)){tapado=true;continue;}legs.push(m[0]===t.a?[m[2],m[3]]:[m[3],m[2]]);}
+    const fin=t.w&&!tapado,serie=n>2;
+    return`<div class="llave">${[t.a,t.b].map((id,q)=>`<div class="lf ${fin&&t.w===id?'gana':''}">${eq(id)}${(serie?legs.slice(-3):legs).map(l=>`<span>${l[q]}</span>`).join('')}${n===2&&legs.length===2?`<span class="tot">${legs[0][q]+legs[1][q]}</span>`:serie&&t.sr&&!tapado?`<span class="tot">${t.sr[q]}</span>`:''}</div>`).join('')}${fin&&t.pen&&!serie?`<div class="pen">Penales ${t.pen[0]}-${t.pen[1]}</div>`:''}${fin&&t.gv?'<div class="pen">Por gol de visitante</div>':''}</div>`;};
+  let h='<div class="llaves">';
+  for(let r=0;r<J;r++){const ro=e.cup.ko[r];
+    h+=`<div class="ronda"><h3>${nomRondaLl(e,r)}</h3>${ro?ro.ties.map(t=>cruce(t,ro,ro.n)).join(''):'<p class="nota">Se define más adelante.</p>'}${ro&&ro.fin&&e.cup.ter?`<h3 style="margin-top:14px">Tercer puesto</h3>${cruce(e.cup.ter,ro,1)}`:''}</div>`;}
   return h+'</div>';
 }
 // colores de una tabla de etapa: a dónde lleva cada puesto
@@ -2214,7 +2418,7 @@ function zonasEtapa(L,e,n){
 function bajanHoy(id){const b=bajaDe(id);return new Set(b&&b.n?ordenDescenso(id).slice(-b.n):[]);}
 function cuerpoEtapas(id,ocultos,ultimo){
   const L=S.se.ligas[id],d=comp(id),act=etapaActual(L,S.se.fecha);
-  const sel=ui.etapa&&ui.etapa[id]&&(['anual','prom'].includes(ui.etapa[id])||etapaDe(L,ui.etapa[id]))?ui.etapa[id]:S.se.fin?'anual':act.id;
+  const sel=ui.etapa&&ui.etapa[id]&&(['anual','prom'].includes(ui.etapa[id])||etapaDe(L,ui.etapa[id]))?ui.etapa[id]:S.se.fin&&hayAnual(L)&&!etapaDe(L,L.campeon)?'anual':act.id;
   const hayOc=ocultos.size>0,prom=d&&d.descenso&&d.descenso!=='anual'&&bajaDe(id);
   const cab=(k,nm,sub,cl,av)=>`<button class="et ${cl}" data-act="etapa" data-v="${k}" aria-pressed="${k===sel}"><b>${esc(nm)}</b><span>${sub}</span>${av!=null?`<i class="av" style="width:${av}%"></i>`:''}</button>`;
   let h=`<div class="et-camino" role="group" aria-label="Partes de la temporada">`+L.etapas.map(e=>{
@@ -2222,7 +2426,7 @@ function cuerpoEtapas(id,ocultos,ultimo){
     if(e.cerro&&!enCurso)return cab(e.id,e.n,e.gana&&(e.tipo==='llave'||!e.puestos)?`${dot(e.gana)}${esc(nombre(e.gana))}`:'Terminada','');
     if(jug)return cab(e.id,e.n,e.tipo==='todos'?`Fecha ${jug} de ${n}`:'Se está jugando','',jug/n*100);
     return cab(e.id,e.n,`${n} ${n===1?'fecha':'fechas'}`,'falta');
-  }).join('')+cab('anual','Tabla anual','Suma de todo','')+(prom?cab('prom','Promedios','Para el descenso',''):'')+'</div>';
+  }).join('')+(hayAnual(L)&&(L.etapas.filter(e=>e.tipo==='todos'&&e.suma!==false).length>1||L.etapas.some(e=>e.zonas>1))?cab('anual','Tabla anual','Suma de todo',''):'')+(prom?cab('prom','Promedios','Para el descenso',''):'')+'</div>';
   const marca=x=>ultimo&&(ultimo[0]===x.id||ultimo[1]===x.id);
   const tablaH=(t,z)=>`<div class="scroll"><table class="t">${cabTabla()}<tbody>${t.map((x,i)=>filaTabla(x,i,z[i],null,marca(x),i>0&&(z[i]||'')!==(z[i-1]||''))).join('')}</tbody></table></div>`;
   const leyH=ley=>ley.length?`<div class="leyenda">${ley.map(([c,l])=>`<span><i style="--z:${c}"></i>${esc(l)}</span>`).join('')}</div>`:'';
@@ -2248,8 +2452,9 @@ function cuerpoEtapas(id,ocultos,ultimo){
 const nomEt=(id,ets)=>id==='anual'?'la tabla anual':((ets||[]).find(e=>e.id===id)||{n:'?'}).n;
 function textoEntran(e,ets){
   if(e.puestos)return`Se divide la tabla: ${lista(e.puestos.map(([a,b])=>`del ${a}.º al ${b}.º`))}.`;
-  if(!e.entran||!e.entran.length)return'La juegan todos.';
-  return'Entran '+lista(e.entran.map(x=>{const o=ets.find(q=>q.id===x.e),z=o&&(o.zonas>1),a=x.desde||1,b=x.hasta||a;return o&&o.tipo==='llave'?`el ganador de ${o.n}`:a===b?`${a===1?'el primero':`el ${a}.º`} de ${z?'cada zona de ':''}${nomEt(x.e,ets)}`:`del ${a}.º al ${b}.º de ${z?'cada zona de ':''}${nomEt(x.e,ets)}`;}))+(e.total?`, hasta completar ${e.total} con la tabla anual`:'')+'.';
+  if((!e.entran||!e.entran.length)&&!e.total)return'La juegan todos.';
+  if(!e.entran||!e.entran.length)return`Entran los ${e.total} primeros de la tabla anual.`;
+  return'Entran '+lista(e.entran.map(x=>{const o=ets.find(q=>q.id===x.e),z=o&&(o.zonas>1),a=x.desde||1,b=x.hasta||a;if(x.mejores)return`los ${x.mejores} mejores ${a===b?`${a}.º`:`del ${a}.º al ${b}.º`} de cada zona`;if(o&&o.tipo==='llave')return a===1&&b===1?`el ganador de ${o.n}`:a===1&&o.rondas?`los ${b} que pasan de ${o.n}`:a===b&&a===2?`el que pierde ${o.n}`:`del ${a}.º al ${b}.º de ${o.n}`;return a===b?`${a===1?'el primero':`el ${a}.º`} de ${z?'cada zona de ':''}${nomEt(x.e,ets)}`:`del ${a}.º al ${b}.º de ${z?'cada zona de ':''}${nomEt(x.e,ets)}`;}))+(e.total?`, hasta completar ${e.total} con la tabla anual`:'')+'.';
 }
 
 function vLigas(){
@@ -2266,8 +2471,8 @@ function vLigas(){
   // resultados de la fecha que se está mostrando de a uno
   const rondaAct=L.rounds[se.fecha-1],vis=visibles(ui.liga),ocultos=new Set(rondaAct&&vis<rondaAct.length?rondaAct.slice(vis):[]);
   const ultimo=rondaAct&&vis>0&&vis<=rondaAct.length&&ui.rev&&ui.rev.f===se.fecha?rondaAct[vis-1]:null;
-  const t=tabla(L.teams,L.rounds.flat().filter(m=>!ocultos.has(m)));
-  const conMov=rondaAct&&se.fecha>1;let mov={};if(conMov){const antes=tabla(L.teams,L.rounds.slice(0,se.fecha-1).flat());antes.forEach((x,i)=>mov[x.id]=i);t.forEach((x,i)=>mov[x.id]=mov[x.id]-i);}
+  const t=tabla(L.teams,L.rounds.flat().filter(m=>!ocultos.has(m)),false,L.reg);
+  const conMov=rondaAct&&se.fecha>1;let mov={};if(conMov){const antes=tabla(L.teams,L.rounds.slice(0,se.fecha-1).flat(),false,L.reg);antes.forEach((x,i)=>mov[x.id]=i);t.forEach((x,i)=>mov[x.id]=mov[x.id]-i);}
   const {z,ley}=zonas(ui.liga,t.length),fmt=d.formato==='iv'?'ida y vuelta':'solo ida',ET=L.etapas?cuerpoEtapas(ui.liga,ocultos,ultimo).split('\u0001'):null;
   const PT=vPortal(ui.liga);
   h+=`<div class="cab"><h1>${esc(d.name)}</h1><p class="sub">${PAISES[d.p]}, temporada ${se.year}. ${t.length} equipos, ${ET?'':fmt+', '}${nR} fechas.</p>${PT.boton}</div>${ET?ET[0]:''}`;
@@ -2478,28 +2683,37 @@ function proyeccion(l){
   return `<p class="${raro?'aviso':'nota'}">Con estas reglas, la próxima temporada ${esc(l.name)} queda con <b>${prox}</b> equipos${raro?` (hoy tiene ${l.teams.length})`:''} y ${esc(lw.name)} con <b>${proxLow}</b>.${raro?' Si no es lo que querés, ajustá cuántos bajan, suben o ganan lugar.':''}</p>`;
 }
 /* ---------- armar una liga por etapas ---------- */
+const p2=n=>1<<Math.ceil(Math.log2(Math.max(2,n)));
+const E1=(e,a,b,m)=>({e,desde:a||1,hasta:b||a||1,...(m?{mejores:m}:{})});
+// [id, nombre, explicación, armador(cantidad de clubes) → {etapas, campeon} o null si es una liga común, mínimo de clubes]
 const MODELOS=[
-['iv','Ida y vuelta','Todos contra todos, dos ruedas',()=>null],
-['i','Solo ida','Todos contra todos, una rueda',()=>null],
-['uru','Dos torneos y final','Los ganadores juegan una semifinal, y el que pasa va contra el primero de la tabla anual',n=>({campeon:'final',etapas:[{id:'ap',n:'Apertura',tipo:'todos',vueltas:1},{id:'cl',n:'Clausura',tipo:'todos',vueltas:1},{id:'semi',n:'Semifinal',tipo:'llave',entran:[{e:'ap',desde:1,hasta:1},{e:'cl',desde:1,hasta:1}]},{id:'final',n:'Final',tipo:'llave',finalIV:true,directo:['ap','cl'],entran:[{e:'semi',desde:1,hasta:1},{e:'anual',desde:1,hasta:1}]}]})],
-['arg','Zonas y playoffs','Dos torneos con zonas, y playoffs para definir cada uno',n=>{const k=n>=28?8:n>=14?4:2;return{campeon:'titulos',etapas:[['ap','Apertura'],['cl','Clausura']].flatMap(([i,nm])=>[{id:i,n:nm,tipo:'todos',vueltas:1,zonas:2,cruza:true,extra:n%4===2?1:0},{id:i+'p',n:`Playoffs del ${nm}`,tipo:'llave',titulo:'Torneo '+nm,entran:[{e:i,desde:1,hasta:k}]}])};}],
-['cuad','Cuadrangulares y final','Los 8 mejores van a dos grupos y los ganadores juegan la final',n=>({campeon:'fin',etapas:[{id:'reg',n:'Fase regular',tipo:'todos',vueltas:2},{id:'cua',n:'Cuadrangulares',tipo:'todos',vueltas:2,zonas:2,reparto:'orden',suma:false,entran:[{e:'reg',desde:1,hasta:Math.min(8,n)}]},{id:'fin',n:'Final',tipo:'llave',finalIV:true,entran:[{e:'cua',desde:1,hasta:1}]}]})],
-['liguilla','Liguilla final','La tabla se parte y cada grupo juega por algo distinto, con los puntos que traía',n=>{const a=Math.max(2,Math.round(n*.375));return{campeon:'anual',etapas:[{id:'reg',n:'Fase inicial',tipo:'todos',vueltas:2},{id:'lig',n:'Fase final',tipo:'todos',vueltas:2,puestos:[[1,a],[a+1,n]],nombres:['Por el título','Por no descender']}]};}]];
+['iv','Liga, ida y vuelta','Todos contra todos, dos ruedas',()=>null,2],
+['i','Liga, solo ida','Todos contra todos, una rueda',()=>null,2],
+['elim','Eliminación directa','El que pierde queda afuera, hasta la final',n=>({campeon:'fin',etapas:[{id:'fin',n:'Eliminatoria',tipo:'llave'}]}),2],
+['grupos','Grupos y eliminatoria','Como un Mundial: grupos, y los mejores siguen en cruces hasta la final',n=>{const g=Math.max(2,Math.min(16,Math.round(n/4))),q=g*2,f=p2(q)-q,chico=Math.floor(n/g);const en=[E1('gru',1,2)];if(f&&f<=g&&chico>=3)en.push(E1('gru',3,3,f));return{campeon:'fin',etapas:[{id:'gru',n:'Fase de grupos',tipo:'todos',vueltas:1,zonas:g},{id:'fin',n:'Eliminatoria',tipo:'llave',tercero:true,entran:en}]};},6],
+['playoffs','Liga y playoffs','Una fase regular y los mejores definen el título en cruces',n=>({campeon:'fin',etapas:[{id:'reg',n:'Fase regular',tipo:'todos',vueltas:2},{id:'fin',n:'Playoffs',tipo:'llave',iv:true,entran:[E1('reg',1,n>=12?8:n>=6?4:2)]}]}),4],
+['suiza','Fase liga y cruces','Una tabla única donde nadie juega contra todos. Los de arriba pasan directo y el resto va a un repechaje',n=>{const o=Math.max(2,p2(n/4+.01)/(p2(n/4+.01)>n/3?2:1)),k=Math.min(n%2?n:n-1,8);return{campeon:'fin',etapas:[{id:'lig',n:'Fase liga',tipo:'todos',partidos:k},{id:'rep',n:'Repechaje',tipo:'llave',iv:true,finalIV:true,rondas:1,entran:[E1('lig',o+1,o*3)]},{id:'fin',n:'Eliminatoria',tipo:'llave',iv:true,entran:[E1('lig',1,o),E1('rep',1,o)]}]};},8],
+['dos','Dos torneos y final','Apertura y Clausura. Los ganadores juegan una semifinal, y el que pasa va contra el primero de la tabla anual',n=>({campeon:'final',etapas:[{id:'ap',n:'Apertura',tipo:'todos',vueltas:1},{id:'cl',n:'Clausura',tipo:'todos',vueltas:1},{id:'semi',n:'Semifinal',tipo:'llave',entran:[E1('ap'),E1('cl')]},{id:'final',n:'Final',tipo:'llave',finalIV:true,directo:['ap','cl'],entran:[E1('semi'),E1('anual')]}]}),4],
+['zonas','Zonas y playoffs','Dos torneos con zonas, y playoffs para definir cada uno',n=>{const k=n>=28?8:n>=14?4:2;return{campeon:'titulos',etapas:[['ap','Apertura'],['cl','Clausura']].flatMap(([i,nm])=>[{id:i,n:nm,tipo:'todos',vueltas:1,zonas:2,cruza:true,extra:n%4===2?1:0},{id:i+'p',n:`Playoffs del ${nm}`,tipo:'llave',titulo:'Torneo '+nm,entran:[E1(i,1,k)]}])};},6],
+['cuad','Cuadrangulares y final','Los 8 mejores van a dos grupos y los ganadores juegan la final',n=>({campeon:'fin',etapas:[{id:'reg',n:'Fase regular',tipo:'todos',vueltas:2},{id:'cua',n:'Cuadrangulares',tipo:'todos',vueltas:2,zonas:2,reparto:'orden',suma:false,entran:[E1('reg',1,8)]},{id:'fin',n:'Final',tipo:'llave',finalIV:true,entran:[E1('cua')]}]}),10],
+['liguilla','Tabla partida','A mitad de camino la tabla se divide: arriba juegan por el título y abajo por no descender, con los puntos que traían',n=>{const a=Math.max(2,Math.round(n/2));return{campeon:'anual',etapas:[{id:'reg',n:'Fase inicial',tipo:'todos',vueltas:2},{id:'lig',n:'Fase final',tipo:'todos',vueltas:1,puestos:[[1,a],[a+1,n]],nombres:['Por el título','Por no descender']}]};},6]];
 function ponerModelo(l,k){
-  const m=MODELOS.find(x=>x[0]===k),r=m[3](l.teams.length);
+  const m=MODELOS.find(x=>x[0]===k)||MODELOS[0],r=m[3](l.teams.length);
   if(!r){l.formato=k;delete l.etapas;delete l.campeon;}else{l.etapas=r.etapas;l.campeon=r.campeon;}
   l.modelo=k;
 }
-const modeloDe=l=>l.etapas?l.modelo&&JSON.stringify((MODELOS.find(x=>x[0]===l.modelo)||[0,0,0,()=>({})])[3](l.teams.length).etapas)===JSON.stringify(l.etapas)?l.modelo:'medida':l.formato;
+const modeloDe=l=>l.etapas?l.modelo&&JSON.stringify(((MODELOS.find(x=>x[0]===l.modelo)||[0,0,0,()=>null])[3](l.teams.length)||{}).etapas)===JSON.stringify(l.etapas)?l.modelo:'medida':l.formato;
+const RUEDAS=['solo ida','ida y vuelta','tres ruedas','cuatro ruedas'];
 function detalleEtapa(e,l){
   const n=fechasEtapa(e,l),q=cantEtapa(e,l);
-  const base=e.puestos?`${e.puestos.length} grupos según la tabla`:e.tipo==='llave'?`Eliminatoria de ${q}`:e.zonas>1?`${e.zonas} grupos, ${e.vueltas===2?'ida y vuelta':'solo ida'}`:`Todos contra todos, ${e.vueltas===2?'ida y vuelta':'solo ida'}`;
+  const base=e.puestos?`${e.puestos.length} grupos según la tabla`:e.tipo==='llave'?`Eliminatoria de ${q}`:`${e.zonas>1?`${e.zonas} grupos`:e.partidos?'Una sola tabla':'Todos contra todos'}, ${e.partidos?`${e.partidos} partidos cada uno`:RUEDAS[(e.vueltas||1)-1]}`;
   return`${base}, ${n} ${n===1?'fecha':'fechas'}. ${textoEntran(e,l.etapas)}`;
 }
-function editorEtapas(l){
+const serieSel=(act,v,i)=>segm(act,[['1','Un partido'],['2','Ida y vuelta'],['3','Al mejor de 3'],['5','De 5'],['7','De 7']],String(v),`data-i="${i}"`);
+function editorEtapas(l,sinModelos){
   const mod=modeloDe(l),n=l.teams.length;
-  let h=`<h2>Cómo se juega</h2><div class="em-mod">${MODELOS.map(([k,a,b])=>`<button data-act="emModelo" data-v="${k}" aria-pressed="${k===mod}"><b>${a}</b><span>${b}</span></button>`).join('')}</div>`;
-  if(!l.etapas)return h+`<div class="acciones"><button class="btn chico" data-act="emMedida">Armarla por etapas</button></div><p class="nota">Con etapas podés inventar cualquier torneo: grupos, liguillas, playoffs, finales, en el orden que quieras.</p>`;
+  let h=sinModelos?'':`<h2>Cómo se juega</h2><div class="em-mod">${MODELOS.filter(m=>n>=m[4]).map(([k,a,b])=>`<button data-act="emModelo" data-v="${k}" aria-pressed="${k===mod}"><b>${a}</b><span>${b}</span></button>`).join('')}</div>`;
+  if(!l.etapas)return h+`<div class="acciones"><button class="btn chico" data-act="emMedida">Armarla por etapas</button></div><p class="nota">Con etapas podés inventar cualquier torneo: grupos, liguillas, playoffs, finales, en el orden que quieras.</p>`+reglasTabla(l);
   const err=revisarEtapas(l),tot=err.length?0:l.etapas.reduce((s,e)=>s+fechasEtapa(e,l),0);
   h+=`<h3>Etapas</h3><ol class="em-lista">${l.etapas.map((e,i)=>{
     const ab=ui.emAb===e.id,ant=l.etapas.slice(0,i),op=(v,t,c)=>`<option value="${esc(v)}" ${v===c?'selected':''}>${esc(t)}</option>`;
@@ -2509,15 +2723,21 @@ function editorEtapas(l){
       c=`<div class="em-cuerpo"><label class="campo"><span>Nombre</span><input type="text" value="${esc(e.n)}" data-ch="emN" data-i="${i}"></label>
 <div class="campo"><span>Qué es</span>${segm('emTipo',[['todos','Todos contra todos'],['llave','Eliminatoria'],...(i?[['puestos','Por puestos']]:[])],tipo,`data-i="${i}"`)}</div>`;
       if(e.puestos)c+=`<div class="campo"><span>Cómo se parte la tabla</span>${e.puestos.map(([a,b],k)=>`<div class="em-entra">Del <input type="number" min="1" max="${n}" value="${a}" data-ch="emPA" data-i="${i}" data-k="${k}" aria-label="Desde"> al <input type="number" min="1" max="${n}" value="${b}" data-ch="emPB" data-i="${i}" data-k="${k}" aria-label="Hasta">${e.puestos.length>1?`<button class="x" data-act="emPQ" data-i="${i}" data-k="${k}" aria-label="Quitar">×</button>`:''}</div>`).join('')}<div><button class="btn chico" data-act="emPM" data-i="${i}">Agregar grupo</button></div></div>`;
-      if(e.tipo==='todos')c+=`<div class="campo"><span>Ruedas</span>${segm('emV',[['1','Solo ida'],['2','Ida y vuelta']],e.vueltas===2?'2':'1',`data-i="${i}"`)}</div>`;
+      if(e.tipo==='todos')c+=`<div class="campo"><span>Ruedas</span>${segm('emV',[['1','Una'],['2','Dos'],['3','Tres'],['4','Cuatro']],String(e.vueltas||1),`data-i="${i}"`)}</div>`;
+      if(e.puestos)c+=`<div class="campo"><span>Los puntos que traían</span>${segm('emAr',[['todo','Valen enteros'],['mitad','La mitad'],['nada','Empiezan de cero']],e.arrastra||'todo',`data-i="${i}"`)}</div>`;
+      if(e.tipo==='todos'&&!e.puestos)c+=`<label class="campo"><span>Partidos de cada uno (0 = contra todos)</span><input type="number" min="0" max="60" value="${e.partidos||0}" data-ch="emPj" data-i="${i}"></label>`;
       if(e.tipo==='todos'&&!e.puestos){
         c+=`<div class="fila"><label class="campo"><span>Grupos</span><input type="number" min="1" max="8" value="${e.zonas||1}" data-ch="emZ" data-i="${i}"></label>${e.zonas>1?`<label class="campo"><span>Fechas entre grupos</span><input type="number" min="0" max="10" value="${e.extra||0}" data-ch="emX" data-i="${i}"></label>`:''}</div>`;
         if(e.zonas>1)c+=`<div class="campo"><span>Los grupos se arman</span>${segm('emR',[['sorteo','Por sorteo'],['orden','Según el puesto']],e.reparto||'sorteo',`data-i="${i}"`)}</div>`;
         if(e.zonas>1&&gruposDe(e,l).some(x=>x%2))c+=`<div class="campo"><span>El que queda libre en cada grupo</span>${segm('emCr',[['no','Descansa'],['si','Juega con el del otro']],e.cruza?'si':'no',`data-i="${i}"`)}</div>`;
         c+=`<div class="campo"><span>¿Suma para la tabla anual?</span>${segm('emS',[['si','Sí'],['no','No']],e.suma===false?'no':'si',`data-i="${i}"`)}</div>`;
       }
-      if(e.tipo==='llave')c+=`<div class="campo"><span>Cruces</span>${segm('emIV',[['no','Partido único'],['si','Ida y vuelta']],e.iv?'si':'no',`data-i="${i}"`)}</div><div class="campo"><span>Final</span>${segm('emF',[['no','Única, en cancha neutral'],['si','Ida y vuelta']],e.finalIV?'si':'no',`data-i="${i}"`)}</div>`;
-      if(!e.puestos&&i)c+=`<div class="campo"><span>Quiénes la juegan</span>${(e.entran||[]).map((x,k)=>{const o=ant.find(q=>q.id===x.e);return`<div class="em-entra">${o&&o.tipo==='llave'?'El ganador':`Del <input type="number" min="1" max="${n}" value="${x.desde||1}" data-ch="emEA" data-i="${i}" data-k="${k}" aria-label="Desde"> al <input type="number" min="1" max="${n}" value="${x.hasta||x.desde||1}" data-ch="emEB" data-i="${i}" data-k="${k}" aria-label="Hasta">`} de <select data-ch="emEE" data-i="${i}" data-k="${k}" aria-label="Etapa">${ant.map(q=>op(q.id,q.n+(q.zonas>1?' (cada grupo)':''),x.e)).join('')}${op('anual','la tabla anual',x.e)}</select><button class="x" data-act="emEQ" data-i="${i}" data-k="${k}" aria-label="Quitar">×</button></div>`;}).join('')||'<p class="nota">Todos los equipos.</p>'}<div><button class="btn chico" data-act="emEM" data-i="${i}">${e.entran&&e.entran.length?'Agregar más':'Que entren solo algunos'}</button></div></div>`;
+      if(e.tipo==='llave')c+=`<div class="campo"><span>Cruces</span>${serieSel('emIV',e.mejor||(e.iv?2:1),i)}</div><div class="campo"><span>Final</span>${serieSel('emF',e.mejorF||(e.finalIV?2:1),i)}</div>
+<div class="campo"><span>Se cruzan</span>${segm('emCz',[['posicion','El mejor con el peor'],['sorteo','Por sorteo']],e.cruces||'posicion',`data-i="${i}"`)}</div>
+<div class="campo"><span>Si empatan en la ida y vuelta</span>${segm('emGv',[['no','Penales'],['si','Gol de visitante, después penales']],e.golVis?'si':'no',`data-i="${i}"`)}</div>
+<div class="campo"><span>Partido por el tercer puesto</span>${segm('em3',[['no','No'],['si','Sí']],e.tercero?'si':'no',`data-i="${i}"`)}</div>
+<div class="campo"><span>Se juega</span>${segm('emRo',[['0','Hasta que gane uno'],['1','Una ronda'],['2','Dos rondas']],String(e.rondas||0),`data-i="${i}"`)}</div>`;
+      if(!e.puestos&&i)c+=`<div class="campo"><span>Quiénes la juegan</span>${(e.entran||[]).map((x,k)=>{const o=ant.find(q=>q.id===x.e);return`<div class="em-entra">Del <input type="number" min="1" max="${n}" value="${x.desde||1}" data-ch="emEA" data-i="${i}" data-k="${k}" aria-label="Desde"> al <input type="number" min="1" max="${n}" value="${x.hasta||x.desde||1}" data-ch="emEB" data-i="${i}" data-k="${k}" aria-label="Hasta"> de <select data-ch="emEE" data-i="${i}" data-k="${k}" aria-label="Etapa">${ant.map(q=>op(q.id,q.n+(q.zonas>1?' (cada grupo)':''),x.e)).join('')}${op('anual','la tabla anual',x.e)}</select><button class="x" data-act="emEQ" data-i="${i}" data-k="${k}" aria-label="Quitar">×</button>${o&&o.zonas>1?`<label style="flex-basis:100%;display:flex;align-items:center;gap:6px">Solo los mejores <input type="number" min="0" max="${n}" value="${x.mejores||0}" data-ch="emEM2" data-i="${i}" data-k="${k}"> (0 = todos)</label>`:o&&o.tipo==='llave'?`<span class="nota" style="flex-basis:100%;margin:0">1 es el que gana, 2 el que pierde la final${o.rondas?'; primero van los que pasaron':''}.</span>`:''}</div>`;}).join('')||'<p class="nota">Todos los equipos.</p>'}<div><button class="btn chico" data-act="emEM" data-i="${i}">${e.entran&&e.entran.length?'Agregar más':'Que entren solo algunos'}</button></div></div>`;
       c+=`<div class="campo"><span>¿Ganarla vale un título?</span>${segm('emT',[['no','No'],['si','Sí']],e.titulo?'si':'no',`data-i="${i}"`)}</div></div>`;
     }
     return`<li class="em"><div class="em-cab"><button class="em-abrir" data-act="emAbrir" data-v="${e.id}" aria-expanded="${ab}"><b>${esc(e.n)}</b><span>${err.length?'':esc(detalleEtapa(e,l))}</span></button><button class="m" data-act="emSube" data-i="${i}" ${i?'':'disabled'} aria-label="Subir ${esc(e.n)}">↑</button><button class="m" data-act="emBaja" data-i="${i}" ${i<l.etapas.length-1?'':'disabled'} aria-label="Bajar ${esc(e.n)}">↓</button><button class="m" data-act="emQuita" data-i="${i}" ${l.etapas.length>1?'':'disabled'} aria-label="Quitar ${esc(e.n)}">×</button></div>${c}</li>`;}).join('')}</ol>`;
@@ -2525,7 +2745,10 @@ function editorEtapas(l){
   h+=`<div class="acciones"><button class="btn chico" data-act="emMas" data-v="todos">Agregar todos contra todos</button><button class="btn chico" data-act="emMas" data-v="llave">Agregar eliminatoria</button></div>`;
   h+=`<label class="campo" style="margin-top:14px"><span>El campeón es</span><select data-ch="emC">${[['anual','El primero de la tabla anual'],['titulos','Uno por torneo (los que valen título)'],...l.etapas.map(e=>[e.id,'El que gana: '+e.n])].map(([v,t])=>`<option value="${v}" ${v===(l.campeon||'anual')?'selected':''}>${esc(t)}</option>`).join('')}</select></label><div class="fila">`;
   if(l.baja)h+=`<label class="campo"><span>Bajan según</span><select data-ch="emD">${[['anual','La tabla anual'],['promedio','Los promedios'],['mixto','Uno por promedio, el resto por la anual']].map(([v,t])=>`<option value="${v}" ${v===(l.descenso||'anual')?'selected':''}>${t}</option>`).join('')}</select></label>${l.descenso&&l.descenso!=='anual'?`<label class="campo"><span>Temporadas del promedio</span><input type="number" min="1" max="6" value="${l.promTemp||3}" data-ch="emP"></label>`:''}`;
-  return h+'</div>';
+  return h+'</div>'+(sinModelos?'':reglasTabla(l));
+}
+function reglasTabla(l){
+  return`<div class="campo" style="margin-top:12px"><span>Puntos por ganar</span>${segm('emPu',[['3','3'],['2','2'],['1','1']],String(l.puntos?l.puntos[0]:3))}</div><div class="campo"><span>Si terminan iguales en puntos</span>${segm('emDe',[['dg','Diferencia de gol'],['victorias','Más ganados'],['entre','Partidos entre sí']],l.desempate||'dg')}</div>`;
 }
 function pLiga(id){
   const l=comp(id),otras=ligas().filter(x=>x.id!==id);
@@ -2694,7 +2917,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const a=b.dataset.act,v=b.dataset.v,id=b.dataset.id;
-  const P=ui.panel,L=P&&P.t==='liga'?comp(P.id):null,C=P&&P.t==='copa'?comp(P.id):null;
+  const P=ui.panel,L=ui.cr?crSel():P&&P.t==='liga'?comp(P.id):null,C=P&&P.t==='copa'?comp(P.id):null;
   switch(a){
     case'tab':ui.tab=v;ui.conf=null;break;
     case'seguir':ui.tab=S.se.fin||!S.se.fecha?'temporada':'ligas';ui.conf=null;break;
@@ -2767,10 +2990,17 @@ document.addEventListener('click',e=>{
     case'emTipo':{const e=L.etapas[+b.dataset.i],n=L.teams.length;delete e.puestos;delete e.nombres;e.tipo=v==='llave'?'llave':'todos';if(v==='puestos'){const m=Math.ceil(n/2);e.puestos=[[1,m],[m+1,n]];delete e.entran;delete e.zonas;}if(v==='llave'&&!(e.entran&&e.entran.length)){const i=+b.dataset.i;e.entran=[{e:i?L.etapas[i-1].id:'anual',desde:1,hasta:4}];}cambioDeArmado();break;}
     case'emV':L.etapas[+b.dataset.i].vueltas=+v;cambioDeArmado();break;
     case'emCr':if(v==='si')L.etapas[+b.dataset.i].cruza=true;else delete L.etapas[+b.dataset.i].cruza;cambioDeArmado();break;
+    case'emPu':if(v==='3')delete L.puntos;else L.puntos=[+v,v==='1'?0:1,0];cambioDeArmado();break;
+    case'emDe':if(v==='dg')delete L.desempate;else L.desempate=v;cambioDeArmado();break;
     case'emR':L.etapas[+b.dataset.i].reparto=v;cambioDeArmado();break;
     case'emS':if(v==='no')L.etapas[+b.dataset.i].suma=false;else delete L.etapas[+b.dataset.i].suma;cambioDeArmado();break;
-    case'emIV':L.etapas[+b.dataset.i].iv=v==='si';cambioDeArmado();break;
-    case'emF':L.etapas[+b.dataset.i].finalIV=v==='si';cambioDeArmado();break;
+    case'emIV':{const e=L.etapas[+b.dataset.i];delete e.mejor;e.iv=v==='2';if(+v>2)e.mejor=+v;cambioDeArmado();break;}
+    case'emF':{const e=L.etapas[+b.dataset.i];delete e.mejorF;e.finalIV=v==='2';if(+v>2)e.mejorF=+v;cambioDeArmado();break;}
+    case'emAr':L.etapas[+b.dataset.i].arrastra=v;cambioDeArmado();break;
+    case'emCz':L.etapas[+b.dataset.i].cruces=v;cambioDeArmado();break;
+    case'emGv':L.etapas[+b.dataset.i].golVis=v==='si';cambioDeArmado();break;
+    case'em3':L.etapas[+b.dataset.i].tercero=v==='si';cambioDeArmado();break;
+    case'emRo':if(+v)L.etapas[+b.dataset.i].rondas=+v;else delete L.etapas[+b.dataset.i].rondas;cambioDeArmado();break;
     case'emT':{const e=L.etapas[+b.dataset.i];if(v==='si')e.titulo=e.n;else delete e.titulo;cambioDeArmado();break;}
     case'emEM':{const i=+b.dataset.i,e=L.etapas[i];(e.entran=e.entran||[]).push({e:L.etapas[i-1].id,desde:1,hasta:L.etapas[i-1].tipo==='llave'?1:4});cambioDeArmado();break;}
     case'emEQ':L.etapas[+b.dataset.i].entran.splice(+b.dataset.k,1);cambioDeArmado();break;
@@ -2781,14 +3011,36 @@ document.addEventListener('click',e=>{
     case'bvVolver':ui.cambiaPack=false;ui.bv=null;break;
     case'bvCancelar':if(bvCorte)bvCorte.abort();ui.bv=null;break;
     case'bvBajar':if(!S.sinElegir&&!confirm('Vas a empezar una partida nueva y la actual se pierde. Si la querés conservar, guardala antes en un archivo desde Armado.'))return;bvBajar();return;
-    case'bvSin':if(!S.sinElegir){if(!confirm('Vas a empezar una partida nueva y la actual se pierde. Si la querés conservar, guardala antes en un archivo desde Armado.'))return;aplicarPack(packInventado());}bvTermina();return;
+    case'bvSin':ui.cr=crCargar();if(!ui.cr.torneos.length)ui.cr=crNuevo();break;
+    case'crSalir':ui.cr=null;ui.bv=null;break;
+    case'crAzar':if(!S.sinElegir&&!confirm(AVISO_NUEVA))return;ui.cr=null;aplicarPack(packInventado());bvTermina();return;
+    case'crMas':crTorneo();if(v){const t=crSel();t.name=b.querySelector('b').textContent.replace(/^Una? /,'Mi ');crCantidad(t,+b.dataset.n);ponerModelo(t,v);}crGuardar();break;
+    case'crMasCopa':crCopa();crGuardar();break;
+    case'crAbrir':ui.crMod=false;ui.cr.sel=v;ui.cr.tab='formato';ui.emAb=null;break;
+    case'crQuitar':{const K=ui.cr,t=K.torneos.find(x=>x.id===v);if(!confirm(`¿Quitar “${t.name}”?`))return;K.torneos=K.torneos.filter(x=>x!==t);(t.teams||[]).forEach(k=>delete K.clubes[k]);K.torneos.forEach(x=>{if(x.baja&&x.baja.a===v)x.baja=null;if(x.cupos)x.cupos=x.cupos.filter(q=>q.t!==v);});crGuardar();break;}
+    case'crListo':ui.cr.sel=null;ui.crPegar=false;crGuardar();break;
+    case'crTab':ui.cr.tab=v;ui.crPegar=false;break;
+    case'crN':crCantidad(L,L.teams.length+(+v));crGuardar();break;
+    case'crModelos':ui.crMod=true;break;
+    case'crMedida':ui.crMod=false;if(!L.etapas){L.etapas=[{id:'e1',n:'Fase regular',tipo:'todos',vueltas:L.formato==='i'?1:2}];L.campeon='anual';}L.modelo='medida';ui.emAb=null;crGuardar();break;
+    case'crPegar':ui.crPegar=!ui.crPegar;break;
+    case'crPegarOk':{const ns=$('#crTxt').value.split('\n').map(x=>x.trim().slice(0,32)).filter(Boolean).slice(0,64);if(ns.length<2)return;crCantidad(L,ns.length);ns.forEach((n,k)=>ui.cr.clubes[L.teams[k]].n=n);ui.crPegar=false;crGuardar();break;}
+    case'crInventa':L.teams.forEach(k=>ui.cr.clubes[k].n='');L.teams.forEach(k=>ui.cr.clubes[k].n=crNombre());crGuardar();break;
+    case'crParejo':L.teams.forEach(k=>ui.cr.clubes[k].lv=60);crGuardar();break;
+    case'crNivel':L.teams.forEach(k=>ui.cr.clubes[k].lv=45+Math.floor(Math.random()*31));crGuardar();break;
+    case'crCupo':{const id2=b.dataset.id,t=ui.cr.torneos.find(x=>x.id===id2);let q=L.cupos.find(x=>x.t===id2);if(!q)L.cupos.push(q={t:id2,n:0});q.n=v==='0'?0:v==='t'?t.teams.length:Math.max(1,Math.floor(t.teams.length/2));crGuardar();break;}
+    case'crCF':L.formato=v;crGuardar();break;
+    case'crCI':L.iv=v==='si';crGuardar();break;
+    case'crCU':L.finalUnica=v==='si';crGuardar();break;
+    case'crCZ':L.cruces=v;crGuardar();break;
+    case'crEmpezar':{if(!S.sinElegir&&!confirm(AVISO_NUEVA))return;const pk=crPack(),er=aplicarPack(pk);if(er.length){alert('No se pudo armar: '+er.join(' '));return;}ui.cr=null;ui.bv=null;ui.cambiaPack=false;delete S.sinElegir;S.miPais='MIO';ajustarUi();usarMiPais();ui.tab='ligas';guardarYa();break;}
   }
   render();
 });
 document.addEventListener('change',e=>{
   const el=e.target,k=el.dataset.ch;if(!k)return;
   const v=el.value,id=el.dataset.id,i=+el.dataset.i,P=ui.panel;
-  const L=P&&P.t==='liga'?comp(P.id):null,C=P&&P.t==='copa'?comp(P.id):null;
+  const L=ui.cr?crSel():P&&P.t==='liga'?comp(P.id):null,C=P&&P.t==='copa'?comp(P.id):null;
   const num=(x,a,b)=>Math.max(a,Math.min(b,Math.round(+x||0)));
   const Q=el.dataset.c?comp(el.dataset.c):null;
   switch(k){
@@ -2805,12 +3057,26 @@ document.addEventListener('change',e=>{
     case'tPais':S.teams[id].p=v;guardar();break;
     case'lNombre':if(v.trim())L.name=v.trim();cambioDeArmado();break;
     case'lPais':L.p=v;cambioDeArmado();break;
+    case'crNom':if(v.trim())L.name=v.trim();crGuardar();break;
+    case'crN':crCantidad(L,num(v,2,64));crGuardar();break;
+    case'crCN':if(v.trim())ui.cr.clubes[id].n=v.trim();crGuardar();break;
+    case'crCL':ui.cr.clubes[id].lv=num(v,0,100);crGuardar();break;
+    case'crC1':ui.cr.clubes[id].c1=v;crGuardar();return;
+    case'crC2':ui.cr.clubes[id].c2=v;crGuardar();return;
+    case'crCupoN':{const q=L.cupos.find(x=>x.t===id);if(q)q.n=num(v,1,64);crGuardar();break;}
+    case'crCG':L.grupos=num(v,1,16);crGuardar();break;
+    case'crCP':L.pasan=num(v,1,8);crGuardar();break;
+    case'crB':{let a=v;if(v==='__nueva'){const C2=ui.cr,k={id:'mio'+C2.tid++,tipo:'liga',name:'Segunda división',teams:[],formato:'iv',modelo:'iv',baja:null};C2.torneos.push(k);crCantidad(k,L.teams.length);k.teams.forEach(q=>C2.clubes[q].lv=Math.max(5,C2.clubes[q].lv-12));a=k.id;}L.baja=a?{a,n:Math.min(2,L.teams.length-1),up:Math.min(2,L.teams.length-1)}:null;crGuardar();break;}
+    case'crBN':L.baja.n=num(v,0,20);crGuardar();break;
+    case'crBU':L.baja.up=num(v,0,20);crGuardar();break;
     case'emN':if(v.trim()){const e=L.etapas[i];if(e.titulo===e.n)e.titulo=v.trim();e.n=v.trim();}cambioDeArmado();break;
     case'emZ':L.etapas[i].zonas=num(v,1,8);cambioDeArmado();break;
+    case'emPj':{const q=num(v,0,60);if(q)L.etapas[i].partidos=q;else delete L.etapas[i].partidos;cambioDeArmado();break;}
+    case'emEM2':{const x=L.etapas[i].entran[+el.dataset.k],q=num(v,0,64);if(q)x.mejores=q;else delete x.mejores;cambioDeArmado();break;}
     case'emX':L.etapas[i].extra=num(v,0,10);cambioDeArmado();break;
     case'emEA':{const x=L.etapas[i].entran[+el.dataset.k];x.desde=num(v,1,99);if((x.hasta||1)<x.desde)x.hasta=x.desde;cambioDeArmado();break;}
     case'emEB':{const x=L.etapas[i].entran[+el.dataset.k];x.hasta=Math.max(x.desde||1,num(v,1,99));cambioDeArmado();break;}
-    case'emEE':{const x=L.etapas[i].entran[+el.dataset.k],q=L.etapas.find(e=>e.id===v);x.e=v;if(q&&q.tipo==='llave')x.desde=x.hasta=1;cambioDeArmado();break;}
+    case'emEE':{const x=L.etapas[i].entran[+el.dataset.k],q=L.etapas.find(e=>e.id===v);x.e=v;if(q&&q.tipo==='llave'){x.desde=x.hasta=1;}if(!q||!(q.zonas>1))delete x.mejores;cambioDeArmado();break;}
     case'emPA':{const p=L.etapas[i].puestos[+el.dataset.k];p[0]=num(v,1,99);if(p[1]<=p[0])p[1]=p[0]+1;cambioDeArmado();break;}
     case'emPB':{const p=L.etapas[i].puestos[+el.dataset.k];p[1]=Math.max(p[0]+1,num(v,2,99));cambioDeArmado();break;}
     case'emC':L.campeon=v;cambioDeArmado();break;
