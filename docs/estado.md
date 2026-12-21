@@ -6,7 +6,7 @@ Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 21/12/
 
 - Juego: https://zkeleo.github.io/master-futbol/ (repo `zKeleo/master-futbol`, rama `main`, GitHub Pages).
 - Revisión de escudos: https://zkeleo.github.io/master-futbol/escudos.html
-- Armar paquete con imágenes: https://zkeleo.github.io/master-futbol/armar-paquete.html
+- Armar paquete con imágenes: https://zkeleo.github.io/master-futbol/bajar-escudos.html
 - Lienzo de diseño (Claude Design): "Master Fútbol — diseño", https://claude.ai/artifact/SYR2E8NwPtd9YAt4n59c25 (slug `ced753b1-634b-42fc-9be5-2b6581bd480a`). Hojas: Vertical, Horizontal, A elegida, Inicio nuevo, Estadio, Tu país y portal, Escudos.
 - El usuario no programa: explicar todo en términos simples, en español rioplatense (voseo).
 
@@ -31,13 +31,13 @@ Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 21/12/
 
 ## Limitaciones conocidas
 
-- El servidor de trabajo de Claude no puede bajar imágenes de Wikimedia (bloqueo por robots / 429). Desde un navegador normal sí: por eso existe `armar-paquete.html`.
+- El servidor de trabajo de Claude no puede bajar imágenes de Wikimedia (bloqueo por robots / 429). Desde un navegador normal sí: por eso existe `bajar-escudos.html`.
 - El lienzo no carga imágenes de otros sitios; para ver escudos usar páginas en GitHub Pages.
 - Google Play pone los escudos de equipos como ejemplo de contenido que infringe: la versión de la tienda va con escudos de colores y el paquete con escudos reales vive aparte (como los datapacks de comunidad de World Soccer Champs).
 
 ## Paquetes y etapas (21/12/2026, segunda parte)
 
-- Paquetes en un repo aparte: `zKeleo/master-futbol-paquetes` (público). `sudamerica.json` es el que baja el juego; `paquetes.json` es la lista que lee la pantalla (peso, clubes, países); `para-armar.json` tiene links a los escudos que faltan y lo usa `armar-paquete.html`.
+- Paquetes en un repo aparte: `zKeleo/master-futbol-paquetes` (público). `sudamerica.json` es el que baja el juego; `paquetes.json` es la lista que lee la pantalla (peso, clubes, países); `para-armar.json` tiene links a los escudos que faltan y lo usa `bajar-escudos.html`.
 - Sudamérica completo: 352 clubes (primera y segunda de los diez países), copas nacionales, supercopas, Libertadores, Sudamericana, Recopa, ciudad, estadio, fundación, apodo, títulos reales y listas de campeones. Faltan 120 escudos (99 tienen link en `para-armar.json`; 21 no tienen imagen en Wikipedia).
 - Pantalla para elegir paquete (`vBienvenida`, `bvBajar`, `S.sinElegir`, `ui.cambiaPack`) y clubes inventados (`packInventado`): aprobadas y publicadas.
 - Rama `etapas` (sin publicar, falta el ok del usuario sobre el lienzo, páginas "Torneos por etapas" y "Ficha del club"): ligas por etapas (`c.etapas`, `c.campeon`, `c.descenso`, `c.promTemp`; explicado en el comentario del motor), vistas, portal, editor con modelos y ficha del club. Los formatos reales de cada país están en `docs/formatos-2026.md` y ya van en el paquete (la versión publicada los ignora).
@@ -45,7 +45,7 @@ Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 21/12/
 ## Lo que sigue
 
 1. Ok del usuario a la rama `etapas` → pasarla a `main` (subir el número de caché en `sw.js`).
-2. El usuario baja los 99 escudos nuevos con `armar-paquete.html` y pasa el archivo; meterlo como `sudamerica.json` y actualizar `paquetes.json`.
+2. El usuario baja los 99 escudos nuevos con `bajar-escudos.html` y pasa el archivo; meterlo como `sudamerica.json` y actualizar `paquetes.json`.
 3. Más paquetes: Europa, Norteamérica y el resto. Con más de uno, la pantalla de bienvenida necesita una lista para elegir (dibujarla primero).
 4. Jugadores reales: esperar al mercado de pases de enero. Antes hay que darle al juego planteles de verdad (edad, retiro, pases).
 5. La partida crece unos 35 KB por temporada con el paquete completo; el navegador permite unos 5 MB (alrededor de 140 temporadas). Achicar el historial antes de eso y avisar si no se pudo guardar (hoy `guardarYa` falla en silencio).

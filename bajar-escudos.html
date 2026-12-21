@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Armar paquete con escudos</title>
+<style>
+:root{--fondo:#0E1A36;--panel:#172548;--panel2:#22345F;--texto:#F2F4F8;--texto2:#A7B2C8;--lima:#C6F04D;--mal:#FF6B5E}
+html{background:var(--fondo)}
+body{margin:0;color:var(--texto);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 20px 48px}
+h1{margin:0 0 6px;font-size:30px}
+p{color:var(--texto2);line-height:1.5}
+label{display:block;margin:18px 0 6px;font-weight:600}
+input{width:100%;box-sizing:border-box;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #34508A;background:var(--panel);color:var(--texto);font-size:15px}
+.fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{min-height:46px;padding:0 20px;border:0;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer}
+.prim{background:var(--lima);color:var(--fondo);box-shadow:0 4px 0 #8FB22C}
+.prim:disabled{opacity:.5;box-shadow:none;cursor:default}
+.sec{background:var(--panel2);color:var(--texto)}
+.barra{height:10px;border-radius:99px;background:var(--panel);overflow:hidden;margin:18px 0 8px}
+.barra i{display:block;height:100%;width:0;background:var(--lima);transition:width 200ms ease-out}
+#estado{font-weight:700;color:var(--texto)}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:16px}
+.grilla div{background:var(--panel);border-radius:10px;height:64px;display:flex;align-items:center;justify-content:center;border:2px solid transparent}
+.grilla div.mal{border-color:var(--mal)}
+.grilla img{max-width:48px;max-height:48px}
+</style>
+</head>
+<body>
+<main>
+<h1>Bajar los escudos que faltan</h1>
+<p id="intro">Busco cuáles faltan…</p>
+<input id="url" type="hidden" value="https://raw.githubusercontent.com/zKeleo/master-futbol-paquetes/main/para-armar.json">
+<div class="fila"><button class="prim" id="armar">Bajar los escudos</button><button class="sec" id="bajar" hidden>Descargar el archivo</button></div>
+<div class="barra"><i id="prog"></i></div>
+<div id="estado">Listo para empezar.</div>
+<div class="grilla" id="grilla"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),TAM=96,PAUSA=300;
+let salida=null,nombre='paquete-con-escudos.json';
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+async function aImagen(url){
+  // 1) fetch con CORS (Wikimedia lo permite); 2) si falla, <img crossorigin>
+  let bmp=null;
+  try{const r=await fetch(url,{mode:'cors',referrerPolicy:'no-referrer'});if(!r.ok)throw new Error(r.status);bmp=await createImageBitmap(await r.blob());}
+  catch(e){bmp=await new Promise((ok,mal)=>{const im=new Image();im.crossOrigin='anonymous';im.referrerPolicy='no-referrer';im.onload=()=>ok(im);im.onerror=()=>mal(new Error('no carga'));im.src=url;});}
+  const w=bmp.width,h=bmp.height,k=Math.min(TAM/w,TAM/h,1),cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(h*k));
+  const c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(bmp,0,0,cw,ch);
+  let d=c.toDataURL('image/webp',0.86);if(!d.startsWith('data:image/webp'))d=c.toDataURL('image/png');
+  return d;
+}
+async function conReintentos(url){for(let i=0;i<4;i++){try{return await aImagen(url);}catch(e){await espera(2500*(i+1));}}throw new Error('no se pudo');}
+function dump(p){const out=['{'],ks=Object.keys(p);ks.forEach((k,i)=>{const v=p[k],c=i<ks.length-1?',':'';if(Array.isArray(v)&&v.length&&typeof v[0]==='object')out.push(`"${k}":[\n`+v.map(x=>JSON.stringify(x)).join(',\n')+`\n]${c}`);else out.push(`"${k}":${JSON.stringify(v)}${c}`);});out.push('}');return out.join('\n');}
+$('#armar').onclick=async()=>{
+  $('#armar').disabled=true;$('#bajar').hidden=true;$('#grilla').innerHTML='';
+  let pk;try{const r=await fetch($('#url').value,{cache:'no-store'});pk=await r.json();}catch(e){$('#estado').textContent='No pude leer el paquete. Revisá el link.';$('#armar').disabled=false;return;}
+  const eqs=pk.equipos.filter(t=>t.escudo&&/^https?:/.test(t.escudo));let hechos=0;const mal=[];
+  for(const t of eqs){
+    const cel=document.createElement('div');$('#grilla').appendChild(cel);
+    try{t.escudo=await conReintentos(t.escudo);cel.innerHTML=`<img src="${t.escudo}" alt="${t.n}" title="${t.n}">`;}
+    catch(e){mal.push(t.n);cel.className='mal';cel.title=t.n;cel.textContent='×';}
+    hechos++;$('#prog').style.width=(100*hechos/eqs.length)+'%';$('#estado').textContent=`Bajando escudos: ${hechos} de ${eqs.length}`;
+    await espera(PAUSA);
+  }
+  pk.nombre=(pk.nombre||'Paquete');
+  pk.descripcion=(pk.descripcion||'')+'';
+  salida=dump(pk);nombre=(pk.nombre||'paquete').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-completo.json';
+  const mb=(new Blob([salida]).size/1048576).toFixed(1);
+  $('#estado').textContent=`Listo: ${eqs.length-mal.length} de ${eqs.length} escudos adentro (${mb} MB).`+(mal.length?` Quedaron con link: ${mal.join(', ')}.`:'');
+  $('#bajar').hidden=false;$('#armar').disabled=false;
+};
+fetch($('#url').value,{cache:'no-store'}).then(r=>r.json()).then(pk=>{const n=pk.equipos.filter(t=>t.escudo&&/^https?:/.test(t.escudo)).length;
+  $('#intro').textContent=n?`Hay ${n} escudos de Sudamérica para bajar. Los que ya tenías no se vuelven a bajar. Lleva un par de minutos: dejá la página abierta y al final tocá «Descargar el archivo».`:'No falta ningún escudo: el paquete está completo.';
+  $('#armar').textContent=n?`Bajar los ${n} escudos`:'Nada para bajar';$('#armar').disabled=!n;}).catch(()=>{$('#intro').textContent='No pude leer la lista de escudos. Revisá que tengas internet y volvé a cargar la página.';});
+$('#bajar').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([salida],{type:'application/json'}));a.download=nombre;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);};
+</script>
+</body>
+</html>
