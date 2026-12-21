@@ -42,6 +42,14 @@ Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 21/12/
 - Publicado: pantalla para elegir paquete (`vBienvenida`, `bvBajar`, `S.sinElegir`, `ui.cambiaPack`), clubes inventados (`packInventado`), ligas por etapas (`c.etapas`, `c.campeon`, `c.descenso`; explicado en el comentario del motor), editor con modelos y ficha del club. Los formatos reales están en `docs/formatos-2026.md`.
 - Crear torneos propios (aprobado y publicado): sin paquete se entra a crear los torneos propios (`ui.cr`, `vCrear`, `crPack`), con dibujo de cada formato (`dibujoTorneo`). El motor suma: eliminación directa sola, mejores terceros, tercer puesto, series al mejor de 3/5/7, gol de visitante, fase liga con pocos partidos, rondas sueltas (repechajes), hasta cuatro ruedas, tabla partida con arrastre entero, a la mitad o en cero, puntos por ganar y desempates.
 
+## Rama `copas` (incluye `partidas`): lista, espera el ok del usuario a la página "Partidas y paquetes" del lienzo
+
+- Varias partidas guardadas y lista de paquetes (`PT`, `PQ`, `vPartidas`).
+- Copas por etapas: una copa con `c.etapas` usa el motor de las ligas (`cup.L`). Con eso la Champions es fase de liga de 36, repechaje y llaves.
+- Cupos nuevos en `fuentes`: `{copa,sino}`, `{lista,cuantos,sino}`; `c.sin`, `c.inicio`; origen de etapa `entrada`; `equipo.filial` (no sube ni juega copas). Goleadores con nombres de cada país (`NOM_PAIS`).
+- Paquete Europa armado y simulado 12 temporadas sin fallas: 14 países, 368 clubes, 55 competiciones; segunda división solo en ENG, ESP, ITA, GER y FRA (en los otros nueve nadie desciende). Faltan los escudos: el usuario los baja en `bajar-escudos.html?paquete=europa` (lista en `para-armar-europa.json`) y adjunta el archivo. Al armarlo, darle un borde claro a los escudos muy oscuros (Tottenham, Derby, Swansea).
+- Al publicar: subir la caché del `sw.js`, `europa.json` al repo de paquetes y sumarlo a `paquetes.json`.
+
 ## Plata: ideas anotadas (pedido del usuario, sin decidir)
 
 Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha y sin que el juego gratis se sienta trabado.
