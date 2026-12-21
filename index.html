@@ -1040,7 +1040,7 @@ function columnaTemporada(id,V){
   }
   const c=ultimoCampeonLiga(id),pc=t.findIndex(r=>r.id===c);
   if(c&&pc>0&&q>0&&s.length<3)s.push(`El campeón ${S.se.year-1}, ${nombre(c)}, marcha ${pc+1}.º a ${cant(L0.pts-t[pc].pts,'punto')} de la punta.`);
-  else if(c&&pc===0&&q>0&&s.length<3)s.push([`El campeón defensor es el que manda.`,`El campeón ${S.se.year-1} no afloja.`,`Y el que manda es el mismo que dio la vuelta el año pasado.`][f%3]);
+  else if(c&&pc===0&&q>0&&s.length<3)s.push([`${nombre(c)}, el campeón defensor, es el que manda.`,`${nombre(c)}, campeón ${S.se.year-1}, no afloja y sigue primero.`,`Y arriba está ${nombre(c)}, el mismo que dio la vuelta el año pasado.`][f%3]);
   return{tipo:'temporada',titulo:'Cómo viene la temporada',texto:s.join(' '),equipos:[...new Set(eqs)],peso:q===0?90:55};
 }
 function portalFecha(ligaId){
