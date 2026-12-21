@@ -437,6 +437,19 @@ body.en-inicio .inicio{display:block;max-width:none}
 .em-mod button{min-height:62px;padding:9px 12px;border:2px solid transparent;border-radius:12px;background:var(--panel2);color:var(--texto);text-align:left;cursor:pointer}
 .em-mod b{display:block;font:700 17px/1.1 var(--tit)}.em-mod span{display:block;font-size:12px;line-height:1.3;color:var(--texto2);margin-top:2px}
 .em-mod button[aria-pressed=true]{border-color:var(--texto);background:var(--resalta)}
+/* ficha del club */
+.fc-cab{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.fc-cab .fc-esc{flex:none;width:76px;height:84px;display:grid;place-items:center}
+.fc-cab .dot{width:52px;height:62px;border-radius:5px 5px 24px 24px;box-shadow:0 0 0 3px #fff}
+.fc-cab .dot.esc{width:76px;height:84px;margin:0;box-shadow:none}
+.fc-cab h1{margin:0;font-size:30px;line-height:1}.fc-cab p{margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--texto2)}
+.fc-cab .cerrar{margin-left:auto;align-self:flex-start;flex:none}
+.fc-dat{margin:0 0 4px;font-size:14px;line-height:1.55}.fc-dat div{display:flex;gap:10px}.fc-dat dt{flex:none;width:76px;color:var(--texto2)}.fc-dat dd{margin:0}
+.fc-tit{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px 16px;margin:0;padding:0;list-style:none}
+.fc-tit b{display:block;font:800 36px/1 var(--tit);color:var(--campeon);font-variant-numeric:tabular-nums}
+.fc-tit span{display:block;font-size:13px;line-height:1.25}.fc-tit small{display:block;font-size:12px;color:var(--lima)}
+.fc-ed{margin-top:var(--s5);border-top:1px solid var(--linea)}
+.fc-ed summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font:700 18px/1 var(--tit)}
 /* elegir paquete: lo primero que se ve en una partida nueva */
 .bv-velo{position:absolute;inset:0;background:rgba(8,15,34,.74)}
 .bv{position:relative;z-index:1;min-height:100vh;min-height:100dvh;padding:16px max(3vw,24px);display:grid;grid-template-columns:clamp(290px,37vw,370px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -2394,21 +2407,35 @@ function vEquipos(){
   for(const l of ligas().filter(l=>l.p===ui.eqPais))h+=`<h2>${esc(l.name)}</h2><div class="scroll"><table class="t">${cab}<tbody>${l.teams.map(fila).join('')}</tbody></table></div>`;
   const sin=Object.keys(S.teams).filter(id=>S.teams[id].p===ui.eqPais&&!ligaDe(id));
   if(sin.length)h+=`<h2>Sin liga</h2><div class="scroll"><table class="t">${cab}<tbody>${sin.map(fila).join('')}</tbody></table></div>`;
-  return h+`<p class="nota" style="margin-top:16px">Tocá un equipo para cambiarle el nivel, el nombre o los colores.</p>`;
+  return h+`<p class="nota" style="margin-top:16px">Tocá un equipo para ver su historia o cambiarle el nivel, el nombre y los colores.</p>`;
+}
+// títulos de toda la historia: los que trae el paquete más los ganados en esta partida
+const NOM_TIT={libertadores:'Copa Libertadores',sudamericana:'Copa Sudamericana',recopa:'Recopa Sudamericana',intercontinental:'Copa Intercontinental'};
+function vitrinaClub(id){
+  const t=S.teams[id],I=(t.info&&t.info.tit)||{},T=titulos()[id]||{},l=ligaDe(id),mias={};
+  const clave=c=>c.tit||(c.type==='liga'&&c.p===t.p?(c.tier===1?'liga':c.tier===2?'segunda':null):null);
+  const nom={...NOM_TIT};
+  for(const c of S.comps){const k=clave(c);if(!k||(c.p!==t.p&&c.p!=='INT'))continue;nom[k]=c.name;mias[k]=(mias[k]||0)+((T[c.id]||[]).length);}
+  return['liga','copa','libertadores','intercontinental','sudamericana','recopa','segunda'].map(k=>{const v=+I[k]||0,m=mias[k]||0;return v+m?`<li><b>${v+m}</b><span>${esc(nom[k]||(k==='copa'?'Copa nacional':k==='segunda'?'Segunda división':'Primera división'))}</span>${m?`<small>${m} en tu partida</small>`:''}</li>`:'';}).join('');
 }
 function pEquipo(id){
-  const t=S.teams[id],l=ligaDe(id),T=titulos()[id]||{};
-  let h=`<div class="pcab"><h1 style="margin:0;display:flex;align-items:center;gap:10px">${dot(id)}${esc(t.n)}</h1><button class="cerrar" data-act="cerrar" aria-label="Cerrar">×</button></div><p class="sub">${PAISES[t.p]}${l?', '+esc(l.name):', sin liga'}</p>`;
+  const t=S.teams[id],l=ligaDe(id),T=titulos()[id]||{},I=t.info||{},mil=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+  const donde=[I.ciudad,PAISES[t.p]].filter(Boolean).join(', ');
+  let h=`<div class="fc-cab"><div class="fc-esc">${dot(id)}</div><div><h1>${esc(t.n)}</h1><p>${esc(donde)}<br>${l?esc(l.name):'Sin liga'}, nivel <b class="n">${lv(id)}</b></p></div><button class="cerrar" data-act="cerrar" aria-label="Cerrar">×</button></div>`;
+  const dat=[['Fundado',I.fund?'en '+I.fund:''],['Le dicen',I.apodo?esc(I.apodo):''],['Estadio',I.estadio?esc(I.estadio)+(I.cap?`, para ${mil(I.cap)} personas`:''):''],['Goleador',I.gol?`${esc(I.gol[0])}${I.gol[1]?`, ${mil(I.gol[1])} goles`:''}`:'']].filter(x=>x[1]);
+  if(dat.length)h+=`<dl class="fc-dat">${dat.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  const vit=vitrinaClub(id);if(vit)h+=`<h2>Vitrina</h2><ul class="fc-tit">${vit}</ul>`;
   h+=lineaClasico(id);
-  h+=`<label class="campo"><span>Nivel: <b class="n" id="nivTxt">${lv(id)}</b> de 100</span><input type="range" min="0" max="100" value="${lv(id)}" data-ch="tNivel" data-id="${id}"></label>`;
-  h+=`<div class="fila"><label class="campo"><span>Nombre</span><input type="text" value="${esc(t.n)}" data-ch="tNombre" data-id="${id}"></label></div>`;
-  const[c1,c2]=colores(t);const hex=c=>c.startsWith('#')?c:'#888888';
-  h+=`<div class="fila"><label class="campo"><span>Color 1</span><input type="color" value="${hex(c1)}" data-ch="tC1" data-id="${id}"></label><label class="campo"><span>Color 2</span><input type="color" value="${hex(c2)}" data-ch="tC2" data-id="${id}"></label><label class="campo"><span>País</span><select data-ch="tPais" data-id="${id}">${ORDEN.filter(p=>p!=='INT').map(p=>`<option value="${p}" ${p===t.p?'selected':''}>${PAISES[p]}</option>`).join('')}</select></label></div>`;
   h+=rachaEquipo(id);
   const ks=Object.keys(T);
-  h+=`<h2>Títulos</h2>${ks.length?`<table class="t"><tbody>${ks.map(k=>`<tr><td>${esc(etiqueta(k))}</td><td class="n pts">${T[k].length}</td><td class="muted" style="white-space:normal">${T[k].join(', ')}</td></tr>`).join('')}</tbody></table>`:'<p class="nota">Ninguno todavía.</p>'}`;
+  h+=`<h2>Títulos en tu partida</h2>${ks.length?`<table class="t"><tbody>${ks.map(k=>`<tr><td>${esc(etiqueta(k))}</td><td class="n pts">${T[k].length}</td><td class="muted" style="white-space:normal">${T[k].join(', ')}</td></tr>`).join('')}</tbody></table>`:'<p class="nota">Ninguno todavía.</p>'}`;
   const filas=[];for(const s of S.hist){for(const lid in s.ligas){const i=s.ligas[lid].tabla.findIndex(r=>r[0]===id);if(i>=0){const x=s.ligas[lid];const cps=Object.values(s.copas).filter(c=>c.champ===id||c.sub===id||(c.promo&&c.promo.g.includes(id))).map(c=>c.promo?(c.promo.g.includes(id)?'Ganó lugar en '+c.name:'Final '+c.name):(c.champ===id?'Campeón ':'Final ')+c.name);filas.push(`<tr><td class="n">${s.year}</td><td>${esc(x.name)}</td><td class="n pts">${i+1}.º</td><td class="n">${x.tabla[i][1]}</td><td class="muted" style="white-space:normal">${[x.asc.includes(id)?'Ascendió':'',x.desc.includes(id)?'Descendió':'',...cps].filter(Boolean).join(', ')}</td></tr>`);}}}
   h+=`<h2>Temporada por temporada</h2>${filas.length?`<div class="scroll"><table class="t"><thead><tr><th class="n">Año</th><th>Liga</th><th class="n">Pos</th><th class="n">Pts</th><th>Notas</th></tr></thead><tbody>${filas.reverse().join('')}</tbody></table></div>`:'<p class="nota">Aparece cuando termine la primera temporada.</p>'}`;
+  const[c1,c2]=colores(t);const hex=c=>c.startsWith('#')?c:'#888888';
+  h+=`<details class="fc-ed"${ui.fcEd?' open':''}><summary data-act="fcEd">Cambiar nivel, nombre o colores</summary>`;
+  h+=`<label class="campo"><span>Nivel: <b class="n" id="nivTxt">${lv(id)}</b> de 100</span><input type="range" min="0" max="100" value="${lv(id)}" data-ch="tNivel" data-id="${id}"></label>`;
+  h+=`<label class="campo"><span>Nombre</span><input type="text" value="${esc(t.n)}" data-ch="tNombre" data-id="${id}"></label>`;
+  h+=`<div class="fila"><label class="campo"><span>Color 1</span><input type="color" value="${hex(c1)}" data-ch="tC1" data-id="${id}"></label><label class="campo"><span>Color 2</span><input type="color" value="${hex(c2)}" data-ch="tC2" data-id="${id}"></label><label class="campo"><span>País</span><select data-ch="tPais" data-id="${id}">${ORDEN.filter(p=>p!=='INT').map(p=>`<option value="${p}" ${p===t.p?'selected':''}>${PAISES[p]}</option>`).join('')}</select></label></div></details>`;
   return h;
 }
 
@@ -2749,6 +2776,7 @@ document.addEventListener('click',e=>{
     case'emEQ':L.etapas[+b.dataset.i].entran.splice(+b.dataset.k,1);cambioDeArmado();break;
     case'emPM':{const e=L.etapas[+b.dataset.i],u=e.puestos[e.puestos.length-1],n=L.teams.length;if(u[1]-u[0]>=3){const m=Math.floor((u[0]+u[1])/2);e.puestos.push([m+1,u[1]]);u[1]=m;}else if(u[1]<n-1)e.puestos.push([u[1]+1,n]);delete e.nombres;cambioDeArmado();break;}
     case'emPQ':{const e=L.etapas[+b.dataset.i];e.puestos.splice(+b.dataset.k,1);delete e.nombres;cambioDeArmado();break;}
+    case'fcEd':ui.fcEd=!ui.fcEd;return;
     case'cambiarPack':ui.cambiaPack=true;ui.bv=null;ui.panel=null;ui.tab='inicio';break;
     case'bvVolver':ui.cambiaPack=false;ui.bv=null;break;
     case'bvCancelar':if(bvCorte)bvCorte.abort();ui.bv=null;break;
