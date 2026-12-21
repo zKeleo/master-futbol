@@ -1245,7 +1245,7 @@ function ordenTabla(ligaId,modo){
    {liga,desde,hasta} o {liga,desde,hasta,abajo}   puestos de una liga
    {copa,desde,hasta,sino:'liga'}                  puestos de otra copa; si ya entró por otro lado, pasa al siguiente de esa liga
    {equipo}                                        siempre el mismo
-   {lista:[ids],cuantos}                           algunos de una lista: cada temporada los que lleguen mejor (los países sin liga en el paquete)
+   {lista:[ids],cuantos,sino}                      algunos de una lista: cada temporada los que lleguen mejor (los países sin liga en el paquete)
    c.sin = copas que se arman antes: el que juega una de esas no juega esta. c.inicio = los de la primera temporada, si se conocen.
    Un filial (equipo.filial) no juega copas ni sube. */
 function clasificados(c,modo){
@@ -1255,7 +1255,8 @@ function clasificados(c,modo){
   const add=(t,pos)=>{if(S.teams[t]&&!usados.has(t)){usados.add(t);out.push({id:t,pos});}};
   for(const f of c.fuentes){
     if(f.equipo){add(f.equipo,99);continue;}
-    if(f.lista){f.lista.filter(t=>S.teams[t]&&!usados.has(t)).map(t=>[t,S.teams[t].lv+gauss()*5]).sort((a,b)=>b[1]-a[1]).slice(0,f.cuantos).forEach(([t],k)=>add(t,k+1));continue;}
+    if(f.lista){f.lista.filter(t=>S.teams[t]&&!usados.has(t)).map(t=>[t,S.teams[t].lv+gauss()*5]).sort((a,b)=>b[1]-a[1]).slice(0,f.cuantos).forEach(([t],k)=>add(t,k+1));
+      const q=f.cuantos-f.lista.filter(t=>out.some(x=>x.id===t)).length;if(q>0&&f.sino)ordenTabla(f.sino,modo).filter(t=>S.teams[t]&&!usados.has(t)).slice(0,q).forEach((t,k)=>add(t,k+1));continue;}
     let o=[];
     if(f.copa){const cup=S.se&&S.se.copas[f.copa];if(modo==='actual'&&cup)o=rankingCopa(cup);else if(modo==='anterior')o=copaAnterior(f.copa);}
     else o=ordenTabla(f.liga,modo);
