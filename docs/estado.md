@@ -47,8 +47,7 @@ Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 21/12/
 - Varias partidas guardadas y lista de paquetes (`PT`, `PQ`, `vPartidas`).
 - Copas por etapas: una copa con `c.etapas` usa el motor de las ligas (`cup.L`). Con eso la Champions es fase de liga de 36, repechaje y llaves.
 - Cupos nuevos en `fuentes`: `{copa,sino}`, `{lista,cuantos,sino}`; `c.sin`, `c.inicio`; origen de etapa `entrada`; `equipo.filial` (no sube ni juega copas). Goleadores con nombres de cada país (`NOM_PAIS`).
-- Paquete Europa armado y simulado 12 temporadas sin fallas: 14 países, 368 clubes, 55 competiciones; segunda división solo en ENG, ESP, ITA, GER y FRA (en los otros nueve nadie desciende). Faltan los escudos: el usuario los baja en `bajar-escudos.html?paquete=europa` (lista en `para-armar-europa.json`) y adjunta el archivo. Al armarlo, darle un borde claro a los escudos muy oscuros (Tottenham, Derby, Swansea).
-- Al publicar: subir la caché del `sw.js`, `europa.json` al repo de paquetes y sumarlo a `paquetes.json`.
+- Paquete Europa armado y simulado 12 temporadas sin fallas: 14 países, 368 clubes, 55 competiciones; segunda división solo en ENG, ESP, ITA, GER y FRA (en los otros nueve nadie desciende). Escudos: los 368 están (con contorno blanco los muy oscuros). El paquete final está en la rama `europa` del repo de paquetes: al publicar, pasarla a `main` y pasar `copas` a `main` (caché ya en v15).
 
 ## Plata: ideas anotadas (pedido del usuario, sin decidir)
 
