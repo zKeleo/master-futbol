@@ -422,8 +422,27 @@ function cargar(){try{const r=localStorage.getItem(CLAVE);if(r){const s=JSON.par
 const K={pocas:2.8,normal:2.0,muchas:1.3};
 function poisson(l){const L=Math.exp(-l);let k=0,p=1;do{k++;p*=Math.random();}while(p>L);return Math.min(k-1,9);}
 function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+// Localía: cada club pesa distinto en su cancha. 1 = lo normal. Si el equipo trae t.loc (de un pack) se usa ese;
+// si no, sale fijo del nombre: casi todos cerca de 1, unos pocos son una fortaleza y otros pocos rinden poco de local.
+// Los dos más grandes de cada Primera tienen un poco más. Se calcula, no se guarda.
+const LOC_BASE=6.5;
+let LOCM=null;
+function factorLocal(id){
+  const t=S.teams[id];if(!t)return 1;
+  if(typeof t.loc==='number'&&isFinite(t.loc))return Math.max(.3,Math.min(2,t.loc));
+  if(!LOCM||LOCM.se!==S.se){
+    const g=new Set();
+    for(const d of ligas())if(d.tier===1)d.teams.filter(x=>S.teams[x]).sort((a,b)=>S.teams[b].base-S.teams[a].base).slice(0,2).forEach(x=>g.add(x));
+    LOCM={se:S.se,g,m:new Map()};
+  }
+  let f=LOCM.m.get(id);if(f!=null)return f;
+  const u=(hash('loc|'+t.n+'|'+t.p)%1000)/1000;
+  f=u<.1?.55+u*2:u>=.9?1.35+(u-.9)*2.5:.85+(u-.1)*.375;
+  if(LOCM.g.has(id))f+=.1;
+  LOCM.m.set(id,f);return f;
+}
 function jugar(h,a,neutral){
-  const adv=S.config.localia&&!neutral?4:0,k=K[S.config.sorpresas]||2;
+  const adv=S.config.localia&&!neutral?LOC_BASE*factorLocal(h):0,k=K[S.config.sorpresas]||2;
   const d=(S.teams[h].lv+adv-S.teams[a].lv)/100;
   return [poisson(1.25*Math.exp(k*d)),poisson(1.25*Math.exp(-k*d))];
 }
@@ -788,6 +807,381 @@ function resumenRecords(h,ls){
 }
 const golTxt=g=>g&&g.length?g.map(([n,t,k])=>`${esc(n)} <span class="muted">${esc(nombre(t))}</span> <b class="n">${k}</b>`).join('<br>'):'';
 
+/* ---------- portal de información ----------
+   Tarjetas cortas que se arman después de cada fecha: datos, lo que dice la gente, cómo viene la temporada,
+   clásicos y copas. Son funciones puras (no tocan la pantalla ni el estado) y solo miran resultados que ya se ven:
+   si la fecha se está mostrando de a uno y faltan resultados, hablan de la fecha anterior. */
+const NUM_TXT=['cero','un','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'];
+const ORD_F=['','primera','segunda','tercera','cuarta','quinta','sexta','séptima','octava','novena','décima'];
+const cant=(n,s,p,fem)=>`${n===1?(fem?'una':'un'):n<=10?NUM_TXT[n]:n} ${n===1?s:(p||s+'s')}`;
+const Mayus=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const artCopa=n=>/^(copa|liga|supercopa|promoci)/i.test(n)?'la':'el';
+const artLiga=n=>/^(torneo|campeonato|apertura|clausura|reducido|brasileir)/i.test(n)?'el':'la';
+const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+const quedan=q=>`${q===1?'queda':'quedan'} ${cant(q,'fecha',0,1)}`;
+// "1-0" o "0-0 (5-4 pen.)" contado en palabras
+const textoFinal=ft=>{if(!ft)return'';const m=ft.match(/^(?:global )?(\d+)-(\d+) \((\d+)-(\d+) pen\.\)$/);if(m)return`: igualaron ${m[1]}-${m[2]} y la ganó por penales, ${m[3]}-${m[4]}`;return ft.startsWith('global')?` (${ft})`:`, ${ft}`;};
+const ultimoCampeonLiga=id=>{const y=S.se.year-1;const h=S.hist.find(x=>x.year===y);return h&&h.ligas[id]&&h.ligas[id].tabla[0]?h.ligas[id].tabla[0][0]:null;};
+// lo que se ve de una liga: la última fecha con todos los resultados a la vista
+function vistaLiga(id){
+  const se=S.se,L=se.ligas[id];if(!L)return null;
+  const nR=L.rounds.length;let f=Math.min(se.fecha,nR);
+  if(f&&se.fecha<=nR&&visibles(id)<L.rounds[f-1].length)f--;
+  return{id,L,nR,f,F:se.fecha<=nR?f:se.fecha,ronda:f?L.rounds[f-1]:[],t:tabla(L.teams,L.rounds.slice(0,f).flat()),t0:tabla(L.teams,L.rounds.slice(0,Math.max(0,f-1)).flat()),oc:new Set(L.rounds.slice(f).flat())};
+}
+// un partido visto desde un equipo
+function deEquipo(id,ms){
+  for(const m of ms){if(m[2]==null)continue;if(m[0]===id)return{riv:m[1],gf:m[2],gc:m[3],loc:true,m};if(m[1]===id)return{riv:m[0],gf:m[3],gc:m[2],loc:false,m};}
+  return null;
+}
+const fraseRes=(r,fuerte)=>r.gf>r.gc?`${fuerte&&r.gf-r.gc>=3?'goleó':'le ganó'} ${r.gf}-${r.gc} a ${nombre(r.riv)}`:r.gf===r.gc?`empató ${r.gf}-${r.gc} con ${nombre(r.riv)}`:`perdió ${r.gc}-${r.gf} con ${nombre(r.riv)}`;
+// elige una plantilla por año, fecha y clave; nunca la misma que eligió la fecha anterior con la misma clave
+function elegirIdx(n,clave,f,prof=3){
+  const raw=hash(`${S.se.year}|${f}|${clave}`)%n;
+  if(n<2||prof<=0||f<=1)return raw;
+  const prev=elegirIdx(n,clave,f-1,prof-1);
+  return raw===prev?(raw+1)%n:raw;
+}
+// lo que dice la gente: cada plantilla recibe los datos y devuelve el texto (o null si le falta algo)
+const HINCHAS={
+  puntero:[
+    d=>`Ni me quiero ilusionar, pero cómo juega este equipo. Así da gusto ir a la cancha.`,
+    d=>d.q>3?`Que nadie se agrande, faltan ${cant(d.q,'fecha',0,1)}. Igual, mirar la tabla y vernos arriba no tiene precio.`:null,
+    d=>d.r&&d.r.gf>d.r.gc?`Le ganamos a ${nombre(d.r.riv)} y seguimos punteros. Este año hay equipo, se nota en cada pelota.`:null,
+    d=>`Mi viejo dice que no festeje antes de tiempo. Yo ya estoy pensando en la vuelta olímpica.`,
+    d=>`Partido a partido, como dice el técnico. Pero arriba de todo se está muy cómodo.`,
+    d=>d.gap>=3?`Arriba y con ${cant(d.gap,'punto')} de margen. Hacía rato que no veía al equipo tan seguro.`:null,
+    d=>`En el barrio no se habla de otra cosa. Que sigan así, que la gente acompaña.`,
+  ],
+  mala:[
+    d=>`Van ${cant(d.n,'partido')} sin ganar. Así no se puede, algo tiene que cambiar ya.`,
+    d=>`Pago la cuota todos los meses para ver esto. Pido aunque sea que dejen todo en la cancha.`,
+    d=>`Yo no pido salir campeón, pido que el equipo tenga una idea. Hoy no se le ve ninguna.`,
+    d=>`Otra vez lo mismo: arrancamos bien y nos desinflamos. ${Mayus(cant(d.n,'fecha',0,1))} sin ganar ya es demasiado.`,
+    d=>`El domingo llevé a mi hijo a la cancha y se aburrió. Eso lo dice todo.`,
+    d=>d.r?`Hay que hablar menos y correr más. Contra ${nombre(d.r.riv)} fue más de lo mismo.`:null,
+    d=>`No hay que tirar todo abajo, pero hace falta una sacudida. Así el año se nos va.`,
+  ],
+  descenso:[
+    d=>`Miro la tabla de abajo antes que la de arriba. Ojalá reaccionemos a tiempo.`,
+    d=>d.q>1?`Quedan ${cant(d.q,'fecha',0,1)} y no hay más margen. Cada partido es una final.`:null,
+    d=>`No duermo tranquilo hasta que termine el campeonato. Este club no se merece pasar por esto.`,
+    d=>`Hay que sumar como sea, aunque sea de a uno. Bajar sería durísimo.`,
+    d=>`Con este plantel no podemos estar ahí abajo. Hay que ponerse las pilas ya.`,
+    d=>`Mi abuela prende una vela cada fecha. Por ahora no alcanza.`,
+  ],
+  golGano:[
+    d=>`${d.r.gf}-${d.r.gc} y pudo ser más. Hacía rato que no me iba tan contento de la cancha.`,
+    d=>`Así sí. Le pasamos por arriba a ${nombre(d.r.riv)} y el equipo jugó como nunca.`,
+    d=>`Que lo repitan en la tele. Ese ${d.r.gf}-${d.r.gc} lo guardo para siempre.`,
+    d=>`Una goleada así te cambia el ánimo de la semana. Ahora a sostenerlo.`,
+    d=>`Por fin el equipo que todos queríamos ver. A ${nombre(d.r.riv)} no le dimos ni la pelota.`,
+  ],
+  golPerdio:[
+    d=>`${d.r.gc}-${d.r.gf}. No hay mucho para decir, nos bailaron de principio a fin.`,
+    d=>`Me fui en el entretiempo y no me arrepiento. Después de algo así hay que dar la cara.`,
+    d=>`Una cosa es perder y otra es lo de hoy contra ${nombre(d.r.riv)}. Así no.`,
+    d=>`La hinchada no se merece un ${d.r.gc}-${d.r.gf}. Espero que los jugadores salgan a hablar.`,
+    d=>`Hay que dar vuelta la página rápido. Pero que no se repita nunca más.`,
+  ],
+  alivio:[
+    d=>`Por fin. Después de ${cant(d.n,'partido')} volvimos a ganar y se respira distinto.`,
+    d=>`Ni me acordaba lo que era gritar una victoria. Que sea el arranque de algo.`,
+    d=>d.r.gf-d.r.gc===1?`Sufrimos hasta el final con ${nombre(d.r.riv)}, pero los tres puntos son nuestros. Necesitábamos esto.`:null,
+    d=>`Hacía ${cant(d.n,'fecha',0,1)} que no ganábamos. Hoy dormimos tranquilos.`,
+  ],
+  batacazo:[
+    d=>`Nadie daba un peso por nosotros contra ${nombre(d.r.riv)}. Este triunfo es de los que se cuentan.`,
+    d=>`Le ganamos a ${nombre(d.r.riv)} con la camiseta y el corazón. Qué lindo es esto.`,
+    d=>`Que hablen ahora. Contra los de arriba también se puede.`,
+    d=>`Ayer en el trabajo me cargaban. Hoy voy a llegar primero que nadie.`,
+  ],
+  campeonMal:[
+    d=>`Hace un año dábamos la vuelta y hoy estamos ${d.pos}.º. Algo se rompió en el camino.`,
+    d=>`Del título a esto. Hay que volver a lo que nos hizo campeones.`,
+    d=>`Se fueron las figuras y se nota. Con este plantel no alcanza para pelear arriba.`,
+  ],
+  clasicoGano:[
+    d=>`Ganar el clásico es otra cosa. Esta semana voy a ir a trabajar con la camiseta.`,
+    d=>`${d.r.gf}-${d.r.gc} al eterno rival. Lo demás puede esperar.`,
+    d=>`El clásico no se juega, se gana. Y hoy lo ganamos bien.`,
+    d=>`Mi vecino es de ${nombre(d.r.riv)}. Hoy no salió a regar las plantas.`,
+  ],
+  campeon:[
+    d=>`Lo soñé todo el año y se dio. Gracias a cada uno de los jugadores.`,
+    d=>`Campeones. Que no termine nunca esta noche.`,
+    d=>`Mi viejo me trajo a la cancha por primera vez y hoy lo abracé dando la vuelta. Esto es el fútbol.`,
+    d=>`Dijeron que no nos daba. Acá está la copa.`,
+  ],
+  bajo:[
+    d=>`Duele mucho, pero el club es más grande que un descenso. Vamos a volver.`,
+    d=>`Ojalá aprendamos de esto. Hay que rearmarse desde abajo y con gente del club.`,
+    d=>`Lloré en la tribuna. El año que viene voy a estar igual, en la B o donde sea.`,
+  ],
+};
+function frase(tipo,id,f,d){
+  // lo que dura (puntero, mala racha...) se sortea por equipo; lo de una sola fecha, por tipo, así no se repite entre fechas seguidas
+  const L=HINCHAS[tipo],n=L.length,i0=elegirIdx(n,/^(puntero|mala|descenso|campeonMal)$/.test(tipo)?tipo+'|'+id:tipo,f);
+  for(let k=0;k<n;k++){const t=L[(i0+k)%n](d);if(t)return t;}
+  return null;
+}
+const itemGente=(tipo,id,f,d,titulo,peso)=>{const t=frase(tipo,id,f,d);return t?{tipo:'gente',titulo,texto:t,autor:'Hincha de '+nombre(id),equipos:[id],peso}:null;};
+// partidos de copa jugados en una fecha dada: [local, visitante, goles local, goles visitante] y el estado de cada llave
+function partidosCopa(cup,F){
+  const i=cup.fechas?cup.fechas.indexOf(F):-1;if(i<0||!cup.teams||!cup.plan)return null;
+  const s=cup.plan.slots[i];if(!s)return null;const ms=[],llaves=[];
+  if(s.k==='g'){for(const g of cup.groups||[]){const r=g.rounds[s.md];if(r)r.forEach(m=>{if(m[2]!=null)ms.push(m);});}}
+  else{const ro=cup.ko[s.r];if(!ro)return null;
+    for(const t of ro.ties){if(t.bye)continue;const l=t.legs[s.leg];if(!l)continue;
+      const[h,a]=s.legs===2?(s.leg===0?[t.b,t.a]:[t.a,t.b]):[t.a,t.b];ms.push(h===t.a?[h,a,l[0],l[1]]:[h,a,l[1],l[0]]);
+      if(s.leg===s.legs-1&&t.w)llaves.push(t);}}
+  return{s,ms,llaves,ultG:s.k==='g'&&s.md===cup.plan.slots.filter(x=>x.k==='g').length-1};
+}
+const nivel=id=>S.teams[id]?S.teams[id].lv:50;
+function itemsCopa(p,F){
+  const out=[];
+  for(const id in S.se.copas){
+    const cup=S.se.copas[id],x=partidosCopa(cup,F);if(!x||!x.ms.length)continue;
+    const nac=cup.def.p===p,mio=t=>S.teams[t]&&S.teams[t].p===p;
+    const ms=x.ms.filter(m=>nac||mio(m[0])||mio(m[1]));if(!ms.length)continue;
+    const nom=cup.def.name,art=artCopa(nom),s=x.s,rn=s.k==='ko'?nombreRonda(cup,s.r).toLowerCase():'',fase=s.k==='g'?`fecha ${s.md+1} de la fase de grupos`:`${rn}${s.legs>1?(s.leg?', vuelta':', ida'):''}`;
+    const enFase=s.k==='g'?`en la fecha ${s.md+1} de la fase de grupos`:`en ${s.legs>1?(s.leg?'la vuelta de ':'la ida de '):''}${rn==='final'?'la final':rn}`;
+    const fin=s.k==='ko'&&s.r===cup.plan.R-1&&s.leg===s.legs-1&&cup.champ;
+    // sorpresas: ganó el de menos nivel por 6 o más
+    const sorp=ms.filter(m=>m[2]!==m[3]).map(m=>{const[w,l]=m[2]>m[3]?[m[0],m[1]]:[m[1],m[0]];return{w,l,d:nivel(l)-nivel(w),m};}).filter(z=>z.d>=10).sort((a,b)=>b.d-a.d);
+    const txt=[];let titulo,peso=45,eqs=[];
+    if(fin){
+      titulo=`${nombre(cup.champ)} ganó ${art} ${nom}`;peso=95;eqs=[cup.champ,cup.sub];
+      txt.push(`Le ganó la final a ${nombre(cup.sub)}${textoFinal(cup.finalTxt)}.`);
+      if(cup.def.efecto)txt.push(`Se queda con el lugar en ${artLiga(nomComp(cup.def.efecto.arriba))} ${nomComp(cup.def.efecto.arriba)}.`);
+    }else{
+      if(sorp.length){const z=sorp[0];titulo=`Batacazo en ${art} ${nom}`;peso=70;eqs.push(z.w,z.l);
+        txt.push(`${nombre(z.w)} le ganó ${Math.max(z.m[2],z.m[3])}-${Math.min(z.m[2],z.m[3])} a ${nombre(z.l)} ${enFase}.`);}
+      else titulo=`${Mayus(nom)}, ${fase}`;
+      const pasan=x.llaves.filter(t=>nac||mio(t.a)||mio(t.b));
+      if(pasan.length){
+        const sig=s.r+1<cup.plan.R?nombreRonda(cup,s.r+1).toLowerCase():'la final';
+        const w=pasan.map(t=>t.w).filter(t=>nac||mio(t)),fuera=pasan.map(t=>t.w===t.a?t.b:t.a).filter(t=>nac||mio(t));
+        if(w.length)txt.push(`${w.length>1?'Pasaron':'Pasó'} a ${sig}: ${lista(w.map(nombre))}.`);
+        if(fuera.length)txt.push(`${fuera.length>1?'Quedaron':'Quedó'} afuera ${lista(fuera.map(nombre))}.`);
+        peso+=10;eqs.push(...w);
+      }else if(x.ultG&&cup.qual){
+        const q=cup.qual.filter(t=>nac||mio(t)),afuera=cup.teams.filter(t=>(nac||mio(t))&&!cup.qual.includes(t));
+        if(q.length)txt.push(`Terminó la fase de grupos: ${q.length>1?'siguen':'sigue'} ${lista(q.map(nombre))}${afuera.length?`; ${afuera.length>1?'se despiden':'se despide'} ${lista(afuera.map(nombre))}`:''}.`);
+        peso+=10;eqs.push(...q);
+      }else{
+        const resto=ms.filter(m=>!sorp.length||m!==sorp[0].m).sort((a,b)=>Math.abs(b[2]-b[3])-Math.abs(a[2]-a[3])).slice(0,3);
+        const fr=resto.map(m=>{const yo=nac||mio(m[0])?m[0]:m[1];return`${nombre(yo)} ${fraseRes(deEquipo(yo,[m]))}`;});
+        if(fr.length)txt.push(`${lista(fr)}.`);
+        eqs.push(...resto.map(m=>m[0]));
+      }
+    }
+    out.push({tipo:'copa',titulo,texto:txt.join(' '),equipos:[...new Set(eqs)].filter(Boolean),peso});
+  }
+  return out;
+}
+// clásicos de la fecha: solo si el juego sabe cuáles son (clasicoNombre / historial los agrega otra parte)
+function itemsClasico(V){
+  const out=[];if(typeof clasicoNombre!=='function')return out;
+  for(const m of V.ronda){
+    let cn=null;try{cn=clasicoNombre(m[0],m[1]);}catch(e){}
+    if(!cn||m[2]==null)continue;
+    const txt=[];let titulo;
+    if(m[2]===m[3]){titulo=`${cn}: empate ${m[2]}-${m[3]}`;txt.push(`${nombre(m[0])} y ${nombre(m[1])} no se sacaron ventaja.`);}
+    else{const[w,l]=m[2]>m[3]?[m[0],m[1]]:[m[1],m[0]];titulo=`${cn}: ganó ${nombre(w)}`;txt.push(`${nombre(w)} le ganó ${Math.max(m[2],m[3])}-${Math.min(m[2],m[3])} a ${nombre(l)}${m[0]===w?' en su cancha':' de visitante'}.`);}
+    const g=goles(V.id,'',m[0],m[1],m[2],m[3]),P0=plantel(m[0],S.se.year),P1=plantel(m[1],S.se.year);
+    const autores=[...g[0].map(([j,mi])=>[P0[j].ap,mi,m[0]]),...g[1].map(([j,mi])=>[P1[j].ap,mi,m[1]])].sort((a,b)=>a[1]-b[1]);
+    if(autores.length&&autores.length<=5){
+      const por=[m[0],m[1]].map(t=>{const o=[];autores.filter(x=>x[2]===t).forEach(([a,mi])=>{const y=o.find(z=>z[0]===a);if(y)y[1].push(mi+"'");else o.push([a,[mi+"'"]]);});return o.length?`${lista(o.map(([a,ms])=>`${a} ${lista(ms)}`))} para ${nombre(t)}`:'';}).filter(Boolean);
+      txt.push(`${autores.length>1?'Goles':'Gol'}: ${por.join('; ')}.`);}
+    if(typeof historial==='function'){
+      try{const h=historial(m[0],m[1]);const s=textoHistorial(h,m[0],m[1]);if(s)txt.push(s);}catch(e){}
+    }
+    out.push({tipo:'clasico',titulo,texto:txt.join(' '),equipos:[m[0],m[1]],peso:92});
+  }
+  return out;
+}
+// historial puede venir con distintas formas; se aceptan {pj, a|g1|ganA, b|g2|ganB, e|emp}
+function textoHistorial(h,a,b){
+  if(!h||typeof h!=='object')return null;
+  const n=(...k)=>{for(const x of k)if(typeof h[x]==='number')return h[x];return null;};
+  const ga=n('a','g1','ganA','ganados','gA'),gb=n('b','g2','ganB','perdidos','gB'),e=n('e','emp','empates','E');
+  if(ga==null||gb==null)return null;const pj=n('pj','jugados')||ga+gb+(e||0);if(pj<2)return null;
+  if(ga===gb)return`En el historial están parejos: ${ga} triunfos cada uno en ${pj} partidos.`;
+  const[w,x,y]=ga>gb?[a,ga,gb]:[b,gb,ga];
+  return`En el historial manda ${nombre(w)}: ${x} triunfos contra ${y}${e?` y ${cant(e,'empate')}`:''} en ${pj} partidos.`;
+}
+function columnaTemporada(id,V){
+  const{t,f,nR}=V,q=nR-f,L0=t[0],L1=t[1];if(!L0||!L1||f<3)return null;
+  const s=[],eqs=[L0.id],gap=L0.pts-L1.pts;
+  if(q===0){s.push(`Terminó la liga y ${nombre(L0.id)} es el campeón, con ${L0.pts} puntos${gap?`, ${cant(gap,'punto')} más que ${nombre(L1.id)}`:`; le ganó la pelea a ${nombre(L1.id)} por diferencia de gol`}.`);
+    const bj=V.L.baja,n=bj?Math.min(bj.n|0,t.length-1):0;if(n){const z=t.slice(-n).map(r=>r.id);s.push(`Abajo, ${lista(z.map(nombre))} ${n>1?'terminaron':'terminó'} en zona de descenso.`);eqs.push(...z);}}
+  else if(gap>3*q)s.push(`${nombre(L0.id)} ya es campeón: le saca ${gap} puntos a ${nombre(L1.id)} y ${quedan(q)}, así que nadie lo puede alcanzar.`);
+  else{
+    const N=q>=10?6:3,cerca=t.slice(1).filter(r=>L0.pts-r.pts<=N);
+    if(!cerca.length)s.push(`${nombre(L0.id)} se está escapando: le saca ${cant(gap,'punto')} a ${nombre(L1.id)} y ${quedan(q)}.`);
+    else if(cerca.length===1)s.push(gap?`${nombre(L1.id)}, a ${cant(gap,'punto')}, es el único que le sigue el ritmo a ${nombre(L0.id)}; ${quedan(q)}.`:`${nombre(L0.id)} y ${nombre(L1.id)} van igualados en ${L0.pts} puntos (${nombre(L0.id)} queda primero por diferencia de gol) y ${quedan(q)}: mano a mano por el título.`);
+    else if(cerca.length===2)s.push(`La pelea por el título está abierta: ${nombre(cerca[0].id)} está a ${cerca[0].pts===L0.pts?'igual puntaje':cant(L0.pts-cerca[0].pts,'punto')} de ${nombre(L0.id)} y ${nombre(cerca[1].id)}, a ${cant(L0.pts-cerca[1].pts,'punto')}; ${quedan(q)}.`.replace('está a igual puntaje de','tiene los mismos puntos que'));
+    else if(f<8){const c3=t.slice(1).filter(r=>L0.pts-r.pts<=3).length;s.push(c3>=2?`Recién van ${cant(f,'fecha',0,1)} y la tabla está apretada: ${nombre(L0.id)} lidera con ${L0.pts} puntos y hay ${cant(c3,'equipo')} a tres puntos o menos.`:`${nombre(L0.id)} arrancó firme: lidera con ${L0.pts} puntos en ${cant(f,'fecha',0,1)}${gap?`, ${cant(gap,'punto')} más que ${nombre(L1.id)}`:''}.`);}
+    else s.push(`Hay ${cant(cerca.length+1,'equipo')} separados por ${cant(N,'punto')} o menos en la parte de arriba y ${quedan(q)}: el campeonato está para cualquiera.`);
+    if(cerca.length)eqs.push(...cerca.slice(0,2).map(r=>r.id));
+  }
+  const bj=V.L.baja,n=bj?Math.min(bj.n|0,t.length-1):0;
+  if(n&&f>=nR*.35&&q>0){
+    const zona=t.slice(-n),salvo=t[t.length-n-1],ult=zona[zona.length-1];
+    const muertos=zona.filter(r=>r.pts+3*q<salvo.pts);
+    if(muertos.length)s.push(`Abajo, ${lista(muertos.map(r=>nombre(r.id)))} ya no ${muertos.length>1?'tienen':'tiene'} salvación matemática.`);
+    else{const d=salvo.pts-zona[0].pts;s.push(`Abajo, ${lista(zona.map(r=>nombre(r.id)))} ${n>1?'están':'está'} en zona de descenso; ${nombre(salvo.id)} se salva por ${d?cant(d,'punto'):'diferencia de gol'}${ult.pts+3<salvo.pts?` y ${nombre(ult.id)} necesita una reacción ya`:''}.`);}
+    eqs.push(...zona.map(r=>r.id));
+  }else if(q>0){
+    const cupF=copas().map(c=>[c,c.fuentes.find(x=>x.liga===id&&!x.abajo)]).find(([c,x])=>x&&c.cuando==='durante'&&!c.efecto);
+    if(cupF){const[c,x]=cupF,k=x.hasta;if(t[k]&&t[k-1]&&k>1){const d=t[k-1].pts-t[k].pts;
+      s.push(`Por entrar a ${artCopa(c.name)} ${c.name} ${S.se.year+1}, ${nombre(t[k-1].id)} tiene el último lugar con ${t[k-1].pts} puntos y ${nombre(t[k].id)} ${d?`lo sigue a ${cant(d,'punto')}`:'está igualado'}.`);}}
+  }
+  const c=ultimoCampeonLiga(id),pc=t.findIndex(r=>r.id===c);
+  if(c&&pc>0&&q>0&&s.length<3)s.push(`El campeón ${S.se.year-1}, ${nombre(c)}, marcha ${pc+1}.º a ${cant(L0.pts-t[pc].pts,'punto')} de la punta.`);
+  else if(c&&pc===0&&q>0&&s.length<3)s.push(`El campeón defensor es el que manda.`);
+  return{tipo:'temporada',titulo:'Cómo viene la temporada',texto:s.join(' '),equipos:[...new Set(eqs)],peso:q===0?90:55};
+}
+function portalFecha(ligaId){
+  const se=S.se,V=se&&vistaLiga(ligaId);if(!V)return[];
+  const d=comp(ligaId),p=d?d.p:paisComp(ligaId),out=[];
+  // la liga ya terminó: copas de la fecha y el resumen final
+  if(se.fecha>V.nR){out.push(...itemsCopa(p,se.fecha));const col=columnaTemporada(ligaId,V);if(col){col.peso=30;out.push(col);}return out.sort((a,b)=>b.peso-a.peso).slice(0,6);}
+  const{f,t,t0,ronda,oc,nR}=V;if(!f)return[];
+  const q=nR-f,fila=id=>t.find(r=>r.id===id),fila0=id=>t0.find(r=>r.id===id),pos=id=>t.findIndex(r=>r.id===id)+1;
+  const datos=[],gente=[],usados=new Set();
+  const dato=(titulo,texto,equipos,peso,k)=>{if(k&&usados.has(k))return;if(k)usados.add(k);datos.push({tipo:'dato',titulo,texto,equipos,peso});};
+  const L0=t[0],L1=t[1],P0=f>1?t0[0]:null,gap=L1?L0.pts-L1.pts:0;
+  // puntero
+  if(L1&&f>1){
+    const r=deEquipo(L0.id,ronda);
+    if(P0&&P0.id!==L0.id){
+      const rp=deEquipo(P0.id,ronda);
+      dato(`${nombre(L0.id)}, nuevo puntero`,`${r?Mayus(fraseRes(r))+(r.riv===P0.id?`, que era el puntero, y lo pasó`:rp&&rp.gf<=rp.gc?` y aprovechó que ${nombre(P0.id)} ${fraseRes(rp)}`:''):`Descansó y aprovechó que ${nombre(P0.id)} ${rp?fraseRes(rp):'no sumó'}`}. ${gap?`Queda arriba por ${cant(gap,'punto')}.`:`Quedó igualado en ${L0.pts} puntos con ${nombre(L1.id)}, pero lo supera por diferencia de gol.`}`,[L0.id,P0.id],80);
+    }else{
+      const g0=t0[1]?t0[0].pts-t0[1].pts:0,dg=gap-g0;
+      const tx=gap?`Tiene ${L0.pts} puntos, ${cant(gap,'punto')} más que ${nombre(L1.id)}.${dg>0?` Esta fecha estiró la ventaja${r?`: ${fraseRes(r)}`:''}.`:dg<0&&r?` ${Mayus(fraseRes(r))} y se le acercaron.`:''}`:`Comparte los ${L0.pts} puntos con ${nombre(L1.id)} y queda primero por diferencia de gol.`;
+      dato(`${nombre(L0.id)} sigue arriba`,tx,[L0.id,L1.id],dg>0?42:dg<0?48:38);
+    }
+  }else if(f===1&&L0.pts===3){
+    const r=deEquipo(L0.id,ronda);if(r)dato(`Arrancó la liga`,`${nombre(L0.id)} ${fraseRes(r,1)} y es el primer puntero del torneo.`,[L0.id],40);
+  }
+  // goleada de la fecha y sorpresa
+  const jug=ronda.filter(m=>m[2]!=null),gol=jug.slice().sort((a,b)=>Math.abs(b[2]-b[3])-Math.abs(a[2]-a[3])||(b[2]+b[3])-(a[2]+a[3]))[0];
+  const autoresDe=(m,lado)=>{const g=goles(ligaId,'',m[0],m[1],m[2],m[3])[lado],P=plantel(m[lado],S.se.year),c={};g.forEach(([j])=>c[j]=(c[j]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([j,k])=>[P[+j],k]);};
+  if(gol&&Math.abs(gol[2]-gol[3])>=3){
+    const w=gol[2]>gol[3]?0:1,a=autoresDe(gol,w),top=a[0];
+    if(top&&top[1]>=3)usados.add('hat'+gol[w]);
+    dato(`Goleada de ${nombre(gol[w])}`,`${Mayus(fraseRes(deEquipo(gol[w],[gol]),1))}${gol[w]===gol[0]?' en su cancha':' de visitante'}.${top&&top[1]>=2?` ${top[0].n} hizo ${cant(top[1],'gol','goles')}.`:''}`,[gol[w],gol[1-w]],50+Math.abs(gol[2]-gol[3])*5+(top&&top[1]>=3?8:0),'gol'+gol[w]);
+  }else{
+    // sin goleada: el partido con más goles, si fue de cinco o más
+    const mg=jug.slice().sort((a,b)=>(b[2]+b[3])-(a[2]+a[3]))[0];
+    if(mg&&mg[2]+mg[3]>=5)dato(`El partido con más goles`,`${nombre(mg[0])} ${mg[2]}-${mg[3]} ${nombre(mg[1])}: ${mg[2]===mg[3]?'un empate de ida y vuelta':`ganó ${nombre(mg[2]>mg[3]?mg[0]:mg[1])} en un partido abierto`}.`,[mg[0],mg[1]],40+(mg[2]+mg[3])*2,'gol'+mg[0]);
+  }
+  const r0Fila=id=>t0.find(r=>r.id===id);
+  const sorp=jug.filter(m=>m[2]!==m[3]).map(m=>{const w=m[2]>m[3]?0:1;return{m,w:m[w],l:m[1-w],d:nivel(m[1-w])-nivel(m[w])};}).filter(z=>z.d>=14).sort((a,b)=>b.d-a.d)[0];
+  if(sorp&&!usados.has('gol'+sorp.w))dato(`Batacazo de ${nombre(sorp.w)}`,`Nadie lo esperaba: ${fraseRes(deEquipo(sorp.w,[sorp.m]))}. ${pos(sorp.l)===1?`Igual, ${nombre(sorp.l)} sigue primero.`:`${nombre(sorp.l)} queda ${pos(sorp.l)}.º.`}${r0Fila(sorp.w)&&!r0Fila(sorp.w).g&&f>3?` Además, es su primera victoria en el torneo.`:''}`,[sorp.w,sorp.l],58,'win'+sorp.w);
+  // tripletes
+  for(const m of jug)for(const lado of[0,1]){const a=autoresDe(m,lado)[0];if(a&&a[1]>=3){
+    const r=deEquipo(m[lado],[m]);dato(`${a[1]===3?'Triplete':a[1]===4?'Póker':'Manito'} de ${a[0].n}`,`Hizo ${cant(a[1],'gol','goles')} para ${nombre(m[lado])}, que ${fraseRes(r)}.`,[m[lado]],66+a[1]*2,'hat'+m[lado]);}}
+  // goleadores: hitos de 5, 10, 15... y cambio de líder
+  const gA=tablaGoleadores(ligaId,oc),gB=tablaGoleadores(ligaId,new Set([...oc,...ronda])),antes={};gB.forEach(x=>antes[x.t+'.'+x.j]=x.n);
+  let hito=null;for(const x of gA){const b=antes[x.t+'.'+x.j]||0;for(const M of[30,25,20,15,10,5])if(b<M&&x.n>=M){if(!hito||M>hito.M)hito={x,M};break;}}
+  if(hito&&hito.M>=5){const x=hito.x,ap=plantel(x.t,S.se.year)[x.j].ap,lid=gA[0],solo=gA[1]?gA[1].n<lid.n:true;
+    const tx=lid===x&&solo?`Es el goleador del torneo${gA[1]?`, ${cant(x.n-gA[1].n,'gol','goles')} arriba de ${plantel(gA[1].t,S.se.year)[gA[1].j].ap}`:''}.`:lid.n>x.n?`Está a ${cant(lid.n-x.n,'gol','goles')} de ${plantel(lid.t,S.se.year)[lid.j].ap} (${nombre(lid.t)}), que lidera la tabla.`:`Comparte la cima de la tabla de goleadores.`;
+    dato(`${ap} llegó a ${x.n} goles`,`${x.nom} (${nombre(x.t)}) ${x.n-hito.M?`pasó los ${hito.M}`:`ya tiene ${hito.M}`} en ${f} fechas. ${tx}`,[x.t],36+hito.M*1.2);}
+  else if(gA[0]&&gB[0]&&f>=4&&(gA[0].t!==gB[0].t||gA[0].j!==gB[0].j)&&(!gA[1]||gA[1].n<gA[0].n)){const x=gA[0];
+    dato(`${plantel(x.t,S.se.year)[x.j].ap}, nuevo goleador`,`${x.nom} (${nombre(x.t)}) quedó solo arriba en la tabla de goleadores, con ${x.n}.`,[x.t],40);}
+  // rachas
+  let mejorG=null,mejorI=null,peorP=null,sinG=null;
+  for(const r of t){
+    const jugo=deEquipo(r.id,ronda);if(!jugo)continue;
+    const g=actualSeguidas(r.f,x=>x==='G'),i=actualSeguidas(r.f,x=>x!=='P'),pp=actualSeguidas(r.f,x=>x==='P'),sg=actualSeguidas(r.f,x=>x!=='G');
+    if(g>=4&&(!mejorG||g>mejorG[1]))mejorG=[r.id,g];
+    if(i>=7&&i%3===0&&g<4&&(!mejorI||i>mejorI[1]))mejorI=[r.id,i];
+    if(pp>=3&&pp%2===1&&(!peorP||pp>peorP[1]))peorP=[r.id,pp];
+    if(sg>=6&&sg%2===0&&pp<3&&(!sinG||sg>sinG[1]))sinG=[r.id,sg];
+  }
+  const r0=t0.length?Object.fromEntries(t0.map(r=>[r.id,r])):{};
+  for(const m of jug){const w=m[2]>m[3]?m[0]:m[3]>m[2]?m[1]:null;if(!w||!r0[w])continue;const b=r0[w];
+    if(!b.g&&b.pj>=3){dato(`Primera victoria de ${nombre(w)}`,`Tardó ${cant(b.pj+1,'fecha',0,1)} en ganar en el torneo: ${fraseRes(deEquipo(w,[m]))}.`,[w],56,'win'+w);}
+    else{const n=actualSeguidas(b.f,x=>x!=='G');if(n>=4)dato(`${nombre(w)} volvió a ganar`,`${Mayus(fraseRes(deEquipo(w,[m])))} y cortó una racha de ${cant(n,'partido')} sin victorias.`,[w],40+Math.min(n,10)*2,'win'+w);}}
+  if(mejorG)dato(`${mejorG[1]<=10?Mayus(ORD_F[mejorG[1]]):mejorG[1]+'.ª'} victoria seguida de ${nombre(mejorG[0])}`,`${Mayus(fraseRes(deEquipo(mejorG[0],ronda)))}. Es la mejor racha del torneo en este momento.`,[mejorG[0]],30+mejorG[1]*4,'racha'+mejorG[0]);
+  const invictos=f>=6?t.filter(r=>!r.p):[];
+  if(invictos.length===1)dato(`${nombre(invictos[0].id)}, el único invicto`,`Lleva ${f} fechas sin perder: ${invictos[0].g} triunfos y ${cant(invictos[0].e,'empate')}.`,[invictos[0].id],44,'inv'+invictos[0].id);
+  else if(mejorI)dato(`${nombre(mejorI[0])} no pierde`,`Ya son ${cant(mejorI[1],'partido')} sin derrotas.`,[mejorI[0]],28+mejorI[1]*2,'inv'+mejorI[0]);
+  if(peorP)dato(`${nombre(peorP[0])} no levanta`,`Perdió los últimos ${peorP[1]} partidos y está ${pos(peorP[0])}.º.`,[peorP[0]],28+peorP[1]*5,'mal'+peorP[0]);
+  if(sinG)dato(`${nombre(sinG[0])}, sin ganar`,`Ya ${sinG[1]>1?'van':'va'} ${cant(sinG[1],'partido')} sin una victoria y está ${pos(sinG[0])}.º.`,[sinG[0]],24+sinG[1]*2,'mal'+sinG[0]);
+  if(f>=6){const df=t.slice().sort((a,b)=>b.gc-a.gc);if(df[1]&&df[0].gc>=df[1].gc+3)dato(`${nombre(df[0].id)}, la defensa más vulnerada`,`Le hicieron ${df[0].gc} goles en ${df[0].pj} partidos, ${df[0].gc-df[1].gc} más que a cualquier otro.`,[df[0].id],18);}
+  // lo que dice la gente: los dos equipos con la situación más fuerte
+  const cand=[];
+  const c=ultimoCampeonLiga(ligaId);
+  for(const r of t){
+    const id=r.id,res=deEquipo(id,ronda),b=r0[id],po=pos(id);
+    // las situaciones que duran (puntero, mala racha, descenso) no hablan todas las fechas: solo cuando empiezan o cada tanto
+    const turno=(f+hash(id))%3===0;
+    if(po===1&&f>=3&&(!res||res.gf>=res.gc)&&(turno||(P0&&P0.id!==id)))cand.push(['puntero',id,{q,gap,r:res},`${nombre(id)}, puntero`,40+(gap>=3?10:0)]);
+    if(res&&res.gf-res.gc>=3)cand.push(['golGano',id,{r:res},`Después del ${res.gf}-${res.gc} a ${nombre(res.riv)}`,46]);
+    if(res&&res.gc-res.gf>=3)cand.push(['golPerdio',id,{r:res},`Después del ${res.gc}-${res.gf} con ${nombre(res.riv)}`,48]);
+    if(res&&res.gf>res.gc&&b){const n=actualSeguidas(b.f,x=>x!=='G');if(n>=4)cand.push(['alivio',id,{n,r:res},b.g?`${nombre(id)} volvió a ganar`:`Primera victoria de ${nombre(id)}`,44+n]);}
+    if(res&&res.gf>res.gc&&nivel(res.riv)-nivel(id)>=14)cand.push(['batacazo',id,{r:res},`${nombre(id)} le ganó a ${nombre(res.riv)}`,50]);
+    const sg=actualSeguidas(r.f,x=>x!=='G');if(sg>=4&&res&&res.gf<=res.gc&&(turno||sg===4))cand.push(['mala',id,{n:sg,r:res},`${cant(sg,'partido')} sin ganar`.replace(/^./,ch=>ch.toUpperCase()),36+sg*2]);
+    const bj=V.L.baja;if(bj&&bj.n&&po>t.length-bj.n&&f>=nR*.3&&res&&res.gf<=res.gc&&(turno||!b||t0.findIndex(x=>x.id===id)<t.length-bj.n))cand.push(['descenso',id,{q,r:res},`${nombre(id)}, en zona de descenso`,38+(f/nR)*20]);
+    if(id===c&&f>=5&&po>t.length/2&&turno)cand.push(['campeonMal',id,{pos:po},`El campeón, ${po}.º`,40]);
+  }
+  cand.sort((a,b)=>b[4]-a[4]);
+  const vistosT=new Set(),vistosE=new Set();
+  for(const[tp,id,dd,tt,ps]of cand){if(gente.length>=2)break;if(vistosT.has(tp)||vistosE.has(id))continue;
+    const it=itemGente(tp,id,f,dd,tt,ps);if(it){gente.push(it);vistosT.add(tp);vistosE.add(id);}}
+  // clásicos y su hincha
+  const cl=itemsClasico(V);
+  for(const it of cl){const m=ronda.find(x=>x[0]===it.equipos[0]&&x[1]===it.equipos[1]);if(m&&m[2]!==m[3]){const w=m[2]>m[3]?m[0]:m[1],g=itemGente('clasicoGano',w,f,{r:deEquipo(w,[m])},`Ganó el clásico`,85);if(g){gente.unshift(g);if(gente.length>2)gente.pop();}}}
+  const col=columnaTemporada(ligaId,V),cp=itemsCopa(p,V.F);
+  // armado final: lo más interesante primero, sin pasarse de tres datos ni de seis tarjetas
+  datos.sort((a,b)=>b.peso-a.peso);
+  const todo=[...cl,...cp,...datos.slice(0,3),...gente,...(col?[col]:[])].sort((a,b)=>b.peso-a.peso);
+  let fin=todo.slice(0,6);
+  if(col&&!fin.includes(col))fin=[...fin.slice(0,5),col];
+  if(gente.length&&!fin.some(x=>x.tipo==='gente'))fin=[...fin.slice(0,5),gente[0]].sort((a,b)=>b.peso-a.peso);
+  return fin;
+}
+// cierre de temporada: campeón, goleador, descensos, la sorpresa; para la liga elegida (y su país)
+function portalTemporada(ligaId){
+  const id=ligaId||ui.liga,h=S.hist[S.hist.length-1];if(!h||!S.se.fin||h.year!==S.se.year)return[];
+  const l=h.ligas[id];if(!l||!l.tabla.length)return[];
+  const out=[],tb=l.tabla,[c,pts,g,e,p,gf,gc]=tb[0],seg=tb[1],T=titulos(),nt=((T[c]||{})[id]||[]).length;
+  out.push({tipo:'dato',titulo:`${nombre(c)}, campeón ${h.year}`,texto:`Ganó ${artLiga(l.name)} ${l.name}${l.p&&PAISES[l.p]&&l.p!=='OTR'?` de ${PAISES[l.p]}`:''} con ${pts} puntos${seg?`, ${seg[1]===pts?'por diferencia de gol':cant(pts-seg[1],'punto')+' más que '+nombre(seg[0])}`:''}: ${g} triunfos, ${cant(e,'empate')} y ${cant(p,'derrota',0,1)}.${p===0?' Campeón invicto.':''}${nt>1?` Es su título número ${nt} en el juego.`:nt===1&&S.hist.length>1?' Es su primer título en el juego.':''}`,equipos:[c],peso:100});
+  const gl=h.gol&&h.gol[id];
+  if(gl&&gl.length){const[n0,t0,k]=gl[0];out.push({tipo:'dato',titulo:gl.length>1?`Goleadores del año, con ${k}`:`${n0.split(' ').slice(1).join(' ')||n0}, goleador del año`,texto:gl.length>1?`Terminaron igualados ${lista(gl.map(([n,t])=>`${n} (${nombre(t)})`))}.`:`${n0} (${nombre(t0)}) terminó con ${k} goles.`,equipos:gl.map(x=>x[1]),peso:80});}
+  if(l.desc&&l.desc.length){const ab=l.par&&h.ligas[l.par]?h.ligas[l.par].asc:[];
+    out.push({tipo:'dato',titulo:`${l.desc.length>1?'Bajan':'Baja'} ${lista(l.desc.map(nombre))}`,texto:`${l.desc.length>1?'Juegan':'Juega'} en ${artLiga(nomComp(l.par))} ${nomComp(l.par)} el año que viene.${ab.length?` ${ab.length>1?'Suben':'Sube'} ${lista(ab.map(nombre))}.`:''}`,equipos:[...l.desc,...ab],peso:75});}
+  // la sorpresa: el que terminó más arriba de lo que decía su nivel de siempre
+  const esp=tb.map(r=>r[0]).filter(t=>S.teams[t]).sort((a,b)=>S.teams[b].base-S.teams[a].base);
+  let sor=null,dec=null;tb.forEach((r,i)=>{const k=esp.indexOf(r[0]);if(k<0)return;const d=k-i;if(i<=3&&d>=4&&(!sor||d>sor[1]))sor=[r[0],d,i+1];if(k<=1&&i-k>=5&&(!dec||i-k>dec[1]))dec=[r[0],i-k,i+1];});
+  if(sor&&sor[0]!==c)out.push({tipo:'dato',titulo:`La sorpresa: ${nombre(sor[0])}`,texto:`Terminó ${sor[2]}.º, muy por encima de lo que se esperaba de su plantel.`,equipos:[sor[0]],peso:60});
+  if(dec)out.push({tipo:'dato',titulo:`El año para olvidar de ${nombre(dec[0])}`,texto:`Uno de los candidatos y terminó ${dec[2]}.º.`,equipos:[dec[0]],peso:55});
+  for(const cid in h.copas){const cp=h.copas[cid];if(cp.promo||!S.teams[cp.champ])continue;const pa=paisComp(id);if(cp.p!==pa&&S.teams[cp.champ].p!==pa)continue;
+    out.push({tipo:'copa',titulo:`${nombre(cp.champ)} ganó ${artCopa(cp.name)} ${cp.name}`,texto:`Le ganó la final a ${nombre(cp.sub)}${textoFinal(cp.fin)}.`,equipos:[cp.champ,cp.sub],peso:70});}
+  const fy=1000+h.year;
+  const g1=itemGente('campeon',c,fy,{},`${nombre(c)} campeón`,85);if(g1)out.push(g1);
+  if(l.desc&&l.desc[0]){const g2=itemGente('bajo',l.desc[0],fy,{},`${nombre(l.desc[0])} se fue al descenso`,50);if(g2)out.push(g2);}
+  const rv=h.rec&&h.rec[id],bg=h.big&&h.big[id],s=[];
+  if(rv&&rv[1]>=4)s.push(`La racha del año fue de ${nombre(rv[0])}, con ${rv[1]} victorias seguidas.`);
+  if(bg)s.push(`La goleada más grande: ${nombre(bg[0])} ${bg[2]}-${bg[3]} ${nombre(bg[1])}.`);
+  const at=ataqueDef(tb);if(at.a&&at.d)s.push(`${at.a[0]===at.d[0]?`${nombre(at.a[0])} tuvo el mejor ataque (${at.a[1]}) y la mejor defensa (${at.d[1]})`:`El mejor ataque fue el de ${nombre(at.a[0])}, con ${at.a[1]} goles, y la mejor defensa la de ${nombre(at.d[0])}, con ${at.d[1]} en contra`}.`);
+  if(s.length)out.push({tipo:'temporada',titulo:`Así fue ${h.year}`,texto:s.join(' '),equipos:[],peso:65});
+  return out.sort((a,b)=>b.peso-a.peso);
+}
+// prueba: con ?portal=1 en la dirección, la consola muestra el portal cada vez que termina de verse una fecha
+const DBG_PORTAL=typeof location!=='undefined'&&/[?&]portal=1/.test(location.search);
+let dbgClave='';
+function logPortal(){
+  if(!DBG_PORTAL||!S||!S.se)return;
+  if(typeof window!=='undefined')window.__portal={portalFecha,portalTemporada,estado:()=>S,ui,posiciones,vistaLiga:id=>{const V=vistaLiga(id);return V&&{f:V.f,t:V.t.map(r=>({n:nombre(r.id),pts:r.pts,pj:r.pj,g:r.g,e:r.e,p:r.p,gf:r.gf,gc:r.gc,f:r.f.join('')}))};},nombre};
+  const V=vistaLiga(ui.liga),k=`${S.se.year}|${ui.liga}|${V?V.f:0}|${S.se.fecha}|${S.se.fin}`;if(k===dbgClave)return;dbgClave=k;
+  console.log('[portal] '+k,S.se.fin?portalTemporada(ui.liga):portalFecha(ui.liga));
+}
 /* ---------- piezas de interfaz ---------- */
 function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h);}
 function colores(t){if(t.c1)return[t.c1,t.c2||t.c1];const h=hash(t.n+t.p)%360;return[`hsl(${h} 42% 40%)`,`hsl(${(h+40)%360} 30% 84%)`];}
@@ -1329,7 +1723,7 @@ function render(){
     requestAnimationFrame(()=>filas.forEach(tr=>{if(tr.style.transform){tr.style.transition='transform 260ms cubic-bezier(.2,.8,.2,1)';tr.style.transform='';}}));
   }
   if(ui.irFecha&&window.innerWidth<900){const f=$('.fecha-col');if(f)f.scrollIntoView({block:'start',behavior:reduceMov()?'auto':'smooth'});}
-  ui.irFecha=false;ui.recien=false;ui.flip=false;renderPanel();tick();
+  ui.irFecha=false;ui.recien=false;ui.flip=false;renderPanel();tick();logPortal();
 }
 function renderPanel(){
   const p=$('#panel'),v=$('#velo'),P=ui.panel;
