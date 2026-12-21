@@ -333,6 +333,77 @@ body.en-inicio .inicio{display:block;max-width:none}
 .tabs button[aria-current=true]{border-bottom-color:var(--lima)}
 #panel{border-radius:18px 0 0 18px}
 
+/* tu país: Ligas abre en el tuyo, el resto queda en "Otros países" */
+.tu-pais{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip.otros svg{width:14px;height:14px;margin-left:6px;vertical-align:-2px;transition:transform 160ms ease-out}
+.chip.otros[aria-expanded=true] svg{transform:rotate(180deg)}
+/* portal de la fecha. Fondo: tono 2 (elegido) #3A6690; tono 1 de repuesto #2D5884 */
+.cab .pt-abrir{margin-left:auto;align-self:center}
+.pt-abrir{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--marca);border-radius:99px;background:var(--panel2);color:var(--texto);font:600 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 2px 0 var(--hondo);transition:background-color 120ms ease-out,transform 120ms ease-out}
+.pt-abrir:hover{background:var(--resalta)}
+.pt-abrir:active{transform:translateY(2px);box-shadow:none}
+.pt-abrir i{width:8px;height:8px;border-radius:99px;background:var(--lima)}
+.portal{--texto2:#CFDBEA;--texto3:#A8BCD5;--linea:rgba(255,255,255,.13);--pt-fondo:#3A6690;background:var(--pt-fondo);color:var(--texto);border-radius:14px;padding:14px 16px 16px;align-self:start}
+.portal header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.portal header h2{margin:0;font:800 20px/1.1 'Saira Condensed',system-ui;letter-spacing:.2px}
+.portal header span{margin-left:auto;font-size:12px;color:var(--texto3)}
+.pt-sec{padding:12px 0;border-top:1px solid var(--linea)}
+.pt-sec:first-of-type{border-top:0;padding-top:4px}
+.pt-sec h3{margin:0 0 8px;font:700 14px/1.2 'Saira Condensed',system-ui;color:var(--texto2);letter-spacing:.3px}
+.pt-item{padding:5px 0}
+.pt-item b{display:block;font:700 16px/1.15 'Saira Condensed',system-ui;color:var(--texto)}
+.pt-item p{margin:2px 0 0;font-size:13px;line-height:1.4;color:var(--texto2)}
+.pt-gente{margin:0 0 10px;font-size:13px;line-height:1.4;color:var(--texto)}
+.pt-gente q{display:block;quotes:"“" "”"}
+.pt-gente span{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:var(--texto3)}
+.pt-gente .dot{width:12px;height:14px}
+.pt-col{margin:0;font-size:13px;line-height:1.5;color:var(--texto2)}
+.pt-clasico{background:rgba(6,18,44,.30);border-radius:12px;padding:12px 12px 10px}
+.pt-clasico h3{color:var(--campeon);margin:0 0 6px;font:700 15px/1.2 'Saira Condensed',system-ui}
+.pt-clasico p{margin:0;font-size:13px;line-height:1.4;color:var(--texto2)}
+.pt-h2h{margin-top:10px}
+.pt-barra{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px}
+.pt-barra i{display:block;min-width:4px}
+.pt-h2h .n3{display:flex;justify-content:space-between;gap:6px;margin-top:5px;font-size:11px;color:var(--texto3)}
+.pt-h2h .n3 b{font:700 13px/1 'Saira Condensed',system-ui;color:var(--texto)}
+.pt-vacio{margin:4px 0 0;font-size:13px;color:var(--texto2)}
+.pt-lat{display:none}
+@media(min-width:1100px){
+  .pt-abrir{display:none}
+  .pt-lat{display:block}
+  .liga-grid.con-portal{grid-template-columns:minmax(250px,.95fr) minmax(0,1.35fr) 272px}
+  .liga-grid.con-portal .t .opt{display:none}
+}
+.pt-velo{position:fixed;inset:0;background:rgba(5,10,22,.55);z-index:40}
+.pt-hoja{position:fixed;top:0;right:0;bottom:0;width:min(360px,92vw);z-index:41;overflow:auto;border-radius:18px 0 0 18px;box-shadow:-8px 0 24px rgba(0,0,0,.35);padding-top:12px}
+.pt-hoja.entra{animation:ptEntra 200ms cubic-bezier(.2,.8,.2,1)}
+.pt-velo.entra{animation:ptVelo 200ms ease-out}
+@keyframes ptEntra{from{transform:translateX(40px);opacity:0}}
+@keyframes ptVelo{from{opacity:0}}
+.pt-cerrar{border:0;background:rgba(6,18,44,.30);color:var(--texto);width:40px;height:40px;border-radius:12px;font-size:20px;cursor:pointer}
+@media(min-width:1100px){.pt-velo,.pt-hoja{display:none}}
+/* clásico marcado en la fecha */
+.clasico-tag{grid-column:1/-1;justify-self:center;margin:-2px 0 2px;padding:2px 10px;border-radius:99px;border:1px solid var(--campeon);color:var(--campeon);font:700 11px/1.4 'Saira Condensed',system-ui;letter-spacing:.4px}
+/* elegir tu país */
+.elige-velo{position:absolute;inset:0;background:rgba(5,10,22,.6);z-index:5}
+.elige{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);width:min(780px,94%);background:var(--panel);border-radius:18px;padding:18px 20px 16px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.elige h2{margin:0;font:800 26px/1.05 'Saira Condensed',system-ui}
+.elige>p{margin:4px 0 12px;font-size:13px;color:var(--texto2)}
+.paises{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pais{position:relative;display:flex;flex-direction:column;gap:6px;padding:10px 10px 9px;border-radius:12px;background:var(--panel2);border:2px solid transparent;color:var(--texto);text-align:left;cursor:pointer;transition:background-color 120ms ease-out}
+.pais:hover{background:var(--resalta)}
+.pais b{font:700 17px/1 'Saira Condensed',system-ui}
+.pais .esc{display:flex;gap:3px}.pais .esc .dot{width:14px;height:16px}
+.pais small{font-size:11px;color:var(--texto3)}
+.pais[aria-pressed=true]{background:var(--resalta);border-color:var(--texto)}
+.elige footer{display:flex;align-items:center;gap:12px;margin-top:12px}
+.elige footer .pack{font-size:12px;color:var(--texto2);display:flex;align-items:center;gap:8px}
+.elige footer .pack button{border:0;background:none;color:var(--texto);text-decoration:underline;text-underline-offset:3px;font:600 12px system-ui;padding:6px 2px;cursor:pointer}
+.elige footer .btn.prim{margin-left:auto;min-width:220px}
+@media(max-height:420px){.elige{padding:12px 16px}.elige h2{font-size:22px}.elige>p{margin:2px 0 8px}.pais{padding:7px 9px;gap:4px}.elige footer{margin-top:8px}}
+@media(max-width:640px){.paises{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.pt-hoja.entra,.pt-velo.entra{animation:none}}
+
 /* celular parado: pedir que lo gire */
 #girar{display:none}
 @media (orientation:portrait) and (max-width:600px){
@@ -590,7 +661,7 @@ function historial(a,b){
 }
 
 let S=null;
-const ui={tab:'inicio',pais:'URU',liga:'uru1',ronda:{},copa:'copa-americana',pal:'campeones',palComp:'uru1',palPais:'TODOS',histLiga:'uru1',eqPais:'URU',eqQ:'',nVarias:10,panel:null,conf:null,recien:false,ocupado:false,rev:null,flip:false,irFecha:false};
+const ui={tab:'inicio',pais:'URU',liga:'uru1',ronda:{},copa:'copa-americana',pal:'campeones',palComp:'uru1',palPais:'TODOS',histLiga:'uru1',eqPais:'URU',eqQ:'',nVarias:10,panel:null,conf:null,recien:false,ocupado:false,rev:null,flip:false,irFecha:false,miOtros:false,portal:false,ptAnim:false,ptVisto:{},elige:null};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -1405,7 +1476,7 @@ function filaTabla(r,i,z,mov,marca,corte){
 }
 function partido(m,o={}){
   const j=m[2]!=null&&!o.oculto;
-  return`<div class="partido${o.nuevo?' nuevo':''}${o.oculto?' oculto':''}${o.ultimo?' ultimo':''}" ${o.nuevo&&o.i?`style="animation-delay:${Math.min(o.i*18,220)}ms"`:''}><div class="loc ${j&&m[2]>m[3]?'gana':''}">${eq(m[0])}</div><div class="res ${j||o.oculto?'':'pend'}">${o.oculto?'por jugar':j?m[2]+' – '+m[3]:'vs'}</div><div class="${j&&m[3]>m[2]?'gana':''}">${eq(m[1])}</div>${j&&o.gl?o.gl:''}</div>`;
+  return`<div class="partido${o.nuevo?' nuevo':''}${o.oculto?' oculto':''}${o.ultimo?' ultimo':''}" ${o.nuevo&&o.i?`style="animation-delay:${Math.min(o.i*18,220)}ms"`:''}>${(()=>{const cn=typeof clasicoNombre==='function'?clasicoNombre(m[0],m[1]):null;return cn?`<span class="clasico-tag">${esc(cn)}</span>`:'';})()}<div class="loc ${j&&m[2]>m[3]?'gana':''}">${eq(m[0])}</div><div class="res ${j||o.oculto?'':'pend'}">${o.oculto?'por jugar':j?m[2]+' – '+m[3]:'vs'}</div><div class="${j&&m[3]>m[2]?'gana':''}">${eq(m[1])}</div>${j&&o.gl?o.gl:''}</div>`;
 }
 
 /* ---------- resultados de a uno ---------- */
@@ -1610,7 +1681,7 @@ ${dato}
 <nav class="ini-atajos" aria-label="Atajos"><button data-act="tab" data-v="ligas">Tablas</button><button data-act="tab" data-v="copas">Copas</button><button data-act="tab" data-v="palmares">Palmarés</button><button data-act="tab" data-v="armado">Armar torneos</button></nav>
 </section>
 </div>
-</div>`;
+${S.miPais?'':vElegirPais()}</div>`;
 }
 const PICADO=[[6,14,20,1],[16,40,-30,0],[30,10,55,1],[44,34,12,0],[58,12,-48,1],[70,46,70,0],[82,18,-20,1],[92,40,35,0],[24,70,-60,1],[64,74,28,1],[88,72,-12,0]];
 function vResumen(){
@@ -1646,12 +1717,57 @@ function vResumen(){
     if(pr.length)s+=`<p class="nota">${pr.map(c=>`${esc(c.name)}: ${c.promo.g.map(t=>esc(nombre(t))).join(', ')||'nadie'} ${c.promo.g.length>1?'ganaron':'ganó'} lugar en ${esc(nomComp(c.promo.a))}.`).join(' ')}</p>`;}
   return s;
 }
+
+/* ---------- tu país y portal de la fecha ---------- */
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function chipsPais(ps){
+  const mio=S.miPais&&ps.includes(S.miPais)?S.miPais:null;
+  if(!mio)return`<div class="chips linea">${ps.map(p=>chip('pais',p,PAISES[p],p===ui.pais)).join('')}</div>`;
+  const otros=ps.filter(p=>p!==mio),ver=ui.miOtros?otros:otros.filter(p=>p===ui.pais);
+  return`<div class="tu-pais">${chip('pais',mio,PAISES[mio],ui.pais===mio)}${otros.length?`<button class="chip otros" data-act="otros" aria-expanded="${ui.miOtros}">Otros países${CHEV}</button>`:''}${ver.map(p=>chip('pais',p,PAISES[p],p===ui.pais)).join('')}</div>`;
+}
+function vPortal(lid){
+  const V=typeof vistaLiga==='function'?vistaLiga(lid):null,se=S.se;
+  let it=[];try{it=se.fin&&typeof portalTemporada==='function'?portalTemporada(lid):typeof portalFecha==='function'?portalFecha(lid):[];}catch(e){it=[];}
+  const f=V?V.f:0,clave=se.year+'-'+(se.fin?'fin':f),nuevo=it.length&&ui.ptVisto[lid]!==clave;
+  const sub=se.fin?'Fin de temporada':f?`Fecha ${f}`:'';
+  const cuerpo=(cerrar)=>{
+    let h=`<header><h2>Portal de la fecha</h2>${sub?`<span>${sub}</span>`:''}${cerrar?'<button class="pt-cerrar" data-act="ptCerrar" aria-label="Cerrar">×</button>':''}</header>`;
+    if(!it.length)return h+`<p class="pt-vacio">Se arma cuando se juega la primera fecha.</p>`;
+    const cl=it.filter(x=>x.tipo==='clasico'),da=it.filter(x=>['dato','copa','cierre'].includes(x.tipo)),ge=it.filter(x=>x.tipo==='gente'),te=it.filter(x=>x.tipo==='temporada');
+    for(const x of cl){
+      let bar='';const[a,b]=x.equipos||[];
+      if(a&&b&&typeof historial==='function'){const H=historial(a,b);if(H&&H.pj>=2){const ca=colores(S.teams[a])[0],cb=colores(S.teams[b])[0];
+        bar=`<div class="pt-h2h"><div class="pt-barra"><i style="flex:${H.ganA||.01};background:${ca}"></i><i style="flex:${H.empates||.01};background:var(--texto3)"></i><i style="flex:${H.ganB||.01};background:${cb}"></i></div><div class="n3"><span><b>${H.ganA}</b> ${esc(nombre(a))}</span><span><b>${H.empates}</b> empates</span><span>${esc(nombre(b))} <b>${H.ganB}</b></span></div></div>`;}}
+      h+=`<section class="pt-sec"><div class="pt-clasico"><h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p>${bar}</div></section>`;
+    }
+    if(da.length)h+=`<section class="pt-sec"><h3>${se.fin?'Lo que dejó la temporada':'Lo que dejó la fecha'}</h3>${da.map(x=>`<div class="pt-item"><b>${esc(x.titulo)}</b><p>${esc(x.texto)}</p></div>`).join('')}</section>`;
+    if(ge.length)h+=`<section class="pt-sec"><h3>Lo que dice la gente</h3>${ge.map(x=>`<p class="pt-gente"><q>${esc(x.texto)}</q><span>${x.equipos&&x.equipos[0]?dot(x.equipos[0]):''}${esc(x.autor||'')}</span></p>`).join('')}</section>`;
+    if(te.length)h+=`<section class="pt-sec"><h3>Cómo viene la temporada</h3>${te.map(x=>`<p class="pt-col">${esc(x.texto)}</p>`).join('')}</section>`;
+    return h;
+  };
+  if(ui.portal&&window.innerWidth>=1100)ui.portal=false;
+  if(ui.portal)ui.ptVisto[lid]=clave;
+  return{html:cuerpo(false),
+    boton:`<button class="pt-abrir" data-act="ptAbrir" data-v="${esc(clave)}">${nuevo&&!ui.portal?'<i></i>':''}Portal de la fecha</button>`,
+    hoja:ui.portal?`<div class="pt-velo${ui.ptAnim?' entra':''}" data-act="ptCerrar"></div><aside class="portal pt-hoja${ui.ptAnim?' entra':''}" aria-label="Portal de la fecha">${cuerpo(true)}</aside>`:''};
+}
+function vElegirPais(){
+  const ps=[...new Set(ligas().map(l=>l.p))].sort((a,b)=>Object.keys(PAISES).indexOf(a)-Object.keys(PAISES).indexOf(b));
+  if(!ps.length)return'';
+  const sel=ui.elige&&ps.includes(ui.elige)?ui.elige:ps.includes(ui.pais)?ui.pais:ps[0];
+  const card=p=>{const ids=Object.keys(S.teams).filter(k=>S.teams[k].p===p).sort((a,b)=>S.teams[b].lv-S.teams[a].lv).slice(0,3),nl=ligas().filter(l=>l.p===p).length;
+    return`<button class="pais" data-act="elegirPais" data-v="${p}" aria-pressed="${p===sel}"><b>${esc(PAISES[p]||p)}</b><span class="esc">${ids.map(dot).join('')}</span><small>${nl} ${nl===1?'división':'divisiones'}</small></button>`;};
+  const pk=S.pack||{};
+  return`<div class="elige-velo"></div><section class="elige" role="dialog" aria-label="Elegí tu país"><h2>¿De qué país es tu partida?</h2><p>Vas a seguir sus ligas y la copa en la que juegan sus clubes. Los demás países se juegan igual, por detrás.</p><div class="paises">${ps.map(card).join('')}</div><footer><span class="pack">Paquete: ${esc(pk.nombre||'Sin nombre')}<button data-act="tab" data-v="armado">Cambiar paquete</button></span><button class="btn prim" data-act="miPais" data-v="${sel}">Empezar con ${esc(PAISES[sel]||sel)}</button></footer></section>`;
+}
+function usarMiPais(){if(!S.miPais)return;ui.pais=S.miPais;ui.eqPais=S.miPais;const l=ligas().find(x=>x.p===S.miPais);if(l){ui.liga=l.id;ui.palComp=l.id;ui.histLiga=l.id;}}
 function vLigas(){
   const se=S.se,ps=[...new Set(ligas().map(l=>l.p))];
   if(!ps.includes(ui.pais))ui.pais=ps[0];
   const delPais=ligas().filter(l=>l.p===ui.pais);
   if(!delPais.some(l=>l.id===ui.liga))ui.liga=delPais[0]&&delPais[0].id;
-  let h=`<div class="selector"><div class="chips linea">${ps.map(p=>chip('pais',p,PAISES[p],p===ui.pais)).join('')}</div>${delPais.length>1?segm('liga',delPais.map(l=>[l.id,esc(l.name)]),ui.liga):''}</div>`;
+  let h=`<div class="selector">${chipsPais(ps)}${delPais.length>1?segm('liga',delPais.map(l=>[l.id,esc(l.name)]),ui.liga):''}</div>`;
   const d=comp(ui.liga),L=se.ligas[ui.liga];
   if(!d)return h+`<p class="vacio">No hay ligas armadas.</p>`;
   if(!L)return h+`<h1>${esc(d.name)}</h1><p class="vacio">Esta liga se juega desde la próxima temporada. Tiene ${d.teams.length} equipos.</p>`;
@@ -1663,8 +1779,9 @@ function vLigas(){
   const t=tabla(L.teams,L.rounds.flat().filter(m=>!ocultos.has(m)));
   const conMov=rondaAct&&se.fecha>1;let mov={};if(conMov){const antes=tabla(L.teams,L.rounds.slice(0,se.fecha-1).flat());antes.forEach((x,i)=>mov[x.id]=i);t.forEach((x,i)=>mov[x.id]=mov[x.id]-i);}
   const {z,ley}=zonas(ui.liga,t.length),fmt=d.formato==='iv'?'ida y vuelta':'solo ida';
-  h+=`<div class="cab"><h1>${esc(d.name)}</h1><p class="sub">${PAISES[d.p]}, temporada ${se.year}. ${t.length} equipos, ${fmt}, ${nR} fechas.</p></div>`;
-  h+=`<div class="liga-grid"><div><div class="scroll"><table class="t">${cabTabla()}<tbody>${t.map((x,i)=>filaTabla(x,i,z[i],conMov?mov[x.id]:null,ultimo&&(ultimo[0]===x.id||ultimo[1]===x.id),i>0&&(z[i]||'')!==(z[i-1]||''))).join('')}</tbody></table></div><div class="leyenda">${ley.map(([c,l])=>`<span><i style="--z:${c}"></i>${esc(l)}</span>`).join('')}${conMov?'<span>▲▼ puestos que ganó o perdió en la última fecha</span>':''}</div>${cuadroGoleadores(ui.liga,ocultos)}${cuadroRachas(t)}</div>`;
+  const PT=vPortal(ui.liga);
+  h+=`<div class="cab"><h1>${esc(d.name)}</h1><p class="sub">${PAISES[d.p]}, temporada ${se.year}. ${t.length} equipos, ${fmt}, ${nR} fechas.</p>${PT.boton}</div>`;
+  h+=`<div class="liga-grid con-portal"><div><div class="scroll"><table class="t">${cabTabla()}<tbody>${t.map((x,i)=>filaTabla(x,i,z[i],conMov?mov[x.id]:null,ultimo&&(ultimo[0]===x.id||ultimo[1]===x.id),i>0&&(z[i]||'')!==(z[i-1]||''))).join('')}</tbody></table></div><div class="leyenda">${ley.map(([c,l])=>`<span><i style="--z:${c}"></i>${esc(l)}</span>`).join('')}${conMov?'<span>▲▼ puestos que ganó o perdió en la última fecha</span>':''}</div>${cuadroGoleadores(ui.liga,ocultos)}${cuadroRachas(t)}</div>`;
   const enVivo=rondaAct&&r===se.fecha&&ocultos.size>0;
   let ctl='';
   if(rondaAct&&r===se.fecha&&ui.rev&&ui.rev.f===se.fecha&&S.config.ritmo!=='todos'){
@@ -1673,7 +1790,7 @@ function vLigas(){
   }
   h+=`<div class="fecha-col"><div class="fecha-cab"><button class="flecha" data-act="ronda" data-v="-1" aria-label="Fecha anterior" ${r<=1?'disabled':''}>‹</button><b>Fecha ${r}${r>jug?' <span class="muted" style="font-weight:400;font-size:14px">por jugar</span>':''}</b><button class="flecha" data-act="ronda" data-v="1" aria-label="Fecha siguiente" ${r>=nR?'disabled':''}>›</button></div>${ctl}`;
   h+=L.rounds[r-1].map((m,i)=>partido(m,{oculto:r===se.fecha&&ocultos.has(m),ultimo:m===ultimo&&enVivo,nuevo:(m===ultimo&&ui.flip)||(ui.recien&&r===se.fecha&&S.config.ritmo==='todos'),i,gl:lineaGoles(ui.liga,'',m)})).join('');
-  h+=`<div class="ritmo"><span>Al jugar una fecha, los resultados aparecen:</span>${segm('ritmo',[['auto','De a uno, solos'],['toque','De a uno, tocando'],['todos','Todos juntos']],S.config.ritmo)}</div></div></div>`;
+  h+=`<div class="ritmo"><span>Al jugar una fecha, los resultados aparecen:</span>${segm('ritmo',[['auto','De a uno, solos'],['toque','De a uno, tocando'],['todos','Todos juntos']],S.config.ritmo)}</div></div><aside class="portal pt-lat" aria-label="Portal de la fecha">${PT.html}</aside></div>${PT.hoja}`;
   return h;
 }
 function vCopas(){
@@ -1833,6 +1950,7 @@ function vArmado(){
   <div class="campo"><span>Ventaja de local</span>${segm('cfgLoc',[['si','Sí'],['no','No']],S.config.localia?'si':'no')}</div>
   <div class="campo"><span>Al jugar una fecha, los resultados aparecen</span>${segm('ritmo',[['auto','De a uno, solos'],['toque','De a uno, tocando'],['todos','Todos juntos']],S.config.ritmo)}</div>`;
   const pk=S.pack||{},msg=ui.packMsg;
+  if(S.miPais)h+=`<h2>Tu país</h2><p class="nota">Tu partida sigue las ligas de <b>${esc(PAISES[S.miPais]||S.miPais)}</b>. Los demás países se juegan igual.</p><button class="btn" data-act="cambiarPais">Cambiar de país</button>`;
   h+=`<h2>Paquetes y partida</h2><p class="nota">Paquete en uso: <b>${esc(pk.nombre||'Sin nombre')}</b>${pk.autor?` (de ${esc(pk.autor)})`:''}. Los clubes, ligas, copas y clásicos salen de un paquete. Cargar otro empieza una partida nueva.</p>
   <div class="acciones"><button class="btn" data-act="packArchivo">Cargar paquete desde archivo</button><button class="btn" data-act="packBajar">Descargar este paquete</button></div>
   <div class="fila" style="margin-top:12px"><label class="campo"><span>Link de un paquete</span><input type="text" id="packUrl" inputmode="url" placeholder="https://…/paquete.json" value="${esc(ui.packUrl||'')}"></label><div class="campo" style="flex:0 0 auto"><span>&nbsp;</span><button class="btn" data-act="packLink">Cargar desde el link</button></div></div>
@@ -1978,7 +2096,7 @@ function render(){
     requestAnimationFrame(()=>filas.forEach(tr=>{if(tr.style.transform){tr.style.transition='transform 260ms cubic-bezier(.2,.8,.2,1)';tr.style.transform='';}}));
   }
   if(ui.irFecha&&window.innerWidth<900){const f=$('.fecha-col');if(f)f.scrollIntoView({block:'start',behavior:reduceMov()?'auto':'smooth'});}
-  ui.irFecha=false;ui.recien=false;ui.flip=false;renderPanel();tick();logPortal();
+  ui.irFecha=false;ui.recien=false;ui.flip=false;ui.ptAnim=false;renderPanel();tick();logPortal();
 }
 function renderPanel(){
   const p=$('#panel'),v=$('#velo'),P=ui.panel;
@@ -2033,6 +2151,12 @@ document.addEventListener('click',e=>{
     case'irLiga':{const d=comp(id);ui.tab='ligas';ui.liga=id;ui.pais=d.p;break;}
     case'irCopa':ui.tab='copas';ui.copa=id;break;
     case'pais':ui.pais=v;break;
+    case'otros':ui.miOtros=!ui.miOtros;break;
+    case'ptAbrir':ui.portal=true;ui.ptAnim=true;break;
+    case'ptCerrar':ui.portal=false;break;
+    case'elegirPais':ui.elige=v;break;
+    case'miPais':S.miPais=v;ui.elige=null;usarMiPais();guardar();break;
+    case'cambiarPais':S.miPais=null;ui.tab='inicio';break;
     case'liga':ui.liga=v;break;
     case'ronda':{const L2=S.se.ligas[ui.liga];const cur=ui.ronda[ui.liga]||Math.max(1,Math.min(S.se.fecha,L2.rounds.length));ui.ronda[ui.liga]=Math.min(L2.rounds.length,Math.max(1,cur+(+v)));break;}
     case'sigRes':{const R=ui.rev;R.shown[ui.liga]=(R.shown[ui.liga]||0)+1;ui.flip=true;break;}
@@ -2127,11 +2251,11 @@ document.addEventListener('change',e=>{
   render();
 });
 document.addEventListener('input',e=>{if(e.target.dataset.ch==='tNivel'){const t=$('#nivTxt');if(t)t.textContent=e.target.value;}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.panel){ui.panel=null;render();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.panel||ui.portal)){ui.panel=null;ui.portal=false;render();}});
 
 S=cargar();
 if(!S){S=inicial();armarTemporada();guardarYa();}
-ajustarUi();
+ajustarUi();usarMiPais();
 render();
 }
 
