@@ -359,8 +359,17 @@ body.en-inicio .inicio{display:block;max-width:none}
 {
 'use strict';
 const CLAVE='fechaafecha.v1';
-const PAISES={URU:'Uruguay',ARG:'Argentina',BRA:'Brasil',PAR:'Paraguay',CHI:'Chile',COL:'Colombia',ECU:'Ecuador',PER:'Perú',BOL:'Bolivia',VEN:'Venezuela',OTR:'Otro',INT:'Continental'};
-const ORDEN=Object.keys(PAISES);
+// países de la partida: salen del paquete (S.paises); "Otro" y "Continental" están siempre, al final
+const PAISES={},ORDEN=[];
+function usarPaises(p){for(const k in PAISES)delete PAISES[k];ORDEN.length=0;Object.assign(PAISES,p||{});PAISES.OTR=PAISES.OTR||'Otro';PAISES.INT=PAISES.INT||'Continental';ORDEN.push(...Object.keys(PAISES).filter(k=>k!=='OTR'&&k!=='INT'),'OTR','INT');}
+const COPA0={type:'copa',p:'URU',cuando:'despues',formato:'eliminacion',grupos:2,pasan:2,gruposIV:false,llavesIV:false,finalUnica:true,cruces:'posicion',orden:'puesto',efecto:null,fuentes:[]};
+
+/* ===================== PAQUETE INCLUIDO (PACK_BASE) =====================
+   Los clubes, ligas, copas y clásicos reales que trae el juego, armados como un paquete igual a los que
+   se cargan desde un archivo o un link (formato "master-futbol-pack" v1, ver packs/sudamerica.json).
+   Para sacar los datos reales (versión de tienda): borrar desde acá hasta "FIN PAQUETE INCLUIDO" y hacer
+   que packPorDefecto() devuelva un paquete genérico (o null y pedir cargar uno al empezar).
+   ======================================================================== */
 // [id, país, división, nombre, formato (iv = ida y vuelta, i = solo ida), desciende a, bajan, suben directo, equipos "Nombre:nivel:color1:color2"]
 const LIGAS0=[
 ['uru1','URU',1,'Primera División','iv','uru2',3,2,`Peñarol:74:f2c200:1c1c1c;Nacional:74:ffffff:1f3f91;Liverpool:68:1c1c1c:2a4a9c;Defensor Sporting:66:5b2d8e:ffffff;Racing:63:1d7a3e:ffffff;Montevideo City Torque:62:7fc4ea:ffffff;Boston River:62:1f7a3a:c8102e;Danubio:61:ffffff:1c1c1c;Montevideo Wanderers:59:1c1c1c:ffffff;Cerro Largo:58:1e5aa8:ffffff;Juventud:58;Cerro:57:7fc4ea:ffffff;Deportivo Maldonado:57;Progreso:56:f2c200:c8102e;Albion:56:c8102e:1f3f91;Central Español:54:c8102e:1f3f91`],
@@ -377,18 +386,144 @@ const LIGAS0=[
 ['bol1','BOL',1,'División Profesional','iv',null,0,0,`Bolívar:67:7fc4ea:ffffff;The Strongest:65:f2c200:1c1c1c;Always Ready:64;Blooming:61;Oriente Petrolero:60;Wilstermann:60;Nacional Potosí:59;Aurora:58;Independiente Petrolero:58;Real Tomayapo:57;GV San José:57;Guabirá:57;San Antonio Bulo Bulo:57;Universitario de Vinto:56;Real Oruro:55;ABB:55`],
 ['ven1','VEN',1,'Liga FUTVE','iv',null,0,0,`Deportivo Táchira:62:f2c200:1c1c1c;Caracas:61:c8102e:ffffff;Carabobo:60;Universidad Central:60;Academia Puerto Cabello:59;Monagas:58;Deportivo La Guaira:58;Metropolitanos:57;Zamora:57;Estudiantes de Mérida:56;Portuguesa:56;Anzoátegui:55;Mineros de Guayana:55;Rayo Zuliano:54`]
 ];
-const COPA0={type:'copa',p:'URU',cuando:'despues',formato:'eliminacion',grupos:2,pasan:2,gruposIV:false,llavesIV:false,finalUnica:true,cruces:'posicion',orden:'puesto',efecto:null,fuentes:[]};
-function inicial(){
-  const st={v:1,year:2026,config:{sorpresas:'normal',evolucion:'real',localia:true,ritmo:'auto'},teams:{},comps:[],hist:[],se:null,nid:1};
+// [país, club, club, nombre del clásico]: se buscan por nombre dentro del país
+const CLASICOS0=[
+['URU','Peñarol','Nacional','Clásico del fútbol uruguayo'],['URU','Defensor Sporting','Danubio','Clásico de los medianos'],
+['ARG','Boca Juniors','River Plate','Superclásico'],['ARG','Racing Club','Independiente','Clásico de Avellaneda'],['ARG','San Lorenzo','Huracán','Clásico de barrio'],
+['ARG','Rosario Central',"Newell's Old Boys",'Clásico rosarino'],['ARG','Estudiantes','Gimnasia La Plata','Clásico platense'],['ARG','Talleres','Belgrano','Clásico cordobés'],
+['ARG','Banfield','Lanús','Clásico del sur'],['ARG','Unión','Colón','Clásico santafesino'],['ARG','Godoy Cruz','Independiente Rivadavia','Clásico mendocino'],
+['ARG','Atlético Tucumán','San Martín de Tucumán','Clásico tucumano'],['ARG','Vélez Sarsfield','Ferro Carril Oeste','Clásico del oeste'],['ARG','Atlanta','Chacarita Juniors','Clásico de Villa Crespo'],
+['BRA','Flamengo','Fluminense','Fla-Flu'],['BRA','Flamengo','Vasco da Gama','Clássico dos Milhões'],['BRA','Fluminense','Botafogo','Clássico Vovô'],
+['BRA','Corinthians','Palmeiras','Derby paulista'],['BRA','São Paulo','Corinthians','Majestoso'],['BRA','Palmeiras','São Paulo','Choque-Rei'],['BRA','Santos','Corinthians','Clássico Alvinegro'],
+['BRA','Grêmio','Internacional','Grenal'],['BRA','Atlético Mineiro','Cruzeiro','Clássico mineiro'],['BRA','Bahia','Vitória','Ba-Vi'],['BRA','Athletico Paranaense','Coritiba','Atletiba'],
+['BRA','Fortaleza','Ceará','Clássico-Rei'],['BRA','Sport Recife','Náutico','Clássico dos Clássicos'],
+['PAR','Olimpia','Cerro Porteño','Superclásico'],['PAR','Olimpia','Guaraní','Clásico más añejo'],
+['CHI','Colo-Colo','Universidad de Chile','Superclásico'],['CHI','Universidad de Chile','Universidad Católica','Clásico universitario'],['CHI','Colo-Colo','Universidad Católica','Clásico albo-cruzado'],
+['COL','Atlético Nacional','Independiente Medellín','Clásico paisa'],['COL','Millonarios','Independiente Santa Fe','Clásico capitalino'],['COL','América de Cali','Deportivo Cali','Clásico vallecaucano'],['COL','Junior','Unión Magdalena','Clásico costeño'],
+['ECU','Barcelona SC','Emelec','Clásico del Astillero'],
+['PER','Alianza Lima','Universitario','Clásico del fútbol peruano'],
+['BOL','Bolívar','The Strongest','Clásico paceño'],['BOL','Blooming','Oriente Petrolero','Clásico cruceño'],['BOL','Wilstermann','Aurora','Clásico cochabambino'],
+['VEN','Caracas','Deportivo Táchira','Clásico del fútbol venezolano']
+];
+const PACK_BASE=(()=>{
+  const pk={formato:'master-futbol-pack',version:1,nombre:'Sudamérica',autor:'Master Fútbol',descripcion:'Las ligas de los diez países de Conmebol, la Copa Americana, la Copa Uruguay y el Reducido de la B.',
+    anio:2026,paises:{URU:'Uruguay',ARG:'Argentina',BRA:'Brasil',PAR:'Paraguay',CHI:'Chile',COL:'Colombia',ECU:'Ecuador',PER:'Perú',BOL:'Bolivia',VEN:'Venezuela'},equipos:[],competiciones:[],clasicos:[]};
+  let n=1;
   for(const [id,p,tier,name,formato,bajaA,bajan,suben,str] of LIGAS0){
-    const ids=str.split(';').map(s=>{const [n,lv,c1,c2]=s.split(':');const tid='t'+st.nid++;st.teams[tid]={id:tid,n:n.trim(),p,lv:+lv,base:+lv,c1:c1?'#'+c1:null,c2:c2?'#'+c2:null};return tid;});
-    st.comps.push({id,type:'liga',name,p,tier,formato,baja:bajaA?{a:bajaA,n:bajan,up:suben}:null,teams:ids});
+    const ids=str.split(';').map(s=>{const [nm,lv,c1,c2]=s.split(':');const tid='t'+n++;pk.equipos.push({id:tid,n:nm.trim(),p,lv:+lv,c1:c1?'#'+c1:null,c2:c2?'#'+c2:null});return tid;});
+    pk.competiciones.push({id,type:'liga',name,p,tier,formato,baja:bajaA?{a:bajaA,n:bajan,up:suben}:null,teams:ids});
   }
-  st.comps.push({...COPA0,id:'copa-americana',name:'Copa Americana',p:'INT',cuando:'durante',formato:'grupos',grupos:8,pasan:2,gruposIV:true,llavesIV:true,
+  pk.competiciones.push({...COPA0,id:'copa-americana',name:'Copa Americana',p:'INT',cuando:'durante',formato:'grupos',grupos:8,pasan:2,gruposIV:true,llavesIV:true,
     fuentes:[['bra1',6],['arg1',6],['uru1',4],['par1',3],['chi1',3],['col1',3],['ecu1',3],['per1',2],['bol1',1],['ven1',1]].map(([liga,n])=>({liga,desde:1,hasta:n}))});
-  st.comps.push({...COPA0,id:'copa-uruguay',name:'Copa Uruguay',fuentes:[{liga:'uru1',desde:1,hasta:8}]});
-  st.comps.push({...COPA0,id:'reducido',name:'Reducido de la B',orden:'lista',efecto:{arriba:'uru1',abajo:'uru2',plazas:1},fuentes:[{liga:'uru2',desde:3,hasta:6}]});
+  pk.competiciones.push({...COPA0,id:'copa-uruguay',name:'Copa Uruguay',fuentes:[{liga:'uru1',desde:1,hasta:8}]});
+  pk.competiciones.push({...COPA0,id:'reducido',name:'Reducido de la B',orden:'lista',efecto:{arriba:'uru1',abajo:'uru2',plazas:1},fuentes:[{liga:'uru2',desde:3,hasta:6}]});
+  const buscar=(p,nm)=>{const e=pk.equipos.find(t=>t.p===p&&t.n===nm);return e&&e.id;};
+  for(const [p,x,y,nom] of CLASICOS0){const a=buscar(p,x),b=buscar(p,y);if(a&&b)pk.clasicos.push([a,b,nom]);}
+  return pk;
+})();
+/* ===================== FIN PAQUETE INCLUIDO ===================== */
+
+// el paquete con el que arranca una partida nueva y con el que se completan partidas viejas
+const packPorDefecto=()=>PACK_BASE;
+
+/* ---------- paquetes: validar, armar una partida, exportar ---------- */
+const HEX=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
+// devuelve una lista de problemas en castellano (vacía si el paquete sirve)
+function validarPack(pk){
+  const err=[],e=m=>{if(err.length<8)err.push(m);};
+  if(!pk||typeof pk!=='object'||Array.isArray(pk))return['El archivo no tiene un paquete adentro.'];
+  if(pk.formato!=='master-futbol-pack')return['No es un paquete de Master Fútbol (falta "formato": "master-futbol-pack").'];
+  if(!(+pk.version>=1))e('Falta el número de versión del paquete.');
+  else if(+pk.version>1)e(`El paquete es de una versión más nueva (${pk.version}) que la que entiende el juego (1).`);
+  if(typeof pk.nombre!=='string'||!pk.nombre.trim())e('El paquete no tiene nombre.');
+  const ps=pk.paises&&typeof pk.paises==='object'&&!Array.isArray(pk.paises)?pk.paises:null;
+  if(!ps||!Object.keys(ps).length)e('Falta la lista de países.');
+  else for(const k in ps)if(typeof ps[k]!=='string'||!ps[k].trim())e(`El país "${k}" no tiene nombre.`);
+  const okPais=(p,intl)=>!!p&&((ps&&ps[p]!=null)||p==='OTR'||(intl&&p==='INT'));
+  if(!Array.isArray(pk.equipos)||!pk.equipos.length){e('El paquete no tiene equipos.');return err;}
+  const ids=new Set();
+  pk.equipos.forEach((t,i)=>{
+    const q=t&&t.n?`"${t.n}"`:`número ${i+1}`;
+    if(!t||typeof t!=='object'){e(`El equipo ${q} está mal escrito.`);return;}
+    if(typeof t.id!=='string'||!t.id)e(`El equipo ${q} no tiene id.`);else if(ids.has(t.id))e(`Hay dos equipos con el id "${t.id}".`);else ids.add(t.id);
+    if(typeof t.n!=='string'||!t.n.trim())e(`El equipo ${q} no tiene nombre.`);
+    if(!okPais(t.p))e(`El equipo ${q} es de un país que no está en la lista ("${t.p}").`);
+    if(typeof t.lv!=='number'||!(t.lv>=0&&t.lv<=100))e(`El nivel del equipo ${q} tiene que ser un número de 0 a 100.`);
+    for(const c of['c1','c2'])if(t[c]!=null&&!(typeof t[c]==='string'&&HEX.test(t[c])))e(`El color ${c==='c1'?1:2} del equipo ${q} no es un color válido (tiene que ser como #1f3f91).`);
+    if(t.escudo!=null&&typeof t.escudo!=='string')e(`El escudo del equipo ${q} tiene que ser un link o una imagen.`);
+    if(t.loc!=null&&typeof t.loc!=='number')e(`La localía del equipo ${q} tiene que ser un número.`);
+  });
+  if(!Array.isArray(pk.competiciones)||!pk.competiciones.length){e('El paquete no tiene ligas ni copas.');return err;}
+  const cids=new Map(),enLiga=new Map();
+  pk.competiciones.forEach((c,i)=>{if(!c||typeof c!=='object'||typeof c.id!=='string'||!c.id)e(`La competición número ${i+1} no tiene id.`);else if(cids.has(c.id))e(`Hay dos competiciones con el id "${c.id}".`);else cids.set(c.id,c.type);});
+  for(const c of pk.competiciones){
+    if(!c||typeof c!=='object')continue;
+    const q=`"${c.name||c.id}"`;
+    if(typeof c.name!=='string'||!c.name.trim())e(`La competición "${c.id}" no tiene nombre.`);
+    if(c.type==='liga'){
+      if(!okPais(c.p))e(`La liga ${q} es de un país que no está en la lista.`);
+      if(!(c.tier>=1))e(`La liga ${q} no dice en qué división está (tier).`);
+      if(c.formato!=='iv'&&c.formato!=='i')e(`El formato de la liga ${q} tiene que ser "iv" (ida y vuelta) o "i" (solo ida).`);
+      if(!Array.isArray(c.teams))e(`La liga ${q} no tiene lista de equipos.`);
+      else for(const t of c.teams){if(!ids.has(t))e(`La liga ${q} nombra un equipo que no existe ("${t}").`);else if(enLiga.has(t))e(`El equipo "${t}" está en dos ligas (${enLiga.get(t)} y ${c.id}).`);else enLiga.set(t,c.id);}
+      if(c.baja!=null&&(typeof c.baja!=='object'||cids.get(c.baja.a)!=='liga'))e(`La liga ${q} desciende a una liga que no existe.`);
+    }else if(c.type==='copa'){
+      if(!okPais(c.p,true))e(`La copa ${q} tiene un ámbito que no está en la lista de países.`);
+      if(c.formato!=null&&!['eliminacion','grupos','todos'].includes(c.formato))e(`El formato de la copa ${q} no se entiende.`);
+      if(!Array.isArray(c.fuentes))e(`La copa ${q} no dice quiénes la juegan (fuentes).`);
+      else for(const f of c.fuentes){
+        if(!f||typeof f!=='object'){e(`Un cupo de la copa ${q} está mal escrito.`);continue;}
+        if(f.equipo!=null){if(!ids.has(f.equipo))e(`La copa ${q} nombra un equipo que no existe ("${f.equipo}").`);continue;}
+        if(f.copa!=null){if(cids.get(f.copa)!=='copa')e(`La copa ${q} toma equipos de una copa que no existe ("${f.copa}").`);}
+        else if(cids.get(f.liga)!=='liga')e(`La copa ${q} toma equipos de una liga que no existe ("${f.liga}").`);
+        if(!(f.desde>=1&&f.hasta>=f.desde))e(`Un cupo de la copa ${q} tiene puestos que no cierran (del ${f.desde} al ${f.hasta}).`);
+      }
+      if(c.efecto!=null&&(typeof c.efecto!=='object'||cids.get(c.efecto.arriba)!=='liga'||cids.get(c.efecto.abajo)!=='liga'))e(`La promoción ${q} reparte lugares en una liga que no existe.`);
+    }else e(`La competición ${q} no es ni liga ni copa.`);
+  }
+  if(!pk.competiciones.some(c=>c&&c.type==='liga'&&Array.isArray(c.teams)&&c.teams.length>=2))e('El paquete necesita al menos una liga con dos equipos.');
+  if(pk.clasicos!=null){
+    if(!Array.isArray(pk.clasicos))e('Los clásicos tienen que ser una lista.');
+    else for(const k of pk.clasicos)if(!Array.isArray(k)||!ids.has(k[0])||!ids.has(k[1])||k[0]===k[1]||typeof k[2]!=='string')e(`Un clásico nombra equipos que no existen (${Array.isArray(k)?k.slice(0,2).join(' y '):'?'}).`);
+  }
+  return err;
+}
+// partida nueva a partir de un paquete (ya validado)
+function estadoDesdePack(pk,ritmo){
+  const st={v:1,year:Math.round(+pk.anio)||2026,config:{sorpresas:'normal',evolucion:'real',localia:true,ritmo:ritmo||'auto'},teams:{},comps:[],hist:[],se:null,nid:1,
+    pack:{nombre:String(pk.nombre),autor:String(pk.autor||''),descripcion:String(pk.descripcion||'')},paises:clone(pk.paises),clasicos:clone(pk.clasicos||[]),h2h:{}};
+  const cf=pk.config||{};
+  if(K[cf.sorpresas])st.config.sorpresas=cf.sorpresas;
+  if(['fijos','real','suave','movido'].includes(cf.evolucion))st.config.evolucion=cf.evolucion;
+  if(typeof cf.localia==='boolean')st.config.localia=cf.localia;
+  for(const e of pk.equipos){
+    const t={id:e.id,n:e.n.trim(),p:e.p,lv:+e.lv,base:+e.lv,c1:e.c1||null,c2:e.c2||null};
+    if(e.escudo)t.escudo=e.escudo;if(e.loc!=null)t.loc=+e.loc;
+    st.teams[t.id]=t;
+  }
+  for(const c of pk.competiciones)st.comps.push(c.type==='copa'?{...clone(COPA0),...clone(c)}:clone(c));
+  // los equipos que se creen después siguen como t1, t2…: arrancar después del número más alto que haya
+  for(const id in st.teams){const m=/^t(\d+)$/.exec(id);if(m)st.nid=Math.max(st.nid,+m[1]+1);}
+  usarPaises(st.paises);
   return st;
+}
+function inicial(){return estadoDesdePack(packPorDefecto());}
+// paquete con los datos de esta partida (niveles = los que se pusieron a mano, no los que fueron cambiando)
+function exportarPack(){
+  const eqs=Object.values(S.teams).map(t=>{const e={id:t.id,n:t.n,p:t.p,lv:Math.round(t.base!=null?t.base:t.lv),c1:t.c1||null,c2:t.c2||null};if(t.escudo)e.escudo=t.escudo;if(t.loc!=null)e.loc=t.loc;return e;});
+  const ps={};for(const k of ORDEN)if(k!=='INT'&&k!=='OTR')ps[k]=PAISES[k];
+  return{formato:'master-futbol-pack',version:1,nombre:S.pack.nombre,autor:S.pack.autor,descripcion:S.pack.descripcion,anio:S.year,
+    paises:ps,config:{sorpresas:S.config.sorpresas,evolucion:S.config.evolucion,localia:S.config.localia},
+    equipos:eqs,competiciones:clone(S.comps),clasicos:(S.clasicos||[]).filter(([a,b])=>S.teams[a]&&S.teams[b])};
+}
+// valida y, si sirve, reemplaza la partida por una nueva con ese paquete (quien llama confirma antes)
+function aplicarPack(pk){
+  const err=validarPack(pk);if(err.length)return err;
+  S=estadoDesdePack(pk,S&&S.config.ritmo);armarTemporada();guardarYa();
+  ui.rev=null;ui.ronda={};ui.panel=null;
+  const l=ligas()[0];if(l){ui.liga=l.id;ui.pais=l.p;ui.palComp=l.id;ui.histLiga=l.id;ui.eqPais=l.p;}
+  const c=copas()[0];if(c)ui.copa=c.id;
+  return[];
 }
 function normalizar(s){
   s.config.ritmo=s.config.ritmo||'auto';
@@ -398,7 +533,60 @@ function normalizar(s){
     if(c.type==='liga'&&c.baja&&c.baja.up==null)c.baja.up=c.baja.n;
     if(c.type==='copa'){if(!c.orden)c.orden='puesto';if(c.efecto===undefined)c.efecto=null;}
   }
+  // partidas de antes de los paquetes: venían con los datos incluidos
+  const pb=packPorDefecto();
+  if(!s.paises)s.paises=pb?clone(pb.paises):{};
+  if(!s.pack)s.pack=pb?{nombre:pb.nombre,autor:pb.autor,descripcion:pb.descripcion}:{nombre:'Sin nombre',autor:'',descripcion:''};
+  if(!s.clasicos){const nm={};if(pb)for(const e of pb.equipos)nm[e.id]=e.n;s.clasicos=pb?pb.clasicos.filter(([a,b])=>s.teams[a]&&s.teams[b]&&s.teams[a].n===nm[a]&&s.teams[b].n===nm[b]).map(clone):[];}
+  if(!s.h2h)s.h2h={};
+  usarPaises(s.paises);
   return s;
+}
+
+/* ---------- clásicos e historial entre clubes ----------
+   S.h2h guarda, por par de clubes ("a|b" con a<b), un texto corto con números en base 36 separados por puntos:
+   ganó a . empates . ganó b . goles a . goles b . último año . (si hubo alguna victoria) quién ganó la mayor
+   (0 = a, 1 = b) . goles del ganador . goles del perdedor . año   (los años, contados desde 2000).
+   Para no agrandar mucho la partida guardada se anotan los partidos de las ligas de primera división y de las
+   copas por un título; los clásicos se anotan siempre, en cualquier competición. Una definición por penales
+   cuenta como empate. Los cruces de uno o dos partidos que no se repiten en 5 años se olvidan (podarCruces).
+   No usa Math.random ni cambia ningún resultado. */
+let CLAS=null,CLAS_DE=null;
+function clasicoNombre(a,b){
+  if(!S||!S.clasicos)return null;
+  if(CLAS_DE!==S.clasicos){CLAS=new Map();for(const [x,y,n] of S.clasicos){CLAS.set(x+'|'+y,n);CLAS.set(y+'|'+x,n);}CLAS_DE=S.clasicos;}
+  return CLAS.get(a+'|'+b)||null;
+}
+const rivalesClasicos=id=>(S.clasicos||[]).filter(k=>k[0]===id||k[1]===id).map(k=>[k[0]===id?k[1]:k[0],k[2]]).filter(([r])=>S.teams[r]);
+const h2hLeer=t=>t?t.split('.').map(x=>parseInt(x,36)):null;
+const h2hEscribir=r=>r.map(x=>x.toString(36)).join('.');
+function cuentaCruce(cid,h,a){
+  if(clasicoNombre(h,a))return true;
+  const c=comp(cid);if(c)return c.type==='liga'?c.tier===1:!c.efecto;
+  const cup=S.se.copas[cid];return!!cup&&!cup.def.efecto;
+}
+function anotarCruce(cid,h,a,gh,ga){
+  if(!S.h2h||h===a||!S.teams[h]||!S.teams[a]||!cuentaCruce(cid,h,a))return;
+  const inv=h>a,k=inv?a+'|'+h:h+'|'+a,x=inv?ga:gh,y=inv?gh:ga,yr=S.se.year-2000;
+  const r=h2hLeer(S.h2h[k])||[0,0,0,0,0,0];
+  r[x>y?0:x<y?2:1]++;r[3]+=x;r[4]+=y;r[5]=yr;
+  if(x!==y){const gw=Math.max(x,y),gl=Math.min(x,y);if(r.length<10||gw-gl>r[7]-r[8]||(gw-gl===r[7]-r[8]&&gw>r[7])){r[6]=x>y?0:1;r[7]=gw;r[8]=gl;r[9]=yr;}}
+  S.h2h[k]=h2hEscribir(r);
+}
+// al empezar cada temporada: se olvidan los cruces de uno o dos partidos que no se repiten hace 5 años (salvo clásicos)
+function podarCruces(){
+  if(!S.h2h)return;const lim=S.year-2000-5;
+  for(const k in S.h2h){const r=h2hLeer(S.h2h[k]);if(r[0]+r[1]+r[2]<=2&&r[5]<=lim){const[a,b]=k.split('|');if(!clasicoNombre(a,b))delete S.h2h[k];}}
+}
+// historial(a,b): todo contado desde el lado de a
+function historial(a,b){
+  const inv=a>b,r=h2hLeer(S.h2h&&S.h2h[inv?b+'|'+a:a+'|'+b]);
+  const o={a,b,clasico:clasicoNombre(a,b),pj:0,ganA:0,empates:0,ganB:0,golesA:0,golesB:0,mayor:null,ultimo:null};
+  if(!r)return o;
+  const[w0,d,w1,g0,g1,last]=r;
+  Object.assign(o,{pj:w0+d+w1,ganA:inv?w1:w0,empates:d,ganB:inv?w0:w1,golesA:inv?g1:g0,golesB:inv?g0:g1,ultimo:last+2000});
+  if(r.length>=10){const ganoPrimero=r[6]===0;o.mayor={ganador:(ganoPrimero!==inv)?a:b,gf:r[7],gc:r[8],anio:r[9]+2000};}
+  return o;
 }
 
 let S=null;
@@ -452,6 +640,7 @@ function tabla(ids,partidos){
 const cmpFila=(a,b)=>b.pts-a.pts||(b.gf-b.gc)-(a.gf-a.gc)||b.gf-a.gf||b.g-a.g||nombre(a.id).localeCompare(nombre(b.id));
 const posiciones=id=>{const L=S.se.ligas[id];return tabla(L.teams,L.rounds.flat());};
 function goleada(cid,h,a,gh,ga){
+  anotarCruce(cid,h,a,gh,ga);
   const b=S.se.big[cid],m=Math.abs(gh-ga);
   if(!b||m>Math.abs(b[2]-b[3])||(m===Math.abs(b[2]-b[3])&&gh+ga>b[2]+b[3]))S.se.big[cid]=[h,a,gh,ga];
 }
@@ -678,7 +867,7 @@ function evolucionar(h){
     t.lv=Math.max(1,Math.min(99,t.lv+d));
   }
 }
-function nuevaTemporada(){S.year++;armarTemporada();ui.ronda={};ui.rev=null;}
+function nuevaTemporada(){S.year++;podarCruces();armarTemporada();ui.ronda={};ui.rev=null;}
 function cambioDeArmado(){if(S.se.fecha===0&&!S.se.fin)armarTemporada();guardar();}
 
 /* ---------- goleadores, rachas y récords ----------
@@ -1221,6 +1410,7 @@ function vEquipos(){
 function pEquipo(id){
   const t=S.teams[id],l=ligaDe(id),T=titulos()[id]||{};
   let h=`<div class="pcab"><h1 style="margin:0;display:flex;align-items:center;gap:10px">${dot(id)}${esc(t.n)}</h1><button class="cerrar" data-act="cerrar" aria-label="Cerrar">×</button></div><p class="sub">${PAISES[t.p]}${l?', '+esc(l.name):', sin liga'}</p>`;
+  h+=lineaClasico(id);
   h+=`<label class="campo"><span>Nivel: <b class="n" id="nivTxt">${lv(id)}</b> de 100</span><input type="range" min="0" max="100" value="${lv(id)}" data-ch="tNivel" data-id="${id}"></label>`;
   h+=`<div class="fila"><label class="campo"><span>Nombre</span><input type="text" value="${esc(t.n)}" data-ch="tNombre" data-id="${id}"></label></div>`;
   const[c1,c2]=colores(t);const hex=c=>c.startsWith('#')?c:'#888888';
@@ -1248,7 +1438,15 @@ function vArmado(){
   <div class="campo"><span>Niveles entre temporadas</span>${segm('cfgEvo',[['fijos','Fijos'],['real','Como en la realidad'],['suave','Cambian un poco'],['movido','Cambian bastante']],S.config.evolucion)}</div><p class="nota" style="margin-top:-8px">Si cambian, cada equipo sube o baja algo al terminar la temporada (el campeón y el que asciende suman, el que desciende resta) y con los años tiende a volver al nivel que le pusiste. <b>Como en la realidad:</b> los dos grandes de cada liga casi siempre vuelven arriba; un chico que sale campeón suele desarmarse al año siguiente, aunque a veces arma una época; y cada tanto un grande entra en crisis.</p>
   <div class="campo"><span>Ventaja de local</span>${segm('cfgLoc',[['si','Sí'],['no','No']],S.config.localia?'si':'no')}</div>
   <div class="campo"><span>Al jugar una fecha, los resultados aparecen</span>${segm('ritmo',[['auto','De a uno, solos'],['toque','De a uno, tocando'],['todos','Todos juntos']],S.config.ritmo)}</div>`;
-  h+=`<h2>Partida</h2><p class="nota">Se guarda sola en este navegador. Para pasarla a otro lado o tener una copia, usá Copiar y Pegar.</p><div class="acciones"><button class="btn" data-act="datos">Copiar o pegar partida</button></div><div class="acciones" style="margin-top:32px"><button class="btn riesgo" data-act="reset">${ui.conf==='reset'?'Tocá de nuevo: se borra todo':'Empezar de cero'}</button></div>`;
+  const pk=S.pack||{},msg=ui.packMsg;
+  h+=`<h2>Paquetes y partida</h2><p class="nota">Paquete en uso: <b>${esc(pk.nombre||'Sin nombre')}</b>${pk.autor?` (de ${esc(pk.autor)})`:''}. Los clubes, ligas, copas y clásicos salen de un paquete. Cargar otro empieza una partida nueva.</p>
+  <div class="acciones"><button class="btn" data-act="packArchivo">Cargar paquete desde archivo</button><button class="btn" data-act="packBajar">Descargar este paquete</button></div>
+  <div class="fila" style="margin-top:12px"><label class="campo"><span>Link de un paquete</span><input type="text" id="packUrl" inputmode="url" placeholder="https://…/paquete.json" value="${esc(ui.packUrl||'')}"></label><div class="campo" style="flex:0 0 auto"><span>&nbsp;</span><button class="btn" data-act="packLink">Cargar desde el link</button></div></div>
+  ${msg?`<p class="${msg.err?'aviso':'nota'}" id="packMsg" role="status">${esc(msg.t)}</p>`:''}
+  <p class="nota">La partida se guarda sola en este navegador. Para tener una copia o pasarla a otro lado, guardala en un archivo.</p>
+  <div class="acciones"><button class="btn" data-act="partidaGuardar">Guardar partida en un archivo</button><button class="btn" data-act="partidaArchivo">Cargar partida</button><button class="btn" data-act="datos">Copiar o pegar partida</button></div>
+  <input type="file" accept=".json,application/json" data-ch="fPack" id="fPack" hidden><input type="file" accept=".json,application/json" data-ch="fPartida" id="fPartida" hidden>
+  <div class="acciones" style="margin-top:32px"><button class="btn riesgo" data-act="reset">${ui.conf==='reset'?'Tocá de nuevo: se borra todo':'Empezar de cero'}</button></div>`;
   return h;
 }
 function proyeccion(l){
@@ -1315,6 +1513,63 @@ function pCopa(id){
 function pDatos(){
   return`<div class="pcab"><h1 style="margin:0">Copiar o pegar partida</h1><button class="cerrar" data-act="cerrar" aria-label="Cerrar">×</button></div><p class="sub">Copiá el texto para guardarlo donde quieras. Para recuperar una partida, pegá el texto y tocá Cargar.</p><textarea id="datosTxt" spellcheck="false"></textarea><div class="acciones" style="margin-top:12px"><button class="btn" data-act="copiar">Copiar</button><button class="btn" data-act="cargar">Cargar lo pegado</button></div><p class="nota" id="datosMsg"></p>`;
 }
+
+/* ---------- paquetes y partida en archivos (interfaz mínima, clases que ya existen) ---------- */
+// clásicos del equipo con el historial entre los dos; sin números mientras se están revelando los resultados de ese cruce
+function partidosOcultos(){const o=new Set(),se=S.se;if(!se)return o;for(const lid in se.ligas){const rA=se.ligas[lid].rounds[se.fecha-1],vis=visibles(lid);if(rA&&vis<rA.length)rA.slice(vis).forEach(m=>o.add(m[0]+'|'+m[1]));}return o;}
+function lineaClasico(id){
+  const rs=rivalesClasicos(id);if(!rs.length)return'';const oc=partidosOcultos();
+  return rs.map(([r,nm])=>{const o=historial(id,r),ver=o.pj&&!oc.has(id+'|'+r)&&!oc.has(r+'|'+id);
+    return`<p class="nota">${esc(nm)} con ${esc(nombre(r))}${ver?`: ${o.pj} ${o.pj===1?'partido':'partidos'}, ${o.ganA} ${o.ganA===1?'ganado':'ganados'}, ${o.empates} ${o.empates===1?'empate':'empates'}, ${o.ganB} ${o.ganB===1?'perdido':'perdidos'} (goles ${o.golesA}-${o.golesB})${o.mayor?`. Mayor goleada: ${esc(nombre(o.mayor.ganador))} ${o.mayor.gf}-${o.mayor.gc} en ${o.mayor.anio}`:''}.`:'.'}</p>`;}).join('');
+}
+function ajustarUi(){
+  const ls=ligas(),cs=copas(),l0=ls[0];if(!l0)return;
+  if(!comp(ui.liga)){ui.liga=l0.id;ui.pais=l0.p;}
+  if(!ls.some(l=>l.p===ui.pais))ui.pais=comp(ui.liga).p;
+  if(!comp(ui.palComp))ui.palComp=l0.id;
+  if(!comp(ui.histLiga))ui.histLiga=l0.id;
+  if(!Object.values(S.teams).some(t=>t.p===ui.eqPais))ui.eqPais=l0.p;
+  if(!comp(ui.copa)&&cs[0])ui.copa=cs[0].id;
+}
+const msgPack=(t,err)=>{ui.packMsg={t,err};render();const m=$('#packMsg');if(m&&m.scrollIntoView)m.scrollIntoView({block:'nearest'});};
+const leerArchivo=f=>new Promise((ok,mal)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=()=>mal(new Error('No se pudo leer el archivo.'));r.readAsText(f);});
+const parsear=(txt,que)=>{try{return JSON.parse(txt.replace(/^\uFEFF/,''));}catch(e){throw new Error(`Ese archivo no es ${que}: no es un JSON válido.`);}};
+const nombreArchivo=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'paquete';
+function descargar(nom,txt){const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);}
+// un equipo, una competición o un clásico por renglón, para que se pueda editar a mano
+function packTexto(pk){
+  const cab={...pk},L=['equipos','competiciones','clasicos'];L.forEach(k=>delete cab[k]);
+  let t=JSON.stringify(cab,null,2).replace(/\n}$/,'');
+  for(const k of L)if(pk[k])t+=`,\n  "${k}": [\n${pk[k].map(x=>'    '+JSON.stringify(x)).join(',\n')}\n  ]`;
+  return t+'\n}\n';
+}
+async function cargarPack(obtener){
+  let pk;try{pk=await obtener();}catch(e){return msgPack(e.message||'No se pudo cargar el paquete.',true);}
+  if(pk&&pk.formato==='master-futbol-partida')return msgPack('Ese archivo es una partida guardada, no un paquete: abrilo con “Cargar partida”.',true);
+  const err=validarPack(pk);
+  if(err.length)return msgPack('Ese paquete no se puede usar. '+err.join(' '),true);
+  if(!confirm(`¿Cargar el paquete “${pk.nombre}”${pk.autor?` de ${pk.autor}`:''}?\n\nEmpieza una partida nueva con sus ${pk.equipos.length} equipos y la partida actual se pierde. Si la querés conservar, primero guardala en un archivo.`))return;
+  aplicarPack(pk);ajustarUi();ui.tab='armado';msgPack(`Listo: empezó una partida nueva con el paquete “${pk.nombre}”.`,false);
+}
+async function packDesdeLink(url){
+  if(!url)throw new Error('Pegá primero el link del paquete.');
+  let r;try{r=await fetch(url,{cache:'no-store'});}catch(e){throw new Error('No se pudo bajar nada de ese link. Revisá que esté bien escrito y que haya internet; algunos sitios no dejan bajar archivos desde otra página.');}
+  if(!r.ok)throw new Error(`El link no funcionó (el sitio respondió con un error ${r.status}).`);
+  return parsear(await r.text(),'un paquete');
+}
+async function cargarPartida(f){
+  let o;try{o=parsear(await leerArchivo(f),'una partida');}catch(e){return msgPack(e.message,true);}
+  if(o&&o.formato==='master-futbol-pack')return msgPack('Ese archivo es un paquete, no una partida: cargalo con “Cargar paquete desde archivo”.',true);
+  if(o&&o.formato==='master-futbol-partida'&&+o.version>1)return msgPack('Esa partida se guardó con una versión más nueva del juego.',true);
+  const s=o&&o.formato==='master-futbol-partida'?o.partida:o;
+  if(!s||s.v!==1||!s.teams||!Array.isArray(s.comps)||!s.se||!s.config||!Array.isArray(s.hist))return msgPack('Ese archivo no es una partida de Master Fútbol.',true);
+  if(!confirm(`¿Cargar la partida del archivo (temporada ${s.year})?\n\nReemplaza la partida actual, que se pierde si no la guardaste.`))return;
+  const antes=JSON.stringify(S);
+  try{S=normalizar(s);ligas();posicionesOk();}catch(e){S=normalizar(JSON.parse(antes));return msgPack('La partida del archivo está dañada y no se pudo abrir.',true);}
+  guardarYa();ui.rev=null;ui.ronda={};ui.panel=null;ajustarUi();msgPack(`Listo: se cargó la partida (temporada ${S.year}).`,false);
+}
+// chequeo rápido de que la partida cargada se puede mostrar
+function posicionesOk(){for(const id in S.se.ligas)posiciones(id);}
 
 /* ---------- render y eventos ---------- */
 function render(){
@@ -1403,7 +1658,7 @@ document.addEventListener('click',e=>{
     case'cfgEvo':S.config.evolucion=v;guardar();break;
     case'cfgLoc':S.config.localia=v==='si';guardar();break;
     case'lFormato':L.formato=v;cambioDeArmado();break;
-    case'crearEq':{const n=$('#nuevoNom').value.trim();if(!n)return $('#nuevoNom').focus();const lvl=Math.max(0,Math.min(100,+$('#nuevoNiv').value||50));const tid='t'+S.nid++;S.teams[tid]={id:tid,n,p:L.p,lv:lvl,base:lvl,c1:null,c2:null};L.teams.push(tid);cambioDeArmado();break;}
+    case'crearEq':{const n=$('#nuevoNom').value.trim();if(!n)return $('#nuevoNom').focus();const lvl=Math.max(0,Math.min(100,+$('#nuevoNiv').value||50));while(S.teams['t'+S.nid])S.nid++;const tid='t'+S.nid++;S.teams[tid]={id:tid,n,p:L.p,lv:lvl,base:lvl,c1:null,c2:null};L.teams.push(tid);cambioDeArmado();break;}
     case'borrarLiga':return confirmar('borrarLiga',()=>{S.comps=S.comps.filter(c=>c!==L);S.comps.forEach(c=>{if(c.baja&&c.baja.a===L.id)c.baja=null;if(c.fuentes)c.fuentes=c.fuentes.filter(f=>f.liga!==L.id);if(c.efecto&&(c.efecto.arriba===L.id||c.efecto.abajo===L.id))c.efecto=null;});ui.panel=null;cambioDeArmado();});
     case'quitarQ':{const c=comp(b.dataset.c);c.fuentes.splice(+b.dataset.i,1);cambioDeArmado();break;}
     case'cTipo':if(v==='ascenso'){const l0=ligas().find(l=>l.baja)||ligas()[0];C.efecto={arriba:l0.id,abajo:l0.baja?l0.baja.a:l0.id,plazas:1};C.cuando='despues';}else C.efecto=null;cambioDeArmado();break;
@@ -1419,9 +1674,14 @@ document.addEventListener('click',e=>{
     case'quitarF':C.fuentes.splice(+b.dataset.i,1);cambioDeArmado();break;
     case'borrarCopa':return confirmar('borrarCopa',()=>{S.comps=S.comps.filter(c=>c!==C);S.comps.forEach(c=>{if(c.fuentes)c.fuentes=c.fuentes.filter(f=>f.copa!==C.id);});ui.panel=null;cambioDeArmado();});
     case'datos':return abrir('datos');
+    case'packArchivo':ui.packMsg=null;$('#fPack').click();return;
+    case'partidaArchivo':ui.packMsg=null;$('#fPartida').click();return;
+    case'packLink':{const u=$('#packUrl').value.trim();ui.packUrl=u;cargarPack(()=>packDesdeLink(u));return;}
+    case'packBajar':descargar(nombreArchivo(S.pack.nombre)+'.json',packTexto(exportarPack()));return;
+    case'partidaGuardar':descargar(`master-futbol-${nombreArchivo(S.pack.nombre)}-${S.year}.json`,JSON.stringify({formato:'master-futbol-partida',version:1,fecha:new Date().toISOString(),partida:S}));ui.packMsg={t:'Se descargó la partida. Guardá el archivo donde quieras.',err:false};break;
     case'copiar':{const ta=$('#datosTxt');ta.select();(navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>$('#datosMsg').textContent='Copiado.',()=>$('#datosMsg').textContent='No se pudo copiar solo: el texto quedó seleccionado, copialo a mano.');return;}
-    case'cargar':{try{const s=JSON.parse($('#datosTxt').value);if(!s||s.v!==1||!s.teams||!s.se)throw 0;S=normalizar(s);guardarYa();ui.panel=null;ui.rev=null;ui.tab='temporada';}catch(err){$('#datosMsg').textContent='Ese texto no es una partida de Master Fútbol.';return;}break;}
-    case'reset':return confirmar('reset',()=>{S=inicial();armarTemporada();guardarYa();ui.rev=null;ui.tab='temporada';});
+    case'cargar':{try{const s=JSON.parse($('#datosTxt').value);if(!s||s.v!==1||!s.teams||!s.se)throw 0;S=normalizar(s);guardarYa();ui.panel=null;ui.rev=null;ui.tab='temporada';ajustarUi();}catch(err){$('#datosMsg').textContent='Ese texto no es una partida de Master Fútbol.';return;}break;}
+    case'reset':return confirmar('reset',()=>{S=inicial();armarTemporada();guardarYa();ui.rev=null;ui.tab='temporada';ajustarUi();});
   }
   render();
 });
@@ -1433,6 +1693,8 @@ document.addEventListener('change',e=>{
   const Q=el.dataset.c?comp(el.dataset.c):null;
   switch(k){
     case'nVarias':ui.nVarias=+v;break;
+    case'fPack':{const f=el.files&&el.files[0];el.value='';if(f)cargarPack(async()=>parsear(await leerArchivo(f),'un paquete'));return;}
+    case'fPartida':{const f=el.files&&el.files[0];el.value='';if(f)cargarPartida(f);return;}
     case'palComp':ui.palComp=v;break;
     case'histLiga':ui.histLiga=v;break;
     case'eqQ':ui.eqQ=v;break;
@@ -1475,6 +1737,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.panel){ui.panel=
 
 S=cargar();
 if(!S){S=inicial();armarTemporada();guardarYa();}
+ajustarUi();
 render();
 }
 
