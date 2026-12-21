@@ -39,6 +39,9 @@ button{min-height:46px;padding:0 20px;border:0;border-radius:10px;font-size:16px
 <div class="grilla" id="grilla"></div>
 </main>
 <script>
+// ?paquete=europa baja los de ese paquete; sin nada, los de Sudamérica
+const CUAL=(new URLSearchParams(location.search).get('paquete')||'').replace(/[^a-z0-9-]/g,'');
+if(CUAL)document.querySelector('#url').value=document.querySelector('#url').value.replace('para-armar.json',`para-armar-${CUAL}.json`);
 const $=s=>document.querySelector(s),TAM=96,PAUSA=300;
 let salida=null,nombre='paquete-con-escudos.json';
 const espera=ms=>new Promise(r=>setTimeout(r,ms));
@@ -73,7 +76,7 @@ $('#armar').onclick=async()=>{
   $('#bajar').hidden=false;$('#armar').disabled=false;
 };
 fetch($('#url').value,{cache:'no-store'}).then(r=>r.json()).then(pk=>{const n=pk.equipos.filter(t=>t.escudo&&/^https?:/.test(t.escudo)).length;
-  $('#intro').textContent=n?`Hay ${n} escudos de Sudamérica para bajar. Los que ya tenías no se vuelven a bajar. Lleva un par de minutos: dejá la página abierta y al final tocá «Descargar el archivo».`:'No falta ningún escudo: el paquete está completo.';
+  $('#intro').textContent=n?`Hay ${n} escudos del paquete ${pk.nombre} para bajar. Los que ya tenías no se vuelven a bajar. Lleva ${n>200?'unos cinco minutos':'un par de minutos'}: dejá la página abierta y al final tocá «Descargar el archivo».`:'No falta ningún escudo: el paquete está completo.';
   $('#armar').textContent=n?`Bajar los ${n} escudos`:'Nada para bajar';$('#armar').disabled=!n;}).catch(()=>{$('#intro').textContent='No pude leer la lista de escudos. Revisá que tengas internet y volvé a cargar la página.';});
 $('#bajar').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([salida],{type:'application/json'}));a.download=nombre;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);};
 </script>
