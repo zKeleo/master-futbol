@@ -458,6 +458,32 @@ body.fija .inicio{position:fixed;inset:0;min-height:0;overflow:hidden}
 body.fija .ini-capa,body.fija .bv,body.fija .cr{height:100%;min-height:0;overflow:hidden auto;overscroll-behavior:none;scrollbar-width:none;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom));padding-left:max(3vw,24px,env(safe-area-inset-left));padding-right:max(3vw,24px,env(safe-area-inset-right))}
 body.fija .elige{max-height:calc(100% - 12px);overflow:hidden auto;overscroll-behavior:none;scrollbar-width:none}
 @media(max-height:370px){.bv-izq{gap:7px}.bv h1{font-size:28px}.bv-izq>p{font-size:13px}.bv .btn.prim{min-height:50px;font-size:21px}.bv .btn.sec{min-height:44px;margin-top:2px}.bv-peso{margin-top:6px!important}}
+/* tus partidas */
+.pa{position:relative;z-index:1;display:flex;flex-direction:column;gap:16px}
+.pa-cab{display:flex;align-items:center;gap:14px}.pa-cab h1{font:800 clamp(30px,4vw,44px)/1 var(--tit);margin:0}
+.pa-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:auto 0;max-width:1080px;width:100%}
+.pa-c{min-height:236px;border-radius:18px;background:rgba(23,37,72,.96);padding:16px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.pa-c.act{box-shadow:inset 0 0 0 2px var(--texto)}
+.pa-esc{display:flex;gap:8px;height:44px;align-items:center;margin-bottom:8px}
+.pa-esc img{width:38px;height:42px;object-fit:contain}.pa-esc .dot{width:30px;height:36px;border-radius:4px 4px 15px 15px;box-shadow:0 0 0 2px #fff}
+.pa-n{border:0;border-bottom:1.5px solid transparent;background:none;color:var(--texto);font:800 25px/1.05 var(--tit);padding:0;width:100%;text-overflow:ellipsis;border-radius:0}.pa-n:hover{border-color:var(--marca)}.pa-n:focus{outline:none;border-color:var(--texto)}
+.pa-c p{margin:0;font-size:13px;line-height:1.4;color:var(--texto2)}
+.pa-c footer{margin-top:auto;display:flex;align-items:center;gap:8px;padding-top:10px}
+.pa-c footer .btn{flex:1;min-height:46px;border-radius:12px;font:700 18px/1 var(--tit)}.pa-c footer .btn.prim{box-shadow:0 4px 0 #8FB22C;font-weight:800}
+.pa-c .q{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:var(--texto2);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+button.pa-c{border:2px dashed rgba(242,244,248,.4);background:rgba(14,26,54,.6);color:var(--texto);align-items:flex-start;justify-content:center;text-align:left;cursor:pointer;gap:6px;transition:transform var(--rapida) var(--salida)}button.pa-c:active{transform:scale(.98)}
+.pa-c b.t{font:800 25px/1.05 var(--tit)}
+.pa-c.mas{background:rgba(14,26,54,.6);justify-content:center;gap:6px}.pa-c.mas em{align-self:flex-start;font-style:normal;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid var(--marca);color:var(--texto2);margin-bottom:4px}
+.pa-cambiar{margin-left:auto;align-self:flex-start;min-height:44px;margin-top:-10px;margin-right:-6px;padding:0 6px;border:0;background:none;color:var(--texto2);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ini-partida-cab.con{flex-direction:row;align-items:flex-start}.ini-partida-cab.con>div{display:flex;flex-direction:column;min-width:0}
+body.fija .pa{height:100%;overflow:hidden auto;overscroll-behavior:none;scrollbar-width:none;padding:max(14px,env(safe-area-inset-top)) max(3vw,24px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(3vw,24px,env(safe-area-inset-left))}
+@media(max-height:360px){.pa-c{min-height:200px;padding:12px 14px}.pa-esc{height:36px;margin-bottom:4px}}
+@media(max-width:700px){.pa-fila{gap:8px}.pa-c{padding:12px}}
+/* lista de paquetes */
+.bv-packs{display:grid;gap:6px;margin:0;border:0;padding:0}
+.bv-pk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;min-height:54px;padding:7px 14px;border:2px solid transparent;border-radius:14px;background:rgba(23,37,72,.92);color:var(--texto);text-align:left;cursor:pointer}
+.bv-pk b{font:800 21px/1.05 var(--tit)}.bv-pk span{font-size:12.5px;color:var(--texto2);grid-column:1}.bv-pk em{font-style:normal;font-size:12px;color:var(--texto2);grid-column:2;grid-row:1/3}
+.bv-pk[aria-pressed=true]{border-color:var(--texto);background:var(--panel2)}
 /* crear los torneos propios */
 .cr{position:relative;z-index:1;min-height:100vh;min-height:100dvh;padding:14px max(3vw,24px) 24px;display:flex;flex-direction:column;gap:14px}
 .cr h1{font:800 clamp(28px,3.8vw,42px)/1 var(--tit);margin:0}
@@ -727,11 +753,46 @@ function validarPack(pk){
 // partida nueva a partir de un paquete (ya validado)
 /* escudos: las imágenes que vienen adentro del paquete se guardan en el celular (IndexedDB), no en la partida */
 const ESC={};let ESC_NUEVOS=null;
-function escDB(){return new Promise((ok,mal)=>{if(!window.indexedDB)return mal();const r=indexedDB.open('master-futbol-escudos',1);r.onupgradeneeded=()=>r.result.createObjectStore('e');r.onsuccess=()=>ok(r.result);r.onerror=()=>mal(r.error);});}
-async function escGuardar(mapa){try{const db=await escDB();await new Promise((ok,mal)=>{const tx=db.transaction('e','readwrite'),st=tx.objectStore('e');st.clear();for(const k in mapa)st.put(mapa[k],k);tx.oncomplete=ok;tx.onerror=()=>mal(tx.error);});}catch(e){}}
-async function escCargar(){try{const db=await escDB();const ids=Object.keys(S.teams).filter(k=>S.teams[k].escudo==='db');if(!ids.length)return;
-  await new Promise(ok=>{const st=db.transaction('e','readonly').objectStore('e');let n=ids.length;for(const k of ids){const r=st.get(k);r.onsuccess=()=>{if(r.result)ESC[k]=r.result;if(!--n)ok();};r.onerror=()=>{if(!--n)ok();};}});
-  render();}catch(e){}}
+/* tres cajones: 'e' escudos (clave "partida|equipo"), 'partidas' (las que no están abiertas) y 'packs' (paquetes ya bajados) */
+function escDB(){return new Promise((ok,mal)=>{if(!window.indexedDB)return mal();const r=indexedDB.open('master-futbol-escudos',2);r.onupgradeneeded=()=>{for(const k of['e','partidas','packs'])if(!r.result.objectStoreNames.contains(k))r.result.createObjectStore(k);};r.onsuccess=()=>ok(r.result);r.onerror=()=>mal(r.error);r.onblocked=()=>mal(new Error('ocupada'));});}
+async function dbHacer(caja,modo,fn){const db=await escDB();try{return await new Promise((ok,mal)=>{const tx=db.transaction(caja,modo),q=fn(tx.objectStore(caja));tx.oncomplete=()=>ok(q&&q.result);tx.onerror=tx.onabort=()=>mal(tx.error);});}finally{db.close();}}
+const dbLeer=(caja,k)=>dbHacer(caja,'readonly',st=>st.get(k)),dbPoner=(caja,k,v)=>dbHacer(caja,'readwrite',st=>st.put(v,k)),dbSacar=(caja,k)=>dbHacer(caja,'readwrite',st=>st.delete(k));
+const rangoEsc=g=>IDBKeyRange.bound(g+'|',g+'|\uffff');
+async function escGuardar(mapa){const g=S.gid||'p1';try{await dbHacer('e','readwrite',st=>{st.delete(rangoEsc(g));for(const k in mapa)st.put(mapa[k],g+'|'+k);});}catch(e){}}
+async function escCargar(){const g=S.gid||'p1',ids=Object.keys(S.teams).filter(k=>S.teams[k].escudo==='db');if(!ids.length)return;
+  try{const db=await escDB();await new Promise(ok=>{const tx=db.transaction('e','readonly'),st=tx.objectStore('e');tx.oncomplete=tx.onerror=ok;for(const k of ids){const r=st.get(g+'|'+k);r.onsuccess=()=>{if(r.result)ESC[k]=r.result;else{const v=st.get(k);v.onsuccess=()=>{if(v.result)ESC[k]=v.result;};}};}});db.close();if((S.gid||'p1')===g)render();}catch(e){}}
+
+/* ---------- varias partidas ----------
+   La abierta vive en localStorage, como siempre. Las demás esperan en la caja 'partidas'. PT es la lista que se muestra. */
+const PT_CLAVE='master-futbol.partidas',PT_LUGARES=2;
+let PT={act:'p1',l:[]};
+function ptCargar(){try{const x=JSON.parse(localStorage.getItem(PT_CLAVE));if(x&&Array.isArray(x.l))PT=x;}catch(e){}}
+function ptAnotar(){
+  if(!S||S.sinElegir)return;const g=S.gid||'p1';let x=PT.l.find(p=>p.id===g);if(!x)PT.l.push(x={id:g});
+  const mp=S.miPais,h=S.hist[S.hist.length-1],lp=ligas().find(l=>l.p===mp)||ligas()[0],u=h&&lp&&h.ligas[lp.id];
+  const top=Object.values(S.teams).filter(t=>!mp||t.p===mp).sort((a,b)=>b.lv-a.lv).slice(0,3);
+  Object.assign(x,{pack:S.pack.nombre,pais:mp&&PAISES[mp]!==S.pack.nombre?PAISES[mp]||'':'',year:S.year,hist:S.hist.length,f:S.se.fecha,tot:S.se.total,fin:!!S.se.fin,camp:u?nombre(campeonesDe(u)[0]):'',top:top.map(t=>({c:colores(t),e:t.escudo==='db'?ESC[t.id]||null:null})),t:Date.now()});
+  PT.act=g;try{localStorage.setItem(PT_CLAVE,JSON.stringify(PT));}catch(e){}
+}
+async function ptGuardarActual(){if(S.sinElegir)return;guardarYa();await dbPoner('partidas',S.gid||'p1',JSON.stringify(S));}
+function ptPoner(st){S=st;for(const k in ESC)delete ESC[k];Object.assign(ui,{rev:null,ronda:{},panel:null,etapa:{},elige:null,cr:null,bv:null,cambiaPack:false,partidas:false,tab:'inicio'});CLAS_DE=null;PLANT.clear();ajustarUi();}
+async function ptAbrir(id){
+  if(id===(S.gid||'p1')&&!S.sinElegir){ui.partidas=false;return render();}
+  try{const t=await dbLeer('partidas',id);if(!t)throw 0;await ptGuardarActual();ptPoner(normalizar(JSON.parse(t)));S.gid=id;usarMiPais();guardarYa();render();escCargar();}
+  catch(e){alert('No se pudo abrir esa partida.');}
+}
+async function ptNueva(){
+  if(PT.l.length>=PT_LUGARES)return;
+  try{await ptGuardarActual();}catch(e){return alert('No se pudo guardar la partida actual, así que no empecé una nueva.');}
+  let k=1;while(PT.l.some(p=>p.id==='p'+k))k++;const st=inicial();ptPoner(st);S.gid='p'+k;armarTemporada();render();
+}
+async function ptBorrar(id){
+  const x=PT.l.find(p=>p.id===id);if(!x||!confirm(`¿Borrar la partida “${x.n||x.pais||x.pack}”? No se puede recuperar.`))return;
+  PT.l=PT.l.filter(p=>p.id!==id);try{localStorage.setItem(PT_CLAVE,JSON.stringify(PT));}catch(e){}
+  try{await dbSacar('partidas',id);await dbHacer('e','readwrite',st=>st.delete(rangoEsc(id)));}catch(e){}
+  if(id===(S.gid||'p1')){const o=PT.l[0],t=o&&await dbLeer('partidas',o.id).catch(()=>null);if(t){ptPoner(normalizar(JSON.parse(t)));S.gid=o.id;usarMiPais();guardarYa();escCargar();}else{ptPoner(inicial());S.gid='p1';armarTemporada();guardarYa();}ui.partidas=!!PT.l.length;}
+  render();
+}
 function estadoDesdePack(pk,ritmo){
   const st={v:1,year:Math.round(+pk.anio)||2026,config:{sorpresas:'normal',evolucion:'real',localia:true,ritmo:ritmo||'auto'},teams:{},comps:[],hist:[],se:null,nid:1,
     pack:{nombre:String(pk.nombre),autor:String(pk.autor||''),descripcion:String(pk.descripcion||'')},paises:clone(pk.paises),clasicos:clone(pk.clasicos||[]),h2h:{}};
@@ -764,7 +825,7 @@ function exportarPack(){
 // valida y, si sirve, reemplaza la partida por una nueva con ese paquete (quien llama confirma antes)
 function aplicarPack(pk){
   const err=validarPack(pk);if(err.length)return err;
-  ESC_NUEVOS=null;S=estadoDesdePack(pk,S&&S.config.ritmo);armarTemporada();guardarYa();
+  const gid=S&&S.gid;ESC_NUEVOS=null;S=estadoDesdePack(pk,S&&S.config.ritmo);if(gid)S.gid=gid;armarTemporada();guardarYa();
   for(const k in ESC)delete ESC[k];if(ESC_NUEVOS){Object.assign(ESC,ESC_NUEVOS);escGuardar(ESC_NUEVOS);}ESC_NUEVOS=null;
   ui.rev=null;ui.ronda={};ui.panel=null;
   const l=ligas()[0];if(l){ui.liga=l.id;ui.pais=l.p;ui.palComp=l.id;ui.histLiga=l.id;ui.eqPais=l.p;}
@@ -849,7 +910,9 @@ const nombre=id=>S.teams[id]?S.teams[id].n:'—';
 const ligaDe=id=>S.comps.find(c=>c.type==='liga'&&c.teams.includes(id));
 const reduceMov=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function guardarYa(){try{localStorage.setItem(CLAVE,JSON.stringify(S));}catch(e){}}
+// si el celular no tiene más lugar hay que avisar: antes se perdía lo jugado sin decir nada
+let avisoLugar=false;
+function guardarYa(){try{localStorage.setItem(CLAVE,JSON.stringify(S));avisoLugar=false;}catch(e){if(!avisoLugar&&e&&/quota/i.test(e.name+e.message)){avisoLugar=true;alert('Tu partida ya no entra en el lugar que da el celular, así que lo nuevo no se está guardando. Guardala en un archivo desde Armado.');}}try{ptAnotar();}catch(e){}}
 let tg=null;const guardar=()=>{clearTimeout(tg);tg=setTimeout(guardarYa,250);};
 function cargar(){try{const r=localStorage.getItem(CLAVE);if(r){const s=JSON.parse(r);if(s&&s.v===1&&s.se)return normalizar(s);}}catch(e){}return null;}
 
@@ -2108,6 +2171,7 @@ ${arcos}${banderines}
   return ESTADIO;
 }
 function vInicio(){
+  if(ui.partidas)return vPartidas();
   if(ui.cr)return vCrear();
   if(enBienvenida()){setTimeout(bvPreguntar);return vBienvenida();}
   const se=S.se,d=comp(ui.liga),L=se.ligas[ui.liga],nh=S.hist.length;
@@ -2121,7 +2185,7 @@ function vInicio(){
 <section class="ini-izq">
 <h1 class="ini-marca">Master Fútbol</h1>
 <div class="ini-partida">
-<div class="ini-partida-cab"><span>Tu partida</span><b>${estado}</b></div>
+<div class="ini-partida-cab con"><div><span>${esc((PT.l.find(p=>p.id===(S.gid||'p1'))||{}).n||'Tu partida')}</span><b>${estado}</b></div><button class="pa-cambiar" data-act="partidas">Partidas</button></div>
 ${dato}
 <button class="btn prim" data-act="seguir">${se.fin?'Ver el cierre':se.fecha===0?'Empezar a jugar':'Seguir jugando'}</button>
 <span class="ini-pie">${nh?`${nh} ${nh===1?'temporada jugada':'temporadas jugadas'}`:'Todavía no terminaste ninguna temporada'}</span>
@@ -2316,6 +2380,15 @@ function crPack(){
   for(const t of C.torneos.filter(t=>t.tipo==='copa'&&crCopaN(t)>=2))pk.competiciones.push({...COPA0,id:t.id,name:t.name,p:'MIO',cuando:'durante',formato:t.formato,grupos:t.grupos,pasan:t.pasan,gruposIV:t.iv,llavesIV:t.iv,finalUnica:t.finalUnica,cruces:t.cruces,fuentes:t.cupos.filter(q=>q.n>0&&L.some(x=>x.id===q.t)).map(q=>({liga:q.t,desde:1,hasta:q.n}))});
   return pk;
 }
+/* ---------- tus partidas ---------- */
+function vPartidas(){
+  const esc3=x=>`<div class="pa-esc" aria-hidden="true">${(x.top||[]).map(t=>t.e?`<img src="${esc(t.e)}" alt="">`:`<i class="dot" style="--c1:${esc(t.c[0])};--c2:${esc(t.c[1])}"></i>`).join('')}</div>`;
+  const c=PT.l.map(x=>{const act=x.id===(S.gid||'p1')&&!S.sinElegir;
+    return`<article class="pa-c${act?' act':''}">${esc3(x)}<input class="pa-n" type="text" maxlength="24" value="${esc(x.n||x.pais||x.pack)}" data-ch="ptNombre" data-id="${x.id}" aria-label="Nombre de la partida"><p>${esc(x.pack)}${x.pais&&x.n?', '+esc(x.pais):''}</p><p>Temporada ${x.year}${x.fin?', terminada':x.f?`, fecha ${x.f} de ${x.tot}`:', por empezar'}</p><p>${x.hist?`${x.hist} ${x.hist===1?'temporada jugada':'temporadas jugadas'}${x.camp?`. Último campeón: ${esc(x.camp)}`:''}`:'Primera temporada'}</p><footer><button class="btn${act?' prim':''}" data-act="paAbrir" data-v="${x.id}">${act?'Seguir':'Abrir'}</button><button class="q" data-act="paBorrar" data-v="${x.id}">Borrar</button></footer></article>`;});
+  if(PT.l.length<PT_LUGARES)c.push(`<button class="pa-c" data-act="paNueva"><b class="t">Nueva partida</b><p>Con un paquete o con tus propios torneos. La que tenés queda guardada.</p></button>`);
+  c.push(`<div class="pa-c mas"><em>Pronto</em><b class="t">Más lugares</b><p>Para tener más de ${PT_LUGARES} partidas a la vez.</p></div>`);
+  return`<div class="inicio">${escenaEstadio()}<div class="bv-velo"></div><div class="pa"><div class="pa-cab"><button class="casa" data-act="paVolver" aria-label="Volver al inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Tus partidas</h1></div><div class="pa-fila">${c.join('')}</div></div></div>`;
+}
 /* ---------- elegir paquete ---------- */
 const PAQUETES='https://raw.githubusercontent.com/zKeleo/master-futbol-paquetes/main/';
 const PAQUETE={archivo:'sudamerica.json',bytes:2122891,clubes:352,paises:10};
@@ -2330,56 +2403,69 @@ function escudoMuro([a,b,k],i){
   const P='M3 5C10 5 17 4 23 1c6 3 13 4 20 4v22c0 13-9 21-20 26C12 48 3 40 3 27z';
   return`<svg viewBox="0 0 46 54" aria-hidden="true"><clipPath id="bv${i}"><path d="${P}"/></clipPath><g clip-path="url(#bv${i})"><rect width="46" height="54" fill="${a}"/><g fill="${b}">${dib}</g></g><path d="${P}" fill="none" stroke="#F2F4F8" stroke-width="2.4"/></svg>`;
 }
+const PQ=()=>ui.bvLista||[{...PAQUETE,id:'sudamerica',nombre:'Sudamérica'}];
+const pqSel=()=>PQ().find(p=>p.id===ui.pq)||PQ()[0];
+const mbTxt=b=>(b/1048576).toFixed(1).replace('.',',');
+const pqBajado=q=>(ui.bvTengo||{})[q.id]===(q.actualizado||'')&&!!ui.bvTengo&&q.id in ui.bvTengo;
 function vBienvenida(){
-  const B=ui.bv||(ui.bv={fase:'oferta',p:0}),n=MURO.length,on=B.fase==='bajando'?Math.floor(B.p*n):n;
-  const reales=B.fase==='listo'?B.reales:null;
-  let i=0;const muro=FILAS_MURO.map(k=>`<div class="bv-fila">${Array.from({length:k},()=>{const j=i++,r=reales&&reales[j];return`<span class="bv-esc${j>=on?' falta':''}${r?' llega':''}"${r?` style="animation-delay:${j*18}ms"`:''}>${r?`<img src="${esc(r)}" alt="">`:escudoMuro(MURO[j],j)}</span>`;}).join('')}</div>`).join('');
-  const mb=b=>(b/1048576).toFixed(1).replace('.',','),Q=ui.bvInfo||PAQUETE;
+  const B=ui.bv||(ui.bv={fase:'oferta',p:0}),L=PQ(),Q=pqSel(),M=Q.muro&&Q.muro.length>=MURO.length?Q.muro:MURO,n=MURO.length,on=B.fase==='bajando'?Math.floor(B.p*n):n;
+  const reales=B.fase==='listo'?B.reales:null,ya=pqBajado(Q);
+  let i=0;const muro=FILAS_MURO.map(k=>`<div class="bv-fila">${Array.from({length:k},()=>{const j=i++,r=reales&&reales[j];return`<span class="bv-esc${j>=on?' falta':''}${r?' llega':''}"${r?` style="animation-delay:${j*18}ms"`:''}>${r?`<img src="${esc(r)}" alt="">`:escudoMuro(M[j],j)}</span>`;}).join('')}</div>`).join('');
   const sin=`<button class="btn sec" data-act="bvSin"><b>Crear mis torneos</b><span>Tus clubes, tus reglas</span></button>`;
+  const flecha=ICO('<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',26);
   const cont={
-    oferta:()=>`<h1>Sudamérica, con sus clubes de verdad</h1><p>${Q.clubes} clubes de ${Q.paises} países, con sus escudos, sus ligas, sus copas y sus clásicos.</p>
-<div><button class="btn prim" data-act="bvBajar">${ICO('<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',26)}Descargar el paquete</button><p class="bv-peso">Pesa ${mb(Q.bytes)} MB y se baja una sola vez</p></div>${sin}`,
-    bajando:()=>`<h1>Bajando Sudamérica</h1><p>Cuando termine elegís tu país y empezás a jugar, aunque te quedes sin internet.</p>
-<div class="bv-barra" role="progressbar" aria-label="Descarga del paquete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(B.p*100)}"><i style="transform:scaleX(${B.p})"></i></div><div class="bv-est"><span class="num" id="bvMb">${mb(B.p*Q.bytes)} de ${mb(Q.bytes)} MB</span><b class="num" id="bvPct">${Math.round(B.p*100)} %</b></div><button class="bv-volver" data-act="bvCancelar">Cancelar</button>`,
+    oferta:()=>L.length<2?`<h1>${esc(Q.nombre)}, con sus clubes de verdad</h1><p>${Q.clubes} clubes de ${Q.paises} países, con sus escudos, sus ligas, sus copas y sus clásicos.</p>
+<div><button class="btn prim" data-act="bvBajar">${ya?`Empezar con ${esc(Q.nombre)}`:flecha+'Descargar el paquete'}</button><p class="bv-peso">${ya?'Ya lo tenés en tu celular':`Pesa ${mbTxt(Q.bytes)} MB y se baja una sola vez`}</p></div>${sin}`
+    :`<h1>¿Dónde querés jugar?</h1><div class="bv-packs" role="group" aria-label="Paquetes">${L.map(p=>`<button class="bv-pk" data-act="bvElegir" data-v="${esc(p.id)}" aria-pressed="${p===Q}"><b>${esc(p.nombre)}</b><span>${p.clubes} clubes de ${p.paises} países</span><em>${pqBajado(p)?'En tu celular':mbTxt(p.bytes)+' MB'}</em></button>`).join('')}</div>
+<button class="btn prim" data-act="bvBajar">${ya?`Empezar con ${esc(Q.nombre)}`:`${flecha}Descargar ${esc(Q.nombre)}`}</button>${sin}`,
+    bajando:()=>`<h1>Bajando ${esc(Q.nombre)}</h1><p>Cuando termine elegís tu país y empezás a jugar, aunque te quedes sin internet.</p>
+<div class="bv-barra" role="progressbar" aria-label="Descarga del paquete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(B.p*100)}"><i style="transform:scaleX(${B.p})"></i></div><div class="bv-est"><span class="num" id="bvMb">${mbTxt(B.p*Q.bytes)} de ${mbTxt(Q.bytes)} MB</span><b class="num" id="bvPct">${Math.round(B.p*100)} %</b></div><button class="bv-volver" data-act="bvCancelar">Cancelar</button>`,
     listo:()=>`<h1>Ya están todos</h1><p>${Q.clubes} clubes guardados en tu celular.</p>`,
     error:()=>`<h1>No se pudo bajar</h1><p class="bv-error" role="alert">${esc(B.err||'Se cortó la conexión.')} Revisá que tengas internet y probá de nuevo.</p>
 <button class="btn prim" data-act="bvBajar">Probar de nuevo</button>${sin}`}[B.fase]();
-  return`<div class="inicio">${escenaEstadio()}<div class="bv-velo"></div><div class="bv"><section class="bv-izq"><p class="bv-marca">Master Fútbol</p>${cont}${!S.sinElegir&&B.fase!=='bajando'&&B.fase!=='listo'?'<button class="bv-volver" data-act="bvVolver">Volver a mi partida</button>':''}</section><div class="bv-muro" aria-hidden="true">${muro}</div></div></div>`;
+  const vuelve=B.fase==='bajando'||B.fase==='listo'?'':!S.sinElegir?'<button class="bv-volver" data-act="bvVolver">Volver a mi partida</button>':PT.l.length?'<button class="bv-volver" data-act="partidas">Volver a mis partidas</button>':'';
+  return`<div class="inicio">${escenaEstadio()}<div class="bv-velo"></div><div class="bv"><section class="bv-izq">${L.length<2||B.fase!=='oferta'?'<p class="bv-marca">Master Fútbol</p>':''}${cont}${vuelve}</section><div class="bv-muro" aria-hidden="true">${muro}</div></div></div>`;
 }
 const enBienvenida=()=>!!S&&(S.sinElegir||!!ui.cambiaPack);
 // mientras baja solo se tocan la barra, los números y los escudos: no se vuelve a dibujar el estadio
 function bvAvance(){
-  const B=ui.bv,Q=ui.bvInfo||PAQUETE,i=$('.bv-barra i');if(!i)return;
-  const mb=b=>(b/1048576).toFixed(1).replace('.',',');
+  const B=ui.bv,Q=pqSel(),i=$('.bv-barra i');if(!i)return;
   i.style.transform=`scaleX(${B.p})`;i.parentNode.setAttribute('aria-valuenow',Math.round(B.p*100));
-  $('#bvMb').textContent=`${mb(B.p*Q.bytes)} de ${mb(Q.bytes)} MB`;$('#bvPct').textContent=Math.round(B.p*100)+' %';
+  $('#bvMb').textContent=`${mbTxt(B.p*Q.bytes)} de ${mbTxt(Q.bytes)} MB`;$('#bvPct').textContent=Math.round(B.p*100)+' %';
   const on=Math.floor(B.p*MURO.length);document.querySelectorAll('.bv-esc').forEach((e,j)=>e.classList.toggle('falta',j>=on));
 }
 let bvCorte=null;
-// datos del paquete (peso y cantidad de clubes) desde el repositorio de paquetes: así se actualiza sin tocar el juego
+// lista de paquetes (nombre, peso, cantidad de clubes) desde el repositorio de paquetes: así se suman sin tocar el juego
 async function bvPreguntar(){
-  if(ui.bvInfo||ui.bvPregunto)return;ui.bvPregunto=true;
-  try{const r=await fetch(PAQUETES+'paquetes.json',{cache:'no-cache'});if(!r.ok)return;const x=(await r.json()).paquetes[0];
-    if(x&&/^[\w.-]+\.json$/.test(x.archivo)&&+x.bytes>0&&+x.clubes>0&&+x.paises>0){ui.bvInfo={archivo:x.archivo,bytes:+x.bytes,clubes:+x.clubes,paises:+x.paises};if(enBienvenida()&&(!ui.bv||ui.bv.fase==='oferta')&&ui.tab==='inicio')render();}
-  }catch(e){}
+  if(ui.bvPregunto)return;ui.bvPregunto=true;let cambio=false;
+  try{const g=await dbLeer('packs','tengo');ui.bvTengo=g||{};cambio=!!g;}catch(e){ui.bvTengo={};}
+  try{const r=await fetch(PAQUETES+'paquetes.json',{cache:'no-cache'});if(r.ok){
+    const l=(await r.json()).paquetes.filter(x=>x&&/^[\w.-]+\.json$/.test(x.archivo)&&x.nombre&&+x.bytes>0&&+x.clubes>0&&+x.paises>0).map(x=>({id:String(x.archivo).replace(/\.json$/,''),nombre:String(x.nombre).slice(0,30),archivo:x.archivo,bytes:+x.bytes,clubes:+x.clubes,paises:+x.paises,actualizado:String(x.actualizado||''),muro:Array.isArray(x.muro)?x.muro.filter(m=>Array.isArray(m)&&HEX.test(m[0])&&HEX.test(m[1])&&'lfbmh'.includes(m[2])):null}));
+    if(l.length){ui.bvLista=l;cambio=true;try{localStorage.setItem('master-futbol.lista',JSON.stringify(l));}catch(e){}}}}
+  catch(e){try{const l=JSON.parse(localStorage.getItem('master-futbol.lista'));if(l&&l.length){ui.bvLista=l;cambio=true;}}catch(x){}}
+  if(cambio&&enBienvenida()&&(!ui.bv||ui.bv.fase==='oferta')&&ui.tab==='inicio'&&!ui.cr&&!ui.partidas)render();
 }
 async function bvBajar(){
-  const Q=ui.bvInfo||PAQUETE,corte=bvCorte=new AbortController();
-  ui.bv={fase:'bajando',p:0};render();
-  let pk;
-  try{
-    const r=await fetch(PAQUETES+Q.archivo,{cache:'no-cache',signal:corte.signal});
-    if(!r.ok)throw new Error(`El sitio de los paquetes respondió con un error (${r.status}).`);
-    const partes=[];let van=0;
-    if(r.body&&r.body.getReader){const L=r.body.getReader();for(;;){const{done,value}=await L.read();if(done)break;partes.push(value);van+=value.length;ui.bv.p=Math.min(.99,van/Q.bytes);bvAvance();}}
-    else partes.push(await r.arrayBuffer());
-    pk=JSON.parse(await new Blob(partes).text());
-    const err=validarPack(pk);if(err.length)throw new Error('El paquete llegó con errores.');
-  }catch(e){
+  const Q=pqSel(),corte=bvCorte=new AbortController();
+  let pk=null;
+  if(pqBajado(Q)){try{pk=JSON.parse(await dbLeer('packs',Q.id));if(validarPack(pk).length)pk=null;}catch(e){pk=null;}}
+  if(!pk){
+    ui.bv={fase:'bajando',p:0};render();
+    try{
+      const r=await fetch(PAQUETES+Q.archivo,{cache:'no-cache',signal:corte.signal});
+      if(!r.ok)throw new Error(`El sitio de los paquetes respondió con un error (${r.status}).`);
+      const partes=[];let van=0;
+      if(r.body&&r.body.getReader){const L=r.body.getReader();for(;;){const{done,value}=await L.read();if(done)break;partes.push(value);van+=value.length;ui.bv.p=Math.min(.99,van/Q.bytes);bvAvance();}}
+      else partes.push(await r.arrayBuffer());
+      const txt=await new Blob(partes).text();pk=JSON.parse(txt);
+      const err=validarPack(pk);if(err.length)throw new Error('El paquete llegó con errores.');
+      try{await dbPoner('packs',Q.id,txt);const g={...(ui.bvTengo||{}),[Q.id]:Q.actualizado||''};await dbPoner('packs','tengo',g);ui.bvTengo=g;}catch(e){}
+    }catch(e){
+      if(corte.signal.aborted)return;
+      ui.bv={fase:'error',err:e instanceof TypeError?'Se cortó la conexión.':e instanceof SyntaxError?'El paquete llegó incompleto.':e.message};return render();
+    }
     if(corte.signal.aborted)return;
-    ui.bv={fase:'error',err:e instanceof TypeError?'Se cortó la conexión.':e instanceof SyntaxError?'El paquete llegó incompleto.':e.message};return render();
   }
-  if(corte.signal.aborted)return;
   // los escudos de colores pasan a ser los de verdad y se sigue con la elección del país
   const mejores=pk.equipos.filter(t=>/^data:image\//.test(t.escudo||'')).sort((a,b)=>b.lv-a.lv),porPais={};
   const sel=mejores.filter(t=>(porPais[t.p]=(porPais[t.p]||0)+1)<=3).slice(0,MURO.length).map(t=>t.escudo);
@@ -3018,9 +3104,15 @@ document.addEventListener('click',e=>{
     case'emPM':{const e=L.etapas[+b.dataset.i],u=e.puestos[e.puestos.length-1],n=L.teams.length;if(u[1]-u[0]>=3){const m=Math.floor((u[0]+u[1])/2);e.puestos.push([m+1,u[1]]);u[1]=m;}else if(u[1]<n-1)e.puestos.push([u[1]+1,n]);delete e.nombres;cambioDeArmado();break;}
     case'emPQ':{const e=L.etapas[+b.dataset.i];e.puestos.splice(+b.dataset.k,1);delete e.nombres;cambioDeArmado();break;}
     case'fcEd':ui.fcEd=!ui.fcEd;return;
+    case'partidas':ptAnotar();ui.partidas=true;break;
+    case'paVolver':ui.partidas=false;break;
+    case'paAbrir':ptAbrir(v);return;
+    case'paNueva':ptNueva();return;
+    case'paBorrar':ptBorrar(v);return;
     case'cambiarPack':ui.cambiaPack=true;ui.bv=null;ui.panel=null;ui.tab='inicio';break;
     case'bvVolver':ui.cambiaPack=false;ui.bv=null;break;
     case'bvCancelar':if(bvCorte)bvCorte.abort();ui.bv=null;break;
+    case'bvElegir':ui.pq=v;break;
     case'bvBajar':if(!S.sinElegir&&!confirm('Vas a empezar una partida nueva y la actual se pierde. Si la querés conservar, guardala antes en un archivo desde Armado.'))return;bvBajar();return;
     case'bvSin':ui.cr=crCargar();if(!ui.cr.torneos.length)ui.cr=crNuevo();break;
     case'crSalir':ui.cr=null;ui.bv=null;break;
@@ -3068,6 +3160,7 @@ document.addEventListener('change',e=>{
     case'tPais':S.teams[id].p=v;guardar();break;
     case'lNombre':if(v.trim())L.name=v.trim();cambioDeArmado();break;
     case'lPais':L.p=v;cambioDeArmado();break;
+    case'ptNombre':{const x=PT.l.find(p=>p.id===id);if(x){x.n=v.trim();try{localStorage.setItem(PT_CLAVE,JSON.stringify(PT));}catch(e){}}break;}
     case'crNom':if(v.trim())L.name=v.trim();crGuardar();break;
     case'crN':crCantidad(L,num(v,2,64));crGuardar();break;
     case'crCN':if(v.trim())ui.cr.clubes[id].n=v.trim();crGuardar();break;
@@ -3123,7 +3216,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{if(e.target.dataset.ch==='tNivel'){const t=$('#nivTxt');if(t)t.textContent=e.target.value;}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.panel||ui.portal)){ui.panel=null;ui.portal=false;render();}});
 
-S=cargar();
+ptCargar();S=cargar();
 if(!S){S=inicial();armarTemporada();guardarYa();}
 ajustarUi();usarMiPais();
 render();escCargar();
