@@ -35,14 +35,19 @@ Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 21/12/
 - El lienzo no carga imágenes de otros sitios; para ver escudos usar páginas en GitHub Pages.
 - Google Play pone los escudos de equipos como ejemplo de contenido que infringe: la versión de la tienda va con escudos de colores y el paquete con escudos reales vive aparte (como los datapacks de comunidad de World Soccer Champs).
 
+## Paquetes y etapas (21/12/2026, segunda parte)
+
+- Paquetes en un repo aparte: `zKeleo/master-futbol-paquetes` (público). `sudamerica.json` es el que baja el juego; `paquetes.json` es la lista que lee la pantalla (peso, clubes, países); `para-armar.json` tiene links a los escudos que faltan y lo usa `armar-paquete.html`.
+- Sudamérica completo: 352 clubes (primera y segunda de los diez países), copas nacionales, supercopas, Libertadores, Sudamericana, Recopa, ciudad, estadio, fundación, apodo, títulos reales y listas de campeones. Faltan 120 escudos (99 tienen link en `para-armar.json`; 21 no tienen imagen en Wikipedia).
+- Pantalla para elegir paquete (`vBienvenida`, `bvBajar`, `S.sinElegir`, `ui.cambiaPack`) y clubes inventados (`packInventado`): aprobadas y publicadas.
+- Rama `etapas` (sin publicar, falta el ok del usuario sobre el lienzo, páginas "Torneos por etapas" y "Ficha del club"): ligas por etapas (`c.etapas`, `c.campeon`, `c.descenso`, `c.promTemp`; explicado en el comentario del motor), vistas, portal, editor con modelos y ficha del club. Los formatos reales de cada país están en `docs/formatos-2026.md` y ya van en el paquete (la versión publicada los ignora).
+
 ## Lo que sigue
 
-1. El usuario arma el paquete con imágenes en `armar-paquete.html` desde su tablet o PC y lo prueba (Armado → Cargar paquete desde archivo). Después crea un repo aparte (por ejemplo `master-futbol-paquetes`) para alojarlo.
-2. En la pantalla "¿De qué país es tu partida?", una lista de paquetes para bajar con un toque (como World Soccer Champs). Diseñarla en el lienzo primero.
-3. Decisiones que tiene que tomar el usuario:
-   - "Empezar de cero": ¿vuelve al paquete Sudamérica o al paquete que esté usando?
-   - El historial entre clubes hace crecer la partida (+30–40 %; unos 100 KB, muy por debajo del límite). ¿Se acepta así?
-   - Revisar nombres de clásicos dudosos (Defensor–Danubio, San Lorenzo–Huracán, Colo-Colo–Católica) y agregar los de Liga de Quito.
-4. Portal: la columna "Cómo viene la temporada" repite estructura; cuando una liga terminó y siguen las copas, repite la tabla final.
-5. Plan de juego acordado antes de Android: historia de cada club (temporadas en Primera, máximo goleador histórico), pases de jugadores y envejecimiento, una segunda copa internacional y una Supercopa, rediseño de las llaves de las copas y de las pantallas Equipos y Armado.
-6. Después: app Android con Capacitor (APK armado con GitHub Actions), cuenta de Play Console (US$25), política de privacidad, prueba cerrada con 12 testers durante 14 días. Más adelante: Mi club, monetización (nunca anuncios en medio de una fecha, nada de sobres al azar pagos) y Mi jugador.
+1. Ok del usuario a la rama `etapas` → pasarla a `main` (subir el número de caché en `sw.js`).
+2. El usuario baja los 99 escudos nuevos con `armar-paquete.html` y pasa el archivo; meterlo como `sudamerica.json` y actualizar `paquetes.json`.
+3. Más paquetes: Europa, Norteamérica y el resto. Con más de uno, la pantalla de bienvenida necesita una lista para elegir (dibujarla primero).
+4. Jugadores reales: esperar al mercado de pases de enero. Antes hay que darle al juego planteles de verdad (edad, retiro, pases).
+5. La partida crece unos 35 KB por temporada con el paquete completo; el navegador permite unos 5 MB (alrededor de 140 temporadas). Achicar el historial antes de eso y avisar si no se pudo guardar (hoy `guardarYa` falla en silencio).
+6. Copas: siguen con grupos y llaves; falta la fase previa de la Libertadores y que los terceros pasen a la Sudamericana.
+7. Después: app Android con Capacitor (APK con GitHub Actions), cuenta de Play Console (US$25), política de privacidad, prueba cerrada con 12 testers durante 14 días. Más adelante: Mi club, monetización (nunca anuncios en medio de una fecha, nada de sobres al azar pagos) y Mi jugador.
