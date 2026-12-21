@@ -259,6 +259,11 @@ body.en-inicio main{padding-top:max(14px,3vh)}
 .campeon svg{color:var(--campeon);flex:none}
 .campeon .cc-t{color:var(--campeon)}
 .campeon .dot{width:20px;height:24px}
+/* escudo real cuando el paquete lo trae; si no carga, vuelve el escudito de colores */
+.dot.esc{background:none;box-shadow:none;border-radius:0;width:18px;height:18px;margin:0 -2px}
+.dot.esc img{display:block;width:100%;height:100%;object-fit:contain}
+.campeon .dot.esc{width:26px;height:26px}.ini-dato .dot.esc{width:28px;height:28px;box-shadow:none}
+.pais .esc .dot.esc{width:18px;height:18px}
 
 /* inicio con estadio */
 body.en-inicio main{padding:0}
@@ -560,6 +565,13 @@ function validarPack(pk){
   return err;
 }
 // partida nueva a partir de un paquete (ya validado)
+/* escudos: las imágenes que vienen adentro del paquete se guardan en el celular (IndexedDB), no en la partida */
+const ESC={};let ESC_NUEVOS=null;
+function escDB(){return new Promise((ok,mal)=>{if(!window.indexedDB)return mal();const r=indexedDB.open('master-futbol-escudos',1);r.onupgradeneeded=()=>r.result.createObjectStore('e');r.onsuccess=()=>ok(r.result);r.onerror=()=>mal(r.error);});}
+async function escGuardar(mapa){try{const db=await escDB();await new Promise((ok,mal)=>{const tx=db.transaction('e','readwrite'),st=tx.objectStore('e');st.clear();for(const k in mapa)st.put(mapa[k],k);tx.oncomplete=ok;tx.onerror=()=>mal(tx.error);});}catch(e){}}
+async function escCargar(){try{const db=await escDB();const ids=Object.keys(S.teams).filter(k=>S.teams[k].escudo==='db');if(!ids.length)return;
+  await new Promise(ok=>{const st=db.transaction('e','readonly').objectStore('e');let n=ids.length;for(const k of ids){const r=st.get(k);r.onsuccess=()=>{if(r.result)ESC[k]=r.result;if(!--n)ok();};r.onerror=()=>{if(!--n)ok();};}});
+  render();}catch(e){}}
 function estadoDesdePack(pk,ritmo){
   const st={v:1,year:Math.round(+pk.anio)||2026,config:{sorpresas:'normal',evolucion:'real',localia:true,ritmo:ritmo||'auto'},teams:{},comps:[],hist:[],se:null,nid:1,
     pack:{nombre:String(pk.nombre),autor:String(pk.autor||''),descripcion:String(pk.descripcion||'')},paises:clone(pk.paises),clasicos:clone(pk.clasicos||[]),h2h:{}};
@@ -569,7 +581,7 @@ function estadoDesdePack(pk,ritmo){
   if(typeof cf.localia==='boolean')st.config.localia=cf.localia;
   for(const e of pk.equipos){
     const t={id:e.id,n:e.n.trim(),p:e.p,lv:+e.lv,base:+e.lv,c1:e.c1||null,c2:e.c2||null};
-    if(e.escudo)t.escudo=e.escudo;if(e.loc!=null)t.loc=+e.loc;
+    if(e.escudo){if(/^data:image\//.test(e.escudo)){(ESC_NUEVOS=ESC_NUEVOS||{})[t.id]=e.escudo;t.escudo='db';}else t.escudo=e.escudo;}if(e.loc!=null)t.loc=+e.loc;
     st.teams[t.id]=t;
   }
   for(const c of pk.competiciones)st.comps.push(c.type==='copa'?{...clone(COPA0),...clone(c)}:clone(c));
@@ -581,7 +593,7 @@ function estadoDesdePack(pk,ritmo){
 function inicial(){return estadoDesdePack(packPorDefecto());}
 // paquete con los datos de esta partida (niveles = los que se pusieron a mano, no los que fueron cambiando)
 function exportarPack(){
-  const eqs=Object.values(S.teams).map(t=>{const e={id:t.id,n:t.n,p:t.p,lv:Math.round(t.base!=null?t.base:t.lv),c1:t.c1||null,c2:t.c2||null};if(t.escudo)e.escudo=t.escudo;if(t.loc!=null)e.loc=t.loc;return e;});
+  const eqs=Object.values(S.teams).map(t=>{const e={id:t.id,n:t.n,p:t.p,lv:Math.round(t.base!=null?t.base:t.lv),c1:t.c1||null,c2:t.c2||null};if(t.escudo){const v=t.escudo==='db'?ESC[t.id]:t.escudo;if(v)e.escudo=v;}if(t.loc!=null)e.loc=t.loc;return e;});
   const ps={};for(const k of ORDEN)if(k!=='INT'&&k!=='OTR')ps[k]=PAISES[k];
   return{formato:'master-futbol-pack',version:1,nombre:S.pack.nombre,autor:S.pack.autor,descripcion:S.pack.descripcion,anio:S.year,
     paises:ps,config:{sorpresas:S.config.sorpresas,evolucion:S.config.evolucion,localia:S.config.localia},
@@ -590,7 +602,8 @@ function exportarPack(){
 // valida y, si sirve, reemplaza la partida por una nueva con ese paquete (quien llama confirma antes)
 function aplicarPack(pk){
   const err=validarPack(pk);if(err.length)return err;
-  S=estadoDesdePack(pk,S&&S.config.ritmo);armarTemporada();guardarYa();
+  ESC_NUEVOS=null;S=estadoDesdePack(pk,S&&S.config.ritmo);armarTemporada();guardarYa();
+  for(const k in ESC)delete ESC[k];if(ESC_NUEVOS){Object.assign(ESC,ESC_NUEVOS);escGuardar(ESC_NUEVOS);}ESC_NUEVOS=null;
   ui.rev=null;ui.ronda={};ui.panel=null;
   const l=ligas()[0];if(l){ui.liga=l.id;ui.pais=l.p;ui.palComp=l.id;ui.histLiga=l.id;ui.eqPais=l.p;}
   const c=copas()[0];if(c)ui.copa=c.id;
@@ -1445,7 +1458,7 @@ function logPortal(){
 /* ---------- piezas de interfaz ---------- */
 function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h);}
 function colores(t){if(t.c1)return[t.c1,t.c2||t.c1];const h=hash(t.n+t.p)%360;return[`hsl(${h} 42% 40%)`,`hsl(${(h+40)%360} 30% 84%)`];}
-const dot=id=>{const t=S.teams[id];if(!t)return'<i class="dot"></i>';const[a,b]=colores(t);return`<i class="dot" style="--c1:${a};--c2:${b}"></i>`;};
+const dot=id=>{const t=S.teams[id];if(!t)return'<i class="dot"></i>';const[a,b]=colores(t);const src=t.escudo?(t.escudo==='db'?ESC[id]:t.escudo):null;return src?`<i class="dot esc" style="--c1:${a};--c2:${b}"><img src="${esc(src)}" alt="" decoding="async" onerror="this.parentNode.classList.remove('esc');this.remove()"></i>`:`<i class="dot" style="--c1:${a};--c2:${b}"></i>`;};
 const eq=id=>S.teams[id]?`<button class="eq" data-act="equipo" data-id="${id}">${dot(id)}<span>${esc(S.teams[id].n)}</span></button>`:'<span class="muted">—</span>';
 const lv=id=>Math.round(S.teams[id].lv);
 const nomComp=id=>{const d=comp(id);if(d)return d.name;for(let i=S.hist.length-1;i>=0;i--){const x=S.hist[i].ligas[id]||S.hist[i].copas[id];if(x)return x.name;}return id;};
@@ -2256,7 +2269,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.panel||ui.porta
 S=cargar();
 if(!S){S=inicial();armarTemporada();guardarYa();}
 ajustarUi();usarMiPais();
-render();
+render();escCargar();
 }
 
 </script>
