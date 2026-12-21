@@ -258,6 +258,58 @@ body.en-inicio main{padding-top:max(14px,3vh)}
 .campeon .cc-t{color:var(--campeon)}
 .campeon .dot{width:20px;height:24px}
 
+/* inicio con estadio */
+body.en-inicio main{padding:0}
+body.en-inicio .inicio{display:block;max-width:none}
+.inicio{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden}
+.estadio{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ini-capa{position:relative;z-index:1;min-height:100vh;min-height:100dvh;box-sizing:border-box;padding:16px max(3vw,24px) 14px;display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:20px;align-items:start}
+.ini-izq{display:flex;flex-direction:column;gap:10px}
+.ini-marca{font:800 40px/1 var(--tit);margin:0;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.ini-marca::after{display:none}
+.ini-partida{background:rgba(14,26,54,.9);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.ini-partida .btn.prim{min-height:50px;border-radius:12px;box-shadow:0 5px 0 #8FB22C;font-size:21px}
+.ini-partida .btn.prim:active{box-shadow:0 2px 0 #8FB22C;transform:translateY(3px)}
+.ini-dato{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding:8px 10px;background:rgba(255,255,255,.06);border-radius:10px}
+.ini-dato .dot{width:22px;height:26px;box-shadow:0 0 0 2px #fff}
+.ini-dato div{display:flex;flex-direction:column;flex:1;min-width:0}
+.ini-dato span{font-size:11px;color:var(--texto2);flex-basis:auto}
+.ini-dato b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;font-family:inherit}
+.ini-dato em{font:800 21px/1 var(--tit);font-style:normal}
+.ini-der{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.ini-modos2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,420px)}
+.modo2{height:150px;border-radius:16px;background:rgba(14,26,54,.82);padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:var(--texto2);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.modo2 em{align-self:flex-end;font-style:normal;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--marca)}
+.modo2 b{font:800 20px/1 var(--tit)}
+.modo2 svg{opacity:.75}
+.modo2.activo{background:rgba(14,26,54,.95);box-shadow:inset 0 0 0 2px var(--texto),0 10px 26px rgba(0,0,0,.35);color:var(--texto);cursor:pointer;transition:transform var(--rapida) var(--salida)}
+.modo2.activo:active{transform:scale(.97)}
+.modo2.activo svg{opacity:1;color:var(--lima)}
+.modo2.activo em{background:var(--texto);color:var(--fondo);border-color:var(--texto)}
+.ini-atajos{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.ini-atajos button{min-height:40px;padding:0 14px;border:0;border-radius:99px;background:rgba(14,26,54,.85);color:var(--texto);font-size:13px;font-weight:600;cursor:pointer}
+.ini-atajos button:hover{background:var(--panel2)}
+.ini-pie{font-size:11px;color:var(--texto3)}
+@media(max-width:640px){.ini-capa{grid-template-columns:minmax(0,1fr)}.ini-der{align-items:stretch}.ini-modos2{width:100%}}
+
+/* tu historia, dentro de Temporada */
+.historia{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin:0 0 var(--s4)}
+.historia>div{background:var(--panel);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.historia .hl{font-size:12px;color:var(--texto2)}
+.h-camp{flex-direction:row!important;align-items:center;gap:12px!important}
+.h-camp svg{flex:none}
+.h-camp .eq{font:800 20px/1.05 var(--tit)}
+.camino{position:relative;height:24px;margin:2px 4px}
+.camino .riel{position:absolute;left:0;right:0;top:10px;height:4px;border-radius:2px;background:var(--linea)}
+.camino .hecho{position:absolute;left:0;top:10px;height:4px;border-radius:2px;background:var(--lima)}
+.camino i{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--fondo);border:2px solid var(--z1)}
+.camino i.fin{border-color:var(--campeon)}
+.camino i.yo{top:3px;width:18px;height:18px;margin-left:-9px;background:var(--lima);border:0;box-shadow:0 0 0 4px rgba(198,240,77,.25)}
+.camino-ley{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--texto2)}
+.h-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.h-top b{font:800 17px/1 var(--tit);text-align:right}
+@media(max-width:760px){.historia{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.historia>div:nth-child(2){grid-column:1/-1;order:-1}}
+
 /* celular parado: pedir que lo gire */
 #girar{display:none}
 @media (orientation:portrait) and (max-width:600px){
@@ -676,10 +728,24 @@ function estadoCopa(cup){
   if(s.k==='g')return`Fase de grupos, fecha ${s.md+1} de ${cup.plan.slots.filter(x=>x.k==='g').length}: se juega en la fecha ${f}`;
   return`${nombreRonda(cup,s.r)}${s.legs>1?(s.leg?', vuelta':', ida'):''}: se juega en la fecha ${f}`;
 }
+function tuHistoria(){
+  const se=S.se,nh=S.hist.length,lid=comp(ui.liga)?ui.liga:(ligas()[0]||{}).id,ld=comp(lid);
+  let camp='<div class="h-camp"><span class="hl">Todavía no hay campeones: terminá la primera temporada.</span></div>';
+  if(nh){const h=S.hist[nh-1],l=h.ligas[lid]||Object.values(h.ligas)[0];if(l){const c=l.tabla[0][0];
+    camp=`<div class="h-camp">${ICO('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5c0 3 1.3 4.5 3.2 4.8M16 6h3c0 3-1.3 4.5-3.2 4.8"/><path d="M12 13v4M8.5 20h7M10 17h4v3h-4z"/>',40).replace('stroke="currentColor"','stroke="#F2C230"')}<div style="display:flex;flex-direction:column;min-width:0"><span class="hl">Último campeón de ${esc(l.name)}, ${h.year}</span>${eq(c)}</div></div>`;}}
+  const pct=se.total?se.fecha/se.total*100:0;
+  const hitos=Object.values(se.copas).filter(c=>c.fechas&&c.fechas.length&&!c.def.efecto).map(c=>[c.fechas[0],c.def.name]);
+  const marcas=hitos.map(([f,n])=>`<i style="left:${(f/se.total*100).toFixed(1)}%" title="${esc(n)}: fecha ${f}"></i>`).join('');
+  const ley=hitos.length?hitos.map(([f,n])=>`${esc(n)}: fecha ${f}`).join(', '):'';
+  const camino=`<div><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:700 18px/1 var(--tit)">Temporada ${se.year}</b><span class="hl">${se.fecha} de ${se.total} fechas</span></div><div class="camino"><span class="riel"></span><span class="hecho" style="width:${pct}%"></span>${marcas}<i class="fin" style="left:100%;margin-left:-14px"></i><i class="yo" style="left:${Math.max(pct,1.5)}%"></i></div><div class="camino-ley"><span style="color:var(--z1)">${ley?'Arrancan las copas: '+ley:''}</span><span style="color:var(--campeon)">Final</span></div></div>`;
+  const T=titulos(),rk=Object.entries(T).map(([t,m])=>[t,(m[lid]||[]).length]).filter(x=>x[1]&&S.teams[x[0]]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const top=`<div><span class="hl">Más ganadores de ${esc(ld?ld.name:'')}</span>${rk.length?`<div class="h-top">${rk.map(([t,n])=>`${eq(t)}<b class="num">${n}</b>`).join('')}</div>`:'<span class="hl">Se llena a medida que juegues.</span>'}</div>`;
+  return `<div class="historia">${camp}${camino}${top}</div>`;
+}
 function vTemporada(){
   const se=S.se;if(se.fin)return vResumen();
   const ls=ligas().filter(l=>se.ligas[l.id]);
-  let h=`<h1>Temporada ${se.year}</h1><p class="sub">${se.fecha===0?`Todo listo: ${ls.length} ligas y ${Object.keys(se.copas).length} copas. Arrancá con “Jugar fecha 1”.`:`Van ${se.fecha} de ${se.total} fechas.`}</p>`+simVarias();
+  let h=`<h1>Temporada ${se.year}</h1><p class="sub">${se.fecha===0?`Todo listo: ${ls.length} ligas y ${Object.keys(se.copas).length} copas. Arrancá con “Jugar fecha 1”.`:`Van ${se.fecha} de ${se.total} fechas.`}</p>`+tuHistoria()+simVarias();
   h+=`<h2>Punteros</h2><div class="scroll"><table class="t"><thead><tr><th>Liga</th><th>Puntero</th><th class="n">Pts</th><th class="n">Ventaja</th><th class="n opt">Le quedan</th></tr></thead><tbody>`;
   for(const l of ls){const L=se.ligas[l.id],t=posiciones(l.id),q=Math.max(0,L.rounds.length-se.fecha);
     h+=`<tr class="link" data-act="irLiga" data-id="${l.id}"><td>${esc(l.name)} <span class="muted">${PAISES[l.p]}</span></td><td>${se.fecha?eq(t[0].id):'<span class="muted">—</span>'}</td><td class="n pts">${se.fecha?t[0].pts:''}</td><td class="n">${se.fecha&&t[1]?'+'+(t[0].pts-t[1].pts):''}</td><td class="n opt">${q?q+' fechas':'terminó'}</td></tr>`;}
@@ -698,30 +764,80 @@ const icoTabla=ICO('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3
 const icoClub=ICO('<path d="M12 3l7 3v5c0 5-3.2 8.3-7 10-3.8-1.7-7-5-7-10V6z"/><path d="M10 5v14M14 5v14"/>');
 const icoJug=ICO('<path d="M8.5 3L4 6l2 4 2-1v12h8V9l2 1 2-4-4.5-3c-.6 1.6-2 2.6-3.5 2.6S9.1 4.6 8.5 3z"/>');
 const icoCopa=ICO('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5c0 3 1.3 4.5 3.2 4.8M16 6h3c0 3-1.3 4.5-3.2 4.8"/><path d="M12 13v4M8.5 20h7M10 17h4v3h-4z"/>',22);
+// Estadio de noche dibujado a mano (viewBox 1600x740). Se arma una vez y se guarda.
+let ESTADIO=null;
+function escenaEstadio(){
+  if(ESTADIO)return ESTADIO;
+  const W=1600,mid=800;
+  const curva=(x,yb,d)=>yb-d*(1-Math.pow((x-mid)/mid,2));
+  const arco=(yb,d)=>`M0 ${yb} Q${mid} ${yb-2*d} ${W} ${yb}`;
+  const banda=(y1,d1,y2,d2,fill,extra='')=>`<path d="${arco(y1,d1)} L${W} ${y2} Q${mid} ${y2-2*d2} 0 ${y2} Z" fill="${fill}" ${extra}/>`;
+  let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const cols=['#F2C230','#F2F4F8','#1D3F8F','#C8262B','#7FC4EA','#5B2D8E','#1E7A46','#1A1A1C','#F2F4F8','#C6F04D'];
+  let gente='';
+  const tribuna=(yIni,yFin,dIni,dFin,filas,paso,r)=>{
+    for(let f=0;f<filas;f++){const t=f/(filas-1),yb=yIni+(yFin-yIni)*t,d=dIni+(dFin-dIni)*t,off=(f%2)*paso/2;
+      for(let x=off;x<W;x+=paso){const y=curva(x,yb,d)+(rnd()-.5)*2,c=cols[Math.floor(rnd()*cols.length)],o=(.55+rnd()*.45).toFixed(2);
+        gente+=`<circle cx="${(x+(rnd()-.5)*4).toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}" opacity="${o}"/>`;}}
+  };
+  tribuna(262,348,27,22,6,15,3.6);
+  tribuna(382,440,20,16,4,17,4.2);
+  // franjas del pasto, más anchas cuanto más cerca
+  let pasto='';const n=8,y0=478,y1=740;
+  for(let i=0;i<n;i++){const a=y0+(y1-y0)*Math.pow(i/n,1.35),b=y0+(y1-y0)*Math.pow((i+1)/n,1.35),da=16*(1-i/n),db=16*(1-(i+1)/n);
+    if(i%2)pasto+=banda(a,da,b,db,'#1D7444');}
+  const torre=(x)=>`<g><rect x="${x-9}" y="120" width="18" height="270" fill="#162550"/><rect x="${x-70}" y="64" width="140" height="66" rx="8" fill="#0F1C3D"/>`+
+    [0,1,2].map(fy=>[0,1,2,3].map(fx=>`<rect x="${x-62+fx*32}" y="${70+fy*19}" width="28" height="15" rx="3" fill="#F4F9E2"/>`).join('')).join('')+`</g>`;
+  const luces=Array.from({length:40},(_,i)=>{const x=20+i*40;return`<circle cx="${x}" cy="${curva(x,236,29).toFixed(1)}" r="2.2" fill="#F4F9E2" opacity=".8"/>`;}).join('');
+  ESTADIO=`<svg class="estadio" viewBox="0 0 1600 740" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="eCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060D1F"/><stop offset=".6" stop-color="#13244D"/><stop offset="1" stop-color="#1A3263"/></linearGradient>
+<radialGradient id="eFoco"><stop offset="0" stop-color="#FBFFEE" stop-opacity=".75"/><stop offset=".35" stop-color="#E3F1B5" stop-opacity=".22"/><stop offset="1" stop-color="#C6F04D" stop-opacity="0"/></radialGradient>
+<linearGradient id="eHaz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F9E2" stop-opacity=".16"/><stop offset="1" stop-color="#F4F9E2" stop-opacity="0"/></linearGradient>
+<linearGradient id="ePasto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A6B3E"/><stop offset="1" stop-color="#1F8048"/></linearGradient>
+<radialGradient id="eVin" cx="50%" cy="45%" r="75%"><stop offset=".55" stop-color="#050A16" stop-opacity="0"/><stop offset="1" stop-color="#050A16" stop-opacity=".75"/></radialGradient>
+</defs>
+<rect width="1600" height="740" fill="url(#eCielo)"/>
+<circle cx="70" cy="96" r="300" fill="url(#eFoco)"/><circle cx="1530" cy="96" r="300" fill="url(#eFoco)"/>
+${torre(-30)}${torre(1630)}
+${banda(232,29,252,30,'#0A1430')}${luces}
+${banda(252,30,368,22,'#122247')}
+${banda(370,21,452,16,'#162A58')}
+${gente}
+${banda(452,16,478,16,'#0B1530')}<path d="${arco(453,16)}" fill="none" stroke="#C6F04D" stroke-width="3" opacity=".9"/>
+${banda(478,16,740,0,'url(#ePasto)')}${pasto}
+<g fill="none" stroke="#F2F4F8" stroke-opacity=".75" stroke-width="3">
+<path d="${arco(494,15)}"/><line x1="800" y1="480" x2="800" y2="740"/><ellipse cx="800" cy="610" rx="200" ry="62"/>
+<path d="M0 520 L140 512 L196 668 L0 690"/><path d="M1600 520 L1460 512 L1404 668 L1600 690"/>
+</g>
+<polygon points="10,130 130,130 460,740 -120,740" fill="url(#eHaz)"/><polygon points="1470,130 1590,130 1720,740 1140,740" fill="url(#eHaz)"/>
+<rect width="1600" height="740" fill="url(#eVin)"/>
+</svg>`;
+  return ESTADIO;
+}
 function vInicio(){
   const se=S.se,d=comp(ui.liga),L=se.ligas[ui.liga],nh=S.hist.length;
   const estado=se.fin?`Temporada ${se.year} terminada`:se.fecha===0?`Temporada ${se.year}, por empezar`:`Temporada ${se.year}, fecha ${se.fecha} de ${se.total}`;
   let dato='';
-  if(se.fin){const h=S.hist[nh-1],l=h&&h.ligas[ui.liga];if(l)dato=`<div class="ini-dato"><span>Campeón de ${esc(l.name)} (${PAISES[l.p]})</span>${eq(l.tabla[0][0])}</div>`;}
-  else if(L&&se.fecha&&d){const t=posiciones(ui.liga);dato=`<div class="ini-dato"><span>Puntero de ${esc(d.name)} (${PAISES[d.p]})</span>${eq(t[0].id)}<b class="num">${t[0].pts} pts</b></div>`;}
-  return `<div class="inicio">
+  if(se.fin){const h=S.hist[nh-1],l=h&&h.ligas[ui.liga];if(l)dato=`<div class="ini-dato">${dot(l.tabla[0][0])}<div><span>Campeón de ${esc(l.name)}</span><b>${esc(nombre(l.tabla[0][0]))}</b></div></div>`;}
+  else if(L&&se.fecha&&d){const t=posiciones(ui.liga);dato=`<div class="ini-dato">${dot(t[0].id)}<div><span>Puntero de ${esc(d.name)} (${PAISES[d.p]})</span><b>${esc(nombre(t[0].id))}</b></div><em class="num">${t[0].pts} pts</em></div>`;}
+  const modo=(n,ico,tag,activo)=>`<div class="modo2${activo?' activo':''}"${activo?' data-act="seguir" role="button" tabindex="0"':''}><em>${tag}</em>${ico}<b>${n}</b></div>`;
+  return `<div class="inicio">${escenaEstadio()}
+<div class="ini-capa">
 <section class="ini-izq">
 <h1 class="ini-marca">Master Fútbol</h1>
-<p class="ini-lema">Armá tus campeonatos, simulá fecha a fecha y escribí tu propia historia del fútbol sudamericano.</p>
 <div class="ini-partida">
 <div class="ini-partida-cab"><span>Tu partida</span><b>${estado}</b></div>
 ${dato}
+<button class="btn prim" data-act="seguir">${se.fin?'Ver el cierre':se.fecha===0?'Empezar a jugar':'Seguir jugando'}</button>
 <span class="ini-pie">${nh?`${nh} ${nh===1?'temporada jugada':'temporadas jugadas'}`:'Todavía no terminaste ninguna temporada'}</span>
-<button class="btn prim" data-act="seguir">${se.fin?'Ver el cierre de la temporada':se.fecha===0?'Empezar a jugar':'Seguir jugando'}</button>
 </div>
 </section>
-<section class="ini-modos" aria-label="Modos de juego">
-<h2>Modos de juego</h2>
-<div class="modo activo">${icoTabla}<div><b>Simulador</b><span>Ligas, copas, ascensos y descensos a tu gusto. Simulá y mirá quién sale campeón.</span></div><em>Jugando</em></div>
-<div class="modo">${icoClub}<div><b>Mi club</b><span>Elegí un club y llevalo de la B a ganar la Copa Americana: fichajes, técnico y objetivos.</span></div><em>Próximamente</em></div>
-<div class="modo">${icoJug}<div><b>Mi jugador</b><span>Creá un pibe de 17 años y seguí su carrera: a qué club va, cuándo renueva, cuántos goles hace.</span></div><em>Próximamente</em></div>
-<button class="ini-link" data-act="tab" data-v="armado">Armar o cambiar torneos</button>
+<section class="ini-der" aria-label="Modos de juego">
+<div class="ini-modos2">${modo('Simulador',ICO('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5c0 3 1.3 4.5 3.2 4.8M16 6h3c0 3-1.3 4.5-3.2 4.8"/><path d="M12 13v4M8.5 20h7M10 17h4v3h-4z"/>',46),'Jugando',true)}${modo('Mi club',ICO('<path d="M12 3l7 3v5c0 5-3.2 8.3-7 10-3.8-1.7-7-5-7-10V6z"/><path d="M10 5v14M14 5v14"/>',46),'Pronto',false)}${modo('Mi jugador',ICO('<path d="M8.5 3L4 6l2 4 2-1v12h8V9l2 1 2-4-4.5-3c-.6 1.6-2 2.6-3.5 2.6S9.1 4.6 8.5 3z"/>',46),'Pronto',false)}</div>
+<nav class="ini-atajos" aria-label="Atajos"><button data-act="tab" data-v="ligas">Tablas</button><button data-act="tab" data-v="copas">Copas</button><button data-act="tab" data-v="palmares">Palmarés</button><button data-act="tab" data-v="armado">Armar torneos</button></nav>
 </section>
+</div>
 </div>`;
 }
 const PICADO=[[6,14,20,1],[16,40,-30,0],[30,10,55,1],[44,34,12,0],[58,12,-48,1],[70,46,70,0],[82,18,-20,1],[92,40,35,0],[24,70,-60,1],[64,74,28,1],[88,72,-12,0]];
@@ -1059,6 +1175,7 @@ function despuesDeJugar(){
 }
 const nuevoId=p=>{let i=1;while(S.comps.some(c=>c.id===p+i))i++;return p+i;};
 
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.modo2[data-act]')){e.preventDefault();e.target.click();}});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const a=b.dataset.act,v=b.dataset.v,id=b.dataset.id;
