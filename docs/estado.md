@@ -38,15 +38,15 @@ Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 21/12/
 ## Paquetes y etapas (21/12/2026, segunda parte)
 
 - Paquetes en un repo aparte: `zKeleo/master-futbol-paquetes` (público). `sudamerica.json` es el que baja el juego; `paquetes.json` es la lista que lee la pantalla (peso, clubes, países); `para-armar.json` tiene links a los escudos que faltan y lo usa `bajar-escudos.html`.
-- Sudamérica completo: 352 clubes (primera y segunda de los diez países), copas nacionales, supercopas, Libertadores, Sudamericana, Recopa, ciudad, estadio, fundación, apodo, títulos reales y listas de campeones. Faltan 120 escudos (99 tienen link en `para-armar.json`; 21 no tienen imagen en Wikipedia).
-- Pantalla para elegir paquete (`vBienvenida`, `bvBajar`, `S.sinElegir`, `ui.cambiaPack`) y clubes inventados (`packInventado`): aprobadas y publicadas.
-- Rama `etapas` (sin publicar, falta el ok del usuario sobre el lienzo, páginas "Torneos por etapas" y "Ficha del club"): ligas por etapas (`c.etapas`, `c.campeon`, `c.descenso`, `c.promTemp`; explicado en el comentario del motor), vistas, portal, editor con modelos y ficha del club. Los formatos reales de cada país están en `docs/formatos-2026.md` y ya van en el paquete (la versión publicada los ignora).
+- Sudamérica completo: 352 clubes (primera y segunda de los diez países), copas nacionales, supercopas, Libertadores, Sudamericana, Recopa, ciudad, estadio, fundación, apodo, títulos reales y listas de campeones. 337 con escudo; faltan 15 (casi todos de la Copa Simón Bolívar) que no aparecieron en Wikipedia ni en FotMob.
+- Publicado: pantalla para elegir paquete (`vBienvenida`, `bvBajar`, `S.sinElegir`, `ui.cambiaPack`), clubes inventados (`packInventado`), ligas por etapas (`c.etapas`, `c.campeon`, `c.descenso`; explicado en el comentario del motor), editor con modelos y ficha del club. Los formatos reales están en `docs/formatos-2026.md`.
+- Rama `creador` (sin publicar, falta el ok del usuario sobre la página "Crear torneos" del lienzo): sin paquete se entra a crear los torneos propios (`ui.cr`, `vCrear`, `crPack`), con dibujo de cada formato (`dibujoTorneo`). El motor suma: eliminación directa sola, mejores terceros, tercer puesto, series al mejor de 3/5/7, gol de visitante, fase liga con pocos partidos, rondas sueltas (repechajes), hasta cuatro ruedas, tabla partida con arrastre entero, a la mitad o en cero, puntos por ganar y desempates.
 
 ## Lo que sigue
 
-1. Ok del usuario a la rama `etapas` → pasarla a `main` (subir el número de caché en `sw.js`).
-2. El usuario baja los 99 escudos nuevos con `bajar-escudos.html` y pasa el archivo; meterlo como `sudamerica.json` y actualizar `paquetes.json`.
-3. Más paquetes: Europa, Norteamérica y el resto. Con más de uno, la pantalla de bienvenida necesita una lista para elegir (dibujarla primero).
+1. Ok del usuario a la rama `creador` → pasarla a `main` (subir el número de caché en `sw.js`).
+2. Más paquetes: Europa, Norteamérica y el resto. Con más de uno, la pantalla de bienvenida necesita una lista para elegir (dibujarla primero).
+3. Los clásicos de los clubes nuevos y sus colores (varios sin color cargado).
 4. Jugadores reales: esperar al mercado de pases de enero. Antes hay que darle al juego planteles de verdad (edad, retiro, pases).
 5. La partida crece unos 35 KB por temporada con el paquete completo; el navegador permite unos 5 MB (alrededor de 140 temporadas). Achicar el historial antes de eso y avisar si no se pudo guardar (hoy `guardarYa` falla en silencio).
 6. Copas: siguen con grupos y llaves; falta la fase previa de la Libertadores y que los terceros pasen a la Sudamericana.

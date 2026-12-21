@@ -2101,7 +2101,7 @@ function vElegirPais(){
 }
 /* ---------- elegir paquete ---------- */
 const PAQUETES='https://raw.githubusercontent.com/zKeleo/master-futbol-paquetes/main/';
-const PAQUETE={archivo:'sudamerica.json',bytes:1406076,clubes:232,paises:10};
+const PAQUETE={archivo:'sudamerica.json',bytes:2122891,clubes:352,paises:10};
 // el muro: colores de camiseta y dibujo (l lisa, f franjas, b banda, m mitades, h horizontales)
 const MURO=[['#f2c200','#1c1c1c','f'],['#ffffff','#1f3f91','h'],['#ffffff','#d0102e','b'],['#0b3d91','#f2c200','h'],['#d0102e','#1c1c1c','h'],['#0f6b3a','#ffffff','l'],['#7fc4ea','#ffffff','f'],['#ffffff','#1c1c1c','f'],
 ['#5b2d8e','#ffffff','l'],['#d0102e','#ffffff','f'],['#1c1c1c','#ffffff','m'],['#1f3f91','#d0102e','f'],['#f2c200','#1f3f91','l'],['#1d7a3e','#ffffff','m'],['#ffffff','#7fc4ea','b'],
@@ -2490,7 +2490,7 @@ function ponerModelo(l,k){
   if(!r){l.formato=k;delete l.etapas;delete l.campeon;}else{l.etapas=r.etapas;l.campeon=r.campeon;}
   l.modelo=k;
 }
-const modeloDe=l=>l.etapas?l.modelo&&JSON.stringify((MODELOS.find(x=>x[0]===l.modelo)||[0,0,0,()=>({})])[3](l.teams.length).etapas)===JSON.stringify(l.etapas)?l.modelo:'medida':l.formato;
+const modeloDe=l=>l.etapas?l.modelo&&JSON.stringify(((MODELOS.find(x=>x[0]===l.modelo)||[0,0,0,()=>null])[3](l.teams.length)||{}).etapas)===JSON.stringify(l.etapas)?l.modelo:'medida':l.formato;
 function detalleEtapa(e,l){
   const n=fechasEtapa(e,l),q=cantEtapa(e,l);
   const base=e.puestos?`${e.puestos.length} grupos según la tabla`:e.tipo==='llave'?`Eliminatoria de ${q}`:e.zonas>1?`${e.zonas} grupos, ${e.vueltas===2?'ida y vuelta':'solo ida'}`:`Todos contra todos, ${e.vueltas===2?'ida y vuelta':'solo ida'}`;
