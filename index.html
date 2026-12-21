@@ -127,6 +127,7 @@ table.t{border-collapse:collapse;width:100%;background:var(--panel)}
 .partido .gana span{font-weight:700}
 .partido.ultimo{box-shadow:inset 0 0 0 2px var(--lima)}
 .partido .gl{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:8px;margin-top:-3px;font-size:11px;line-height:1.35;color:var(--texto2)}.partido .gl span:first-child{text-align:right}
+.partido .gl i{display:block;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nuevo{animation:entra 180ms var(--salida) both}
 @keyframes entra{from{opacity:0;transform:translateY(3px)}}
 .grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:var(--s4)}
@@ -731,7 +732,7 @@ function tablaGoleadores(cid,ocultos){
 function lineaGoles(cid,clave,m){
   if(m[2]==null||!(m[2]+m[3]))return'';
   const g=goles(cid,clave,m[0],m[1],m[2],m[3]);
-  const txt=(tid,arr)=>{const P=plantel(tid,S.se.year),o=[];for(const[j,mi]of arr){const x=o.find(z=>z[0]===j);if(x)x[1].push(mi);else o.push([j,[mi]]);}return o.map(([j,ms])=>`${esc(P[j].ap)} ${ms.map(x=>x+"'").join(', ')}`).join(' · ');};
+  const txt=(tid,arr)=>{const P=plantel(tid,S.se.year),o=[];for(const[j,mi]of arr){const x=o.find(z=>z[0]===j);if(x)x[1].push(mi);else o.push([j,[mi]]);}return o.map(([j,ms])=>`${esc(P[j].ap)} ${ms.map(x=>x+"'").join(', ')}`).map(t=>`<i>${t}</i>`).join('');};
   return`<div class="gl"><span>${txt(m[0],g[0])}</span><span></span><span>${txt(m[1],g[1])}</span></div>`;
 }
 // racha actual a partir de la forma (G/E/P en orden)
@@ -770,8 +771,9 @@ function cuadroRachas(t){
 }
 function rachaEquipo(id){
   const se=S.se,lid=se&&Object.keys(se.ligas).find(k=>se.ligas[k].teams.includes(id));if(!lid)return'';
-  const r=posiciones(lid).find(x=>x.id===id);if(!r||!r.pj)return'';
-  const g=tablaGoleadores(lid).filter(x=>x.t===id).slice(0,3);
+  const L=se.ligas[lid],rA=L.rounds[se.fecha-1],vis=visibles(lid),oc=new Set(rA&&vis<rA.length?rA.slice(vis):[]);
+  const r=tabla(L.teams,L.rounds.flat().filter(m=>!oc.has(m))).find(x=>x.id===id);if(!r||!r.pj)return'';
+  const g=tablaGoleadores(lid,oc).filter(x=>x.t===id).slice(0,3);
   return`<h2>Temporada ${se.year}</h2><p class="nota" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px"><span class="forma">${r.f.slice(-5).map(x=>`<b class="${x}">${x}</b>`).join('')}</span><span>${esc(racha(r.f))} en la liga.</span>${g.length?`<span>Goleadores: ${g.map(x=>`${esc(x.nom)} (${x.n})`).join(', ')}.</span>`:''}</p>`;
 }
 function resumenRecords(h,ls){
