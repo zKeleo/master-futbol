@@ -839,7 +839,11 @@ function aplicarPack(pk){
 function normalizar(s){
   s.config.ritmo=s.config.ritmo||'auto';
   if(!s.config.evoReal){if(s.config.evolucion==='suave')s.config.evolucion='real';s.config.evoReal=1;}
-  for(const h of s.hist||[]){if(!h.gol)h.gol={};if(!h.rec)h.rec={};}
+  for(const h of s.hist||[]){if(!h.gol)h.gol={};if(!h.rec)h.rec={};
+    const con=(id,o)=>{const n=s.nomh&&s.nomh[id];if(o.name==null&&n){o.name=n[0];o.p=n[1];if(n[2])o.tier=n[2];}};
+    for(const id in h.ligas){const o=h.ligas[id];con(id,o);o.asc=o.asc||[];o.desc=o.desc||[];o.tabla=tablaLarga(o.tabla);}
+    for(const id in h.copas){const o=h.copas[id];con(id,o);if(o.promo===undefined)o.promo=null;}
+  }
   for(const c of s.comps){
     if(c.type==='liga'&&c.baja&&c.baja.up==null)c.baja.up=c.baja.n;
     if(c.type==='copa'){if(!c.orden)c.orden='puesto';if(c.efecto===undefined)c.efecto=null;}
@@ -916,7 +920,35 @@ const reduceMov=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: redu
 
 // si el celular no tiene más lugar hay que avisar: antes se perdía lo jugado sin decir nada
 let avisoLugar=false;
-function guardarYa(){try{localStorage.setItem(CLAVE,JSON.stringify(S));avisoLugar=false;}catch(e){if(!avisoLugar&&e&&/quota/i.test(e.name+e.message)){avisoLugar=true;alert('Tu partida ya no entra en el lugar que da el celular, así que lo nuevo no se está guardando. Guardala en un archivo desde Armado.');}}try{ptAnotar();}catch(e){}}
+/* Lo que se guarda: el historial va apretado (cada fila de una tabla en unas 10 letras en vez de 30) y cada temporada
+   terminada se escribe una sola vez. Al abrir, normalizar() lo deja como siempre: el resto del juego no se entera. */
+const HTXT=new WeakMap();
+function tablaCorta(t){
+  if(!Array.isArray(t)||!t.length||!t.every(r=>r.length===7&&/^[\w-]+$/.test(r[0])&&r.slice(1).every(v=>Number.isInteger(v)&&v>=0&&v<9000)))return t;
+  return[t.map(r=>r[0]).join(','),t.map(r=>r.slice(1).map(v=>String.fromCharCode(200+v)).join('')).join('')].join(' ');
+}
+function tablaLarga(t){
+  if(typeof t!=='string')return t;const[a,b]=t.split(' ');
+  return a.split(',').map((id,i)=>[id,...Array.from({length:6},(_,k)=>b.charCodeAt(i*6+k)-200)]);
+}
+function histTxt(h){
+  let x=HTXT.get(h);if(x)return x;const L={},C={},N=S.nomh||(S.nomh={});
+  // el nombre, el país y la división se repiten todos los años: van una sola vez en S.nomh, y acá solo si cambiaron
+  const sin=(id,o)=>{const n=N[id]||(N[id]=[o.name,o.p,o.tier||0]);if(n[0]!==o.name||n[1]!==o.p||n[2]!==(o.tier||0))return{...o};const{name,p,tier,...r}=o;return r;};
+  for(const id in h.ligas){const o=L[id]=sin(id,h.ligas[id]);o.tabla=tablaCorta(o.tabla);if(!o.asc.length)delete o.asc;if(!o.desc.length)delete o.desc;}
+  for(const id in h.copas){const o=C[id]=sin(id,h.copas[id]);if(!o.promo)delete o.promo;}
+  x=JSON.stringify({...h,ligas:L,copas:C});HTXT.set(h,x);return x;
+}
+function partidaTxt(){const H=S.hist.map(histTxt),{hist,...r}=S,t=JSON.stringify(r);return t.slice(0,-1)+(t.length>2?',':'')+'"hist":['+H.join(',')+']}';}
+/* Cuando la partida se acerca al límite del navegador (unos 5 millones de letras), las temporadas de hace más de 15 años
+   de los países que no son el tuyo quedan en lo que importa: campeón, segundo, ascensos, descensos y copas. */
+const LIMITE_TXT=4.3e6;
+function adelgazar(){
+  let n=0;const corte=S.year-15;
+  for(const h of S.hist){if(h.fino||h.year>=corte)continue;h.fino=1;n++;for(const id in h.ligas){const l=h.ligas[id];if(l.p===S.miPais)continue;l.tabla=l.tabla.filter((r,i)=>i<2||(l.camp||[]).some(c=>c[1]===r[0]));for(const k of['gol','rec','big'])if(h[k])delete h[k][id];}HTXT.delete(h);}
+  return n;
+}
+function guardarYa(){try{let t=partidaTxt();if(t.length>LIMITE_TXT&&adelgazar())t=partidaTxt();localStorage.setItem(CLAVE,t);avisoLugar=false;}catch(e){if(!avisoLugar&&e&&/quota/i.test(e.name+e.message)){avisoLugar=true;alert('Tu partida ya no entra en el lugar que da el celular, así que lo nuevo no se está guardando. Guardala en un archivo desde Armado.');}}try{ptAnotar();}catch(e){}}
 let tg=null;const guardar=()=>{clearTimeout(tg);tg=setTimeout(guardarYa,250);};
 function cargar(){try{const r=localStorage.getItem(CLAVE);if(r){const s=JSON.parse(r);if(s&&s.v===1&&s.se)return normalizar(s);}}catch(e){}return null;}
 
@@ -1505,7 +1537,32 @@ const NOM_PAIS={
 NOM_PAIS.SCO=[NOM_PAIS.ENG[0]+',Callum,Euan,Fraser,Angus,Rory','McDonald,Campbell,Stewart,Robertson,Murray,Ferguson,McKenzie,Cameron,Fraser,Hamilton,Graham,McLean,Kerr,Duncan,Hunter,Paterson,Gordon,Sinclair,Boyd,Craig,McGregor,Burns,Wallace,Douglas,Munro,Ross,Forbes,Crawford,Muir,Baird'];
 NOM_PAIS.AUT=NOM_PAIS.GER;NOM_PAIS.POR=[NOM_PT.join(),APE_PT.join()];
 NOM_PAIS.SUI=[NOM_PAIS.GER[0]+','+NOM_PAIS.FRA[0],NOM_PAIS.GER[1]+','+NOM_PAIS.FRA[1]];NOM_PAIS.BEL=[NOM_PAIS.NED[0]+','+NOM_PAIS.FRA[0],NOM_PAIS.NED[1]+','+NOM_PAIS.FRA[1]];
-for(const k in NOM_PAIS)NOM_PAIS[k]=NOM_PAIS[k].map(x=>x.split(','));
+Object.assign(NOM_PAIS,{
+  NOR:['Erik,Lars,Magnus,Henrik,Ole,Sander,Kristian,Martin,Jonas,Tobias,Markus,Håkon,Sondre,Fredrik,Eirik,Petter,Aksel,Mathias,Even,Sivert','Hansen,Johansen,Olsen,Larsen,Andersen,Pedersen,Nilsen,Kristiansen,Jensen,Karlsen,Johnsen,Pettersen,Eriksen,Berg,Haugen,Hagen,Johannessen,Andreassen,Jacobsen,Dahl,Halvorsen,Henriksen,Lund,Solberg,Bakken,Strand,Moen'],
+  SWE:['Oscar,Viktor,Gustav,Anton,Emil,Alexander,Filip,Johan,Marcus,Simon,Isak,Hugo,Linus,Jesper,Albin,Robin,Sebastian,Adam,Elias,Mattias','Johansson,Andersson,Karlsson,Nilsson,Eriksson,Larsson,Olsson,Persson,Svensson,Gustafsson,Pettersson,Jonsson,Jansson,Hansson,Bengtsson,Lindberg,Lindström,Lindqvist,Lindgren,Berg,Axelsson,Bergström,Lundberg,Lundgren,Sandberg,Holm'],
+  POL:['Jakub,Kacper,Mateusz,Piotr,Michał,Paweł,Tomasz,Bartosz,Kamil,Łukasz,Adam,Marcin,Krzysztof,Dawid,Patryk,Szymon,Filip,Maciej,Grzegorz,Sebastian','Nowak,Kowalski,Wiśniewski,Wójcik,Kowalczyk,Kamiński,Zieliński,Szymański,Woźniak,Dąbrowski,Kozłowski,Jankowski,Mazur,Krawczyk,Kaczmarek,Piotrowski,Grabowski,Pawłowski,Michalski,Król,Wieczorek,Jabłoński,Wróbel,Majewski,Stępień,Malinowski'],
+  CZE:['Jan,Tomáš,Jakub,Lukáš,Ondřej,Petr,Martin,Václav,David,Michal,Adam,Filip,Marek,Pavel,Matěj,Vojtěch,Daniel,Radek,Josef,Roman','Novák,Svoboda,Novotný,Dvořák,Černý,Procházka,Kučera,Veselý,Horák,Němec,Marek,Pospíšil,Hájek,Král,Jelínek,Růžička,Beneš,Fiala,Sedláček,Doležal,Zeman,Kolář,Krejčí,Navrátil,Čermák,Urban'],
+  SRB:['Nikola,Marko,Stefan,Luka,Filip,Aleksandar,Nemanja,Miloš,Dušan,Ivan,Uroš,Vladimir,Petar,Bojan,Lazar,Mihailo,Andrija,Darko,Igor,Ognjen','Jovanović,Petrović,Nikolić,Marković,Đorđević,Stojanović,Ilić,Stanković,Pavlović,Milošević,Simić,Popović,Radović,Kostić,Lukić,Živković,Tomić,Savić,Todorović,Vasić,Mitić,Janković,Babić,Lazić,Ristić,Filipović'],
+  CRO:['Ivan,Luka,Marko,Josip,Mateo,Ante,Petar,Domagoj,Nikola,Tomislav,Karlo,Filip,Mario,Dario,Toni,Bruno,Duje,Stipe,Lovro,Dominik','Horvat,Kovačević,Babić,Marić,Jurić,Novak,Kovačić,Vuković,Knežević,Marković,Petrović,Matić,Tomić,Pavlović,Kovač,Božić,Blažević,Grgić,Pavić,Radić,Perić,Filipović,Šarić,Lovrić,Vidović,Bošnjak'],
+  ROU:['Andrei,Alexandru,Mihai,Ionuț,Florin,Cristian,Gabriel,Ștefan,Răzvan,Bogdan,Marius,Vlad,Adrian,Daniel,Darius,Denis,Valentin,Claudiu,Robert,Cosmin','Popescu,Ionescu,Popa,Radu,Dumitru,Stan,Stoica,Gheorghe,Matei,Ciobanu,Rusu,Munteanu,Constantin,Marin,Tudor,Dobre,Barbu,Nistor,Florea,Dinu,Oprea,Ene,Moldovan,Lungu,Toma,Neagu'],
+  UKR:['Oleksandr,Andriy,Serhiy,Mykola,Dmytro,Vladyslav,Artem,Bohdan,Ivan,Maksym,Yehor,Oleh,Roman,Denys,Vitaliy,Taras,Yuriy,Danylo,Illia,Ruslan','Shevchenko,Kovalenko,Bondarenko,Tkachenko,Kravchenko,Oliynyk,Lysenko,Marchenko,Savchenko,Rudenko,Petrenko,Klymenko,Moroz,Boyko,Melnyk,Koval,Polishchuk,Kovalchuk,Hrytsenko,Sydorenko,Pavlenko,Levchenko,Romanenko,Zhuk,Karpenko,Panchenko'],
+  JPN:['Haruto,Yuki,Sota,Takumi,Ren,Kaito,Daiki,Shota,Ryota,Kenta,Yuto,Tatsuya,Koki,Hiroki,Naoki,Kazuki,Riku,Yusuke,Shun,Keita','Sato,Suzuki,Takahashi,Tanaka,Watanabe,Ito,Yamamoto,Nakamura,Kobayashi,Kato,Yoshida,Yamada,Sasaki,Matsumoto,Inoue,Kimura,Shimizu,Hayashi,Saito,Mori,Abe,Ikeda,Hashimoto,Ishikawa,Ogawa,Okada'],
+  KOR:['Min-jun,Ji-hoon,Seung-ho,Hyun-woo,Dong-hyun,Jae-sung,Young-min,Sang-woo,Jun-ho,Tae-hwan,Kyung-ho,Sung-jin,In-beom,Woo-jin,Ji-ho,Do-yun,Chang-min,Gi-hun,Seok-ju,Hee-chan','Kim,Lee,Park,Choi,Jung,Kang,Cho,Yoon,Jang,Lim,Han,Oh,Seo,Shin,Kwon,Hwang,Ahn,Song,Ryu,Hong,Jeon,Ko,Moon,Yang,Bae,Baek'],
+  CHN:['Wei,Hao,Lei,Jun,Peng,Bo,Yang,Tao,Chao,Long,Kai,Xin,Ming,Jie,Gang,Rui,Yu,Zhen,Cheng,Dong','Wang,Li,Zhang,Liu,Chen,Yang,Zhao,Huang,Zhou,Wu,Xu,Sun,Hu,Zhu,Gao,Lin,He,Guo,Ma,Luo,Liang,Song,Zheng,Xie,Han,Tang'],
+  KSA:['Mohammed,Abdullah,Salem,Fahad,Khalid,Saud,Faisal,Ali,Hassan,Yasser,Sultan,Nasser,Turki,Omar,Ahmed,Abdulrahman,Ibrahim,Mansour,Bandar,Majed','Al-Ghamdi,Al-Harbi,Al-Qahtani,Al-Otaibi,Al-Shehri,Al-Zahrani,Al-Dossari,Al-Mutairi,Al-Shammari,Al-Asiri,Al-Malki,Al-Juhani,Al-Yami,Al-Bishi,Al-Subaie,Al-Balawi,Al-Faraj,Al-Najjar,Al-Khaibari,Al-Rashidi,Al-Amri,Al-Hamdan,Al-Saleh,Al-Enezi'],
+  IRN:['Mehdi,Ali,Reza,Hossein,Mohammad,Amir,Saeid,Milad,Alireza,Omid,Ehsan,Majid,Vahid,Farshad,Sina,Kaveh,Hamid,Arash,Morteza,Shahin','Hosseini,Ahmadi,Mohammadi,Karimi,Rezaei,Moradi,Jafari,Rahimi,Ebrahimi,Heydari,Kazemi,Ghasemi,Sadeghi,Hashemi,Akbari,Mousavi,Azizi,Shojaei,Norouzi,Bagheri,Rostami,Nazari,Salehi,Yousefi'],
+  UZB:['Sardor,Jasur,Otabek,Azizbek,Bobur,Dostonbek,Farrukh,Islom,Jamshid,Khojiakbar,Odil,Rustam,Sherzod,Timur,Umid,Abbos,Diyor,Eldor','Rashidov,Karimov,Yusupov,Ismoilov,Abdullaev,Tursunov,Rakhimov,Aliev,Khamrobekov,Norkulov,Umarov,Sobirov,Mirzaev,Nazarov,Kholmatov,Ergashev,Saidov,Yuldashev,Juraev,Usmonov'],
+  THA:['Somchai,Anan,Chai,Kittisak,Nattapong,Supachai,Thanawat,Worachit,Pansa,Surachat,Jakkrit,Teerasak,Suphanat,Ekanit,Patrik,Weerathep,Kritsada,Pathompol','Srisuk,Boonmee,Saelim,Chaiyasit,Rattana,Phongsa,Thongchai,Wongsa,Suksai,Kaewmanee,Intharat,Promsri,Jantarat,Buaphan,Sombat,Charoen,Panya,Sangthong,Mueanta,Yodkaew'],
+  IND:['Rahul,Arjun,Sunil,Anirudh,Sandesh,Rohit,Vikram,Suresh,Akash,Liston,Brandon,Manvir,Naorem,Udanta,Ashique,Sahal,Pritam,Jeakson,Lallian,Bipin','Singh,Kumar,Das,Fernandes,Sharma,Nair,Thapa,Roy,Bose,Patel,Menon,Reddy,Chhetri,Colaco,Rai,Gomes,Mondal,Khan,Joseph,Pereira'],
+  RSA:['Thabo,Sipho,Themba,Percy,Bongani,Teboho,Lebogang,Mothobi,Keagan,Evidence,Kagiso,Thapelo,Siyanda,Mandla,Sibusiso,Luther,Ricardo,Grant,Oswin,Iqraam','Dlamini,Nkosi,Mokoena,Ndlovu,Khumalo,Mahlangu,Zulu,Sithole,Mabaso,Zwane,Mthembu,Radebe,Tau,Lorch,Morena,Maseko,Molefe,Ngcobo,Mokwena,Davids,Petersen,Adams,Williams,Jacobs'],
+  NGA:['Chidi,Emeka,Ahmed,Kelechi,Victor,Samuel,Moses,Taiwo,Kehinde,Sunday,Musa,Ifeanyi,Obinna,Femi,Tunde,Chukwuma,Daniel,Joseph,Ibrahim,Peter','Okafor,Okeke,Adebayo,Balogun,Eze,Nwosu,Ibrahim,Musa,Oladipo,Onuoha,Obi,Chukwu,Akande,Bello,Mohammed,Uche,Nwankwo,Ogunleye,Adeyemi,Igwe,Okoro,Yusuf,Lawal,Umar'],
+  GHA:['Kwame,Kofi,Kwasi,Yaw,Emmanuel,Daniel,Abdul,Isaac,Samuel,Mohammed,Joseph,Richmond,Baba,Felix,Augustine,Benjamin,Ebenezer,Godfred','Mensah,Owusu,Boateng,Asante,Appiah,Osei,Amoah,Addo,Agyemang,Ansah,Opoku,Acheampong,Gyan,Ofori,Quaye,Sarpong,Frimpong,Antwi,Yeboah,Badu,Tetteh,Annan'],
+  FRW:['Moussa,Ibrahima,Mamadou,Seydou,Ousmane,Cheikh,Abdoulaye,Souleymane,Boubacar,Aliou,Yannick,Serge,Franck,Didier,Christian,Jean,Fabrice,Hervé,Papa,Idrissa','Diallo,Traoré,Koné,Diop,Ndiaye,Sarr,Fall,Cissé,Touré,Coulibaly,Ouattara,Camara,Keita,Gueye,Mbaye,Kouassi,Kouamé,Yao,Zadi,Mbemba,Ilunga,Kabongo,Mukendi,Bamba'],
+  ARN:['Mohamed,Ahmed,Youssef,Amine,Karim,Hamza,Anis,Walid,Sofiane,Bilal,Ayoub,Achraf,Zakaria,Riyad,Islam,Mahmoud,Omar,Mostafa,Khaled,Tarek,Hussein,Ramy','Ben Ali,Hassan,Ibrahim,Mansour,Belhaj,Benali,Haddad,Trabelsi,Jebali,Bouazizi,Saïdi,Amrani,El Idrissi,Benjelloun,Boudiaf,Belkacem,Hamdi,Fathy,Kamal,Sayed,Salah,Abdallah,Zidane,Cherif,Naji,Rahmani']});
+NOM_PAIS.USA=[NOM_PAIS.ENG[0]+',Tyler,Brandon,Diego,Cristian,Alex,Cole,Mason,Hunter,Jesús,Ricardo',NOM_PAIS.ENG[1]+',Johnson,Miller,Davis,Anderson,Ramirez,Lopez,Gutierrez,Morales,Clark,Robinson'];NOM_PAIS.CAN=NOM_PAIS.ENG;NOM_PAIS.JAM=NOM_PAIS.ENG;
+NOM_PAIS.AUS=NOM_PAIS.NZL=[NOM_PAIS.ENG[0]+',Mitchell,Jayden,Bailey,Cooper',NOM_PAIS.ENG[1]+',Kelly,Ryan,McDonald,Wilson,Thompson,Kovacevic,Petrovic'];
+for(const k of['QAT','UAE'])NOM_PAIS[k]=NOM_PAIS.KSA;for(const k of['EGY','MAR','ALG','TUN'])NOM_PAIS[k]=NOM_PAIS.ARN;for(const k of['SEN','CIV','COD'])NOM_PAIS[k]=NOM_PAIS.FRW;
+for(const k in NOM_PAIS)if(!Array.isArray(NOM_PAIS[k][0]))NOM_PAIS[k]=NOM_PAIS[k].map(x=>Array.isArray(x)?x:x.split(','));
 // cuánto pesa cada puesto del plantel a la hora de hacer goles: dos 9, dos extremos o enganches, un volante, "los demás"
 const PESO_GOL=[30,22,14,11,7,5];
 function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -2739,7 +2796,7 @@ function pHistorica(){
   for(const s of S.hist){const l=s.ligas[id];if(!l)continue;temps++;l.tabla.forEach((r,i)=>{const a=A[r[0]]=A[r[0]]||{id:r[0],t:0,pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,tit:0};a.t++;a.g+=r[2];a.e+=r[3];a.p+=r[4];a.pj+=r[2]+r[3]+r[4];a.gf+=r[5];a.gc+=r[6];a.pts+=r[1];if(!i)a.tit++;});}
   const rows=Object.values(A).sort((a,b)=>b.pts-a.pts||(b.gf-b.gc)-(a.gf-a.gc));
   if(!rows.length)return h+`<p class="vacio">Sin temporadas jugadas en esta liga.</p>`;
-  return h+`<p class="nota">${temps} temporada${temps>1?'s':''} sumadas.</p><div class="scroll"><table class="t"><thead><tr><th class="n">#</th><th>Equipo</th><th class="n">Temp.</th><th class="n">PJ</th><th class="n">G</th><th class="n">E</th><th class="n">P</th><th class="n opt">GF</th><th class="n opt">GC</th><th class="n">DG</th><th class="n">Pts</th><th class="n">Títulos</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="pos n">${i+1}</td><td>${eq(r.id)}</td><td class="n">${r.t}</td><td class="n">${r.pj}</td><td class="n">${r.g}</td><td class="n">${r.e}</td><td class="n">${r.p}</td><td class="n opt">${r.gf}</td><td class="n opt">${r.gc}</td><td class="n">${r.gf-r.gc}</td><td class="n pts">${r.pts}</td><td class="n">${r.tit||''}</td></tr>`).join('')}</tbody></table></div>`;
+  return h+`<p class="nota">${temps} temporada${temps>1?'s':''} sumadas.${S.hist.some(x=>x.fino)&&paisComp(id)!==S.miPais?' De las más viejas solo suman los dos primeros, para que la partida entre en el celular.':''}</p><div class="scroll"><table class="t"><thead><tr><th class="n">#</th><th>Equipo</th><th class="n">Temp.</th><th class="n">PJ</th><th class="n">G</th><th class="n">E</th><th class="n">P</th><th class="n opt">GF</th><th class="n opt">GC</th><th class="n">DG</th><th class="n">Pts</th><th class="n">Títulos</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="pos n">${i+1}</td><td>${eq(r.id)}</td><td class="n">${r.t}</td><td class="n">${r.pj}</td><td class="n">${r.g}</td><td class="n">${r.e}</td><td class="n">${r.p}</td><td class="n opt">${r.gf}</td><td class="n opt">${r.gc}</td><td class="n">${r.gf-r.gc}</td><td class="n pts">${r.pts}</td><td class="n">${r.tit||''}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function pRecords(){
   const R={};
@@ -2775,13 +2832,13 @@ function vEquipos(){
   return h+`<p class="nota" style="margin-top:16px">Tocá un equipo para ver su historia o cambiarle el nivel, el nombre y los colores.</p>`;
 }
 // títulos de toda la historia: los que trae el paquete más los ganados en esta partida
-const NOM_TIT={libertadores:'Copa Libertadores',sudamericana:'Copa Sudamericana',recopa:'Recopa Sudamericana',intercontinental:'Copa Intercontinental',champions:'Champions League',europaleague:'Europa League',conference:'Conference League',recopa_europa:'Recopa de Europa',supercopa_europa:'Supercopa de Europa',copaliga:'Copa de la Liga'};
+const NOM_TIT={libertadores:'Copa Libertadores',sudamericana:'Copa Sudamericana',recopa:'Recopa Sudamericana',intercontinental:'Copa Intercontinental',champions:'Champions League',europaleague:'Europa League',conference:'Conference League',recopa_europa:'Recopa de Europa',supercopa_europa:'Supercopa de Europa',copaliga:'Copa de la Liga',concachampions:'Copa de Campeones de la Concacaf',leaguescup:'Leagues Cup',centroamericana:'Copa Centroamericana',caribe:'Copa del Caribe',campeonescup:'Campeones Cup',afc_elite:'Champions de Asia',afc_two:'Champions de Asia 2',caf_champions:'Champions de África',caf_confed:'Copa Confederación',ofc_champions:'Champions de Oceanía',mundial_clubes:'Mundial de Clubes'};
 function vitrinaClub(id){
   const t=S.teams[id],I=(t.info&&t.info.tit)||{},T=titulos()[id]||{},l=ligaDe(id),mias={};
   const clave=c=>c.tit||(c.type==='liga'&&c.p===t.p?(c.tier===1?'liga':c.tier===2?'segunda':null):null);
   const nom={...NOM_TIT};
   for(const c of S.comps){const k=clave(c);if(!k||(c.p!==t.p&&c.p!=='INT'))continue;nom[k]=c.name;mias[k]=(mias[k]||0)+((T[c.id]||[]).length);}
-  return['liga','copa','champions','libertadores','intercontinental','europaleague','sudamericana','conference','recopa_europa','supercopa_europa','recopa','copaliga','segunda'].map(k=>{const v=+I[k]||0,m=mias[k]||0;return v+m?`<li><b>${v+m}</b><span>${esc(nom[k]||(k==='copa'?'Copa nacional':k==='segunda'?'Segunda división':'Primera división'))}</span>${m?`<small>${m} en tu partida</small>`:''}</li>`:'';}).join('');
+  return['liga','copa','champions','libertadores','concachampions','afc_elite','caf_champions','ofc_champions','mundial_clubes','intercontinental','europaleague','sudamericana','conference','recopa_europa','supercopa_europa','recopa','afc_two','caf_confed','leaguescup','centroamericana','caribe','campeonescup','copaliga','segunda'].map(k=>{const v=+I[k]||0,m=mias[k]||0;return v+m?`<li><b>${v+m}</b><span>${esc(nom[k]||(k==='copa'?'Copa nacional':k==='segunda'?'Segunda división':'Primera división'))}</span>${m?`<small>${m} en tu partida</small>`:''}</li>`:'';}).join('');
 }
 function pEquipo(id){
   const t=S.teams[id],l=ligaDe(id),T=titulos()[id]||{},I=t.info||{},mil=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
