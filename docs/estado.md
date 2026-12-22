@@ -197,3 +197,4 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - **Colores por puesto** (`parche_puestos.py`): ya activos.
 - **Tabla** (`parche_tabla.py`): una copa a la que va el 70 % o más de la liga no pinta nada; el descenso se ve siempre; cada copa con un color distinto; el renglón marcado llega hasta la diagonal.
 - Pruebas: `t_pv.py ANCHOxALTO` (con toques), `t_pv2.py` (cuatro temporadas mezclando en vivo y simulado), `t_pvrep.py` (repetir con anuncio), `t_tab.py PAIS PAQUETE`.
+- v30: el color del puesto pasó a una pieza de atrás (`td.pos::before`). Recortar la celda dejaba una línea oscura entre el puesto y el renglón marcado. `t_tab.py` lo mide píxel por píxel en seis pantallas.

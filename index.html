@@ -883,8 +883,10 @@ body:not(.en-inicio)::before,.mcw::before{content:"";position:fixed;inset:0;z-in
 @media(max-width:700px){.pt-cs{gap:9px}.pt-c span{font-size:10px}.pt-c b{font-size:14.5px}.pt-pie .btn{padding:0 9px}.pt-pie .btn.prim{padding:0 12px;font-size:15px}.pt-pie.vivo .seg button{padding:0 9px!important}}
 @media(max-height:480px){.fin:has(.rep) .pt-3.f{grid-template-columns:212px minmax(0,1fr)}.fin:has(.rep) .pt-3.f section:last-child{display:none}.fin:has(.rep) .nts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.fin:has(.rep) .nt{min-height:36px;font-size:13px;gap:7px}.fin:has(.rep) .nt:nth-child(3){border:0}.fin:has(.rep) .nt>b{font-size:20px}.nt small{font-size:11px}}
 @media(max-height:374px){.nt{min-height:34px;font-size:13px}.nt>b{font-size:20px}}
-/* el renglón marcado sigue por atrás del puesto, hasta la diagonal */
-.t tr.ult{background:var(--marca);transition:background var(--normal)}.t tr.ult td,.t tr.link:hover td{background:transparent}.t tr.link:hover td.pos[style*="var("]{background:var(--z)}.t tr.link:hover{background:var(--panel2)}
+/* el puesto: el color va en una pieza de atrás, así el renglón marcado sigue entero hasta la diagonal, sin línea en el medio */
+.t td.pos,.t td.pos[style*="var("]{position:relative;isolation:isolate;clip-path:none;background:none}.t td.pos::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--z,transparent);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.t tr.ult td,.t tr.ult td.pos[style*="var("]{background:var(--marca)}.t tr.ult td.pos{box-shadow:1.5px 0 0 var(--marca)}
+.t tr.link:hover td,.t tr.link:hover td.pos[style*="var("]{background:var(--panel2)}.t tr.link:hover td.pos{box-shadow:1.5px 0 0 var(--panel2)}
 </style>
 </head>
 <body>

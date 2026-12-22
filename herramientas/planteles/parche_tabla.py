@@ -13,8 +13,10 @@ rep("  copas().forEach((c,k)=>c.fuentes.forEach(f=>{\n    if(f.liga!==id)return;
 rep("    for(let i=a;i<=b;i++)poner(i,ZC[k%4],l);\n  }));\n","    for(let i=a;i<=b;i++)poner(i,ZC[k%4],l);\n  });if(ley.length>pintadas)k++;});\n")
 rep("  const bd=bajaDe(id);if(bd){const low=comp(bd.a),txt='Desciende a '+(low?low.name:'');if(ids&&Lz&&Lz.etapas&&d.descenso&&d.descenso!=='anual'){","  if(bd){if(prom){")
 rep("}else for(let i=n-bd.n;i<n;i++)poner(i,'var(--desc)',txt);}\n  return{z,ley};","}else{const q=ley.findIndex(x=>x[1]===txt);if(q>=0)ley.push(...ley.splice(q,1));}}\n  return{z,ley};")
-css="""/* el renglón marcado sigue por atrás del puesto, hasta la diagonal */
-.t tr.ult{background:var(--marca);transition:background var(--normal)}.t tr.ult td,.t tr.link:hover td{background:transparent}.t tr.link:hover td.pos[style*="var("]{background:var(--z)}.t tr.link:hover{background:var(--panel2)}
+css="""/* el puesto: el color va en una pieza de atrás, así el renglón marcado sigue entero hasta la diagonal, sin línea en el medio */
+.t td.pos,.t td.pos[style*="var("]{position:relative;isolation:isolate;clip-path:none;background:none}.t td.pos::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--z,transparent);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.t tr.ult td,.t tr.ult td.pos[style*="var("]{background:var(--marca)}.t tr.ult td.pos{box-shadow:1.5px 0 0 var(--marca)}
+.t tr.link:hover td,.t tr.link:hover td.pos[style*="var("]{background:var(--panel2)}.t tr.link:hover td.pos{box-shadow:1.5px 0 0 var(--panel2)}
 """
 i=s.index("</style>");s=s[:i]+css+s[i:]
 open(f,'w').write(s);print('tabla ok')
