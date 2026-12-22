@@ -68,7 +68,7 @@ function mrcInfo(t,j){
   if(l&&l.tier>1)F.push([-.15,'no quiere jugar en el ascenso']);if(j[5]>Y.lv+8)F.push([-.22,'apunta más alto']);if(cla)F.push([-.35,'no se pasa a la contra']);
   if(S.se.fecha>0&&j[11]===S.year)F.push([-.35,'recién llegó a su club']);if(e<=22&&d<0)F.push([-.08,'quiere crecer en un club más grande']);
   const p=Math.max(.03,Math.min(.96,F.reduce((s,x)=>s+x[0],.6))),S1=F.slice().sort((a,b)=>b[0]-a[0]),b=S1[0],w=S1[S1.length-1],q=mrcQuedan(t,j);
-  const no2=r.fue[k]?'Se fue de tu club este año. Podés volver a buscarlo el año que viene.':mcJ(k)?`Ya tenés un ${esc(j[0])} de la misma edad.`:q==='jug'?`${esc(nombre(t))} no lo vende: se quedaría con muy pocos jugadores.`:q==='arq'?`${esc(nombre(t))} no lo vende: se quedaría sin arqueros.`:M.length>=30?'Tu plantel está completo: tenés 30 jugadores. Vendé a uno para hacerle lugar.':it.n>=3?(it.x?'No quiere venir. Probá en el próximo mercado.':'Ya hiciste 3 ofertas por él. Probá en el próximo mercado.'):'';
+  const no2=fpNo()?fpNoTx():r.fue[k]?'Se fue de tu club este año. Podés volver a buscarlo el año que viene.':mcJ(k)?`Ya tenés un ${esc(j[0])} de la misma edad.`:q==='jug'?`${esc(nombre(t))} no lo vende: se quedaría con muy pocos jugadores.`:q==='arq'?`${esc(nombre(t))} no lo vende: se quedaría sin arqueros.`:M.length>=30?'Tu plantel está completo: tenés 30 jugadores. Vendé a uno para hacerle lugar.':it.n>=3?(it.x?'No quiere venir. Probá en el próximo mercado.':'Ya hiciste 3 ofertas por él. Probá en el próximo mercado.'):'';
   return{v,no,si,max:si*1.35,p,it,no2,mio,porque:fig?'es una de sus figuras':e<=23&&j[6]-j[5]>=6?'le ven mucho futuro':pos<O?'es titular':'',
     dice:p>=.65?`Lo más probable es que sí${b[0]>0?': '+b[1]:''}`:p>=.35?`Puede ser${b[0]>0?': '+b[1]+(w[0]<-.06?', pero '+w[1]:''):w[0]<0?', aunque '+w[1]:''}`:`Es difícil: ${w[1]}`,peor:w[0]<0?w[1]:'prefiere quedarse'};
 }
@@ -89,7 +89,7 @@ function mrcMandar(pagar){
 function mrcMonto(m){const O=ui.mrcO,j=mrcJ(O);if(!j)return;const I=mrcInfo(O.t,j);O.m=Math.max(mrcPasoDe(1),Math.min(mrcRed(I.max),mrcRed(m)));
   const q=S.mc.plata-O.m;$('.mrc-cifra').textContent=plata(O.m);$('.mrc-regla u').style.left=Math.min(100,O.m/I.max*100)+'%';const g=$('.mrc-regla input');g.value=Math.round(O.m/I.max*1000);g.setAttribute('aria-valuetext',plata(O.m));
   $('#mrcQ').innerHTML=mrcTeQuedan(q);$('[data-act=mrcMandar]').disabled=q<0;}
-const mrcTeQuedan=q=>q<0?`<span class="bj">No te alcanza: te faltan <b>${plata(-q)}</b></span>`:`Si sale, te quedan <b>${q<1e3?'sin plata':plata(q)}</b>`.replace('te quedan <b>sin plata</b>','te quedás sin plata');
+const mrcTeQuedan=q=>q<0?`<span class="bj">No te alcanza: te faltan <b>${plata(-q)}</b></span>`:`Si sale, te quedan <b>${q<1e3?'sin plata':plata(q)}</b>`.replace('te quedan <b>sin plata</b>','te quedás sin plata')+fpOferta();
 function mrcPaso(d){const O=ui.mrcO;mrcMonto(O.m+d*mrcPasoDe(d<0?O.m-1:O.m));}
 /* --- te quieren comprar a uno --- */
 function mrcPuedeIr(a,b,j){const c=contClub(S.teams[b].p);return contClub(S.teams[a].p)===c||(c==='E'&&S.teams[b].lv>=60)||/^(KSA|USA|MEX|QAT|UAE|JPN|CHN)$/.test(S.teams[b].p)||j[3]===S.teams[b].p;}

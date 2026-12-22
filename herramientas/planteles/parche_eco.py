@@ -4,11 +4,12 @@ f='/home/claude/master-futbol/index.html';s=open(f).read()
 def rep(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:110]);s=s.replace(a,b)
-E=open(R+'scripts/mieconomia.js').read()
+E=open(R+'scripts/mieconomia.js').read()+open(R+'scripts/micontrol.js').read()
 rep("/* lo que se ve */\nconst FRANJAS","//ECONOMIA\n/* lo que se ve */\nconst FRANJAS");s=s.replace("//ECONOMIA\n",E)
 # la plata que antes se inventaba
 rep("if(m.club===h)m.plata+=Math.round(valorJug(m.club)*.0016);","ecPartido(cid,h,a,d);")
 rep("m.plata=Math.round((m.plata*.5+mcCaja(m.club))/5e4)*5e4;","")
+rep("  const add=(t,pos)=>{if(S.teams[t]&&!usados.has(t))","  if(c.p==='INT'&&fpFuera())usados.add(fpFuera());\n  const add=(t,pos)=>{if(S.teams[t]&&!usados.has(t))")
 # los momentos del año
 rep("mcDespues();mrcFecha();","mcDespues();mrcFecha();ecFecha();")
 rep("if(S.mc)mcCierre(h);","if(S.mc){mcCierre(h);ecCierre(h);}")
@@ -34,7 +35,10 @@ css="""/* Mi club: instalaciones y cuentas */
 .ec-ll{width:56px}.ec-cu{display:grid;grid-template-columns:236px minmax(0,1fr) minmax(0,1fr);gap:12px}.ec-cu .mc-p{padding:12px 14px}.ec-an{display:flex;flex-direction:column;background:var(--resalta);border-radius:14px;padding:12px 14px}.ec-an h2{margin:0;font:700 17px/1.1 var(--tit)}.ec-g{font:800 32px/1 var(--tit);margin:8px 0 8px;white-space:nowrap}.ec-an p{margin:auto 0 0;padding-top:10px;font-size:14px;line-height:1.4}.ec-an p b{white-space:nowrap}
 .ec-2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:13px}.ec-2 .num,.ec-r .num{font:800 17px/1 var(--tit);text-align:right;white-space:nowrap}.ec-2 i,.ec-r i{height:6px}.ec-2 u,.ec-r u{display:block;height:6px;border-radius:9px}.ec-cu .en{background:var(--sube)}.ec-cu .sa{background:var(--baja)}
 .ec-r{display:grid;grid-template-columns:96px minmax(0,1fr) 78px;gap:8px;align-items:center;min-height:30px;border-top:1px solid var(--linea);font-size:13.5px}.ec-r:nth-child(2){border-top:0}.ec-his td.r,.ec-his th.r{width:auto}
-@media(max-width:700px){.ec-ins,.ec-cu{grid-template-columns:minmax(0,1fr)}}
+.fp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}.fp .mc-p{padding:12px 16px}.fp h2{margin:0 0 4px;font-size:17px}.fp p{margin:8px 0 0;font-size:13.5px;line-height:1.4;color:var(--texto2)}.fp p b{color:var(--texto);white-space:nowrap}.fp-g{display:flex;align-items:baseline;gap:10px;font-size:14px;color:var(--texto2)}.fp-g b{font:800 42px/1 var(--tit);color:var(--texto)}.fp-g .bj{color:var(--baja)}
+.fp-r{position:relative;height:14px;margin:28px 0 12px;border-radius:99px;background:var(--marca)}.fp-r u{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--texto)}.fp-r .sa{background:var(--baja)}.fp-r i{position:absolute;top:-5px;width:3px;height:24px;margin-left:-1px;border-radius:2px;background:var(--campeon)}.fp-r em{position:absolute;top:-24px;font-style:normal;font-size:12.5px;color:var(--texto);white-space:nowrap;transform:translateX(-50%)}
+.fp-p{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--linea);font-size:13.5px;line-height:1.35;color:var(--texto2)}h2+.fp-p{border-top:0}.fp-p b{font:800 19px/1 var(--tit)}.fp-p.si{color:var(--texto);font-weight:600}.fp-of{display:block;color:var(--baja)}
+@media(max-width:700px){.fp,.ec-ins,.ec-cu{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:480px){.ec-cab{margin:-8px 0 8px}.ec-gr{gap:5px}.ec-gr button{min-height:62px;padding:4px 14px}.ec-det{padding:9px 16px}.ec-det .mc-f{min-height:42px;padding:2px 0}.ec-cu .mc-p{padding:10px 14px 8px}.ec-r{min-height:28px}}
 @media(min-width:1000px) and (min-height:600px){.ec-gr{gap:10px}.ec-gr button{min-height:104px;padding:12px 18px;gap:4px}.ec-gr b{font-size:21px}.ec-gr small{font-size:14px}.ec-niv{margin-top:8px}.ec-niv u{height:8px}.ec-cu{grid-template-columns:300px minmax(0,1fr) minmax(0,1fr)}.ec-g{font-size:42px}.ec-r{min-height:42px;font-size:15px;grid-template-columns:110px minmax(0,1fr) 90px}.ec-cu .mc-p,.ec-an{padding:16px 18px}}
 """

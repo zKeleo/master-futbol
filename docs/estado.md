@@ -114,3 +114,11 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - Dibujado y falta programar: ajustes finos de estrategia, roles y pelota quieta (página "Estrategia").
 - Tienda (página "Tienda y ayudas"): se programa recién con la app de Android. Reglas del usuario: que se pueda ganar sin pagar; el anuncio siempre opcional; la atención médica especial va por cupos al año, no por plata, y el anuncio resta una fecha más con cualquier plan. Precios a revisar.
 - Todavía "Guardar" y publicar esperan los datos nuevos de `planteles-datos`.
+
+## Mi club: economía, estadio y control económico (rama `planteles`, en prueba, 22-12-2026)
+- **Economía** (`mieconomia.js`): todo movimiento de plata pasa por `mcMover(rubro, monto, texto)`; `S.mcEco[club]` guarda instalaciones, hinchada y las cuentas del año.
+- **Estadio**: 4 escalones de 5 niveles (2.000 a 100.000 lugares, `EC_CAP`). Arranca según la capacidad real. Pasar de escalón tarda 20 fechas y cuesta 1,5 veces más. Las otras instalaciones siguen en 5.
+- **Deudas**: si el club arranca el año debiendo, la directiva vende (`ecDeuda`, hasta 4 jugadores) y lo cuenta en La semana. Sin esto, un club sin ventas terminaba debiendo cientos de millones.
+- **Control económico** (`micontrol.js`, aprobado por el usuario): solo primera división de Europa y Brasil. Límite 70 %. Cuenta el 78 % de los sueldos del club (jugadores y técnico) más lo gastado en pases repartido en 3 años. Año 1 multa (3 % de lo que entra), año 2 no ficha hasta volver al límite, año 3 un año sin copas internacionales (lo aplica `clasificados`). Los clubes arrancan entre 30 y 66 %. La plata de un inversor de la tienda no tiene que entrar en `fpCuenta`.
+- **Sin probar**: Brasil con el control, celular real, partidas largas comprando a mano.
+- **Paquetes y juego**: el juego trae el motor; el paquete trae clubes, escudos, torneos y planteles (`pl`). Las partidas viejas siguen sin jugadores. Sin planteles, `armarPlanteles` los inventa (torneos propios).

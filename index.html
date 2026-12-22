@@ -546,7 +546,10 @@ body.en-inicio .inicio{display:block;max-width:none}
 .ec-ll{width:56px}.ec-cu{display:grid;grid-template-columns:236px minmax(0,1fr) minmax(0,1fr);gap:12px}.ec-cu .mc-p{padding:12px 14px}.ec-an{display:flex;flex-direction:column;background:var(--resalta);border-radius:14px;padding:12px 14px}.ec-an h2{margin:0;font:700 17px/1.1 var(--tit)}.ec-g{font:800 32px/1 var(--tit);margin:8px 0 8px;white-space:nowrap}.ec-an p{margin:auto 0 0;padding-top:10px;font-size:14px;line-height:1.4}.ec-an p b{white-space:nowrap}
 .ec-2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:13px}.ec-2 .num,.ec-r .num{font:800 17px/1 var(--tit);text-align:right;white-space:nowrap}.ec-2 i,.ec-r i{height:6px}.ec-2 u,.ec-r u{display:block;height:6px;border-radius:9px}.ec-cu .en{background:var(--sube)}.ec-cu .sa{background:var(--baja)}
 .ec-r{display:grid;grid-template-columns:96px minmax(0,1fr) 78px;gap:8px;align-items:center;min-height:30px;border-top:1px solid var(--linea);font-size:13.5px}.ec-r:nth-child(2){border-top:0}.ec-his td.r,.ec-his th.r{width:auto}
-@media(max-width:700px){.ec-ins,.ec-cu{grid-template-columns:minmax(0,1fr)}}
+.fp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}.fp .mc-p{padding:12px 16px}.fp h2{margin:0 0 4px;font-size:17px}.fp p{margin:8px 0 0;font-size:13.5px;line-height:1.4;color:var(--texto2)}.fp p b{color:var(--texto);white-space:nowrap}.fp-g{display:flex;align-items:baseline;gap:10px;font-size:14px;color:var(--texto2)}.fp-g b{font:800 42px/1 var(--tit);color:var(--texto)}.fp-g .bj{color:var(--baja)}
+.fp-r{position:relative;height:14px;margin:28px 0 12px;border-radius:99px;background:var(--marca)}.fp-r u{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--texto)}.fp-r .sa{background:var(--baja)}.fp-r i{position:absolute;top:-5px;width:3px;height:24px;margin-left:-1px;border-radius:2px;background:var(--campeon)}.fp-r em{position:absolute;top:-24px;font-style:normal;font-size:12.5px;color:var(--texto);white-space:nowrap;transform:translateX(-50%)}
+.fp-p{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--linea);font-size:13.5px;line-height:1.35;color:var(--texto2)}h2+.fp-p{border-top:0}.fp-p b{font:800 19px/1 var(--tit)}.fp-p.si{color:var(--texto);font-weight:600}.fp-of{display:block;color:var(--baja)}
+@media(max-width:700px){.fp,.ec-ins,.ec-cu{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:480px){.ec-cab{margin:-8px 0 8px}.ec-gr{gap:5px}.ec-gr button{min-height:62px;padding:4px 14px}.ec-det{padding:9px 16px}.ec-det .mc-f{min-height:42px;padding:2px 0}.ec-cu .mc-p{padding:10px 14px 8px}.ec-r{min-height:28px}}
 @media(min-width:1000px) and (min-height:600px){.ec-gr{gap:10px}.ec-gr button{min-height:104px;padding:12px 18px;gap:4px}.ec-gr b{font-size:21px}.ec-gr small{font-size:14px}.ec-niv{margin-top:8px}.ec-niv u{height:8px}.ec-cu{grid-template-columns:300px minmax(0,1fr) minmax(0,1fr)}.ec-g{font-size:42px}.ec-r{min-height:42px;font-size:15px;grid-template-columns:110px minmax(0,1fr) 90px}.ec-cu .mc-p,.ec-an{padding:16px 18px}}
 /* el inicio y la bienvenida quedan fijos: no se arrastran. Si algo no entra, se desplaza solo esa parte, no la pantalla */
@@ -1450,6 +1453,7 @@ function clasificados(c,modo){
   const out=[],usados=new Set();
   for(const x of c.sin||[]){const k=S.se&&S.se.copas[x],d=comp(x);(k&&k.teams?k.teams:d&&!(d.sin||[]).includes(c.id)?clasificados(d,modo):[]).forEach(t=>usados.add(t));}
   if(modo==='anterior'&&!S.hist.length&&c.inicio&&c.inicio.every(t=>S.teams[t]))return c.inicio.slice();
+  if(c.p==='INT'&&fpFuera())usados.add(fpFuera());
   const add=(t,pos)=>{if(S.teams[t]&&!usados.has(t)){usados.add(t);out.push({id:t,pos});}};
   for(const f of c.fuentes){
     if(f.equipo){add(f.equipo,99);continue;}
@@ -2267,7 +2271,7 @@ function mrcInfo(t,j){
   if(l&&l.tier>1)F.push([-.15,'no quiere jugar en el ascenso']);if(j[5]>Y.lv+8)F.push([-.22,'apunta más alto']);if(cla)F.push([-.35,'no se pasa a la contra']);
   if(S.se.fecha>0&&j[11]===S.year)F.push([-.35,'recién llegó a su club']);if(e<=22&&d<0)F.push([-.08,'quiere crecer en un club más grande']);
   const p=Math.max(.03,Math.min(.96,F.reduce((s,x)=>s+x[0],.6))),S1=F.slice().sort((a,b)=>b[0]-a[0]),b=S1[0],w=S1[S1.length-1],q=mrcQuedan(t,j);
-  const no2=r.fue[k]?'Se fue de tu club este año. Podés volver a buscarlo el año que viene.':mcJ(k)?`Ya tenés un ${esc(j[0])} de la misma edad.`:q==='jug'?`${esc(nombre(t))} no lo vende: se quedaría con muy pocos jugadores.`:q==='arq'?`${esc(nombre(t))} no lo vende: se quedaría sin arqueros.`:M.length>=30?'Tu plantel está completo: tenés 30 jugadores. Vendé a uno para hacerle lugar.':it.n>=3?(it.x?'No quiere venir. Probá en el próximo mercado.':'Ya hiciste 3 ofertas por él. Probá en el próximo mercado.'):'';
+  const no2=fpNo()?fpNoTx():r.fue[k]?'Se fue de tu club este año. Podés volver a buscarlo el año que viene.':mcJ(k)?`Ya tenés un ${esc(j[0])} de la misma edad.`:q==='jug'?`${esc(nombre(t))} no lo vende: se quedaría con muy pocos jugadores.`:q==='arq'?`${esc(nombre(t))} no lo vende: se quedaría sin arqueros.`:M.length>=30?'Tu plantel está completo: tenés 30 jugadores. Vendé a uno para hacerle lugar.':it.n>=3?(it.x?'No quiere venir. Probá en el próximo mercado.':'Ya hiciste 3 ofertas por él. Probá en el próximo mercado.'):'';
   return{v,no,si,max:si*1.35,p,it,no2,mio,porque:fig?'es una de sus figuras':e<=23&&j[6]-j[5]>=6?'le ven mucho futuro':pos<O?'es titular':'',
     dice:p>=.65?`Lo más probable es que sí${b[0]>0?': '+b[1]:''}`:p>=.35?`Puede ser${b[0]>0?': '+b[1]+(w[0]<-.06?', pero '+w[1]:''):w[0]<0?', aunque '+w[1]:''}`:`Es difícil: ${w[1]}`,peor:w[0]<0?w[1]:'prefiere quedarse'};
 }
@@ -2288,7 +2292,7 @@ function mrcMandar(pagar){
 function mrcMonto(m){const O=ui.mrcO,j=mrcJ(O);if(!j)return;const I=mrcInfo(O.t,j);O.m=Math.max(mrcPasoDe(1),Math.min(mrcRed(I.max),mrcRed(m)));
   const q=S.mc.plata-O.m;$('.mrc-cifra').textContent=plata(O.m);$('.mrc-regla u').style.left=Math.min(100,O.m/I.max*100)+'%';const g=$('.mrc-regla input');g.value=Math.round(O.m/I.max*1000);g.setAttribute('aria-valuetext',plata(O.m));
   $('#mrcQ').innerHTML=mrcTeQuedan(q);$('[data-act=mrcMandar]').disabled=q<0;}
-const mrcTeQuedan=q=>q<0?`<span class="bj">No te alcanza: te faltan <b>${plata(-q)}</b></span>`:`Si sale, te quedan <b>${q<1e3?'sin plata':plata(q)}</b>`.replace('te quedan <b>sin plata</b>','te quedás sin plata');
+const mrcTeQuedan=q=>q<0?`<span class="bj">No te alcanza: te faltan <b>${plata(-q)}</b></span>`:`Si sale, te quedan <b>${q<1e3?'sin plata':plata(q)}</b>`.replace('te quedan <b>sin plata</b>','te quedás sin plata')+fpOferta();
 function mrcPaso(d){const O=ui.mrcO;mrcMonto(O.m+d*mrcPasoDe(d<0?O.m-1:O.m));}
 /* --- te quieren comprar a uno --- */
 function mrcPuedeIr(a,b,j){const c=contClub(S.teams[b].p);return contClub(S.teams[a].p)===c||(c==='E'&&S.teams[b].lv>=60)||/^(KSA|USA|MEX|QAT|UAE|JPN|CHN)$/.test(S.teams[b].p)||j[3]===S.teams[b].p;}
@@ -2432,7 +2436,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.
     hin (hinchada: 1 al llegar, cambia cada año con los resultados), rend (cómo te fue el año pasado, para los sponsors), su (qué parte de i0 son los sueldos), ra (racha),
     ins (nivel de cada instalación), in0 (el nivel al llegar), ob (obras: cuántas fechas les faltan), an (lo del año por rubro),
     cp (copas: lo que vale cada una y hasta dónde cobraste), ge (gente de cada partido de local: [suma, partidos]), ul (lo último que se movió), his}. */
-const RUBROS={entradas:'Entradas',socios:'Socios',tele:'Televisión',spon:'Sponsors',premios:'Premios',ventas:'Ventas',sueldos:'Sueldos',mant:'Mantenimiento',viajes:'Viajes',cantera:'Cantera',compras:'Fichajes',obras:'Obras'};
+const RUBROS={entradas:'Entradas',socios:'Socios',tele:'Televisión',spon:'Sponsors',premios:'Premios',ventas:'Ventas',sueldos:'Sueldos',mant:'Mantenimiento',viajes:'Viajes',cantera:'Cantera',compras:'Fichajes',obras:'Obras',multas:'Multas'};
 // cada instalación: [nombre, qué cambia, cuánto cuesta, fechas que tarda]
 const EC_INS={est:['Estadio','Va más gente',1.3,12],pre:['Predio de entrenamiento','Los jugadores mejoran más',1,8],can:['Cantera','Suben mejores juveniles',1,8],med:['Cuerpo médico','Menos lesiones',.6,5],fis:['Preparación física','Se cansan menos',.7,5]};
 const EC_NIV=[0,.06,.1,.16,.26]; // lo que cuesta pasar del nivel n al siguiente, en años de lo que mueve el club
@@ -2501,16 +2505,28 @@ function ecCierre(h){
   if(l){const n=l.tabla.length,pos=l.tabla.findIndex(r=>r[0]===t)+1,ca=campeonesDe(l).includes(t);
     mcMover('premios',ecPremioLiga(e,pos,n)*(ca?1.4:1),`${ca?'Campeón':pos+'.º puesto'}, ${l.name}`);
     d+=ca?.1:pos<=m.pide.pos?.04:pos<=m.pide.pos+2?0:-.04;d+=l.asc.includes(t)?.1:l.desc.includes(t)?-.1:0;e.rend=1.1-.16*(pos-1)/Math.max(1,n-1);}
+  fpCierre(h);
   e.hin=ecEntre(e.hin*(1+(d>0?d*1.15:d))-(e.hin>1&&d<=0?(e.hin-1)*.03:0),.6,25); // ganando seguido, en 15 o 20 años un club chico llena un gigante
 }
 // al empezar la temporada: cierra las cuentas viejas, mira de nuevo el tamaño de la liga y hace crecer al plantel según el predio
+// si el club arranca el año debiendo, la directiva vende: primero al que alcance para pagar, si no al que más vale
+function ecDeuda(){
+  const M=S.mc,e=ec();e.vd=[];if(M.plata>=0)return;mrcEstado();M.of=[];
+  for(let n=0;n<4&&M.plata<0;n++){
+    const L=S.jug[M.club].map(j=>[j,valorJ(j,M.club)]).sort((a,b)=>a[1]-b[1]),a=L.filter(x=>x[1]*.9>=-M.plata),o=[...a,...L.slice(0,L.length-a.length).reverse()];let q=null;
+    for(const[j]of o){q=mrcOferta(jk(j),true);if(q)break;}
+    if(!q)break;const j=mcJ(q.k);e.vd.push([j[0],q.t,q.m]);mrcMover(j,M.club,q.t,q.m);
+  }
+  M.of=[];
+}
 function ecNueva(){
   let e=ec();const t=S.mc.club,l=mcLiga();
   if(e.y===S.year)e=S.mcEco[t]=ecNace(t,e); // club nuevo: pudo nacer en medio del mercado, antes de armar las copas
-  else{const[a,b]=ecSuma(e.an);e.his.unshift([e.y,a,b,S.mc.plata]);e.his.length=Math.min(8,e.his.length);}
+  else{const[a,b]=ecSuma(e.an);e.his.unshift([e.y,a,b,S.mc.plata]);e.his.length=Math.min(8,e.his.length);e.nt=[fpNeto(e),...(e.nt||[])].slice(0,2);e.pz=e.an.premios||0;}
   e.y=S.year;e.an={};e.cp={};e.ge=[0,0];e.ul=null;e.su+=(ecSue(t)-e.su)*.6;if(l)e.lb=ecTam(l.teams);
   for(const j of S.jug[t])if(edadJ(j)<31&&Math.random()<e.ins.pre*.1){j[5]=Math.min(97,j[5]+1);j[6]=Math.max(j[5],j[6]);}
   PLANT.clear();S.jugN=(S.jugN||0)+1;S.teams[t].lv=nivelJ(t);mcMejores(true);
+  ecDeuda();
 }
 const ecSuma=an=>Object.values(an).reduce((s,v)=>(s[v>0?0:1]+=Math.abs(v),s),[0,0]);
 // la cantera de tu club: cuánto mejores salen y cada cuánto aparece una joya
@@ -2527,8 +2543,9 @@ function ecFinal(){
 }
 /* lo que se ve */
 const ecFe=n=>`${n} ${n===1?'fecha':'fechas'}`,ecBar=n=>`<i class="ec-niv" role="img" aria-label="Nivel ${n} de 5">${[1,2,3,4,5].map(i=>`<u class="${i<=n?'si':''}"></u>`).join('')}</i>`;
-function ecAvisos(){const m=S.mc,e=ec(),o=[];
-  if(m.plata<0)o.push(`<div class="mc-f"><span>El club debe ${plata(-m.plata)}<small>La directiva te pide que vendas a alguien</small></span><button class="btn" data-act="ecVer" data-v="cuentas">Ver las cuentas</button></div>`);
+function ecAvisos(){const m=S.mc,e=ec(),o=[fpAviso()].filter(Boolean);
+  if(m.plata<0)o.push(`<div class="mc-f"><span>El club debe ${plata(-m.plata)}<small>Si termina el año así, la directiva vende a alguien</small></span><button class="btn" data-act="ecVer" data-v="cuentas">Ver las cuentas</button></div>`);
+  if(e.vd&&e.vd.length&&S.se.fecha===0)for(const[n,t,v]of e.vd.slice(0,2))o.push(`<div class="mc-f"><span>La directiva vendió a ${esc(n)}<small>${esc(nombre(t))} pagó ${plata(v)}: el club tenía deudas</small></span></div>`);
   if(e.lista)o.push(`<div class="mc-f"><span>Terminó la obra: ${e.lista==='est'?`ahora entran ${ecMil(ecCap(e))} personas`:`${EC_INS[e.lista][0].toLowerCase()}, nivel ${e.ins[e.lista]}`}</span></div>`);return o;}
 // lo que da una instalación en el nivel n
 function ecDa(k,n){const e=ec(),ob=(S.teams[S.mc.club].ob||S.teams[S.mc.club].lv)+n-1;
@@ -2548,9 +2565,54 @@ function vEcCuentas(){
   return`<div class="ec-cu"><section class="ec-an"><h2>${S.se.fin?'Terminó':'En lo que va de'} ${S.se.fin?'la '+S.se.year:S.se.year}</h2><b class="ec-g ${a<b?'bj':a>b?'sb':''}">${a>b?'+':''}${ecP(a-b)}</b><div class="ec-2"><span>Entró</span><i><u class="en" style="width:${a/mx*100}%"></u></i><b class="num">${ecP(a)}</b><span>Salió</span><i><u class="sa" style="width:${b/mx*100}%"></u></i><b class="num">${ecP(b)}</b></div><p>${S.se.fin?`Quedaron <b>${ecP(m.plata)}</b> en la caja.`:`Si sigue así, terminás el año ${fin<0?`debiendo <b>${plata(-fin)}</b>. Hay que vender a alguien`:`con <b>${ecP(fin)}</b>`}.`}</p></section>
 <section class="mc-p"><h2>Entra</h2>${lista(K[0],'en')}</section><section class="mc-p"><h2>Sale</h2>${lista(K[1],'sa')}</section></div>${e.his.length?`<h2 class="mc-h">Años anteriores</h2><table class="tt ec-his"><thead><tr><th>Año</th><th class="r">Entró</th><th class="r">Salió</th><th class="r">Diferencia</th><th class="r">Quedó en caja</th></tr></thead><tbody>${e.his.map(([y,p,q,c])=>`<tr><td>${y}</td><td class="r">${ecP(p)}</td><td class="r">${ecP(q)}</td><td class="r ${p<q?'bj':'sb'}">${p>q?'+':''}${ecP(p-q)}</td><td class="r">${ecP(c)}</td></tr>`).join('')}</tbody></table>`:''}`;
 }
-const EC_V=[['club','El club'],['ins','Instalaciones'],['cuentas','Las cuentas']];
+const EC_V=[['club','El club'],['ins','Instalaciones'],['cuentas','Las cuentas'],['fp','Control económico']];
 const ecUl=u=>u?`<p>Lo último: ${esc(u[1])} <b class="num ${u[0]<0?'bj':'sb'}">${u[0]>0?'+':''}${ecP(u[0])}</b></p>`:'';
-const vEcClub=()=>`<div class="ec-cab"><div class="ec-seg" role="group" aria-label="Mi club">${EC_V.map(([k,n])=>`<button data-act="ecVer" data-v="${k}" aria-pressed="${(ui.ecV||'club')===k}">${n}</button>`).join('')}</div>${ui.ecV==='cuentas'?ecUl(ec().ul):''}</div>${ui.ecV==='ins'?vEcIns():ui.ecV==='cuentas'?vEcCuentas():vMcClub()}`;
+const vEcClub=()=>{if(ui.ecV==='fp'&&!fpHay())ui.ecV='club';return`<div class="ec-cab"><div class="ec-seg" role="group" aria-label="Mi club">${EC_V.filter(x=>x[0]!=='fp'||fpHay()).map(([k,n])=>`<button data-act="ecVer" data-v="${k}" aria-pressed="${(ui.ecV||'club')===k}">${n}</button>`).join('')}</div>${ui.ecV==='cuentas'?ecUl(ec().ul):ui.ecV==='fp'?`<p>Lo revisa la ${contClub(S.teams[S.mc.club].p)==='E'?'UEFA':'CBF'}</p>`:''}</div>${ui.ecV==='ins'?vEcIns():ui.ecV==='cuentas'?vEcCuentas():ui.ecV==='fp'?vEcFp():vMcClub()}`;};
+/* ---------- control económico de Mi club ----------
+   En la primera división de los países de Europa y de Brasil, el plantel no puede costar más del 70 % de lo que entra al club (FP_TOPE).
+   Cuesta: los sueldos de un año y lo que se gastó de más en pases, repartido en tres años. Se revisa al terminar la temporada:
+   e.fp cuenta los años seguidos pasado. 1: aviso y multa. 2: no se ficha hasta volver al límite. 3: además, un año sin copas
+   internacionales (S.mc.fpv={t (club), y (año)}, lo mira clasificados). e.nt: lo gastado en pases los dos años de antes; e.pz: los premios del año pasado. */
+const FP_TOPE=70,FP_PARTE=.78; // de los sueldos del club, la parte de los jugadores y el técnico
+const fpHay=()=>{const l=S.jug&&S.mc&&mcLiga(),p=l&&S.teams[S.mc.club].p;return!!l&&l.tier===1&&(contClub(p)==='E'||p==='BRA');};
+const fpNeto=e=>-((e.an.compras||0)+(e.an.ventas||0));
+// mas: lo que se está por pagar; suma: lo que sube el valor del plantel con ese jugador
+function fpCuenta(mas=0,suma=0){
+  const e=ec(),A=ecAnual(),l=mcLiga(),q=ecNivelV(S.mc.club),pz=Math.max(e.an.premios||0,e.pz==null?ecPremioLiga(e,Math.min(S.mc.pide.pos,l.teams.length),l.teams.length):e.pz);
+  const neto=(fpNeto(e)+mas+(e.nt||[]).reduce((a,b)=>a+b,0))/3,su=-A.sueldos*FP_PARTE*Math.pow((q+suma)/q,.75),en=A.socios+A.tele+A.spon+e.nh*ecVan(e)*ecEntrada(e)+pz+Math.max(0,-neto),fi=Math.max(0,neto);
+  return{en,su,fi,p:(su+fi)/en*100,ps:Math.round(su/en*100),pf:Math.round(fi/en*100),libre:en*FP_TOPE/100-su-fi};
+}
+// al terminar la temporada
+function fpCierre(h){ // cuenta la liga en la que jugó, no a la que subió
+  const e=ec(),id=Object.keys(h.ligas).find(k=>h.ligas[k].tabla.some(r=>r[0]===S.mc.club)),l=id&&comp(id);if(!fpHay()||!l||l.tier!==1){e.fp=0;return;}
+  const c=fpCuenta();if(c.p<=FP_TOPE){e.fp=0;return;}
+  e.fp=Math.min(3,(e.fp||0)+1);if(e.fp===1){e.mu=Math.round(c.en*.03);mcMover('multas',-e.mu,'Multa por pasarte del límite');}
+  if(e.fp===3)S.mc.fpv={t:S.mc.club,y:S.year+1};
+}
+const fpFuera=()=>{const f=S.mc&&S.mc.fpv;return f&&f.y===S.year?f.t:null;}; // el que este año no puede jugar copas internacionales
+const fpPc=x=>Math.round(x)+' %',fpNo=()=>fpHay()&&(ec().fp||0)>=2&&fpCuenta().p>FP_TOPE;
+const fpNoTx=()=>`No podés fichar: tu plantel cuesta el ${fpPc(Math.max(FP_TOPE+1,fpCuenta().p))} de lo que entra y el límite es ${FP_TOPE} %. Vendé a alguien para volver.`;
+// en la oferta: si con ese pase te pasás
+function fpOferta(){
+  const O=ui.mrcO,j=mrcJ(O);if(!j||!fpHay())return'';const c=fpCuenta(O.m,valorDe(j[5],j[5],27,S.teams[S.mc.club]));
+  return c.p>FP_TOPE?`<span class="fp-of">Tu plantel pasaría a costar el ${fpPc(Math.max(FP_TOPE+1,c.p))}. El límite es ${FP_TOPE} %</span>`:'';
+}
+function fpAviso(){
+  if(!fpHay())return'';const e=ec(),c=fpCuenta(),f=e.fp||0,ver='<button class="btn chico" data-act="ecVer" data-v="fp">Ver</button>',fila=(a,b)=>`<div class="mc-f"><span>${a}<small>${b}</small></span>${ver}</div>`;
+  if(fpFuera()===S.mc.club)return fila('Este año no jugás copas internacionales','Te pasaste del límite tres años seguidos');
+  if(f>=2&&c.p>FP_TOPE&&!S.se.fin)return fila('No podés fichar hasta que vendas',`Tu plantel cuesta el ${fpPc(Math.max(FP_TOPE+1,c.p))} de lo que entra`);
+  if(S.se.fin&&f===1)return fila(`Te multaron con ${plata(e.mu)}`,`Tu plantel costó más del ${FP_TOPE} % de lo que entró`);
+  return c.p>FP_TOPE&&!S.se.fin?fila(`Tu plantel cuesta el ${fpPc(Math.max(FP_TOPE+1,c.p))} de lo que entra`,`El límite es ${FP_TOPE} % y se revisa al terminar la temporada`):'';
+}
+function vEcFp(){
+  const e=ec(),c=fpCuenta(),f=Math.min(2,e.fp||0),pasa=c.p>FP_TOPE,w=Math.min(100,c.p);
+  const P=['El primer año, un aviso y una multa','Si seguís, no podés fichar hasta que vendas','Al tercero, un año sin copas internacionales'];
+  return`<div class="fp"><section class="mc-p"><h2>Tu plantel cuesta</h2><div class="fp-g"><b class="num${pasa?' bj':''}">${fpPc(pasa?Math.max(FP_TOPE+1,c.p):Math.min(FP_TOPE,c.p))}</b><span>de lo que entra al club</span></div>
+<div class="fp-r"><u class="${pasa?'sa':''}" style="width:${w}%"></u><i style="left:${FP_TOPE}%"></i><em style="left:${FP_TOPE}%">límite ${FP_TOPE} %</em></div>
+<p>Sueldos del plantel <b>${plata(c.su)}</b> por año${c.fi>0?`, pases <b>${plata(c.fi)}</b>`:''}. Entran <b>${plata(c.en)}</b>.</p>
+<p>${pasa?`Te pasaste por <b>${plata(-c.libre)}</b> por año. Vendé a alguien antes de que termine la temporada.`:`Te queda lugar para sumar <b>${plata(c.libre)}</b> por año entre sueldos y pases.`}</p></section>
+<section class="mc-p"><h2>Si te pasás</h2>${P.map((t,i)=>`<div class="fp-p${i===f?' si':''}"><b class="num">${i+1}</b><span>${t}</span></div>`).join('')}<p>Lo que gastás en pases se reparte en tres años.</p></section></div>`;
+}
 /* lo que se ve */
 const FRANJAS=new Set('Peñarol,Barcelona,Atlético de Madrid,Inter,Milan,Juventus,Newcastle United,Racing Club,Estudiantes,San Lorenzo,Grêmio,Botafogo,Atlético Mineiro,Real Sociedad,Athletic Club,Betis,Atalanta,Sunderland,Rayados,Monterrey,Chivas,Guadalajara,PSV,Porto,Alianza Lima,Junior,River Plate Montevideo'.split(','));
 let camN=0;
