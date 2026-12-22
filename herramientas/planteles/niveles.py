@@ -21,7 +21,7 @@ def mercado(t):
     if t['p'] in CINCO and t['lv']>=62: return 1
     return .8
 def valor(lv,ed,m=1):
-    pts=[(16,1.25),(21,1.3),(24,1.2),(27,1.05),(29,.85),(31,.55),(33,.28),(36,.08),(42,.03)];e=max(16,min(42,ed));f=1
+    pts=[(16,1.25),(21,1.3),(24,1.2),(27,1.05),(29,.88),(31,.64),(33,.4),(36,.11),(42,.03)];e=max(16,min(42,ed));f=1
     for (a,x),(c,y) in zip(pts,pts[1:]):
         if a<=e<=c: f=x+(y-x)*(e-a)/(c-a);break
     # escala propia, ajustada a ojo con pases conocidos de cada nivel
