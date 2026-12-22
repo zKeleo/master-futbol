@@ -20,7 +20,8 @@ function moverPlantel(t,d){d=Math.round(d);if(d)for(const j of S.jug[t]){j[5]=Ma
 //VALOR
 function plata(v){return v>=9.95e5?'US$ '+(v>=9.95e7?Math.round(v/1e6):(v/1e6).toFixed(1).replace('.',',').replace(',0',''))+' M':v>=1e4?'US$ '+Math.round(v/1e4)*10+' mil':'US$ '+Math.max(1,Math.round(v/1e3))+' mil';}
 const valorJ=(j,tid)=>valorDe(j[5],j[6],edadJ(j),S.teams[tid]);
-function nombreNuevo(p,r=Math.random){const br=p==='BRA',e=NOM_PAIS[p],N=e?e[0]:br?NOM_PT:NOM_ES,A=e?e[1]:br?APE_PT:APE_ES;return N[Math.floor(r()*N.length)]+' '+A[Math.floor(r()*A.length)];}
+const NOM_ESP=['Álvaro,Hugo,Pablo,Marcos,Adrián,Javier,Sergio,Iker,Unai,Jorge,Raúl,Rubén,Iván,Miguel,Alejandro,Carlos,Dani,Mario,Víctor,Aitor,Gorka,Jon,Pau,Marc,Oriol,Arnau,Joan,Samuel,Nacho,Óscar,Izan,Alberto,Manu,Asier,Guillermo','García,Martínez,López,Sánchez,Pérez,Martín,Ruiz,Hernández,Jiménez,Moreno,Muñoz,Alonso,Gutiérrez,Navarro,Domínguez,Vázquez,Ramos,Gil,Serrano,Blanco,Molina,Morales,Ortega,Delgado,Castro,Ortiz,Rubio,Marín,Sanz,Iglesias,Garrido,Etxeberria,Agirre,Puig,Vidal,Ferrer,Soler,Roca,Pascual,Santana'].map(x=>x.split(','));
+function nombreNuevo(p,r=Math.random){const br=p==='BRA',e=p==='ESP'?NOM_ESP:NOM_PAIS[p],N=e?e[0]:br?NOM_PT:NOM_ES,A=e?e[1]:br?APE_PT:APE_ES;return N[Math.floor(r()*N.length)]+' '+A[Math.floor(r()*A.length)];}
 const numLibre=(L,d)=>{const u=new Set(L.map(j=>j[1]));if(d&&!u.has(d))return d;for(let i=2;i<99;i++)if(!u.has(i))return i;return 99;};
 // un plantel inventado, siempre igual para el mismo club
 function plantelInventado(t,year){
@@ -53,9 +54,9 @@ function mercadoJugadores(antes){
   const total={},sale={},llega={},nuevo=new Set();
   for(const t of ids){J[t]=J[t].filter(j=>{const lg=dura(j),e0=edadJ(j)-(j[2]==='P'?3:0),e=e0>29?Math.max(29,e0-lg):e0,ul=j[10]&&j[10][j[10].length-1],bien=ul&&ul[0]===S.year-1?ul[2]>=20?1.25:ul[2]<8?.6:1:1;
       // una gran temporada de joven sube el techo
-      if(e<23&&ul&&ul[0]===S.year-1&&ul[2]>=20&&j[5]>=S.teams[t].lv&&az()<.4)j[6]=Math.min(97,j[6]+1);
-      if(e<27&&j[5]<j[6])j[5]+=Math.min(j[6]-j[5],Math.round((e<=20?1.7:e<=23?1.2:.8)*bien*az()*1.6));
-      else if(e>=30)j[5]-=Math.round((e>=35?3.2:e>=33?2.2:1.1)*az());else if(az()<.3)j[5]+=az()<.5?1:-1;
+      if(e<23&&ul&&ul[0]===S.year-1&&ul[2]>=20&&j[5]>=S.teams[t].lv&&az()<(j[6]<86?.4:.25))j[6]=Math.min(97,j[6]+1);
+      if(e<27&&j[5]<j[6])j[5]+=Math.min(j[6]-j[5],Math.round((e<=20?1.7:e<=23?1.2:.8)*bien*(j[6]-j[5]>14?2:1)*(j[5]>=88?.8:1)*az()*1.6));
+      else if(e>=30)j[5]-=Math.round((e>=35?3.6:e>=33?2.8:1.6)*az());else if(az()<.3)j[5]+=az()<.5?1:-1;
       j[5]=Math.max(18,Math.min(97,j[5]));if(e>=27||j[6]<j[5])j[6]=j[5];
       const er=edadJ(j)-lg;return !(er>=34&&az()<(er-33)*.13+(j[5]<S.teams[t].lv-8?.25:0));});
     total[t]=J[t].reduce((s,j)=>s+valorJ(j,t),0);const T=S.teams[t];T.cj=Math.min(total[t]*.7+3e5,(T.cj==null?total[t]*.25:T.cj)+total[t]*.13+1.2e5);}
@@ -70,7 +71,7 @@ function mercadoJugadores(antes){
         if(j[11]&&S.year-j[11]<3&&!(F.lv>T.lv+2))continue;const mc=contClub(F.p)===contClub(T.p);if(!mc&&!(contClub(T.p)==='E'&&T.lv>=60)&&!/^(KSA|USA|MEX|QAT|UAE|JPN|CHN)$/.test(T.p)&&j[3]!==T.p)continue;
         const sube=F.lv<T.lv-1.5,sobra=F.lv>T.lv+2&&j[5]<F.lv-3&&j[6]<F.lv,vuelve=e>=31&&j[3]===T.p&&F.p!==T.p;if(!sube&&!sobra&&!vuelve)continue;if(clasicoNombre(f,t)&&az()<.95)continue;
         const v=valorJ(j,f)*(e>=33?.3:.8+az()*.5);if(v>T.cj||(v>6e7&&az()<.6)||(v>1.3e8&&az()<.7))continue;
-        const pt=(F.p===T.p?3:mc?1.4:0)+(j[3]===T.p?1.6:0)+(vuelve?3:0)+(contClub(T.p)==='E'&&contClub(F.p)==='S'&&e<27?2:0)+(e<27?.6:0)+az()*3;if(!b||pt>b.pt)b={pt,f,j,v,e};}
+        const pt=(F.p===T.p?3:mc?1.4:0)+(j[3]===T.p?1.6:0)+(vuelve?3:0)+(contClub(T.p)==='E'&&contClub(F.p)==='S'&&e<27?2:0)+(e<27?.6:0)+(e<28&&j[5]>F.lv+5?4+(contClub(T.p)==='E'?2:0):0)+az()*3;if(!b||pt>b.pt)b={pt,f,j,v,e};}
       if(!b)continue;const{f,j,v,e}=b;J[f].splice(J[f].indexOf(j),1);sale[f]=(sale[f]||0)+1;nuevo.add(j);j[11]=S.year;if(j[10]==null)j[10]=null;j[1]=numLibre(L,j[1]);L.push(j);
       const c=az()<(e>=32?.45:.07)?0:Math.round(v/5e4)*5e4||5e4;T.cj-=c;S.teams[f].cj=(S.teams[f].cj||0)+c*.85;P.push([j[0],j[2],e,f,t,c]);}
   }
@@ -79,7 +80,7 @@ function mercadoJugadores(antes){
     if(az()<.6)juvenil(L,T,'DMMAA'[Math.floor(az()*5)],ob);
     while(L.length>30){let k=-1;L.forEach((j,i)=>{if(edadJ(j)>21&&L.filter(x=>x[2]===j[2]).length>(j[2]==='P'?2:6)&&(k<0||j[5]<L[k][5]))k=i;});if(k<0)break;L.splice(k,1);}
     // el trabajo del año (entrenador, preparación, momento del club) empuja un poco a todo el plantel hacia donde apunta
-    const g=ob-fuerzaJ(L),a=Math.sign(g)*Math.min(Math.abs(g)*.6,2.2);for(const j of L){const d=Math.floor(a+az());if(d){j[5]=Math.max(18,Math.min(97,j[5]+d));if(j[6]<j[5]||edadJ(j)>=27)j[6]=j[5];}}
+    const g=ob-fuerzaJ(L),a=Math.sign(g)*Math.min(Math.abs(g)*.6,2.2);for(const j of L){const d=Math.floor((a>0&&(j[5]>=88||edadJ(j)>=31)?a*.25:a)+az());if(d){j[5]=Math.max(18,Math.min(97,j[5]+d));if(j[6]<j[5]||edadJ(j)>=27)j[6]=j[5];}}
     T.lv=nivelJ(t);delete T.ob;
   }
   PLANT.clear();
@@ -87,7 +88,11 @@ function mercadoJugadores(antes){
   P.sort((a,b)=>b[5]-a[5]);const c={},g=[];P.forEach((x,i)=>{const p=S.teams[x[3]].p,q=S.teams[x[4]].p,lim=k=>k===S.miPais?60:10;if(i<25||(c[p]||0)<lim(p)||(c[q]||0)<lim(q)){c[p]=(c[p]||0)+1;if(q!==p)c[q]=(c[q]||0)+1;g.push(x);}});
   S.pases={y:S.year,l:g,niv:antes||{},n:P.length};
 }
-function juvenil(L,T,p,ob=T.lv){const e=17+Math.floor(Math.random()*3),lv=Math.max(18,Math.round(ob-5-Math.random()*7)),joya=Math.random()<.06;L.push([nombreNuevo(T.p),numLibre(L,30+Math.floor(Math.random()*20)),p,T.p,S.year-e,lv,Math.min(97,Math.round(lv+4+Math.random()*7+(joya?8:0))),0,0,null]);}
+// cantera: el club pone el punto de partida; las joyas dependen de lo futbolero que es el país y pueden salir de cualquier club
+const TALENTO={BRA:3,ARG:3,URU:2.6,FRA:3,ESP:3,ENG:2.6,GER:2.4,POR:2.6,NED:2.4,ITA:2.2,BEL:1.8,CRO:1.8,COL:1.8,SEN:1.8,CIV:1.6,NGA:1.6,MAR:1.6,ECU:1.6,NOR:1.4,DEN:1.4,GHA:1.4,PAR:1.3,CHI:1.2,SRB:1.4,USA:1,JPN:1.2,KOR:1.1,MEX:1};
+function juvenil(L,T,p,ob=T.lv){const e=17+Math.floor(Math.random()*3),lv=Math.max(18,Math.min(80,Math.round(ob-5-Math.random()*7))),joya=ob>=48&&Math.random()<.012*(TALENTO[T.p]||.6);
+  let te=lv+3+Math.random()*6+(Math.random()<.08?5:0);if(joya)te=Math.max(te,81+Math.random()*15);if(te>90)te=90+(te-90)*.75;
+  L.push([nombreNuevo(T.p),numLibre(L,30+Math.floor(Math.random()*20)),p,T.p,S.year-e,joya?Math.max(lv,Math.min(68,lv+4)):lv,Math.min(97,Math.round(te)),0,0,null]);}
 /* lo que se ve */
 const FRANJAS=new Set('Peñarol,Barcelona,Atlético de Madrid,Inter,Milan,Juventus,Newcastle United,Racing Club,Estudiantes,San Lorenzo,Grêmio,Botafogo,Atlético Mineiro,Real Sociedad,Athletic Club,Betis,Atalanta,Sunderland,Rayados,Monterrey,Chivas,Guadalajara,PSV,Porto,Alianza Lima,Junior,River Plate Montevideo'.split(','));
 let camN=0;
