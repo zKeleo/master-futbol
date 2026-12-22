@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Juntar los planteles</title>
+<style>
+body{margin:0;background:#0E1A36;color:#F2F4F8;font:16px/1.5 system-ui,sans-serif;padding:20px}main{max-width:760px;margin:0 auto}h1{font-size:28px;margin:0 0 8px}p{color:#A7B2C8;margin:0 0 14px}
+button{min-height:52px;padding:0 22px;border:0;border-radius:12px;background:#C6F04D;color:#0E1A36;font:700 17px system-ui;cursor:pointer;margin:0 10px 12px 0}button:disabled{opacity:.5}
+.b{height:10px;border-radius:5px;background:#172548;overflow:hidden;margin:6px 0 8px}.b i{display:block;height:100%;width:0;background:#C6F04D}
+#estado{font-weight:700;color:#F2F4F8}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:14px}td,th{text-align:left;padding:5px 8px;border-bottom:1px solid #26355C}.n{text-align:right;font-variant-numeric:tabular-nums}
+</style></head><body><main>
+<h1>Juntar los planteles</h1>
+<p id="intro">Busco la lista de clubes…</p>
+<button id="ir" disabled>Empezar</button><button id="bajar" hidden>Descargar el archivo</button>
+<div class="b"><i id="prog"></i></div><p id="estado">Listo para empezar.</p><div id="res"></div>
+</main>
+<script>
+/* Lee de Wikipedia (por su API pública, de a varios artículos por pedido y con pausas) el plantel de cada club y los datos
+   de la ficha de cada jugador: nacimiento, puesto, partidos y goles. ?paises=URU,ENG prueba con algunos países nada más. */
+const Q=new URLSearchParams(location.search),SOLO=(Q.get('paises')||'').split(',').filter(Boolean),LISTA='https://raw.githubusercontent.com/zKeleo/master-futbol-paquetes/main/para-planteles.json';
+const $=s=>document.querySelector(s),espera=ms=>new Promise(r=>setTimeout(r,ms)),PAUSA=350;
+const DB=new Promise(ok=>{try{const r=indexedDB.open('mf-planteles',1);r.onupgradeneeded=()=>r.result.createObjectStore('u');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null);}catch(e){ok(null);}});
+const lee=async k=>{const d=await DB;return d?new Promise(ok=>{const q=d.transaction('u').objectStore('u').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok();}):undefined;};
+const pone=async(k,v)=>{const d=await DB;if(d)await new Promise(ok=>{const t=d.transaction('u','readwrite');t.objectStore('u').put(v,k);t.oncomplete=t.onerror=t.onabort=ok;});};
+let pedidos=0;
+async function api(w,p){
+  const f=new URLSearchParams({format:'json',formatversion:'2',origin:'*',maxlag:'5',...p});
+  for(let i=0;i<6;i++){
+    try{pedidos++;const r=await fetch(`https://${w}.wikipedia.org/w/api.php?${f}`);
+      if(r.status===429||r.status>=500){await espera(Math.max(5000,1000*(+r.headers.get('retry-after')||0))*(i+1));continue;}
+      const j=await r.json();if(j.error&&j.error.code==='maxlag'){await espera(5000);continue;}await espera(PAUSA);return j;}
+    catch(e){await espera(3000*(i+1));}
+  }
+  throw new Error('Wikipedia no responde. Esperá unos minutos y volvé a empezar: sigue donde quedó.');
+}
+const trozos=(a,n)=>Array.from({length:Math.ceil(a.length/n)},(_,i)=>a.slice(i*n,i*n+n));
+// devuelve {título pedido: {t:título final, x:texto}}
+async function textos(w,ts,sec0){
+  const o={};
+  for(const g of trozos(ts,sec0?50:12)){
+    let c={};
+    do{const j=await api(w,{action:'query',prop:'revisions',rvprop:'content',rvslots:'main',redirects:'1',titles:g.join('|'),...(sec0?{rvsection:'0'}:{}),...c});
+      const m={};for(const k of['normalized','redirects'])for(const r of j.query&&j.query[k]||[])m[r.from]=r.to;
+      const pg={};for(const p of j.query&&j.query.pages||[])if(p.revisions)pg[p.title]=p.revisions[0].slots.main.content;
+      for(const t of g){let f=t;for(let i=0;i<4&&m[f];i++)f=m[f];if(pg[f])o[t]={t:f,x:pg[f]};}
+      c=j.continue||null;
+    }while(c);
+  }
+  return o;
+}
+const limpio=s=>String(s||'').replace(/<!--[\s\S]*?-->/g,'').replace(/<ref[^>]*\/>/g,'').replace(/<ref[\s\S]*?<\/ref>/g,'').replace(/\{\{(?:nowrap|small|nobr)\|([^{}]*)\}\}/gi,'$1').replace(/'''?/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').trim();
+// parte una plantilla en sus parámetros, sin cortar adentro de [[ ]] ni {{ }}
+function param(t){const o={},ps=[];let n=0,a='';for(let i=0;i<t.length;i++){const d=t.substr(i,2);if(d==='[['||d==='{{'){n++;a+=d;i++;continue;}if(d===']]'||d==='}}'){n--;a+=d;i++;continue;}if(t[i]==='|'&&!n){ps.push(a);a='';}else a+=t[i];}ps.push(a);
+  ps.slice(1).forEach((p,i)=>{const e=p.indexOf('=');if(e>0)o[p.slice(0,e).trim().toLowerCase()]=p.slice(e+1).trim();else o[i+1]=p.trim();});return o;}
+function plantillas(x,re){const o=[];let m;re.lastIndex=0;while((m=re.exec(x))){let n=0,i=m.index;for(;i<x.length;i++){const d=x.substr(i,2);if(d==='{{'){n++;i++;}else if(d==='}}'){n--;i++;if(!n)break;}}o.push(x.slice(m.index+2,i-1));re.lastIndex=i;}return o;}
+const FUERA=/loan|cedid|pr[ée]stamo|reserve|academy|youth|under|u-?\s?\d\d|sub-?\s?\d\d|former|notable|women|femenin|retired|staff|b team|juvenil|dorsales|hist[oó]ric|captain|capitan|award|record|other players|dual|player of|transfer|altas|bajas|out\b/i;
+const PRE=/\{\{\s*(?:fs player|fs2 player|football squad player2?|jugador de f[uú]tbol|jugador)\s*\|/gi;
+const POS={gk:'P',por:'P',arq:'P',df:'D',def:'D',cb:'D',lb:'D',rb:'D',mf:'M',med:'M',cen:'M',vol:'M',fw:'A',del:'A',st:'A',dl:'A'};
+function plantelDe(x){
+  x=x.replace(/<!--[\s\S]*?-->/g,'');const sec=[];let u=0,ti='';const re=/^(={2,5})\s*(.+?)\s*\1\s*$/gm;let m,niv=[];
+  const cierra=f=>{const c=x.slice(u,f);if(PRE.test(c)){PRE.lastIndex=0;sec.push([niv.filter(Boolean).join(' / '),c]);}PRE.lastIndex=0;};
+  while((m=re.exec(x))){cierra(m.index);u=re.lastIndex;niv.length=m[1].length-1;niv[m[1].length-2]=m[2];}cierra(x.length);
+  let js=[];const vis=new Set();
+  for(const[h,c]of sec){if(FUERA.test(h.split(' / ').pop()))continue;
+    // dentro de la sección, lo que viene después de "cedidos" en negrita no cuenta
+    const corte=c.search(/'''[^'\n]*(?:out on loan|on loan|cedidos)[^'\n]*'''/i),cc=corte>200?c.slice(0,corte):c;
+    for(const t of plantillas(cc,PRE)){const p=param(t),nm=p.name||p.nombre||'';if(!nm)continue;
+      const l=/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/.exec(nm),il=/\{\{ill\|([^|}]+)/i.exec(nm),first=p.first||'',last=p.last||'';
+      const n=limpio(l?(l[2]||l[1]).replace(/ \(.*\)$/,''):il?il[1]:nm).replace(/\{\{[\s\S]*?\}\}/g,'').trim();if(!n||n.length>50||vis.has(n))continue;
+      const o=limpio(p.other||p.otro||'');if(/\bloan(ed)? (to|out)|cedido a\b/i.test(o))continue;vis.add(n);
+      js.push({n,a:l?l[1].trim():null,d:parseInt(p.no||p.num||'')||null,p:POS[(p.pos||'').toLowerCase().slice(0,3).trim()]||POS[(p.pos||'').toLowerCase().slice(0,2)]||null,c:limpio(p.nat||p.nac||'').slice(0,30)||null});}
+    if(js.length>=16)break;}
+  return js.slice(0,45);
+}
+const esClub=x=>/\{\{\s*(?:infobox[ _]football[ _]club|football club infobox|ficha de equipo de f[uú]tbol|ficha de club deportivo)/i.test(x);
+const num=s=>{const m=/\d+/.exec(limpio(s).replace(/[,.](?=\d{3})/g,''));return m?+m[0]:0;};
+function fichaJug(x){
+  const t=plantillas(x,/\{\{\s*infobox[ _](?:football|soccer)[ _](?:biography|player)[^|]*\|/gi)[0];if(!t)return null;const p=param(t),o={};
+  const b=/\{\{\s*birth[ -]?(?:date|based)[^|}]*((?:\|[^|}]*)+)/i.exec(p.birth_date||p.dateofbirth||'');if(b){const v=b[1].split('|').map(s=>s.trim()).filter(s=>/^\d+$/.test(s));if(v[0]&&v[0].length===4)o.f=[+v[0],+v[1]||1,+v[2]||1].join('-');}
+  o.q=limpio((p.position||'').replace(/\[\[([^\]|]+\|)?([^\]]+)\]\]/g,'$2')).slice(0,60);
+  const h=/(\d)\.(\d\d)\s*m?/.exec(p.height||'')||/\|m=(\d)\.(\d+)/.exec(p.height||'');if(h)o.h=+(h[1]+h[2].padEnd(2,'0'));
+  let c=0,g=0,uc=0,ug=0,un='';for(let i=1;i<30;i++){if(p['clubs'+i]==null&&p['caps'+i]==null)continue;const a=num(p['caps'+i]),z=num(p['goals'+i]);c+=a;g+=z;if(a||p['clubs'+i]){uc=a;ug=z;un=limpio((p['clubs'+i]||'').replace(/\[\[([^\]|]+\|)?([^\]]+)\]\]/g,'$2'));}}
+  o.k=[c,g];o.u=[uc,ug,un.slice(0,40)];let s=0,sg=0;for(let i=1;i<12;i++){const nt=limpio(p['nationalteam'+i]||'');if(nt&&!/U-?\d|under|olymp| B\b|sub-/i.test(nt)){s+=num(p['nationalcaps'+i]);sg+=num(p['nationalgoals'+i]);}}
+  if(s)o.s=[s,sg];return o;
+}
+let clubes=[],sale=null;
+const pinta=(t,a,b)=>{$('#estado').textContent=t;if(b)$('#prog').style.width=(100*a/b)+'%';};
+async function correr(){
+  $('#ir').disabled=true;$('#bajar').hidden=true;try{if(navigator.wakeLock)await navigator.wakeLock.request('screen');}catch(e){}
+  try{
+    // 1. el artículo y el plantel de cada club
+    const P={};let i=0;for(const c of clubes){const g=await lee('c:'+c.id);if(g)P[c.id]=g;}
+    let faltan=clubes.filter(c=>!P[c.id]);
+    const anota=async(c,w,r)=>{const js=plantelDe(r.x);const a=P[c.id];if(!a||js.length>a.j.length)P[c.id]={w,t:r.t,j:js};};
+    const pasada=async(w,tit)=>{const l=faltan.filter(c=>!P[c.id]||P[c.id].j.length<16);let k=0;
+      for(const g of trozos(l,12)){const T={};g.forEach(c=>{const t=tit(c);if(t)T[c.id]=t.replace(/[|#<>\[\]{}]/g,' ').trim();});const r=await textos(w,[...new Set(Object.values(T))]);
+        for(const c of g){const x=r[T[c.id]];if(x&&esClub(x.x))await anota(c,w,x);}k+=g.length;pinta(`Clubes: ${clubes.length-l.length+k} de ${clubes.length} (${w}.wikipedia)`,clubes.length-l.length+k,clubes.length);}};
+    if(faltan.length){
+      await pasada('en',c=>c.w||c.completo||c.n);await pasada('en',c=>/\bF\.?C\.?\b|club/i.test(c.n)?c.n:c.n+' FC');
+      const PEN={URU:'Uruguay',ARG:'Argentina',BRA:'Brazil',PAR:'Paraguay',CHI:'Chile',COL:'Colombia',ECU:'Ecuador',PER:'Peru',BOL:'Bolivia',VEN:'Venezuela',ENG:'England',SCO:'Scotland',ESP:'Spain',ITA:'Italy',GER:'Germany',FRA:'France',POR:'Portugal',NED:'Netherlands',BEL:'Belgium',TUR:'Turkey',GRE:'Greece',SUI:'Switzerland',AUT:'Austria',DEN:'Denmark',NOR:'Norway',SWE:'Sweden',POL:'Poland',CZE:'Czech',CRO:'Croatia',SRB:'Serbia',UKR:'Ukraine',ROU:'Romania',MEX:'Mexico',KSA:'Saudi',JPN:'Japan',KOR:'Korea',CHN:'China',EGY:'Egypt',MAR:'Morocco',ALG:'Algeria',TUN:'Tunisia'};
+      for(const w of['en','es']){const l=faltan.filter(c=>!P[c.id]||P[c.id].j.length<16);let k=0;
+        for(const c of l){const j=await api(w,{action:'query',generator:'search',gsrsearch:`${c.completo||c.n} ${w==='en'?'football club '+(PEN[c.p]||c.pais||''):'club de fútbol '+(c.pais||'')}`,gsrlimit:'3',prop:'revisions',rvprop:'content',rvslots:'main'});
+          const ps=(j.query&&j.query.pages||[]).sort((a,b)=>a.index-b.index),base=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),cl=base(c.n).split(/[^a-z0-9]+/).filter(s=>s.length>3);
+          for(const p of ps){const x=p.revisions&&p.revisions[0].slots.main.content;if(!x||!esClub(x)||/women|femenin|season|temporada/i.test(p.title))continue;const tt=base(p.title);if(cl.length&&!cl.some(s=>tt.includes(s)))continue;await anota(c,w,{t:p.title,x});if(P[c.id]&&P[c.id].j.length>=16)break;}
+          k++;if(k%4===0)pinta(`Busco los que faltan: ${k} de ${l.length} (${w}.wikipedia)`,k,l.length);}}
+      for(const c of faltan)await pone('c:'+c.id,P[c.id]||(P[c.id]={w:null,t:null,j:[]}));
+    }
+    // 2. la ficha de cada jugador
+    const J={};let ts=[];for(const c of clubes)for(const j of P[c.id].j)if(j.a&&P[c.id].w)ts.push(P[c.id].w+':'+j.a);ts=[...new Set(ts)];
+    const ya=new Map();for(const w of['en','es'])for(const g of trozos(ts.filter(t=>t.startsWith(w+':')),200)){for(const t of g){const v=await lee('j:'+t);if(v!==undefined)ya.set(t,v);}}
+    const pend=ts.filter(t=>!ya.has(t));let k=ts.length-pend.length;
+    for(const w of['en','es'])for(const g of trozos(pend.filter(t=>t.startsWith(w+':')).map(t=>t.slice(3)),50)){
+      const r=await textos(w,g,true);for(const t of g){const v=r[t]?fichaJug(r[t].x):null;ya.set(w+':'+t,v);await pone('j:'+w+':'+t,v);}
+      k+=g.length;pinta(`Jugadores: ${k.toLocaleString('es-UY')} de ${ts.length.toLocaleString('es-UY')}`,k,ts.length);}
+    // 3. el archivo
+    let nj=0,nf=0;const out={formato:'planteles',fecha:new Date().toISOString().slice(0,10),fuente:'Wikipedia (CC BY-SA 4.0)',clubes:{}};
+    for(const c of clubes){const p=P[c.id];out.clubes[c.id]={n:c.n,w:p.w,t:p.t,j:p.j.map(j=>{const f=p.w&&j.a?ya.get(p.w+':'+j.a):null;nj++;if(f&&f.f)nf++;return{n:j.n,d:j.d,p:j.p,c:j.c,...(f||{})};})};}
+    sale=JSON.stringify(out);const b16=clubes.filter(c=>P[c.id].j.length>=16),porP={};for(const c of clubes){const o=porP[c.p]=porP[c.p]||[0,0,0,[]];o[0]++;if(P[c.id].j.length>=16)o[1]++;else o[3].push(c.n+(P[c.id].t?` (${P[c.id].j.length})`:' (?)'));o[2]+=P[c.id].j.length;}
+    pinta(`Listo: ${b16.length} de ${clubes.length} clubes con plantel, ${nj.toLocaleString('es-UY')} jugadores, ${nf.toLocaleString('es-UY')} con fecha de nacimiento. ${(sale.length/1048576).toFixed(1)} MB.`,1,1);
+    $('#res').innerHTML=`<table><tr><th>País</th><th class="n">Clubes</th><th class="n">Con plantel</th><th class="n">Jugadores</th><th>Faltan</th></tr>${Object.entries(porP).map(([p,o])=>`<tr><td>${p}</td><td class="n">${o[0]}</td><td class="n">${o[1]}</td><td class="n">${o[2]}</td><td>${o[3].join(', ')}</td></tr>`).join('')}</table>`;
+    if(Q.has('ver'))$('#res').innerHTML+=`<pre style="white-space:pre-wrap;font-size:12px">${JSON.stringify(Object.values(out.clubes).slice(0,+Q.get('ver')||1).map(c=>[c.n,c.t,c.j]),null,0).replace(/</g,'&lt;')}\npedidos ${pedidos}</pre>`;
+    $('#bajar').hidden=false;
+  }catch(e){pinta(e.message);}
+  $('#ir').disabled=false;$('#ir').textContent='Seguir';
+}
+fetch(LISTA,{cache:'no-store'}).then(r=>r.json()).then(j=>{clubes=j.clubes.filter(c=>!SOLO.length||SOLO.includes(c.p));$('#intro').textContent=`Son ${clubes.length.toLocaleString('es-UY')} clubes. ${SOLO.length?'':'Lleva cerca de media hora: '}Dejá la página abierta, la pantalla prendida y el celular con wifi. Si se corta, volvé a entrar y sigue donde quedó. Al final tocá «Descargar el archivo».`;$('#ir').disabled=false;}).catch(()=>{$('#intro').textContent='No pude leer la lista de clubes. Revisá que tengas internet y volvé a cargar la página.';});
+$('#ir').onclick=correr;
+$('#bajar').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sale],{type:'application/json'}));a.download='planteles.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);};
+</script></body></html>
