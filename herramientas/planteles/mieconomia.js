@@ -10,6 +10,9 @@ const RUBROS={entradas:'Entradas',socios:'Socios',tele:'Televisión',spon:'Spons
 // cada instalación: [nombre, qué cambia, cuánto cuesta, fechas que tarda]
 const EC_INS={est:['Estadio','Va más gente',1.3,12],pre:['Predio de entrenamiento','Los jugadores mejoran más',1,8],can:['Cantera','Suben mejores juveniles',1,8],med:['Cuerpo médico','Menos lesiones',.6,5],fis:['Preparación física','Se cansan menos',.7,5]};
 const EC_NIV=[0,.06,.1,.16,.26]; // lo que cuesta pasar del nivel n al siguiente, en años de lo que mueve el club
+/* El estadio tiene 4 escalones de 5 niveles: ins.est va de 1 a 20 y cada nivel es una capacidad. Agrandarlo sirve si la hinchada lo llena, y la hinchada crece ganando. */
+const EC_ESC=['Cancha chica','Estadio','Gran estadio','Monumental'],EC_CAP=[2000,3500,5000,6500,8000,11000,14000,18000,22000,26000,31000,36000,42000,48000,55000,62000,70000,80000,90000,100000];
+const ecTope=k=>k==='est'?20:5,ecEsc=n=>Math.floor((n-1)/5),ecEn5=n=>(n-1)%5+1;
 const ecEntre=(x,a,b)=>Math.max(a,Math.min(b,x));
 const ecP=v=>v<0?'−'+plata(-v):v?plata(v):'US$ 0';
 const ecMil=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.');
@@ -24,8 +27,9 @@ function ecNace(id,v){
   const T=S.teams[id],V=valorJug(id),i0=Math.round(.5*V+2e5),l=ligas().find(l=>l.teams.includes(id)),lb=l?ecTam(l.teams):i0,L=l&&S.se.ligas[l.id],cap=+(T.info&&T.info.cap)||0;
   let g=900*Math.pow(V/(contClub(T.p)==='S'?.5:.9)/3e5,.54);if(cap)g=Math.min(g,cap*.9);
   const nh=Math.max(8,Math.round((L?L.rounds.length:20)/2)),r=rng(hash(id+T.n+'ins')),b=T.lv>=74?4:T.lv>=62?3:T.lv>=50?2:1,ins={};
-  for(const k in EC_INS){const x=r();ins[k]=v?Math.min(5,v.ins[k]+(v.ob[k]?1:0)):ecEntre(b+(x<.22?-1:x>.8?1:0),1,b<4?b+1:5);}
-  return{y:S.year,i0,vn:ecNivelV(id),lb0:lb,lb,g0:Math.round(g),cap:cap||Math.round(g*1.5/100)*100,pr:i0*ecRep(T)[0]/(nh*g),nh,hin:v?v.hin:1,rend:1,ra:0,ins,in0:{...ins},ob:{},an:{},cp:{},ge:[0,0],ul:null,his:v?v.his:[],
+  for(const k in EC_INS){const x=r();ins[k]=v?Math.min(ecTope(k),v.ins[k]+(v.ob[k]?1:0)):ecEntre(b+(x<.22?-1:x>.8?1:0),1,b<4?b+1:5);}
+  if(!v){const q=cap||g*1.35;ins.est=EC_CAP.reduce((m,c,i)=>Math.abs(c-q)<Math.abs(EC_CAP[m]-q)?i:m,0)+1;}
+  return{y:S.year,i0,vn:ecNivelV(id),lb0:lb,lb,g0:Math.round(g),cap:EC_CAP[ins.est-1],pr:i0*ecRep(T)[0]/(nh*g),nh,hin:v?v.hin:1,rend:1,ra:0,ins,in0:{...ins},ob:{},an:{},cp:{},ge:[0,0],ul:null,his:v?v.his:[],
     su:ecSue(id)};
 }
 function ec(){const id=S.mc.club,E=S.mcEco=S.mcEco||{};if(!E[id]||S.year-E[id].y>1)E[id]=ecNace(id,E[id]);return E[id];}
@@ -34,12 +38,13 @@ function mcMover(r,v,t){v=Math.round(v);if(!v)return;const e=ec();S.mc.plata+=v;
 const ecLb=e=>Math.pow(e.lb/e.lb0,.6),ecX=e=>ecEntre(e.lb/e.lb0,.4,2.5);
 // lo que se cobra y se paga todas las fechas, por año
 function ecAnual(){
-  const e=ec(),T=S.teams[S.mc.club],[pe,ps,pt]=ecRep(T),I=e.i0,B=e.lb0*(.5+.5*I/e.lb0),q=ecEntre(ecNivelV(S.mc.club)/e.vn,.15,8),x=ecX(e),obra=Object.keys(EC_INS).reduce((s,k)=>s+e.ins[k]-e.in0[k],0);
-  return{socios:I*ps*e.hin*(1+.05*(e.ins.est-e.in0.est)),tele:pt*B*ecLb(e),spon:I*Math.max(.12,.94-pe-ps-pt*B/I)*e.rend*Math.sqrt(e.hin)*Math.pow(x,.4)*Math.sqrt(q),
-    sueldos:-I*e.su*Math.pow(q,.75)*Math.pow(x,.3),mant:-I*(.145+.008*obra)};
+  const e=ec(),T=S.teams[S.mc.club],[pe,ps,pt]=ecRep(T),I=e.i0,B=e.lb0*(.5+.5*I/e.lb0),q=ecEntre(ecNivelV(S.mc.club)/e.vn,.15,8),x=ecX(e),obra=Object.keys(EC_INS).reduce((s,k)=>s+(k==='est'?0:e.ins[k]-e.in0[k]),0),ca=ecCap(e)/EC_CAP[e.in0.est-1],hi=Math.min(e.hin,ca*1.6);
+  return{socios:I*ps*hi,tele:pt*B*ecLb(e),spon:I*Math.max(.12,.94-pe-ps-pt*B/I)*e.rend*Math.sqrt(e.hin)*Math.pow(x,.4)*Math.sqrt(q),
+    sueldos:-I*e.su*Math.pow(q,.75)*Math.pow(x,.3),mant:-I*(.115+.03*ca+.008*obra)};
 }
-const ecCap=e=>Math.round(e.cap*(1+.12*(e.ins.est-e.in0.est))/100)*100;
-const ecVan=(e,mas=0)=>Math.min(ecCap(e)*(1+.12*mas),e.g0*e.hin*(1+.15*(e.ins.est+mas-e.in0.est)));
+const ecCap=(e,mas=0)=>EC_CAP[Math.min(20,e.ins.est+mas)-1];
+// los que quieren ir: la hinchada, y un poco más si la cancha es nueva
+const ecQuieren=(e,mas=0)=>e.g0*e.hin*(1+.03*(e.ins.est+mas-e.in0.est)),ecVan=(e,mas=0)=>Math.min(ecCap(e,mas),ecQuieren(e,mas));
 const ecEntrada=e=>e.pr*Math.pow(ecX(e),.35);
 // en cada partido del club: la gente si es de local, el viaje si no, y el premio si pasaste de ronda en una copa
 function ecPartido(cid,h,a,d){
@@ -70,7 +75,7 @@ function ecCierre(h){
   if(l){const n=l.tabla.length,pos=l.tabla.findIndex(r=>r[0]===t)+1,ca=campeonesDe(l).includes(t);
     mcMover('premios',ecPremioLiga(e,pos,n)*(ca?1.4:1),`${ca?'Campeón':pos+'.º puesto'}, ${l.name}`);
     d+=ca?.1:pos<=m.pide.pos?.04:pos<=m.pide.pos+2?0:-.04;d+=l.asc.includes(t)?.1:l.desc.includes(t)?-.1:0;e.rend=1.1-.16*(pos-1)/Math.max(1,n-1);}
-  e.hin=ecEntre(1+(e.hin-1)*.95+d,.6,2.2);
+  e.hin=ecEntre(e.hin*(1+(d>0?d*1.15:d))-(e.hin>1&&d<=0?(e.hin-1)*.03:0),.6,25); // ganando seguido, en 15 o 20 años un club chico llena un gigante
 }
 // al empezar la temporada: cierra las cuentas viejas, mira de nuevo el tamaño de la liga y hace crecer al plantel según el predio
 function ecNueva(){
@@ -84,8 +89,11 @@ function ecNueva(){
 const ecSuma=an=>Object.values(an).reduce((s,v)=>(s[v>0?0:1]+=Math.abs(v),s),[0,0]);
 // la cantera de tu club: cuánto mejores salen y cada cuánto aparece una joya
 const ecCantera=t=>mcMio(t.id)?ec().ins.can-1:0;
-const ecCosto=k=>{const e=ec(),v=e.i0*EC_INS[k][2]*EC_NIV[e.ins[k]],u=Math.max(1e4,Math.pow(10,Math.floor(Math.log10(v))-1));return Math.max(1e4,Math.round(v/u)*u);};
-function ecObra(k){const e=ec(),c=ecCosto(k);if(e.ob[k]||e.ins[k]>4||S.mc.plata<c)return;mcMover('obras',-c,`Obra: ${EC_INS[k][0]}`);e.ob[k]=EC_INS[k][3];}
+// agrandar cuesta según las butacas que se suman; cambiar de escalón es hacer un estadio nuevo y sale más
+const ecButacas=e=>(ecCap(e,1)-ecCap(e))*Math.max(ecEntrada(e)*e.nh*2.2,250+ecCap(e)*.01)*(e.ins.est%5?1:1.5);
+const ecCosto=k=>{const e=ec(),v=k==='est'?ecButacas(e):e.i0*EC_INS[k][2]*EC_NIV[e.ins[k]],u=Math.max(1e4,Math.pow(10,Math.floor(Math.log10(v))-1));return Math.max(1e4,Math.round(v/u)*u);};
+function ecObra(k){const e=ec(),c=ecCosto(k);if(e.ob[k]||e.ins[k]>=ecTope(k)||S.mc.plata<c)return;mcMover('obras',-c,`Obra: ${EC_INS[k][0]}`);e.ob[k]=ecTarda(k);}
+const ecTarda=k=>k==='est'&&ec().ins.est%5===0?20:EC_INS[k][3];
 // cómo termina el año si sigue así: lo fijo que falta, los partidos que quedan y el premio del puesto donde estás
 function ecFinal(){
   const e=ec(),se=S.se,A=ecAnual(),L=mcLiga(),p=mcPos(S.mc.club),q=Math.max(0,(L&&se.ligas[L.id]?se.ligas[L.id].rounds.length:se.total)-se.fecha)/2;
@@ -95,15 +103,17 @@ function ecFinal(){
 const ecFe=n=>`${n} ${n===1?'fecha':'fechas'}`,ecBar=n=>`<i class="ec-niv" role="img" aria-label="Nivel ${n} de 5">${[1,2,3,4,5].map(i=>`<u class="${i<=n?'si':''}"></u>`).join('')}</i>`;
 function ecAvisos(){const m=S.mc,e=ec(),o=[];
   if(m.plata<0)o.push(`<div class="mc-f"><span>El club debe ${plata(-m.plata)}<small>La directiva te pide que vendas a alguien</small></span><button class="btn" data-act="ecVer" data-v="cuentas">Ver las cuentas</button></div>`);
-  if(e.lista)o.push(`<div class="mc-f"><span>Terminó la obra: ${EC_INS[e.lista][0].toLowerCase()}, nivel ${e.ins[e.lista]}</span></div>`);return o;}
+  if(e.lista)o.push(`<div class="mc-f"><span>Terminó la obra: ${e.lista==='est'?`ahora entran ${ecMil(ecCap(e))} personas`:`${EC_INS[e.lista][0].toLowerCase()}, nivel ${e.ins[e.lista]}`}</span></div>`);return o;}
 // lo que da una instalación en el nivel n
 function ecDa(k,n){const e=ec(),ob=(S.teams[S.mc.club].ob||S.teams[S.mc.club].lv)+n-1;
-  return{est:()=>`Unas ${ecMil(Math.round(ecVan(e,n-e.ins.est)/100)*100)} personas por partido`,pre:()=>`${n===5?'La mitad':n===1?'Uno de cada 10':n+' de cada 10'} sube un punto extra por año`.replace(/^([234].*) sube/,'$1 suben'),can:()=>`Suben con nivel ${Math.max(18,Math.round(ob-12))} a ${Math.round(ob-5)}`,med:()=>n===1?'Las lesiones de siempre':`${(n-1)*10} % menos de lesiones, y más cortas`,fis:()=>`Recuperan ${String(11+ecDescanso(n)).replace('.',',')} de energía por fecha`}[k]();}
+  return{est:()=>`Entran ${ecMil(EC_CAP[n-1])} personas`,pre:()=>`${n===5?'La mitad':n===1?'Uno de cada 10':n+' de cada 10'} sube un punto extra por año`.replace(/^([234].*) sube/,'$1 suben'),can:()=>`Suben con nivel ${Math.max(18,Math.round(ob-12))} a ${Math.round(ob-5)}`,med:()=>n===1?'Las lesiones de siempre':`${(n-1)*10} % menos de lesiones, y más cortas`,fis:()=>`Recuperan ${String(11+ecDescanso(n)).replace('.',',')} de energía por fecha`}[k]();}
 function vEcIns(){
-  const e=ec(),k=EC_INS[ui.ecK]?ui.ecK:'est',n=e.ins[k],[t,,,f]=EC_INS[k],c=n<5?ecCosto(k):0,ob=e.ob[k],T=S.teams[S.mc.club],falta=c-S.mc.plata,I=T.info||{};
-  const pie=ob?`<p class="ec-obra"><b>En obra</b>Queda lista en ${ecFe(ob)}</p>`:n>4?'<p class="ec-obra"><b>No se puede mejorar más</b>Es de lo mejor que hay</p>':`<button class="btn" data-act="ecObra" data-v="${k}" ${falta>0?'disabled':''}>${falta>0?`Mejorar cuesta ${plata(c)}`:ui.conf==='obra'+k?`Tocá de nuevo: ${plata(c)}`:`Mejorar por ${plata(c)}`}</button><small>${falta>0?`Te faltan ${plata(falta)}`:`${ecFe(f)} de obra, ${plata(e.i0*.008)} más por año`}</small>`;
-  return`<div class="ec-ins"><div class="ec-gr" role="group" aria-label="Instalaciones">${Object.keys(EC_INS).map(x=>`<button data-act="ecK" data-v="${x}" aria-pressed="${x===k}"><b>${EC_INS[x][0]}</b><small>${e.ob[x]?`En obra, ${ecFe(e.ob[x])}`:EC_INS[x][1]}</small>${ecBar(e.ins[x])}</button>`).join('')}<p><small>Mantener todo</small><b class="num">${plata(-ecAnual().mant)}</b><small>por año</small></p></div>
-<section class="mc-p ec-det"><h2>${k==='est'&&I.estadio?esc(I.estadio):t}</h2><div class="mc-f"><span><small>Hoy, nivel ${n}</small>${ecDa(k,n)}</span></div>${n<5?`<div class="mc-f"><span><small>En el nivel ${n+1}</small>${ecDa(k,n+1)}</span></div>`:''}<div class="ec-pie">${pie}</div></section></div>`;
+  const e=ec(),k=EC_INS[ui.ecK]?ui.ecK:'est',n=e.ins[k],tp=ecTope(k),[t]=EC_INS[k],f=ecTarda(k),c=n<tp?ecCosto(k):0,ob=e.ob[k],T=S.teams[S.mc.club],falta=c-S.mc.plata,I=T.info||{},es=k==='est',salto=es&&n%5===0&&n<tp,q=ecQuieren(e),lleno=q/ecCap(e);
+  const ver=salto?`Construir un ${['','estadio','gran estadio','Monumental'][ecEsc(n)+1]}`:'Mejorar';
+  const pie=ob?`<p class="ec-obra"><b>${salto?'Se está construyendo':'En obra'}</b>Queda ${salto?'listo':'lista'} en ${ecFe(ob)}</p>`:n>=tp?'<p class="ec-obra"><b>No se puede mejorar más</b>Es de lo mejor que hay</p>':`<button class="btn" data-act="ecObra" data-v="${k}" ${falta>0?'disabled':''}>${ui.conf==='obra'+k&&falta<=0?`Tocá de nuevo: ${plata(c)}`:`${ver}${salto?',':falta>0?' cuesta':' por'} ${plata(c)}`}</button><small>${falta>0?`Te faltan ${plata(falta)}`:`${ecFe(f)} de obra`}</small>`;
+  const est=es?`<div class="mc-f"><span><small>${EC_ESC[ecEsc(n)]}, nivel ${ecEn5(n)} de 5</small>Entran ${ecMil(ecCap(e))}, ${lleno>=1?`y quieren ir ${ecMil(Math.round(q/100)*100)}`:`van unas ${ecMil(Math.round(q/100)*100)}`}</span><i class="mc-bar ec-ll" role="img" aria-label="Se llena al ${Math.round(Math.min(1,lleno)*100)} por ciento"><u style="width:${Math.min(100,lleno*100)}%"></u></i></div>${n<tp?`<div class="mc-f"><span><small>${salto?EC_ESC[ecEsc(n)+1]:'En el nivel '+(ecEn5(n)+1)}</small>Entrarían ${ecMil(ecCap(e,1))}${lleno<.85?'. Todavía no lo llenás':''}</span></div>`:''}`:`<div class="mc-f"><span><small>Hoy, nivel ${n}</small>${ecDa(k,n)}</span></div>${n<5?`<div class="mc-f"><span><small>En el nivel ${n+1}</small>${ecDa(k,n+1)}</span></div>`:''}`;
+  return`<div class="ec-ins"><div class="ec-gr" role="group" aria-label="Instalaciones">${Object.keys(EC_INS).map(x=>`<button data-act="ecK" data-v="${x}" aria-pressed="${x===k}"><b>${x==='est'?EC_ESC[ecEsc(e.ins.est)]:EC_INS[x][0]}</b><small>${e.ob[x]?`En obra, ${ecFe(e.ob[x])}`:x==='est'?`Entran ${ecMil(ecCap(e))} personas`:EC_INS[x][1]}</small>${ecBar(x==='est'?ecEn5(e.ins.est):e.ins[x])}</button>`).join('')}<p><small>Mantener todo</small><b class="num">${plata(-ecAnual().mant)}</b><small>por año</small></p></div>
+<section class="mc-p ec-det"><h2>${es&&I.estadio&&ecEsc(n)===ecEsc(e.in0.est)?esc(I.estadio):es?EC_ESC[ecEsc(n)]:t}</h2>${est}<div class="ec-pie">${pie}</div></section></div>`;
 }
 function vEcCuentas(){
   const m=S.mc,e=ec(),an=e.an,[a,b]=ecSuma(an),mx=Math.max(a,b,1),fijos=[['entradas','socios','tele','spon','premios'],['sueldos','mant','viajes']],K=[[],[]];
