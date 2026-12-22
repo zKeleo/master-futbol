@@ -22,7 +22,7 @@ async def main():
             await cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});await pg.wait_for_timeout(500)
         N=[0]
         async def f(n): await pg.wait_for_timeout(250);await pg.screenshot(path=f'/home/claude/ref/m-{n}.png')
-        await toca('.ib');await toca('[data-act=nmModo][data-v=mc]')
+        await pg.evaluate('()=>{window.trabar=()=>{}}');await toca('.ib');await toca('[data-act=nmModo][data-v=mc]')
         await toca('.bv-pk[data-v=sudamerica]');await toca('[data-act=bvBajar]');await j.wait_for_selector('.mc-dt',timeout=30000)
         await j.fill('.mc-form input','Bruno');await toca('[data-act=mcAClub]');await toca('[data-act=mcVerClubes]');await toca('[data-act=mcFirma]');await toca('[data-act=mcFirma]');await f('sem')
         mide='''()=>{const o=[];for(const e of document.querySelectorAll('#rueda,#vista *')){const c=getComputedStyle(e);if(!/auto|scroll/.test(c.overflowY)||e.clientHeight<60)continue;if(e.scrollHeight>e.clientHeight+4){const r=e.getBoundingClientRect();o.push([e.id||e.className,Math.round(r.x+r.width*.5),Math.round(Math.max(r.y,0)+Math.min(r.height,innerHeight-Math.max(r.y,0))*.6),e.scrollWidth-e.clientWidth,e.scrollTop]);}}return o}'''
