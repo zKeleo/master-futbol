@@ -185,3 +185,9 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 
 ## v28 (22-12-2026): nombres largos en la canchita
 - El nivel pasó al lado de la camiseta y el nombre va solo abajo, más chico cuanto más largo (`jugNom`, `jugNv`). `mide_can.py` revisa 99 clubes, cinco formaciones y cinco tamaños: nada se sale ni se toca. Correrlo siempre que se cambie la canchita.
+
+## Propuesta: el partido en vivo en Mi club (dibujado, falta el ok del usuario)
+- Lienzo, hoja "El partido en vivo". Pantallas en `maqpart.js` + `maqpart.css` (se dibujan con `t_part.py`): previa, partido, cambios y final. Reemplaza el juego directo de la fecha solo en Mi club; "Solo el resultado" deja jugar como hoy.
+- Cómo hacerlo: `mcJugar` ya da los goles esperados con fuerza, idea, ajustes y roles. En vivo se reparten por minuto y se recalculan con los once, el cansancio y la actitud del momento. Si no se toca nada, tiene que dar los mismos promedios que hoy (medirlo). El resultado se mete en `jugar()` para el partido propio, como hace `tiFija`; el resto de la fecha sale de `jugarFecha`. Hay que anotar quién hizo los goles y en qué minuto, y mirar lesiones, copas con ida y vuelta, penales, retos y "repetir partido".
+- El rival necesita una idea de juego propia (hoy no tiene).
+- **Colores por puesto**: hecho en `parche_puestos.py`, apagado. Se arma con `PUESTOS=1 bash armar_todo.sh`.
