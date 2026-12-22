@@ -456,6 +456,7 @@ html.fija,body.fija{overflow:hidden}
 body.fija{position:fixed;inset:0;width:100%;padding:0}
 body.fija .inicio{position:fixed;inset:0;min-height:0;overflow:hidden}
 body.fija .ini-capa,body.fija .bv,body.fija .cr{height:100%;min-height:0;overflow:hidden auto;overscroll-behavior:none;scrollbar-width:none;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom));padding-left:max(3vw,24px,env(safe-area-inset-left));padding-right:max(3vw,24px,env(safe-area-inset-right))}
+.elige .conts{margin:0 0 10px}.paises.muchos{max-height:min(46vh,340px);overflow:hidden auto;scrollbar-width:thin;padding-right:2px}
 body.fija .elige{max-height:calc(100% - 12px);overflow:hidden auto;overscroll-behavior:none;scrollbar-width:none}
 @media(max-height:370px){.bv-izq{gap:7px}.bv h1{font-size:28px}.bv-izq>p{font-size:13px}.bv .btn.prim{min-height:50px;font-size:21px}.bv .btn.sec{min-height:44px;margin-top:2px}.bv-peso{margin-top:6px!important}}
 /* tus partidas */
@@ -484,6 +485,21 @@ body.fija .pa{height:100%;overflow:hidden auto;overscroll-behavior:none;scrollba
 .bv-pk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;min-height:54px;padding:7px 14px;border:2px solid transparent;border-radius:14px;background:rgba(23,37,72,.92);color:var(--texto);text-align:left;cursor:pointer}
 .bv-pk b{font:800 21px/1.05 var(--tit)}.bv-pk span{font-size:12.5px;color:var(--texto2);grid-column:1}.bv-pk em{font-style:normal;font-size:12px;color:var(--texto2);grid-column:2;grid-row:1/3}
 .bv-pk[aria-pressed=true]{border-color:var(--texto);background:var(--panel2)}
+.bv.ancha{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.bv-packs.grilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grilla .bv-pk{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:62px;padding:8px 13px}
+.grilla .bv-pk.todo{grid-column:1/-1;min-height:66px}.grilla .bv-pk.todo b{font-size:27px}
+.grilla .bv-pk.crear{background:none;border:2px solid var(--borde2,#3A4E80)}
+.bv-pie{display:flex;align-items:center;gap:16px}.bv-pie .btn.prim{flex:0 1 auto;min-width:270px}.bv-pie .bv-peso{text-align:left}
+@media(max-height:420px){.bv.ancha .bv-izq{gap:9px}.grilla .bv-pk{min-height:58px}.grilla .bv-pk.todo{min-height:60px}.grilla .bv-pk.todo b{font-size:24px}.bv.ancha .btn.prim{min-height:54px;font-size:22px}}.bv-pie .bv-peso{margin:0!important;font-size:12.5px;color:var(--texto2)}
+@media(max-width:740px){.bv.ancha{grid-template-columns:minmax(0,1fr)}.bv.ancha .bv-muro{display:none}}
+.conts{display:flex;gap:4px;margin:0 0 10px;overflow-x:auto;scrollbar-width:none}
+.conts button{flex:0 0 auto;min-height:40px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--texto2);font:700 17px 'Saira Condensed',system-ui;cursor:pointer;white-space:nowrap}
+.conts button[aria-pressed=true]{color:var(--texto);border-bottom-color:var(--texto)}
+.copas-fila{display:flex;align-items:center;gap:10px;margin-bottom:var(--s3)}.copas-fila .chips{flex:1 1 auto;min-width:0;margin:0}
+.otras{flex:0 0 auto}.otras .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.otras select{min-height:44px;max-width:180px;border-radius:22px;border:1px solid var(--linea);background:var(--panel);color:var(--texto);font:600 14px system-ui;padding:0 14px}
+.otras.on select{background:var(--texto);color:var(--fondo)}
 /* crear los torneos propios */
 .cr{position:relative;z-index:1;min-height:100vh;min-height:100dvh;padding:14px max(3vw,24px) 24px;display:flex;flex-direction:column;gap:14px}
 .cr h1{font:800 clamp(28px,3.8vw,42px)/1 var(--tit);margin:0}
@@ -803,6 +819,7 @@ function estadoDesdePack(pk,ritmo){
   const st={v:1,year:Math.round(+pk.anio)||2026,config:{sorpresas:'normal',evolucion:'real',localia:true,ritmo:ritmo||'auto'},teams:{},comps:[],hist:[],se:null,nid:1,
     pack:{nombre:String(pk.nombre),autor:String(pk.autor||''),descripcion:String(pk.descripcion||'')},paises:clone(pk.paises),clasicos:clone(pk.clasicos||[]),h2h:{}};
   if(pk.campeones&&typeof pk.campeones==='object')st.campeones=clone(pk.campeones);
+  if(Array.isArray(pk.continentes))st.continentes=pk.continentes.filter(c=>Array.isArray(c)&&Array.isArray(c[1])).map(([n,p])=>[String(n),p.map(String)]);
   const cf=pk.config||{};
   if(K[cf.sorpresas])st.config.sorpresas=cf.sorpresas;
   if(['fijos','real','suave','movido'].includes(cf.evolucion))st.config.evolucion=cf.evolucion;
@@ -2200,7 +2217,7 @@ function tuHistoria(){
   if(nh){const h=S.hist[nh-1],l=h.ligas[lid]||Object.values(h.ligas)[0];if(l){const c=l.tabla[0][0];
     camp=`<div class="h-camp">${ICO('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5c0 3 1.3 4.5 3.2 4.8M16 6h3c0 3-1.3 4.5-3.2 4.8"/><path d="M12 13v4M8.5 20h7M10 17h4v3h-4z"/>',40).replace('stroke="currentColor"','stroke="#F2C230"')}<div style="display:flex;flex-direction:column;min-width:0"><span class="hl">Último campeón de ${esc(l.name)}, ${h.year}</span>${eq(c)}</div></div>`;}}
   const pct=se.total?se.fecha/se.total*100:0;
-  const hitos=Object.values(se.copas).filter(c=>c.fechas&&c.fechas.length&&!c.def.efecto&&c.fechas[0]<=se.L&&(!S.miPais||c.def.p===S.miPais||c.def.p==='INT')).map(c=>[c.fechas[0],c.def.name]);
+  const hitos=Object.values(se.copas).filter(c=>c.fechas&&c.fechas.length&&!c.def.efecto&&c.fechas[0]<=se.L&&copaMia(c.def)).map(c=>[c.fechas[0],c.def.name]);
   const marcas=hitos.map(([f,n])=>`<i style="left:${(f/se.total*100).toFixed(1)}%" title="${esc(n)}: fecha ${f}"></i>`).join('');
   const ley=hitos.length?hitos.map(([f,n])=>`${esc(n)}: fecha ${f}`).join(', '):'';
   const camino=`<div><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:700 18px/1 var(--tit)">Temporada ${se.year}</b><span class="hl">${se.fecha} de ${se.total} fechas</span></div><div class="camino"><span class="riel"></span><span class="hecho" style="width:${pct}%"></span>${marcas}<i class="fin" style="left:100%;margin-left:-14px"></i><i class="yo" style="left:${Math.max(pct,1.5)}%"></i></div><div class="camino-ley"><span style="color:var(--z1)">${ley?'Arrancan las copas: '+ley:''}</span><span style="color:var(--campeon)">Final</span></div></div>`;
@@ -2403,12 +2420,16 @@ function vResumen(){
 
 /* ---------- tu país y portal de la fecha ---------- */
 const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+/* Con muchos países (el paquete Mundo) todo se elige en dos pasos: el continente y el país. S.continentes=[[nombre,[países]]…] */
+const contsCon=ps=>(S.continentes||[]).map(([n,l])=>[n,l.filter(p=>ps.includes(p))]).filter(c=>c[1].length);
+const contDe=p=>{const c=(S.continentes||[]).find(c=>c[1].includes(p));return c?c[0]:null;};
+function chipsCont(ps,cual,act){const C=contsCon(ps);if(C.length<2)return{h:'',ps};const c=C.find(c=>c[0]===cual)||C[0];return{h:`<div class="conts" role="group" aria-label="Continentes">${C.map(([n])=>`<button data-act="${act}" data-v="${esc(n)}" aria-pressed="${n===c[0]}">${esc(n)}</button>`).join('')}</div>`,ps:c[1]};}
 function chipsPais(ps){
   if(ps.length<2)return'';
   const mio=S.miPais&&ps.includes(S.miPais)?S.miPais:null;
   if(!mio)return`<div class="chips linea">${ps.map(p=>chip('pais',p,PAISES[p],p===ui.pais)).join('')}</div>`;
-  const otros=ps.filter(p=>p!==mio),ver=ui.miOtros?otros:otros.filter(p=>p===ui.pais);
-  return`<div class="tu-pais">${chip('pais',mio,PAISES[mio],ui.pais===mio)}${otros.length?`<button class="chip otros" data-act="otros" aria-expanded="${ui.miOtros}">Otros países${CHEV}</button>`:''}${ver.map(p=>chip('pais',p,PAISES[p],p===ui.pais)).join('')}</div>`;
+  let otros=ps.filter(p=>p!==mio);const K=ui.miOtros?chipsCont(otros,ui.contP||contDe(ui.pais),'contP'):{h:'',ps:otros};if(ui.miOtros)otros=K.ps;const ver=ui.miOtros?otros:otros.filter(p=>p===ui.pais);
+  return K.h+`<div class="tu-pais">${chip('pais',mio,PAISES[mio],ui.pais===mio)}${otros.length?`<button class="chip otros" data-act="otros" aria-expanded="${ui.miOtros}">Otros países${CHEV}</button>`:''}${ver.map(p=>chip('pais',p,PAISES[p],p===ui.pais)).join('')}</div>`;
 }
 function vPortal(lid){
   const V=typeof vistaLiga==='function'?vistaLiga(lid):null,se=S.se;
@@ -2442,8 +2463,8 @@ function vElegirPais(){
   const sel=ui.elige&&ps.includes(ui.elige)?ui.elige:ps.includes(ui.pais)?ui.pais:ps[0];
   const card=p=>{const ids=Object.keys(S.teams).filter(k=>S.teams[k].p===p).sort((a,b)=>S.teams[b].lv-S.teams[a].lv).slice(0,3),nl=ligas().filter(l=>l.p===p).length;
     return`<button class="pais" data-act="elegirPais" data-v="${p}" aria-pressed="${p===sel}"><b>${esc(PAISES[p]||p)}</b><span class="esc">${ids.map(dot).join('')}</span><small>${nl} ${nl===1?'división':'divisiones'}</small></button>`;};
-  const pk=S.pack||{};
-  return`<div class="elige-velo"></div><section class="elige" role="dialog" aria-label="Elegí tu país"><h2>¿De qué país es tu partida?</h2><p>Vas a seguir sus ligas y la copa en la que juegan sus clubes. Los demás países se juegan igual, por detrás.</p><div class="paises">${ps.map(card).join('')}</div><footer><span class="pack">Paquete: ${esc(pk.nombre||'Sin nombre')}<button data-act="cambiarPack">Cambiar paquete</button></span><button class="btn prim" data-act="miPais" data-v="${sel}">Empezar con ${esc(PAISES[sel]||sel)}</button></footer></section>`;
+  const pk=S.pack||{},K=chipsCont(ps,ui.contE||contDe(sel),'contE');
+  return`<div class="elige-velo"></div><section class="elige" role="dialog" aria-label="Elegí tu país"><h2>¿De qué país es tu partida?</h2><p>Vas a seguir sus ligas y la copa en la que juegan sus clubes. Los demás países se juegan igual, por detrás.</p>${K.h}<div class="paises${K.ps.length>15?' muchos':''}">${K.ps.map(card).join('')}</div><footer><span class="pack">Paquete: ${esc(pk.nombre||'Sin nombre')}<button data-act="cambiarPack">Cambiar paquete</button></span><button class="btn prim" data-act="miPais" data-v="${sel}">Empezar con ${esc(PAISES[sel]||sel)}</button></footer></section>`;
 }
 /* ---------- crear los torneos propios (jugar sin paquete) ----------
    ui.cr es el borrador: {torneos:[…], clubes:{id:{…}}, sel, tab}. Un torneo es una liga común (con o sin etapas) o una
@@ -2584,6 +2605,9 @@ function vBienvenida(){
   const cont={
     oferta:()=>L.length<2?`<h1>${esc(Q.nombre)}, con sus clubes de verdad</h1><p>${Q.clubes} clubes de ${Q.paises} países, con sus escudos, sus ligas, sus copas y sus clásicos.</p>
 <div><button class="btn prim" data-act="bvBajar">${ya?`Empezar con ${esc(Q.nombre)}`:flecha+'Descargar el paquete'}</button><p class="bv-peso">${ya?'Ya lo tenés en tu celular':`Pesa ${mbTxt(pqPeso(Q))} MB y se baja una sola vez`}</p></div>${sin}`
+    :L.length>3?(()=>{const pk=p=>`<button class="bv-pk${p.une?' todo':''}" data-act="bvElegir" data-v="${esc(p.id)}" aria-pressed="${p===Q}"><b>${esc(p.nombre)}</b><span>${p.une?`Todos los continentes en la misma partida: ${p.clubes.toLocaleString('es-UY')} clubes`:`${p.clubes} clubes`}</span></button>`,M=L.filter(p=>p.une),R=L.filter(p=>!p.une);
+      return`<h1>¿Dónde querés jugar?</h1><div class="bv-packs grilla" role="group" aria-label="Paquetes">${M.map(pk).join('')}${R.map(pk).join('')}<button class="bv-pk crear" data-act="bvSin"><b>Crear torneos</b><span>Con tus clubes</span></button></div>
+<div class="bv-pie"><button class="btn prim" data-act="bvBajar">${ya?`Empezar con ${esc(Q.nombre)}`:`${flecha}Descargar ${esc(Q.nombre)}`}</button><p class="bv-peso">${ya?'Ya lo tenés en tu celular':`Pesa ${mbTxt(pqPeso(Q))} MB y se baja una sola vez`}</p></div>`;})()
     :`<h1>¿Dónde querés jugar?</h1><div class="bv-packs" role="group" aria-label="Paquetes">${L.map(p=>`<button class="bv-pk" data-act="bvElegir" data-v="${esc(p.id)}" aria-pressed="${p===Q}"><b>${esc(p.nombre)}</b><span>${p.clubes} clubes de ${p.paises} países</span><em>${pqListo(p)?'En tu celular':mbTxt(pqPeso(p))+' MB'}</em></button>`).join('')}</div>
 <button class="btn prim" data-act="bvBajar">${ya?`Empezar con ${esc(Q.nombre)}`:`${flecha}Descargar ${esc(Q.nombre)}`}</button>${sin}`,
     bajando:()=>`<h1>Bajando ${esc(Q.nombre)}</h1><p>Cuando termine elegís tu país y empezás a jugar, aunque te quedes sin internet.</p>
@@ -2592,7 +2616,7 @@ function vBienvenida(){
     error:()=>`<h1>No se pudo bajar</h1><p class="bv-error" role="alert">${esc(B.err||'Se cortó la conexión.')} Revisá que tengas internet y probá de nuevo.</p>
 <button class="btn prim" data-act="bvBajar">Probar de nuevo</button>${sin}`}[B.fase]();
   const vuelve=B.fase==='bajando'||B.fase==='listo'?'':!S.sinElegir?'<button class="bv-volver" data-act="bvVolver">Volver a mi partida</button>':PT.l.length?'<button class="bv-volver" data-act="partidas">Volver a mis partidas</button>':'';
-  return`<div class="inicio">${escenaEstadio()}<div class="bv-velo"></div><div class="bv"><section class="bv-izq">${L.length<2||B.fase!=='oferta'?'<p class="bv-marca">Master Fútbol</p>':''}${cont}${vuelve}</section><div class="bv-muro" aria-hidden="true">${muro}</div></div></div>`;
+  return`<div class="inicio">${escenaEstadio()}<div class="bv-velo"></div><div class="bv${L.length>3&&B.fase==='oferta'?' ancha':''}"><section class="bv-izq">${L.length<2||B.fase!=='oferta'?'<p class="bv-marca">Master Fútbol</p>':''}${cont}${vuelve}</section><div class="bv-muro" aria-hidden="true">${muro}</div></div></div>`;
 }
 const enBienvenida=()=>!!S&&(S.sinElegir||!!ui.cambiaPack);
 // mientras baja solo se tocan la barra, los números y los escudos: no se vuelve a dibujar el estadio
@@ -2767,13 +2791,27 @@ function vLigas(){
   h+=`<div class="ritmo"><span>Al jugar una fecha, los resultados aparecen:</span>${segm('ritmo',[['auto','De a uno, solos'],['toque','De a uno, tocando'],['todos','Todos juntos']],S.config.ritmo)}</div></div><aside class="portal pt-lat" aria-label="Portal de la fecha">${PT.html}</aside></div>${PT.hoja}`;
   return h;
 }
+// de qué países salen los clubes de una copa
+function paisesCopa(c,prof=0){const o=new Set();if(!c||prof>4)return o;if(c.p!=='INT')return o.add(c.p);
+  for(const f of c.fuentes){if(f.paises)f.paises.forEach(p=>o.add(p));else if(f.lista)f.lista.forEach(t=>S.teams[t]&&o.add(S.teams[t].p));else if(f.equipo)S.teams[f.equipo]&&o.add(S.teams[f.equipo].p);else if(f.liga&&comp(f.liga))o.add(comp(f.liga).p);else if(f.copa&&f.copa!==c.id)paisesCopa(comp(f.copa),prof+1).forEach(p=>o.add(p));}
+  return o;}
+// las que sigue el jugador: las de su país, las de su continente y las mundiales
+function copaMia(c){const mio=S.miPais;if(!mio||c.p===mio)return true;if(c.p!=='INT')return false;const con=(S.continentes||[]).find(c=>c[1].includes(mio));if(!con)return true;const p=paisesCopa(c);return p.has(mio)||con[1].some(x=>p.has(x));}
+/* con pocas copas van todas a la vista; con muchas, las de tu país, las de tu continente y las mundiales, y el resto en una lista */
+function chipsCopas(cs){
+  const mio=S.miPais;if(cs.length<=12||!mio)return`<div class="chips linea">${cs.map(c=>chip('copa',c.id,c.name,c.id===ui.copa)).join('')}</div>`;
+  const mias=cs.filter(copaMia),otras=cs.filter(c=>!mias.includes(c));
+  ui.verCopa=true;const act=otras.find(c=>c.id===ui.copa),g={};for(const c of otras){const k=c.p==='INT'?[...paisesCopa(c)].map(contDe).find(Boolean)||PAISES.INT:PAISES[c.p]||c.p;(g[k]=g[k]||[]).push(c);}
+  return`<div class="copas-fila"><div class="chips linea">${mias.map(c=>chip('copa',c.id,c.name,c.id===ui.copa)).join('')}</div><label class="otras${act?' on':''}"><span class="sr">Otras copas</span><select data-ch="copaOtra"><option value="">Otras copas</option>${Object.entries(g).map(([k,l])=>`<optgroup label="${esc(k)}">${l.map(c=>`<option value="${esc(c.id)}"${c===act?' selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>`).join('')}</select></label></div>`;
+}
 function vCopas(){
   const se=S.se,peso=c=>c.p===S.miPais?0:c.p==='INT'?1:2,cs=copas().sort((a,b)=>peso(a)-peso(b));
   if(!cs.length)return`<p class="vacio">No hay copas armadas. Creá una en Armado.</p>`;
   if(!cs.some(c=>c.id===ui.copa))ui.copa=cs[0].id;
-  let h=`<div class="chips linea">${cs.map(c=>chip('copa',c.id,c.name,c.id===ui.copa)).join('')}</div>`;
+  let h=chipsCopas(cs);
   const cup=se.copas[ui.copa],d=comp(ui.copa);
   h+=`<div class="cab"><h1>${esc(d.name)}</h1>`;
+  if(!cup&&d.cada)return h+`</div><p class="vacio">Se juega cada ${d.cada.n} años. La próxima es en ${proximaCopa(d,S.year+(tocaCopa(d,S.year)?0:1))}.</p>`;
   if(!cup)return h+`</div><p class="vacio">No se juega esta temporada: se agregó con la temporada empezada, o no tiene al menos 2 clasificados. Revisala en Armado.</p>`;
   h+=`<p class="sub">${resumenFormato(cup.def,cup.n)}</p></div>`;
   if(cup.champ)h+=cup.def.efecto?`<div class="campeon">Ganan lugar en ${esc(nomComp(cup.def.efecto.arriba))}: ${ganadoresPromo(cup).map(eq).join(' ')}</div>`:`<div class="campeon">${icoCopa}<span class="cc-t">Campeón ${se.year}</span> ${eq(cup.champ)} <span class="muted" style="font-size:15px">${esc(cup.finalTxt||'')} ante ${esc(nombre(cup.sub))}</span></div>`;
@@ -2889,7 +2927,8 @@ function vEquipos(){
   const ps=ORDEN.filter(p=>Object.values(S.teams).some(t=>t.p===p));
   if(!ps.includes(ui.eqPais))ui.eqPais=ps[0];
   const T=titulos(),q=ui.eqQ.trim().toLowerCase();
-  let h=`<div class="chips linea">${ps.map(p=>chip('eqPais',p,PAISES[p],p===ui.eqPais)).join('')}</div><label class="campo" style="max-width:360px"><span>Buscar en todos los países</span><input type="text" data-ch="eqQ" value="${esc(ui.eqQ)}" placeholder="Nombre del equipo"></label>`;
+  const K=chipsCont(ps,contDe(ui.eqPais),'contQ');
+  let h=`${K.h}<div class="chips linea">${K.ps.map(p=>chip('eqPais',p,PAISES[p],p===ui.eqPais)).join('')}</div><label class="campo" style="max-width:360px"><span>Buscar en todos los países</span><input type="text" data-ch="eqQ" value="${esc(ui.eqQ)}" placeholder="Nombre del equipo"></label>`;
   const fila=id=>{const n=Object.values(T[id]||{}).reduce((s,a)=>s+a.length,0);return`<tr><td>${eq(id)}</td><td><span class="nivel"><span class="b"><i style="width:${lv(id)}%"></i></span><b class="n">${lv(id)}</b></span></td><td class="n">${n||''}</td></tr>`;};
   const cab=`<thead><tr><th>Equipo</th><th>Nivel</th><th class="n">Títulos</th></tr></thead>`;
   if(q){const ids=Object.keys(S.teams).filter(id=>S.teams[id].n.toLowerCase().includes(q));return h+(ids.length?`<div class="scroll"><table class="t">${cab}<tbody>${ids.map(fila).join('')}</tbody></table></div>`:`<p class="vacio">Ningún equipo se llama así.</p>`);}
@@ -3163,6 +3202,7 @@ function render(){
   }
   if(ui.irFecha&&window.innerWidth<900){const f=$('.fecha-col');if(f)f.scrollIntoView({block:'start',behavior:reduceMov()?'auto':'smooth'});}
   const cam=$('.et-camino'),pre=cam&&cam.querySelector('[aria-pressed=true]');if(pre)cam.scrollLeft=Math.max(0,pre.offsetLeft-cam.offsetLeft-120);
+  if(ui.verCopa){ui.verCopa=false;const l=$('.copas-fila .chips'),a=l&&l.querySelector('[aria-pressed=true]');if(a)l.scrollLeft=Math.max(0,a.offsetLeft-l.offsetLeft-60);}
   ui.irFecha=false;ui.recien=false;ui.flip=false;ui.ptAnim=false;renderPanel();tick();logPortal();
 }
 function renderPanel(){
@@ -3225,6 +3265,9 @@ document.addEventListener('click',e=>{
     case'ptAbrir':ui.portal=true;ui.ptAnim=true;break;
     case'ptCerrar':ui.portal=false;break;
     case'elegirPais':ui.elige=v;break;
+    case'contE':{ui.contE=v;const c=(S.continentes||[]).find(c=>c[0]===v),p=c&&c[1].find(p=>ligas().some(l=>l.p===p));if(p)ui.elige=p;break;}
+    case'contP':{ui.contP=v;break;}
+    case'contQ':{const c=(S.continentes||[]).find(c=>c[0]===v);if(c)ui.eqPais=c[1].find(p=>Object.values(S.teams).some(t=>t.p===p))||ui.eqPais;break;}
     case'miPais':S.miPais=v;ui.elige=null;usarMiPais();guardarYa();break;
     case'cambiarPais':S.miPais=null;ui.tab='inicio';break;
     case'liga':ui.liga=v;break;
@@ -3344,6 +3387,7 @@ document.addEventListener('change',e=>{
     case'fPartida':{const f=el.files&&el.files[0];el.value='';if(f)cargarPartida(f);return;}
     case'palComp':ui.palComp=v;break;
     case'histLiga':ui.histLiga=v;break;
+    case'copaOtra':if(v){ui.copa=v;ui.rCopa=null;}break;
     case'eqQ':ui.eqQ=v;break;
     case'tNivel':case'lNivel':{const t=S.teams[id];t.lv=t.base=num(v,0,100);guardar();break;}
     case'tNombre':if(v.trim())S.teams[id].n=v.trim();guardar();break;
