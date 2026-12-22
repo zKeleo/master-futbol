@@ -136,7 +136,15 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - Medido: 3 temporadas con el paquete Mundo, menos de 1 segundo cada una en la computadora de pruebas; la partida pesa unos 5 MB.
 
 ## v20 (22-12-2026): retos en Mi club
-- 8 retos gratis (`miretos.js`, `parche_retos.py`). Las medallas van en `localStorage` `master-futbol.medallas`, aparte de la partida. Los 2 extra con cualquier compra no se muestran hasta que exista la tienda; en el dibujo van con fondo verde (falta que el usuario elija el verde).
+- 8 retos gratis (`miretos.js`, `parche_retos.py`). Las medallas van en `localStorage` `master-futbol.medallas`, aparte de la partida. Los 2 extra con cualquier compra no se muestran hasta que exista la tienda; en el dibujo van con fondo verde (verde #90DA8E, elegido por el usuario).
 - Dos reglas se aflojaron porque casi no se podían ganar: Invicto es sin perder **en casa** y en Dueño del clásico empatar vale. En Ocho fechas la liga no usa promedios ese año.
 - Ganados por el ayudante solo: cantera con un grande 11/12, ocho fechas 13/30, club fundido 7/20, clásico con empates 8/40, invicto 2/16, el más chico 1/10, de abajo a la copa 1/12.
 - Sin probar: celular real, y los retos con África, Asia y Norteamérica.
+
+## v21 (22-12-2026): lesiones, ayudas y tienda
+- `miayudas.js` y `parche_ayudas.py` (se corre último). **Para todos**: tratamiento de las lesiones (tranquilo, atención especial con cupos según el cuerpo médico, infiltrado con riesgo).
+- **Escondido hasta la app de Android**: tienda, anuncios opcionales, repetir partido (2 por partido, 5 por temporada, los otros resultados de la fecha no cambian), una fecha menos de obra o de lesión, una oferta más, un juvenil por año, y los 2 retos extra. Se ven con `?tienda=prueba` en la dirección (queda activado en ese navegador; `?tienda=no` lo saca). No cobra nada.
+- **Puente con la app**: `window.MFApp={comprar(id), anuncio(), precios}`; las dos funciones devuelven una promesa con true o false. Ids: sin, jefe, edi, inv, san, ojo. Falta restaurar compras al reinstalar.
+- "Sin anuncios" da las ayudas directo y 4 lugares para partidas. En un reto no hay ayudas ni compras.
+- **Falta**: el editor (dibujado en el lienzo, esperando el ok), la app de Android (Google Play Billing y los anuncios), y el celular real.
+- Google Play, cuentas personales nuevas: prueba cerrada con 12 personas durante 14 días seguidos antes de publicar. El registro cuesta US$ 25, una vez. La cuenta la tiene que crear el usuario.
