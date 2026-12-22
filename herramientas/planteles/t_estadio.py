@@ -4,7 +4,7 @@ i=src.index("await pg.click('.bv-pk[data-v=mundo]')")
 exec(src[:i]+"""await pg.wait_for_timeout(400)
     # partida del simulador y después Mi club
     await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.elige',timeout=30000);await pg.click('.pais[data-v=URU]');await pg.click('[data-act=miPais]');await foto('0inicio')
-    await pg.click('[data-act=mcIr]');await pg.wait_for_selector('.bv-pk[data-v=sudamerica]');await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.mc-dt',timeout=30000)
+    await nueva('mc');await pg.wait_for_selector('.bv-pk[data-v=sudamerica]');await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.mc-dt',timeout=30000)
     await pg.fill('.mc-form input','Bruno Olivera');await pg.click('[data-act=mcAClub]');await pg.click('[data-act=mcVerClubes]');await pg.click('[data-act=mcFirma]');await pg.click('[data-act=mcFirma]')
     print(await ev('''()=>['Peñarol','Nacional','Montevideo City Torque','Danubio','River Plate','Boca Juniors','Flamengo','Cerrito'].map(n=>{const t=Object.values(S.teams).filter(t=>t.n===n).sort((a,b)=>b.lv-a.lv)[0],e=ecNace(t.id);return n+' cap real '+((t.info||{}).cap||'-')+' nivel '+e.ins.est+' entran '+ecCap(e)+' van '+Math.round(ecVan(e))})'''))
     await pg.click('[data-act=tab][data-v=mcClub]');await pg.click('[data-act=ecVer][data-v=ins]');await foto('s1')

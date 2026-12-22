@@ -205,3 +205,10 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - **Tarjetas por torneo**: las claves de `S.mc.am` y `S.mc.sus` son `torneo~jugador`. Un suspendido en la liga puede jugar la copa.
 - **Colores** (`CU_COL`): Champions azul, Europa naranja, Conference verde, Libertadores dorado (más oscuro que el amarillo de campeón), Sudamericana azul. En los otros continentes, primera azul, segunda naranja, tercera verde. Las demás copas usan `CU_OT`.
 - Pruebas nuevas: `t_lc.py` (liga y copa con toques) y `t_sim.py PAIS PAQUETE` (el Simulador).
+
+## v32: el juego se ve siempre acostado
+- Se sacó el cartel de "girá el celular". En un celular táctil, `index.html` se vuelve un marco (`parche_marco.py`) y el juego va adentro, en un iframe de la misma página que se llama `juego`. Si el celular está parado, el iframe se gira 90°; al girar el celular no se recarga nada. En computadora, tablet y en la app (`window.MFApp`) no hay marco.
+- El resto de la página queda como texto sin usar (`<plaintext>`), así el juego carga una sola vez.
+- Adentro del marco el juego se desplaza en `#rueda` y no en la página: con el iframe girado, Chrome no mueve la página entera. Tampoco mueve un bloque con `overflow:hidden auto`; por eso se escribe `overflow:var(--ox,hidden) auto`. **Usar siempre eso** en bloques nuevos que se desplacen.
+- Los bordes del celular (`env(safe-area-inset-*)`) llegan al iframe como `--sat --sar --sab --sal`.
+- Pruebas: `t_marco.py`, `t_marco2.py` (toques y dedo con el celular parado). `pub.sh NUMERO "mensaje"` publica y comprueba.
