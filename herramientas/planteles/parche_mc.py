@@ -67,7 +67,7 @@ rep("    case'seguir':if(S.mc)","""    case'mcIr':if(S.mc){ui.tab=S.se.fin?'temp
     case'canZ':S.mc.oj.z=v;guardar();break;
     case'canP':S.mc.oj.p=v;guardar();break;
     case'canSube':{const c=S.mc.can.find(c=>jk(c.j)===v);if(c)canSubir(c);guardar();break;}
-    case'canOp':{const c=S.mc.can.find(c=>jk(c.j)===ui.canV);if(!c)break;if(v==='subir'){canSubir(c);ui.canV=null;}else if(v==='vender'){canVender(c);ui.canV=null;}else if(v==='firmar'){const q=canFirma(c);if(S.mc.plata>=q){canPlata('Contratos',-q,c.j[0]);c.fir=true;c.mira=null;}}else{c.pr=v==='prestado'?canPrestaA(c):null;c.plan=v;c.m=v==='mentor'?jk(canMentor(c)):null;}guardar();break;}
+    case'canOp':{const c=S.mc.can.find(c=>jk(c.j)===ui.canV);if(!c)break;if(v==='subir'){canSubir(c);ui.canV=null;}else if(v==='vender'){canVender(c);ui.canV=null;}else if(v==='firmar'){const q=canFirma(c);if(S.mc.plata>=q){canPlata('cantera',-q,'Contrato de '+c.j[0]);c.fir=true;c.mira=null;}}else{c.pr=v==='prestado'?canPrestaA(c):null;c.plan=v;c.m=v==='mentor'?jk(canMentor(c)):null;}guardar();break;}
     case'mcFundar':ui.mcn.fu=ui.mcn.fu||{n:'',ciu:'',c1:FU_COL[0],c2:FU_COL[1],pat:1,forma:2,ini:'',img:null,pl:1,riv:''};ui.mcn.paso='fundar1';break;
     case'fuPaso':{const F=ui.mcn.fu;if(v==='fundar2'&&!F.n){const i=$('.fu input');if(i)i.focus();return;}F.err='';ui.mcn.paso=v;break;}
     case'fuC':ui.mcn.fu[id]=v;break;

@@ -3,7 +3,7 @@
    está prestado), x: lo que lleva crecido, m: a quién sigue}. S.mc.oj = {z: dónde buscan, p: qué puesto}. S.mc.sal = los que salieron de acá: {k, n, p, y, v}. */
 const CAN_Z={barrio:['En el barrio','2 o 3 por año',0,[2,3],0],interior:['En todo el país','Más para elegir',.06,[3,5],1.5],continente:['En todo el continente','Pocos y muy buenos',.25,[2,3],5]};
 const CAN_L={URU:['Las Piedras','Rivera','Salto','Paysandú','Melo','Maldonado','Tacuarembó','La Teja','Cerro','Pando'],ARG:['Rosario','Lanús','Córdoba','Quilmes','Tucumán','Mendoza','Bahía Blanca','Santa Fe'],BRA:['Santos','Recife','Campinas','Salvador','Belém','Curitiba']};
-const canNiv=()=>S.mc.inst&&S.mc.inst.cantera||(typeof mcInst==='function'?mcInst('cantera'):3);
+const canNiv=()=>typeof ec==='function'?ec().ins.can:3;
 const canRango=c=>{const f=Math.max(1,Math.round(8-c.pj*.22-(S.mc.dt.o==='ayudante'?2:0))),r=hash(jk(c.j))%100/100,a=Math.round(c.j[6]-f*(1-r)*1.1),b=Math.round(c.j[6]+f*r*1.1);return[Math.max(c.j[5]+1,Math.min(a,b-1)),Math.min(97,Math.max(b,c.j[5]+2))];};
 function canNace(){
   const m=S.mc,T=S.teams[m.club],z=CAN_Z[(m.oj||{}).z]||CAN_Z.barrio,p=(m.oj||{}).p,L=[...S.jug[m.club]],base=fuerzaJ(S.jug[m.club]);const e=15+Math.floor(Math.random()*3);
@@ -32,14 +32,14 @@ function canAnio(){
   m.can=m.can.filter(c=>{c.h.push(c.j[5]);if(c.h.length>6)c.h.shift();if(c.pr){c.pr=null;c.plan='reserva';}
     if(!c.fir&&canEdad(c)>=19){const t=c.mira||canInteresado(c);if(t&&S.jug[t]){c.j[11]=S.year;c.j[1]=numLibre(S.jug[t],c.j[1]);S.jug[t].push(c.j);}se.push(c.j[0]);return false;}
     if(canEdad(c)>=22){se.push(c.j[0]);return false;}return true;});
-  const z=CAN_Z[m.oj.z]||CAN_Z.barrio,costo=canCosto(m.oj.z);if(costo&&m.plata<costo)m.oj.z='barrio';else if(costo)canPlata('Ojeadores',-costo);
+  const z=CAN_Z[m.oj.z]||CAN_Z.barrio,costo=canCosto(m.oj.z);if(costo&&m.plata<costo)m.oj.z='barrio';else if(costo)canPlata('cantera',-costo,'Ojeadores');
   const q=z[3][0]+Math.floor(Math.random()*(z[3][1]-z[3][0]+1));for(let i=0;i<q&&m.can.length<12;i++)m.can.push(canNace());
   if(se.length)m.nov.push({k:'can',t:se.length===1?`${se[0]} se fue libre: no tenía contrato`:`${se.length} juveniles se fueron libres: no tenían contrato`});
 }
 const canCosto=z=>CAN_Z[z][2]?redPl(Math.max(2e4,mcCaja(S.mc.club)*CAN_Z[z][2])):0;
 function canPlata(rubro,v,t){if(typeof mcMover==='function')mcMover(rubro,v,t);else S.mc.plata=Math.max(0,S.mc.plata+v);}
 function canSubir(c){const m=S.mc,L=S.jug[m.club];m.can=m.can.filter(x=>x!==c);const j=c.j;j[1]=numLibre(L,j[1]);j[7]=0;j[8]=0;L.push(j);m.sal.unshift({k:jk(j),n:j[0],p:j[2],y:S.year,v:null});PLANT.clear();S.jugN=(S.jugN||0)+1;S.teams[m.club].lv=nivelJ(m.club);}
-function canVender(c){const m=S.mc,t=c.mira,v=canValor(c);if(!t)return;m.can=m.can.filter(x=>x!==c);c.j[1]=numLibre(S.jug[t],c.j[1]);c.j[11]=S.year;S.jug[t].push(c.j);canPlata('Ventas',v,c.j[0]);m.sal.unshift({k:jk(c.j),n:c.j[0],p:c.j[2],y:S.year,v});PLANT.clear();S.jugN=(S.jugN||0)+1;}
+function canVender(c){const m=S.mc,t=c.mira,v=canValor(c);if(!t)return;m.can=m.can.filter(x=>x!==c);c.j[1]=numLibre(S.jug[t],c.j[1]);c.j[11]=S.year;S.jug[t].push(c.j);canPlata('ventas',v,'Venta de '+c.j[0]);m.sal.unshift({k:jk(c.j),n:c.j[0],p:c.j[2],y:S.year,v});PLANT.clear();S.jugN=(S.jugN||0)+1;}
 /* --- lo que se ve --- */
 function canCurva(c,w,h){ // cómo creció y hasta dónde puede llegar
   const p=[...c.h,c.j[5]].slice(-5),[a,b]=canRango(c),mn=Math.min(...p)-4,mx=b+3,y=v=>h-4-(v-mn)/(mx-mn)*(h-8),x=i=>4+i*(w*.52)/(p.length-1),e=x(p.length-1),q=y(p[p.length-1]);

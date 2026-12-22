@@ -59,13 +59,13 @@ function mercadoJugadores(antes){
       else if(e>=30)j[5]-=Math.round((e>=35?3.6:e>=33?2.8:1.6)*az());else if(az()<.3)j[5]+=az()<.5?1:-1;
       j[5]=Math.max(18,Math.min(97,j[5]));if(e>=27||j[6]<j[5])j[6]=j[5];
       const er=edadJ(j)-lg,se=er>=34&&az()<(er-33)*.13+(j[5]<S.teams[t].lv-8?.25:0);if(se)RET.push([j[0],j[2],edadJ(j),t,j[7],j[8],Math.max(j[5],...(j[10]||[]).map(r=>r[4])),j[1]]);return !se;});
-    total[t]=J[t].reduce((s,j)=>s+valorJ(j,t),0);const T=S.teams[t];T.cj=Math.min(total[t]*.7+3e5,(T.cj==null?total[t]*.25:T.cj)+total[t]*.13+1.2e5);}
+    total[t]=J[t].reduce((s,j)=>s+valorJ(j,t),0);const T=S.teams[t];T.cj=Math.min(total[t]*.35+2e5,(T.cj==null?total[t]*.2:T.cj*.8)+total[t]*.09+4e4);}
   const pozo=[];for(const t of ids)for(const j of J[t])(pozo[j[5]]=pozo[j[5]]||[]).push([t,j]);
   for(const t of shuffle(ids.slice())){const T=S.teams[t],L=J[t],ob=T.ob==null?T.lv:T.ob,dif=ob-fuerzaJ(L);let n=Math.round(1.4+dif*.55+gauss()*1.1);n=Math.max(L.length<22?2:0,Math.min(6,n));
     for(let k=0;k<n;k++){
       // el puesto que más lejos está de lo que pide el club
       let pu='M',peor=-99;for(const p in ONCE){const x=L.filter(j=>j[2]===p).map(j=>j[5]).sort((a,b)=>b-a).slice(0,ONCE[p]),f=ob-(x.reduce((a,b)=>a+b,0)+(ONCE[p]-x.length)*(ob-12))/ONCE[p]+az()*3;if(f>peor){peor=f;pu=p;}}
-      let b=null;for(let i=0;i<46;i++){const lv=Math.round(ob-1.5+az()*(4+Math.max(0,dif))),z=pozo[lv];if(!z||!z.length)continue;const[f,j]=z[Math.floor(az()*z.length)],F=S.teams[f],e=edadJ(j);
+      let b=null;for(let i=0,cu=T.lv>=80?150:T.lv>=70?80:46;i<cu;i++){const lv=Math.round(ob-1.5+az()*(4+Math.max(0,dif))),z=pozo[lv];if(!z||!z.length)continue;const[f,j]=z[Math.floor(az()*z.length)],F=S.teams[f],e=edadJ(j);
         if(j[2]!==pu||f===t||nuevo.has(j)||(sale[f]||0)>=4||J[f].length<20||F.filial===t||T.filial===f)continue;
         // el que llegó hace poco se queda, y a otro continente se va el que da un salto, el que vuelve a su país o el que sigue la plata
         if(j[11]&&S.year-j[11]<3&&!(F.lv>T.lv+2))continue;const mc=contClub(F.p)===contClub(T.p);if(!mc&&!(contClub(T.p)==='E'&&T.lv>=60)&&!/^(KSA|USA|MEX|QAT|UAE|JPN|CHN)$/.test(T.p)&&j[3]!==T.p)continue;

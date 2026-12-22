@@ -47,8 +47,8 @@ function mrcMover(j,de,a,m){
     const otro=vende?a:de;mrcCongelar(otro);if(vende)r.vino[a+'|'+k]=mrcJugo(a).length;
   }
   A.splice(A.indexOf(j),1);j[1]=numLibre(B,j[1]);if(j[10]==null)j[10]=null;j[11]=S.year;B.push(j);
-  const ca=mrcCaja(a===M.club?de:a);if(vende){M.plata+=m;S.teams[a].cj=ca-m;r.fue[k]=1;delete M.en[k];delete M.les[k];delete M.pj[k];M.nov=M.nov.filter(x=>x.j!==k);M.of=M.of.filter(x=>x.k!==k);M.vt=M.vt.filter(x=>x!==k);ui.mcSel=null;}
-  else{M.plata-=m;S.teams[de].cj=ca+m;}
+  const ca=mrcCaja(a===M.club?de:a);if(vende){canPlata('ventas',m,'Venta de '+k.split('|')[0]);S.teams[a].cj=ca-m;r.fue[k]=1;delete M.en[k];delete M.les[k];delete M.pj[k];M.nov=M.nov.filter(x=>x.j!==k);M.of=M.of.filter(x=>x.k!==k);M.vt=M.vt.filter(x=>x!==k);ui.mcSel=null;}
+  else{canPlata('compras',-m,'Llegó '+k.split('|')[0]);S.teams[de].cj=ca+m;}
   PLANT.clear();S.jugN=(S.jugN||0)+1;S.teams[de].lv=nivelJ(de);S.teams[a].lv=nivelJ(a);
   if(vende)mcMejores(true);
   if(S.pases&&S.pases.y===S.year){S.pases.l.push([j[0],j[2],edadJ(j),de,a,m]);S.pases.l.sort((x,y)=>y[5]-x[5]);S.pases.n++;}
