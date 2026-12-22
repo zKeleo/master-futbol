@@ -13,14 +13,21 @@ def edad_reg(j):
     g=[v for v in c if not v[4] or not j.get('p') or GR(v[4]) in(None,j['p'])];n=EN.get(j.get('c') or '')
     if n: h=[v for v in g if n.lower() in v[3].lower() or (n in('England','Scotland','Wales') and 'Kingdom' in v[3])];g=h or [v for v in g if not v[3]]
     u={v[0]:v for v in g};return list(u.values())[0] if len(u)==1 else None
-def valor(lv,ed):
-    pts=[(16,1.5),(21,1.5),(24,1.25),(27,1),(30,.6),(33,.25),(36,.08),(42,.03)];e=max(16,min(42,ed));f=1
+# el mismo nivel cuesta distinto según lo que mueve cada mercado: en Sudamérica menos, en las cinco ligas grandes más
+SUD={'URU','ARG','PAR','CHI','COL','ECU','PER','BOL','VEN'};CINCO={'ENG','ESP','ITA','GER','FRA'}
+def mercado(t):
+    if t['p'] in SUD: return .45
+    if t['p']=='BRA': return .7
+    if t['p'] in CINCO and t['lv']>=62: return 1+.8*max(0,min(1,(90-t['lv'])/14))
+    return .8
+def valor(lv,ed,m=1):
+    pts=[(16,1.25),(21,1.3),(24,1.2),(27,1.05),(29,.85),(31,.55),(33,.28),(36,.08),(42,.03)];e=max(16,min(42,ed));f=1
     for (a,x),(c,y) in zip(pts,pts[1:]):
         if a<=e<=c: f=x+(y-x)*(e-a)/(c-a);break
     # escala propia, ajustada a ojo con pases conocidos de cada nivel
-    V=[(40,4e3),(50,3e4),(61,2.5e5),(68,1e6),(74,3.5e6),(79,1.2e7),(84,3.8e7),(90,1.05e8),(97,1.9e8)];x=max(40,min(97,lv))
+    V=[(40,4e3),(50,3e4),(61,2.5e5),(68,1e6),(74,3.5e6),(79,1.2e7),(84,3.8e7),(90,8.5e7),(94,1.6e8),(97,2.4e8)];x=max(40,min(97,lv))
     for (a,p),(c,q) in zip(V,V[1:]):
-        if a<=x<=c: return p*(q/p)**((x-a)/(c-a))*f
+        if a<=x<=c: return p*(q/p)**((x-a)/(c-a))*f*m
 st=collections.Counter();out={}
 # un jugador en dos planteles (pases a medio cargar, segundos equipos): queda donde dice su ficha y, si no se sabe, en el plantel más nuevo
 don=collections.defaultdict(list)
@@ -64,7 +71,7 @@ for cid,c in P['clubes'].items():
         if j.get('p')=='P': of=max(of,-1.5) if sum(1 for x in js[:i] if x[1].get('p')=='P')==0 else of-1
         lv=round(max(30,min(97,L+of+rg.uniform(-.7,.7))))
         techo=min(97,lv+round(max(0,(27-ed))*rg.uniform(.35,1.1))) if ed<27 else lv
-        fila.append({'n':j['n'],'d':j.get('d'),'p':j.get('p') or 'M','c':j.get('c'),'f':f,'lv':lv,'t':techo,'v':round(valor(lv,ed)),**({'k':j['k']} if j.get('k') else {}),**({'h':j['h']} if j.get('h') else {}),**({'e':1} if est else {})})
+        fila.append({'n':j['n'],'d':j.get('d'),'p':j.get('p') or 'M','c':j.get('c'),'f':f,'lv':lv,'t':techo,'v':round(valor(lv,ed,mercado(U[cid]))),**({'k':j['k']} if j.get('k') else {}),**({'h':j['h']} if j.get('h') else {}),**({'e':1} if est else {})})
     out[cid]=fila
 json.dump(out,open(D+'jugadores.json','w'),ensure_ascii=False,separators=(',',':'))
 print('clubes',len(out),'jugadores',sum(map(len,out.values())),dict(st))
