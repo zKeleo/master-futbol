@@ -566,6 +566,15 @@ body.en-inicio .inicio{display:block;max-width:none}
 .ti-ad{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#05080F}.ti-ad div{text-align:center;padding:24px}.ti-ad b{font:800 34px/1 var(--tit)}.ti-ad p{margin:10px 0 18px;color:var(--texto2)}
 @media(max-width:700px){.ti-le,.ti-g,.ed-g{grid-template-columns:minmax(0,1fr)}.ed-l{height:40vh}.ti-gl{gap:40px}}
 @media(max-height:480px){.ti-c{min-height:66px;margin-bottom:6px}.ti-le .ti-op{min-height:61px}}
+/* celular: las tablas y los resultados entran justos */
+.partido>*{min-width:0}.partido>div:not(.res):not(.gl){display:flex}.partido .loc{max-width:100%}.partido .eq{min-width:0;max-width:100%}
+.tp{table-layout:fixed}.tp th:first-child{width:34px}.tp th.n:nth-child(n+3){width:42px}.tp th:nth-child(10){width:50px}.tp th:nth-child(11){width:116px}.tp td:nth-child(2){max-width:none;overflow:hidden}.tp .eq:not(:last-child){max-width:calc(100% - 30px)}
+@media(max-width:899px){
+.t:not(.tp) td{white-space:normal;padding-left:6px;padding-right:6px}.t:not(.tp) td.n{white-space:nowrap}
+.tp th,.tp td{padding-left:3px;padding-right:3px}.tp th:first-child{width:28px}.tp th.n:nth-child(n+3){width:26px}.tp th:nth-child(9){width:35px}.tp th:nth-child(10){width:40px}.tp td:nth-child(2){padding-left:7px}.tp .eq{gap:6px}.tp td{font-size:13.5px}.tp td.pts{font-size:18px}
+.partido{grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr);gap:7px;padding:5px 8px}.partido .gl{grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr);gap:7px}.partido .eq{gap:6px;font-size:13px;line-height:1.15}.partido .eq span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
+}
+@media(min-width:641px) and (max-width:899px){.liga-grid{grid-template-columns:minmax(0,1fr) minmax(320px,1.12fr);gap:14px}}
 /* Mi club: los retos */
 .mc-fun+.mc-fun{margin-left:0}.rt-cu{margin-left:auto;text-align:right}.rt-cu b{display:block;font:800 22px/1 var(--tit)}.rt-cu small{display:block;margin-top:3px;font-size:12.5px;color:var(--texto2)}
 .rt-g{display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:14px}.rt-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rt-l button{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:11px;align-items:center;min-height:68px;padding:5px 12px;border:2px solid transparent;border-radius:14px;background:var(--panel2);color:var(--texto);text-align:left;cursor:pointer;transition:background var(--rapida)}.rt-l button>svg{color:var(--texto2)}.rt-l b{display:block;font:700 18px/1.1 var(--tit)}.rt-l small{display:block;margin-top:2px;font-size:12.5px;line-height:1.25;color:var(--texto2)}.rt-l button[aria-pressed=true]{background:var(--resalta);border-color:var(--texto)}.rt-l em{display:flex;color:var(--campeon)}
@@ -4473,7 +4482,7 @@ function cuerpoEtapas(id,ocultos,ultimo,Lc,fc){
     return cab(e.id,e.n,`${n} ${n===1?'fecha':'fechas'}`,'falta');
   }).join('')+(hayAnual(L)&&(L.etapas.filter(e=>e.tipo==='todos'&&e.suma!==false).length>1||L.etapas.some(e=>e.zonas>1))?cab('anual','Tabla anual','Suma de todo',''):'')+(prom?cab('prom','Promedios','Para el descenso',''):'')+'</div>';
   const marca=x=>ultimo&&(ultimo[0]===x.id||ultimo[1]===x.id);
-  const tablaH=(t,z)=>`<div class="scroll"><table class="t">${cabTabla()}<tbody>${t.map((x,i)=>filaTabla(x,i,z[i],null,marca(x),i>0&&(z[i]||'')!==(z[i-1]||''))).join('')}</tbody></table></div>`;
+  const tablaH=(t,z)=>`<div class="scroll"><table class="t tp">${cabTabla()}<tbody>${t.map((x,i)=>filaTabla(x,i,z[i],null,marca(x),i>0&&(z[i]||'')!==(z[i-1]||''))).join('')}</tbody></table></div>`;
   const leyH=ley=>ley.length?`<div class="leyenda">${ley.map(([c,l])=>`<span><i style="--z:${c}"></i>${esc(l)}</span>`).join('')}</div>`:'';
   let c='';
   if(sel==='anual'){
@@ -4521,7 +4530,7 @@ function vLigas(){
   const {z,ley}=zonas(ui.liga,t.length),fmt=d.formato==='iv'?'ida y vuelta':'solo ida',ET=L.etapas?cuerpoEtapas(ui.liga,ocultos,ultimo).split('\u0001'):null;
   const PT=vPortal(ui.liga);
   h+=`<div class="cab"><h1>${esc(d.name)}</h1><p class="sub">${PAISES[d.p]}, temporada ${se.year}. ${t.length} equipos, ${ET?'':fmt+', '}${nR} fechas.</p>${PT.boton}</div>${ET?ET[0]:''}`;
-  h+=`<div class="liga-grid con-portal"><div>${ET?ET[1]:`<div class="scroll"><table class="t">${cabTabla()}<tbody>${t.map((x,i)=>filaTabla(x,i,z[i],conMov?mov[x.id]:null,ultimo&&(ultimo[0]===x.id||ultimo[1]===x.id),i>0&&(z[i]||'')!==(z[i-1]||''))).join('')}</tbody></table></div><div class="leyenda">${ley.map(([c,l])=>`<span><i style="--z:${c}"></i>${esc(l)}</span>`).join('')}${conMov?'<span>▲▼ puestos que ganó o perdió en la última fecha</span>':''}</div>`}${cuadroGoleadores(ui.liga,ocultos)}${ET?'':cuadroRachas(t)}</div>`;
+  h+=`<div class="liga-grid con-portal"><div>${ET?ET[1]:`<div class="scroll"><table class="t tp">${cabTabla()}<tbody>${t.map((x,i)=>filaTabla(x,i,z[i],conMov?mov[x.id]:null,ultimo&&(ultimo[0]===x.id||ultimo[1]===x.id),i>0&&(z[i]||'')!==(z[i-1]||''))).join('')}</tbody></table></div><div class="leyenda">${ley.map(([c,l])=>`<span><i style="--z:${c}"></i>${esc(l)}</span>`).join('')}${conMov?'<span>▲▼ puestos que ganó o perdió en la última fecha</span>':''}</div>`}${cuadroGoleadores(ui.liga,ocultos)}${ET?'':cuadroRachas(t)}</div>`;
   const enVivo=rondaAct&&r===se.fecha&&ocultos.size>0;
   let ctl='';
   if(rondaAct&&r===se.fecha&&ui.rev&&ui.rev.f===se.fecha&&S.config.ritmo!=='todos'){

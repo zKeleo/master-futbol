@@ -1,6 +1,6 @@
 // Guarda el juego en el celular para que ande sin internet.
 // Con internet, busca la versión nueva en segundo plano y la usa la próxima vez que se abra.
-const CACHE = 'master-futbol-v22';
+const CACHE = 'master-futbol-v23';
 const ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-maskable-512.png', 'apple-touch-icon.png', 'fuentes/saira-condensed-latin-600-normal.woff2', 'fuentes/saira-condensed-latin-700-normal.woff2', 'fuentes/saira-condensed-latin-800-normal.woff2'];
 
 self.addEventListener('install', e => {

@@ -152,3 +152,6 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 ## v22 (22-12-2026): editor
 - El editor (aprobado) está en `miayudas.js`: nivel, techo y edad de cualquier jugador, y la plata de cualquier club. `S.edi` guarda cómo estaba cada uno. Cambiar la edad cambia la clave del jugador (`nombre|año`), por eso `edPone` la reemplaza en todo `S.mc`. Se abre desde la tienda y desde la ficha del club, pestaña Plantel. No anda en los retos. Escondido como el resto de la tienda.
 - Francia, revisado: el Lens campeón 11 de 25 fue una racha de una sola prueba. En las repeticiones PSG ganó 13 y 18 de 25.
+
+## v23 (22-12-2026): tablas y resultados en el celular
+- `parche_celu.py` (se corre último). En pantallas de menos de 900 de ancho la tabla entra justa desde el puesto hasta los puntos, sin correrse, y los nombres largos de la fecha van en dos renglones. Las llaves de las copas se siguen corriendo para el costado. `t_liga.py` revisa 10 tamaños y todas las ligas.
