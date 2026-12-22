@@ -92,6 +92,9 @@ function pvNotas(p){
   for(const k in p.en){const j=mcJ(k),mi=pvJugo(p,k);if(!j||mi<1&&!G[k])continue;const at=j[2]==='P'||j[2]==='D';
     p.no[k]=+Math.max(2.5,Math.min(10,6+gauss()*.45*Math.min(1,mi/60+.3)+(G[k]||0)*1.15+(p.as[k]||0)*.55+(j[2]==='P'?(p.at||0)*.22:0)+(at?(p.gr?-.22*Math.max(0,p.gr-1):mi>60?.5:.1):0)+Math.sign(d)*.35+(j[5]-S.teams[p.r].lv)*.02-(p.am[k]?.3:0)-(p.ro.some(r=>r[0]===k)?1.9:0))).toFixed(1);}
 }
+/* --- el titular que vuelve: solo si nadie tocó ese lugar mientras faltaba --- */
+function mcFalta(i,k,s){const m=S.mc,F=m.fal=(m.fal||[]).filter(x=>x[3]===m.f),x=F.find(x=>x[0]===i&&x[2]===k);if(x)x[2]=s;else F.push([i,k,s,m.f]);}
+function mcVuelven(){const m=S.mc;m.fal=(m.fal||[]).filter(([i,k,s,f])=>{if(f!==m.f||m.on[i]!==s||!mcJ(k)||m.on.includes(k))return false;if(mcNo(k)||mcEn(k)<70)return true;m.on[i]=k;m.nov.push({k:'vuelve',j:k,s});return false;});}
 /* --- meterlo en la temporada --- */
 function mcJugar(h,a,d,k,neutral){ // lo pide la fecha: si se jugó en vivo, vale ese; si no, se juega acá
   let p=PV_H.find(p=>p.h===h&&p.a===a&&!p.us);if(!p){p=pvNuevo('',h,a,neutral);while(p.min<90)pvMin(p,true);}

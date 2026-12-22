@@ -212,3 +212,10 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - Adentro del marco el juego se desplaza en `#rueda` y no en la página: con el iframe girado, Chrome no mueve la página entera. Tampoco mueve un bloque con `overflow:hidden auto`; por eso se escribe `overflow:var(--ox,hidden) auto`. **Usar siempre eso** en bloques nuevos que se desplacen.
 - Los bordes del celular (`env(safe-area-inset-*)`) llegan al iframe como `--sat --sar --sab --sal`.
 - Pruebas: `t_marco.py`, `t_marco2.py` (toques y dedo con el celular parado). `pub.sh NUMERO "mensaje"` publica y comprueba.
+
+## v33: trabado en horizontal y titulares que vuelven
+- **Trabado**: en el navegador del celular, el primer toque pone pantalla completa y traba la pantalla en horizontal (`trabar()` en `parche_marco.py`). Instalado, lo hace el manifest (`display: fullscreen`, `orientation: landscape`). El iPhone no permite trabarlo desde el navegador: ahí queda el juego girado por el marco. En la app de Android va a ir fijo en horizontal. Prueba: `t_traba.py`.
+- **Titulares que vuelven** (`mcFalta`, `mcVuelven`): `S.mc.fal` anota quién faltó, en qué lugar y quién lo reemplaza. Vuelve cuando puede jugar y tiene 70 o más de energía, siempre que nadie haya cambiado ese lugar. Prueba: `t_vuel.py`.
+
+## Propuesta: las llaves enteras en la pantalla (dibujado, falta el ok del usuario)
+- `millav.js`, `millav.css` y `parche_llav.py`, apagado. Se arma con `LLAVES=1 bash armar_todo.sh`. Sirve para las copas y para las llaves de adentro de una liga. Prueba: `t_llav.py PAIS PAQUETE ANCHOxALTO copas [rondas]`.

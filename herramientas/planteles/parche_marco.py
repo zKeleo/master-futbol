@@ -25,13 +25,21 @@ js="""<script>
   m.appendChild(p);m.appendChild(f);mide();f.addEventListener('load',function(){mide();try{f.contentWindow.focus();}catch(x){}});
   addEventListener('resize',mide);addEventListener('orientationchange',function(){setTimeout(mide,250);});
   if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(function(){});
+  // como en una app: con el primer toque pasa a pantalla completa y queda trabado en horizontal. Instalado ya abre así (manifest).
+  // El iPhone no deja trabarlo desde el navegador: ahí queda girado por el marco.
+  var ya=false,puesto=matchMedia('(display-mode:fullscreen)').matches||matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+  function traba(){try{var o=screen.orientation;if(o&&o.lock)return o.lock('landscape').catch(function(){});}catch(x){}}
+  window.trabar=function(){if(ya)return;ya=true;if(puesto){traba();return;}
+    var q=h.requestFullscreen&&h.requestFullscreen({navigationUI:'hide'});if(q&&q.then)q.then(function(){traba();setTimeout(mide,60);},function(){ya=false;});};
+  // si salió de la pantalla completa (o volvió de otra aplicación), el próximo toque la pone de nuevo
+  d.addEventListener('fullscreenchange',function(){if(!d.fullscreenElement&&!puesto)ya=false;setTimeout(mide,60);});
 })();
 </script>
 """
 i=s.index("<style>");s=s[:i]+js+s[i:]
 # adentro del marco girado Chrome no desplaza la página entera con el dedo, pero sí un bloque: el juego se desplaza en #rueda
 k='<aside id="panel" aria-label="Detalle"></aside>\n';assert s.count(k)==1
-s=s.replace(k,k+"""<script>if(self!==top&&window.name==='juego'){document.documentElement.classList.add('marco');const r=document.createElement('div');r.id='rueda';document.body.insertBefore(r,document.getElementById('top'));r.append(document.getElementById('top'),document.getElementById('tabs'),document.getElementById('vista'));window.scrollTo=(x,y)=>{r.scrollLeft=0;r.scrollTop=y;};}</script>
+s=s.replace(k,k+"""<script>if(self!==top&&window.name==='juego'){document.documentElement.classList.add('marco');const r=document.createElement('div');r.id='rueda';document.body.insertBefore(r,document.getElementById('top'));r.append(document.getElementById('top'),document.getElementById('tabs'),document.getElementById('vista'));window.scrollTo=(x,y)=>{r.scrollLeft=0;r.scrollTop=y;};addEventListener('click',()=>{try{parent.trabar();}catch(e){}},true);}</script>
 """)
 assert s.count('scrollY')==1;s=s.replace('window.scrollY','scrollY').replace('scrollY',"((document.getElementById('rueda')||{}).scrollTop||scrollY)")
 i=s.index("</style>");s=s[:i]+"""/* en el marco del celular */

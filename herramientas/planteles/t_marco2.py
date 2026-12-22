@@ -34,5 +34,6 @@ async def main():
             await j.evaluate("()=>scrollTo(0,0)")
         await toca('[data-act=jugar]');await f('previa');await toca('[data-act=pvIr]');await toca('[data-act=pvCam]');await f('cam')
         for q in await j.evaluate(mide): await dedo(390-q[2],q[1],120,0);r=[x for x in await j.evaluate(mide) if x[0]==q[0]];print('cambios',q[0],q[4],r[0][4] if r else '-',q[3])
+        await pg.evaluate("()=>document.fullscreenElement&&document.exitFullscreen()");await pg.wait_for_timeout(300)
         await pg.set_viewport_size({'width':844,'height':390});await pg.wait_for_timeout(400);await f('gira');print('errores',err);await b.close()
 asyncio.run(main())

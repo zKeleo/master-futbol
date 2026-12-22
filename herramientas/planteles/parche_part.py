@@ -8,16 +8,16 @@ rep("return mcJugar(h,a,d,k);","return mcJugar(h,a,d,k,neutral);")
 i=s.index("function jugarFecha(){");j=s.index("function cerrarTemporada(){",i);s=s[:i]+'''// paso: jugar solo lo que toca ahora (la liga, y en el próximo toque la copa). Sin paso, la fecha entera
 function jugarFecha(paso){
   const se=S.se,copa=(id,f)=>{const cup=se.copas[id],i=cup?cup.fechas.indexOf(f):-1;if(i<0)return;PV_C=id;jugarSlot(id,cup,i);PV_C=null;};if(se.fin)return;CU_HOY=null;
-  if(fePen()){CU_HOY=[];do{const id=se.cop[0];if(S.mc&&!PV_YA){PV_C=id;mcAntes();PV_C=null;}se.cop.shift();copa(id,se.fecha);CU_HOY.push(id);}while(se.cop.length&&!(paso&&S.mc));if(se.cop.length)return;}
+  if(fePen()){CU_HOY=[];do{const id=se.cop[0];if(S.mc&&!PV_YA){PV_C=id;mcAntes();PV_C=null;}se.cop.shift();copa(id,se.fecha);CU_HOY.push(id);}while(se.cop.length&&!(paso&&S.mc));if(se.cop.length){if(S.mc)mcVuelven();return;}}
   else{
     if(se.fecha>=se.total)return;
     const ap=paso?copasAparte(se.fecha+1):[],x=S.mc&&mcProx()[0],f=++se.fecha;if(S.mc&&!PV_YA){PV_C=x?x.c:'';mcAntes();PV_C=null;}
     for(const id in se.ligas){const r=se.ligas[id].rounds[f-1];PV_C=id;if(r)r.forEach(m=>{[m[2],m[3]]=jugar(m[0],m[1],m[5]);goleada(id,...m);});PV_C=null;if(se.ligas[id].etapas)avanzarEtapas(se.ligas[id],f);}
     for(const id in se.copas)if(!ap.includes(id))copa(id,f);
-    if(ap.length){se.cop=ap;if(S.mc&&m0Sus())mcMejores(true);return;}
+    if(ap.length){se.cop=ap;if(S.mc){mcVuelven();if(m0Sus())mcMejores(true);}return;}
   }
   delete se.cop;
-  if(S.mc){mcDespues();mrcFecha();ecFecha();rtFecha();if(S.mc){pvLlaves();if(S.mc.on.some(k=>k&&mcSus(k))){PV_C=pvComp();se.fecha++;mcMejores(true);PV_C=null;se.fecha--;}}}
+  if(S.mc){mcDespues();mrcFecha();ecFecha();rtFecha();if(S.mc){pvLlaves();PV_C=pvComp();se.fecha++;mcVuelven();if(S.mc.on.some(k=>k&&mcSus(k)))mcMejores(true);PV_C=null;se.fecha--;}}
   if(se.fecha>=se.total)cerrarTemporada();
 }
 const m0Sus=()=>S.mc.on.some(k=>k&&mcNo(k));
@@ -46,7 +46,7 @@ rep("const k=jk(j),l=mcLes(k);return`<button class=\"jf\" data-act=\"mcSup\"","c
 rep("${l?`<small>Lesionado, ","${su?`<small>Suspendido, ${mcSu(k)===1?'1 partido':mcSu(k)+' partidos'}</small>`:l?`<small>Lesionado, ")
 rep(":mcEn(k)<68?'<small>Cansado</small>':''}",":mcEn(k)<68?'<small>Cansado</small>':mcAm(k)===4?'<small>Al límite, 4 amarillas</small>':''}")
 rep("+jugNv(Math.round(mcRinde(j,p))):'<span>Vacío</span>'}","+jugNv(Math.round(mcRinde(j,p)))+(mcAm(k)===4?'<i class=\"ta\" title=\"Una amarilla más y se pierde un partido\"></i>':''):'<span>Vacío</span>'}")
-rep("  for(const n of m.nov.filter(n=>n.k==='les').slice(0,2))","  for(const k of mcL().map(jk).filter(k=>mcSus(k)).slice(0,2))f.push(`<div class=\"mc-f\"><span>${esc(k.split('|')[0])} está suspendido${mcSu(k)>1?' por '+mcSu(k)+' partidos':' y no juega este partido'}</span></div>`);\n  for(const n of m.nov.filter(n=>n.k==='les').slice(0,2))")
+rep("  for(const n of m.nov.filter(n=>n.k==='les').slice(0,2))","  for(const k of mcL().map(jk).filter(k=>mcSus(k)).slice(0,2))f.push(`<div class=\"mc-f\"><span>${esc(k.split('|')[0])} está suspendido${mcSu(k)>1?' por '+mcSu(k)+' partidos':' y no juega este partido'}</span></div>`);\n  for(const n of m.nov.filter(n=>n.k==='vuelve'&&m.on.includes(n.j)).slice(0,2))f.push(`<div class=\"mc-f\"><span>${esc(n.j.split('|')[0])} volvió al equipo<small>Sale ${esc(n.s.split('|')[0])}, que lo reemplazaba</small></span></div>`);\n  for(const n of m.nov.filter(n=>n.k==='les').slice(0,2))")
 # los goles con el autor y el minuto que se vieron
 rep("function goles(cid,clave,a,b,ga,gb){\n","function goles(cid,clave,a,b,ga,gb,fe){\n  if(S.mc&&(mcMio(a)||mcMio(b))){const g=pvGoles(cid,clave,a,b,ga,gb,fe);if(g)return g;}\n")
 rep("if(L){for(const m of L.rounds.flat())if(m[2]!=null&&!(ocultos&&ocultos.has(m)))out.push(['',m[0],m[1],m[2],m[3]]);return out;}","if(L){L.rounds.forEach((r,i)=>r.forEach(m=>{if(m[2]!=null&&!(ocultos&&ocultos.has(m)))out.push(['',m[0],m[1],m[2],m[3],i+1]);}));return out;}")
@@ -62,6 +62,10 @@ rep("tiPant()?vTi():rtCartel()","tiPant()?vTi():pv?vPv():rtCartel()")
 rep("  ui.irFecha=false;ui.recien=false;","  if(ui.irCopa){const q=[...document.querySelectorAll('#vista h2')].find(h=>/^(Fecha \\d+ de grupos|Eliminatorias)/.test(h.textContent));if(q)q.scrollIntoView({block:'start'});}ui.irCopa=false;\n  ui.irFecha=false;ui.recien=false;")
 rep("renderPanel();tick();logPortal();","renderPanel();tick();pvTic();logPortal();")
 rep("  if(!R||R.pausa||ui.tab!=='ligas'","  if(!R||R.pausa||ui.pvf||ui.tab!=='ligas'") if s.count("  if(!R||R.pausa||ui.tab!=='ligas'") else rep("if(!R||R.pausa||ui.tab!=='ligas'","if(!R||R.pausa||ui.pvf||ui.tab!=='ligas'")
+# el titular que faltó por lesión, suspensión o cansancio vuelve solo. m.fal: [lugar, titular, quién lo reemplaza, formación]
+rep("}if(b){on[i]=b;usa.add(b);}});\n  const cam=on.filter((k,i)=>k!==m.on[i]&&m.on[i]);m.on=on;return cam;","}if(b){on[i]=b;usa.add(b);}});\n  const cam=on.filter((k,i)=>k!==m.on[i]&&m.on[i]);if(solo)on.forEach((k,i)=>{if(k!==m.on[i]&&m.on[i]&&k)mcFalta(i,m.on[i],k);});else m.fal=[];m.on=on;return cam;")
+rep("if(b){m.on[i]=b;m.nov.push({k:'rota',j:b,s:k});}});}","if(b){mcFalta(i,k,b);m.on[i]=b;m.nov.push({k:'rota',j:b,s:k});}});}")
+rep("m.pg=[];m.al={};m.gl={};","mcVuelven();m.pg=[];m.al={};m.gl={};")
 i=s.index("/* --- lo que se ve --- */\nconst MCE_T");s=s[:i]+open('/home/claude/scripts/mipart.js').read()+s[i:]
 i=s.index("</style>");s=s[:i]+open('/home/claude/scripts/mipart.css').read()+s[i:]
 open(f,'w').write(s);print('partido ok')
