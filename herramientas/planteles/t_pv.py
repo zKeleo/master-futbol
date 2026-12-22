@@ -1,0 +1,25 @@
+import sys;sys.path.insert(0,'/home/claude/scripts')
+from mkfp import arma
+W,H=(int(x) for x in (sys.argv[1] if len(sys.argv)>1 else '844x390').split('x'));P=f'/home/claude/ref/p{W}-'
+exec(arma("""    await pg.set_viewport_size({'width':W,'height':H})
+    async def f(n): await pg.wait_for_timeout(350);await pg.screenshot(path=P+n+'.png')
+    await ev("()=>{localStorage.setItem('master-futbol.prueba','1');for(let i=0;i<13;i++)jugarFecha();mcMejores();ui.rev=null;ui.tab='mcSem';render()}");await f('sem')
+    await pg.click('.mc-top [data-act=jugar], #top [data-act=jugar]');await f('previa')
+    await pg.click('[data-act=pvIr]');await pg.click('[data-act=pvVel][data-v="4"]')
+    for i in range(80):
+        await pg.wait_for_timeout(300)
+        if await ev("()=>pvA()&&pvA().min>=32||!pvA()"): break
+    if await pg.query_selector('[data-act=pvNo]'): await pg.click('[data-act=pvNo]')
+    await pg.click('[data-act=pvPau]');await f('vivo');await pg.click('[data-act=pvCam]');await f('cam0')
+    await pg.click('.cam2 .ju[data-v="7"]');await pg.click('.cb >> nth=0');await f('cam1');await pg.click('[data-act=pvOk]');await pg.wait_for_timeout(200);await pg.click('[data-act=pvNo] >> nth=0')
+    print('guardado',await ev("()=>{guardarYa();const p=pvA();return[p.min,p.cam,p.on.length]}"));await pg.wait_for_timeout(500)
+    await pg.reload();await pg.wait_for_timeout(2500);await f('inicio');await pg.click('.ib[data-act=seguir], [data-act=seguir]');await pg.wait_for_timeout(500);await f('vuelve');print('sigue en',await ev("()=>pvA()&&[pvA().min,pvA().cam]"))
+    bb=await pg.query_selector('[data-act=pvPau].prim')
+    if bb: await bb.click()
+    await pg.click('[data-act=pvAct][data-v="1"]')
+    for i in range(120):
+        await pg.wait_for_timeout(300)
+        if await pg.query_selector('[data-act=pvNo]'): await pg.click('[data-act=pvNo] >> nth=0')
+        if await ev("()=>!pvA()"): break
+    await f('fin');print('fin',await ev("()=>ui.pvf&&[ui.pvf.gm,ui.pvf.gr,S.se.fecha]"));await pg.click('[data-act=pvSeg]');await f('tabla');print('tab',await ev("()=>[ui.tab,!!ui.pvf,S.se.fecha]"))
+""",'URU','sudamerica'))

@@ -16,12 +16,16 @@ async def cuerpo(pg,ev,foto):
     print('goleadores',await ev("()=>{const t=S.mc.club;const j=mrcJugo(t);return [j.length,S.mc.pg.length,Object.keys(S.mc.al).length,golesDe(t,plantelGol(t)[0].j)]}"))
     await ev("()=>{S.config.ritmo='todos'}")
     for _ in range(3):
-        await pg.click('[data-act=jugar]');await pg.click('[data-act=tab][data-v=mcSem]')
+        await pg.click('[data-act=jugar]')
+        if await pg.query_selector('[data-act=pvYa]'): await pg.click('[data-act=pvYa]')
+        await pg.click('[data-act=tab][data-v=mcSem]')
     a=await pg.inner_text('.rt-f');await pg.wait_for_timeout(500);await pg.reload();await pg.wait_for_selector('[data-act=seguir]');await pg.click('[data-act=seguir]');b=await pg.inner_text('.rt-f');print('recarga igual',a==b,b.replace('\n',' / '))
     await ev("()=>{S.config.ritmo='todos';for(const j of S.jug[S.mc.club]){j[5]=5;j[6]=9}PLANT.clear();S.teams[S.mc.club].lv=5}")
     n=0
     while not await pg.query_selector('.rt-fin') and n<30:
-        await pg.click('[data-act=jugar]');n+=1
+        await pg.click('[data-act=jugar]')
+        if await pg.query_selector('[data-act=pvYa]'): await pg.click('[data-act=pvYa]')
+        n+=1
         t=await pg.query_selector('[data-act=tab][data-v=mcSem]')
         if t: await t.click()
     print('perdido tras',n,await ev("()=>[S.mc.rt.fin,S.se.fin,S.se.fecha]"),await pg.evaluate(ALTO));await f('perdido')

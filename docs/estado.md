@@ -186,8 +186,14 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 ## v28 (22-12-2026): nombres largos en la canchita
 - El nivel pasó al lado de la camiseta y el nombre va solo abajo, más chico cuanto más largo (`jugNom`, `jugNv`). `mide_can.py` revisa 99 clubes, cinco formaciones y cinco tamaños: nada se sale ni se toca. Correrlo siempre que se cambie la canchita.
 
-## Propuesta: el partido en vivo en Mi club (dibujado, falta el ok del usuario)
-- Lienzo, hoja "El partido en vivo". Pantallas en `maqpart.js` + `maqpart.css` (se dibujan con `t_part.py`): previa, partido, cambios y final. Reemplaza el juego directo de la fecha solo en Mi club; "Solo el resultado" deja jugar como hoy.
-- Cómo hacerlo: `mcJugar` ya da los goles esperados con fuerza, idea, ajustes y roles. En vivo se reparten por minuto y se recalculan con los once, el cansancio y la actitud del momento. Si no se toca nada, tiene que dar los mismos promedios que hoy (medirlo). El resultado se mete en `jugar()` para el partido propio, como hace `tiFija`; el resto de la fecha sale de `jugarFecha`. Hay que anotar quién hizo los goles y en qué minuto, y mirar lesiones, copas con ida y vuelta, penales, retos y "repetir partido".
-- El rival necesita una idea de juego propia (hoy no tiene).
-- **Colores por puesto**: hecho en `parche_puestos.py`, apagado. Se arma con `PUESTOS=1 bash armar_todo.sh`.
+## v29: el partido en vivo, los colores por puesto y la tabla
+- **Partido en vivo en Mi club** (`mipart.js`, `mipart.css`, `parche_part.py`). "Jugar la fecha" abre la previa; después el partido, los cambios y el final. Si ese día hay dos partidos, van uno atrás del otro. "Solo el resultado" e "Ir al final" lo juegan de una.
+- **Un solo motor** (`pvMin`, un minuto por vez) para mirarlo, saltearlo y para las fechas simuladas. Reemplaza a `mcGoles`, `mcJugar` y `mcPartido`. Los goles esperados son los de antes repartidos por minuto. El cansancio se compara con el de los once que empezaron: sin tocar nada da igual que antes (`t_pv_bal.py` lo compara con el motor de v28).
+- Partido guardado: `S.mc.pv` (el que se juega) y `S.mc.pvH` (los ya jugados de esa fecha). `ui.pvf` es la pantalla del final y `ui.pvc` la de cambios. No usar `ui.pf`: es del perfil.
+- El rival tiene idea de juego propia (`pvEstilo`) y un cruce chico de ideas (`PV_CR`, 5 %): presión le gana a toque, toque a cerrojo, cerrojo a contra y contra a presión.
+- **Tarjetas**: unas 2 amarillas por equipo y una roja cada 8 partidos. `S.mc.am` cuenta amarillas (a la quinta, un partido afuera) y `S.mc.sus` los partidos que faltan. Las tarjetas son solo de los partidos de tu club. Con uno menos: 30 % menos de goles a favor y 30 % más en contra.
+- `S.mc.gl` guarda quién hizo cada gol y en qué minuto. Las llaves de copa de la fecha que viene se sortean antes (`pvLlaves`), para saber contra quién jugás.
+- Velocidades: x1 un minuto por tiempo, x2 un minuto el partido (la de siempre), x4 medio minuto. Se guarda en los ajustes (`AJ.vel`).
+- **Colores por puesto** (`parche_puestos.py`): ya activos.
+- **Tabla** (`parche_tabla.py`): una copa a la que va el 70 % o más de la liga no pinta nada; el descenso se ve siempre; cada copa con un color distinto; el renglón marcado llega hasta la diagonal.
+- Pruebas: `t_pv.py ANCHOxALTO` (con toques), `t_pv2.py` (cuatro temporadas mezclando en vivo y simulado), `t_pvrep.py` (repetir con anuncio), `t_tab.py PAIS PAQUETE`.
