@@ -1020,7 +1020,7 @@ const posiciones=id=>{const L=S.se.ligas[id];return tabla(L.teams,L.rounds.flat(
      arrastra 'todo' (por defecto), 'mitad' o 'nada' de los puntos.
    · 'llave': eliminación directa. entran (si no está, todos); total (completa con la tabla anual hasta ese número);
      iv / finalIV (ida y vuelta) o mejor / mejorF (serie al mejor de 3, 5 o 7); golVis (gol de visitante);
-     tercero (partido por el tercer puesto); cruces 'posicion' o 'sorteo'; rondas (jugar solo las primeras: quedan
+     tercero (partido por el tercer puesto); cruces 'posicion', 'sorteo' o 'zona' (dentro de la conferencia hasta la final); rondas (jugar solo las primeras: quedan
      varios ganadores); directo [etapas]: si las ganó todas el mismo, es el ganador sin jugar.
    entran: lista de {e:'id de etapa'|'anual', desde, hasta, mejores}. Si la etapa tiene zonas, el puesto es de cada
    zona, y mejores = solo los mejores tantos de esos puestos (los mejores terceros). En una llave el puesto 1 es el
@@ -1125,6 +1125,8 @@ function empezarEtapa(L,e){
     if(e.directo&&e.directo.length){const g=[...new Set(e.directo.map(d=>puestosDe(L,{e:d,desde:1})[0]))];if(g.length===1&&g[0]){e.gana=g[0];e.dir=1;return;}}
     const ts=entrantes(L,e);e.teams=ts;if(ts.length<2){e.gana=ts[0]||null;e.dir=1;return;}
     e.cup={def:{formato:'eliminacion',cruces:e.cruces||'posicion',fuentes:[]},teams:ts,seed:{},ko:[],plan:{R:rondasLl(ts.length)}};
+    // cruces 'zona': mientras queden varios de cada conferencia, se enfrentan entre ellos; la final es entre los dos campeones
+    if(e.cruces==='zona'){const g=L.etapas.slice(0,L.etapas.indexOf(e)).reverse().find(x=>x.grupos&&x.grupos.length>1);if(g){e.cup.zn={};g.grupos.forEach((l,k)=>l.forEach(t=>e.cup.zn[t]=k));}}
     llaveRonda(L,e,0);return;
   }
   const ts=entrantes(L,e),tag=e.suma===false||(e.puestos&&e.arrastra&&e.arrastra!=='todo')?2:0;let gs;
@@ -1132,6 +1134,11 @@ function empezarEtapa(L,e){
   else{
     const z=Math.max(1,Math.min(e.zonas||1,Math.floor(ts.length/2)));gs=Array.from({length:z},()=>[]);
     if(z===1)gs[0]=ts.slice();
+    else if(e.fijos&&e.fijos.length===z){
+      // conferencias o grupos fijos (e.fijos: una lista de clubes o de países por zona); el que no está en ninguna, por un ascenso, va a la más chica
+      gs=e.fijos.map(l=>ts.filter(t=>l.includes(t)||l.includes(S.teams[t].p)));for(const t of ts)if(!gs.some(g=>g.includes(t)))gs.reduce((a,b)=>b.length<a.length?b:a).push(t);
+      for(let k=0;k<ts.length;k++){const a=gs.reduce((a,b)=>b.length>a.length?b:a),b=gs.reduce((a,b)=>b.length<a.length?b:a);if(a.length-b.length<2)break;b.push(a.pop());}
+    }
     else{
       // por sorteo: bombos según el nivel (los grandes quedan repartidos). Por orden: 1 a una zona, 2 y 3 a la otra, 4…
       const ord=e.reparto==='orden'?ts:ts.slice().sort((a,b)=>S.teams[b].lv-S.teams[a].lv);
@@ -1372,7 +1379,10 @@ function armarRonda(cup,r){
   let resto=ord.slice(byes);
   const mk=(x,y)=>{const[a,b]=cup.seed[x]<=cup.seed[y]?[x,y]:[y,x];return{a,b,legs:[],w:null,pen:null};};
   if(cup.def.cruces==='sorteo'){resto=shuffle(resto);for(let i=0;i+1<resto.length;i+=2)ties.push(mk(resto[i],resto[i+1]));}
-  else for(let i=0;i<resto.length/2;i++)ties.push(mk(resto[i],resto[resto.length-1-i]));
+  else{
+    let gs=[resto];if(cup.zn){const z={};resto.forEach(t=>(z[cup.zn[t]]=z[cup.zn[t]]||[]).push(t));const q=Object.values(z);if(q.every(g=>g.length%2===0))gs=q;}
+    for(const g of gs)for(let i=0;i<g.length/2;i++)ties.push(mk(g[i],g[g.length-1-i]));
+  }
   return {ties};
 }
 const tablasGrupos=cup=>cup.groups.map(g=>tabla(g.t,g.rounds.flat()));
@@ -2950,7 +2960,7 @@ function editorEtapas(l,sinModelos){
         c+=`<div class="campo"><span>¿Suma para la tabla anual?</span>${segm('emS',[['si','Sí'],['no','No']],e.suma===false?'no':'si',`data-i="${i}"`)}</div>`;
       }
       if(e.tipo==='llave')c+=`<div class="campo"><span>Cruces</span>${serieSel('emIV',e.mejor||(e.iv?2:1),i)}</div><div class="campo"><span>Final</span>${serieSel('emF',e.mejorF||(e.finalIV?2:1),i)}</div>
-<div class="campo"><span>Se cruzan</span>${segm('emCz',[['posicion','El mejor con el peor'],['sorteo','Por sorteo']],e.cruces||'posicion',`data-i="${i}"`)}</div>
+<div class="campo"><span>Se cruzan</span>${segm('emCz',[['posicion','El mejor con el peor'],['sorteo','Por sorteo'],...(e.cruces==='zona'?[['zona','Por conferencia']]:[])],e.cruces||'posicion',`data-i="${i}"`)}</div>
 <div class="campo"><span>Si empatan en la ida y vuelta</span>${segm('emGv',[['no','Penales'],['si','Gol de visitante, después penales']],e.golVis?'si':'no',`data-i="${i}"`)}</div>
 <div class="campo"><span>Partido por el tercer puesto</span>${segm('em3',[['no','No'],['si','Sí']],e.tercero?'si':'no',`data-i="${i}"`)}</div>
 <div class="campo"><span>Se juega</span>${segm('emRo',[['0','Hasta que gane uno'],['1','Una ronda'],['2','Dos rondas']],String(e.rondas||0),`data-i="${i}"`)}</div>`;
