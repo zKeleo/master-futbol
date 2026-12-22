@@ -805,12 +805,14 @@ body:not(.en-inicio)::before,.mcw::before{content:"";position:fixed;inset:0;z-in
 .nv.n1,.nv.n2,.nv.n3,.nv.n4,.nv.n5{position:relative;isolation:isolate;justify-self:end;box-sizing:border-box;min-width:42px;padding:5px 0;text-align:center!important;font:800 20px/1 var(--tit);color:var(--fondo);font-variant-numeric:tabular-nums}
 .nv.n1::before,.nv.n2::before,.nv.n3::before,.nv.n4::before,.nv.n5::before{content:"";position:absolute;inset:0 2px;z-index:-1;transform:skewX(-14deg);border-radius:4px;background:linear-gradient(var(--na) 50%,var(--nb) 50%)}
 .n1{--na:#7586AB;--nb:#66779D}.n2{--na:#8FB0E4;--nb:#7C9FD7}.n3{--na:#7CCBF7;--nb:#5DB6EA}.n4{--na:#90E6A2;--nb:#74D48A}.n5{--na:#FADB66;--nb:#F0C534}
-.mc-lista .jf{grid-template-columns:22px minmax(0,1fr) 28px 40px;gap:5px;padding:0 6px 0 8px}.mc-lista .nv{min-width:38px!important;font-size:18px!important}@media(min-width:701px) and (max-width:999px){.mc-eq{grid-template-columns:minmax(0,1fr) 278px}}
+.mc-lista .jf{grid-template-columns:22px minmax(0,1fr) 28px 40px;gap:5px;padding:0 6px 0 8px}.mc-lista .nv{min-width:38px!important;font-size:18px!important}@media(min-width:701px) and (max-width:999px){.mc-eq{grid-template-columns:minmax(0,1fr) 270px}}@media(min-width:701px) and (max-width:790px){.mc-eq{grid-template-columns:minmax(0,1fr) 236px}.ju .jn{font-size:11px}.ju .jn.l{font-size:10px}.ju .jn.xl{font-size:9.5px}}
 /* la cancha */
 .cancha{border:1.5px solid var(--bd2)!important;border-radius:12px!important}
 .cancha{background:#175640!important}.cancha svg.f{filter:brightness(.8) saturate(.95)}
 .ju .cam{filter:drop-shadow(0 2px 2px rgba(3,16,12,.45))}.ju .cam>path:last-of-type{stroke:rgba(242,244,248,.5);stroke-width:.9}.ju .cam text{stroke:rgba(8,18,36,.8);stroke-width:2.6;font-size:15px}
-.ju span{margin-top:1px;font-size:12px;text-shadow:0 1px 2px rgba(3,18,12,.95)}.ju span em{margin-left:2px}.ju .cans{color:#FFD08A;border-bottom:2px solid #FFB25B;padding-bottom:1px}
+.ju .jn{margin-top:1px;font-size:12px;text-shadow:0 1px 2px rgba(3,18,12,.95)}.ju .jn.l{font-size:11px;letter-spacing:-.01em}.ju .jn.xl{font-size:10px;letter-spacing:-.02em}.ju .cans{color:#FFD08A;padding-bottom:2px;background:linear-gradient(#FFB25B,#FFB25B) bottom/100% 1.5px no-repeat}
+.ju .jv{position:absolute;left:calc(50% + 17px);top:8px;isolation:isolate;min-width:21px;padding:2px 0;font:800 13px/1 var(--tit);text-align:center;color:var(--fondo)}.ju .jv::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-14deg);border-radius:3px;background:linear-gradient(var(--na) 50%,var(--nb) 50%)}
+@media(min-width:1000px) and (min-height:600px){.ju .jn{font-size:15px!important}.ju .jv{left:calc(50% + 28px);top:16px;min-width:29px;padding:4px 0;font-size:18px}}
 .est.rol .ju span{line-height:1.05;margin:0}.est.rol .ju .ro{line-height:1.1;font-size:11px;color:#CFE3D8}
 /* la insignia de la temporada, los modos, la tienda y las cajas que se tocan */
 .bug-f{clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);padding-right:8px}.bug{border:1px solid var(--bd);border-radius:8px}
@@ -2028,9 +2030,9 @@ function juvenil(L,T,p,ob=T.lv){const ca=ecCantera(T);ob+=ca;const e=17+Math.flo
    la lista cambia con los pases. Los partidos del club salen de los once elegidos, no del nivel guardado del club. */
 const jk=j=>j[0]+'|'+j[4],mcMio=t=>!!(S&&S.mc&&S.mc.club===t);
 const FORMAS={'4-3-3':[4,3,3],'4-4-2':[4,4,2],'4-2-3-1':[4,5,1],'3-5-2':[3,5,2],'5-3-2':[5,3,2]};
-const LUG={'4-3-3':[[28,13],[22,38],[22,62],[28,87],[54,13],[49,50],[54,87],[78,15],[84,50],[78,85]],'4-4-2':[[28,13],[22,38],[22,62],[28,87],[56,13],[48,37],[48,63],[56,87],[80,31],[80,69]],
-  '4-2-3-1':[[28,13],[22,38],[22,62],[28,87],[44,34],[44,66],[65,15],[62,50],[65,85],[85,50]],'3-5-2':[[31,16],[27,50],[31,84],[56,13],[45,34],[60,50],[45,66],[56,87],[82,31],[82,69]],'5-3-2':[[40,13],[22,31],[34,50],[22,69],[40,87],[60,15],[54,50],[60,85],[82,31],[82,69]]};
-const mcSlots=f=>{const k=FORMAS[f]?f:'4-3-3',[d,m]=FORMAS[k];return[['P',8.5,50],...LUG[k].map(([x,y],i)=>[i<d?'D':i<d+m?'M':'A',x,y])];};
+const LUG={'4-3-3':[[31,13],[25,38],[25,62],[31,87],[54,13],[49,50],[54,87],[78,15],[84,50],[78,85]],'4-4-2':[[31,13],[25,38],[25,62],[31,87],[56,13],[48,37],[48,63],[56,87],[80,31],[80,69]],
+  '4-2-3-1':[[31,13],[25,38],[25,62],[31,87],[46,34],[46,66],[66,15],[62,50],[65,85],[85,50]],'3-5-2':[[31,16],[27,50],[31,84],[57,12],[44,34],[62,50],[44,66],[57,88],[82,31],[82,69]],'5-3-2':[[42,13],[24,29],[36,50],[24,71],[42,87],[62,15],[57,50],[62,85],[82,31],[82,69]]};
+const mcSlots=f=>{const k=FORMAS[f]?f:'4-3-3',[d,m]=FORMAS[k];return[['P',8,50],...LUG[k].map(([x,y],i)=>[i<d?'D':i<d+m?'M':'A',x,y])];};
 const mcL=()=>S.jug[S.mc.club],mcJ=k=>mcL().find(j=>jk(j)===k);
 const mcEn=k=>S.mc.en[k]==null?100:S.mc.en[k],mcLes=k=>(S.mc.les[k]||0)>S.se.fecha;
 function mcRinde(j,p){const k=jk(j),e=mcEn(k),q=j[2]===p?0:(j[2]==='P')!==(p==='P')?34:(p==='D'&&j[2]==='A')||(p==='A'&&j[2]==='D')?14:7;return j[5]-q-Math.max(0,75-e)/6;}
@@ -2149,9 +2151,11 @@ function vMcSem(){
   return`<div class="mc-sem"><section class="mc-p"><h2>${cl?esc(cl):`Fecha ${x.f}`}, ${esc(nomComp(x.c))}</h2><div class="mc-duelo">${lado(A)}<em>vs.</em>${lado(B)}</div></section><section class="mc-p"><h2>Antes del partido</h2>${f.slice(0,rtAnda()?3:4).join('')}</section></div>`;
 }
 const CANCHA='<svg class="f" viewBox="0 0 520 260" preserveAspectRatio="none" aria-hidden="true">'+[0,2,4,6].map(i=>`<rect x="${i*65}" width="65" height="260" fill="#23754C"/>`).join('')+'<g fill="none" stroke="#F2F4F8" stroke-opacity=".38" stroke-width="1.6"><path d="M8 8H512V252H8z M8 70H76V190H8 M8 102H32V158H8 M260 8V252"/><path d="M512 70H444V190H512 M512 102H488V158H512"/></g></svg><i class="circ"></i>';
+// el apellido, más chico cuanto más largo, y el nivel en su chapa
+const jugNom=(j,can)=>{const a=apellidoJ(j[0],j[3]);return`<span class="jn${can?' cans':''}${a.length>12?' xl':a.length>9?' l':''}">${esc(a)}</span>`;},jugNv=n=>`<em class="jv ${nvC(n)}">${n}</em>`;
 function vMcEq(){
   const m=S.mc,sl=mcSlots(m.f),sel=ui.mcSel==null?-1:ui.mcSel,k0=m.on[sel],j0=k0&&mcJ(k0),p0=sel>=0?sl[sel][0]:null;
-  const ju=sl.map(([p,x,y],i)=>{const k=m.on[i],j=k&&mcJ(k);return`<button class="ju${i===sel?' sel':''}" style="left:${x}%;top:${y}%" data-act="mcJu" data-v="${i}" aria-pressed="${i===sel}">${j?camiseta(m.club,j[1]||'',j[2]==='P',38)+`<span class="${mcEn(k)<68?'cans':''}">${esc(apellidoJ(j[0],j[3]))} <em>${Math.round(mcRinde(j,p))}</em></span>`:'<span>Vacío</span>'}</button>`;}).join('');
+  const ju=sl.map(([p,x,y],i)=>{const k=m.on[i],j=k&&mcJ(k);return`<button class="ju${i===sel?' sel':''}" style="left:${x}%;top:${y}%" data-act="mcJu" data-v="${i}" aria-pressed="${i===sel}">${j?camiseta(m.club,j[1]||'',j[2]==='P',38)+jugNom(j,mcEn(k)<68)+jugNv(Math.round(mcRinde(j,p))):'<span>Vacío</span>'}</button>`;}).join('');
   const sup=mcL().filter(j=>!m.on.includes(jk(j))).sort((a,b)=>(p0?mcRinde(b,p0)-mcRinde(a,p0):b[5]-a[5]));
   return`<div class="mc-eq"><div class="cancha">${CANCHA}${ju}</div><section class="mc-sup"><div class="chips linea">${Object.keys(FORMAS).map(f=>chip('mcFor',f,f,f===m.f)).join('')}</div><div class="mc-p"><h2>${j0?`¿Quién entra por ${esc(apellidoJ(j0[0],j0[3]))}?`:'Suplentes'}</h2><div class="mc-lista">${sup.map(j=>{const k=jk(j),l=mcLes(k);return`<button class="jf" data-act="mcSup" data-v="${esc(k)}" ${l||sel<0?'disabled':''}><span class="d">${j[1]||''}</span><span class="no">${esc(j[0].length>16?j[0][0]+'. '+j[0].split(' ').slice(1).join(' '):j[0])}${l?`<small>Lesionado, ${m.les[k]-S.se.fecha} ${m.les[k]-S.se.fecha===1?'fecha':'fechas'}</small>`:mcEn(k)<68?'<small>Cansado</small>':''}</span><span class="r e">${{P:'ARQ',D:'DEF',M:'VOL',A:'DEL'}[j[2]]}</span><span class="nv ${nvC(p0?Math.round(mcRinde(j,p0)):j[5])}">${p0?Math.round(mcRinde(j,p0)):j[5]}</span></button>`;}).join('')}</div></div></section></div>`;
 }

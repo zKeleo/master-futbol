@@ -182,3 +182,6 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - **Escudos**: los paquetes tenían un contorno blanco agregado por nosotros a los escudos oscuros. Se sacó en 113 y quedó uno fino en unos 50 que sin él no se ven sobre el azul (`sin_contorno2.py`). Las partidas viejas se corrigen solas una vez con `escudos-<paquete>.json` del repo de paquetes (`escArregla`, marca `S.escV`), y solo si el escudo guardado es el que tenía el contorno.
 - **Canchita**: camisetas sin borde grueso, nombre sin placa y lugares puestos a mano para cada formación (`LUG`). Si se agrega una formación, va en `FORMAS` y en `LUG`.
 - **Falta**: Mi jugador (dibujar primero, cuando el usuario diga), la app de Android (cuenta de Google Play, compras, anuncios), probar en un celular real. Las llaves de las copas se siguen corriendo para el costado.
+
+## v28 (22-12-2026): nombres largos en la canchita
+- El nivel pasó al lado de la camiseta y el nombre va solo abajo, más chico cuanto más largo (`jugNom`, `jugNv`). `mide_can.py` revisa 99 clubes, cinco formaciones y cinco tamaños: nada se sale ni se toca. Correrlo siempre que se cambie la canchita.

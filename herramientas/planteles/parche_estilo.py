@@ -27,9 +27,14 @@ rep('h+=`<div class="cab"><h1>${esc(d.name)}</h1><p class="sub">${PAISES[d.p]}, 
 rep("<span class=\"no\">${esc(j[0])}${l?`<small>Lesionado,","<span class=\"no\">${esc(j[0].length>16?j[0][0]+'. '+j[0].split(' ').slice(1).join(' '):j[0])}${l?`<small>Lesionado,")
 # más aire entre los jugadores: cada formación con sus lugares, pensados para que ningún nombre toque a otro
 i=s.index("const mcSlots=f=>{");j=s.index("return o;};",i)+len("return o;};")
-s=s[:i]+"""const LUG={'4-3-3':[[28,13],[22,38],[22,62],[28,87],[54,13],[49,50],[54,87],[78,15],[84,50],[78,85]],'4-4-2':[[28,13],[22,38],[22,62],[28,87],[56,13],[48,37],[48,63],[56,87],[80,31],[80,69]],
-  '4-2-3-1':[[28,13],[22,38],[22,62],[28,87],[44,34],[44,66],[65,15],[62,50],[65,85],[85,50]],'3-5-2':[[31,16],[27,50],[31,84],[56,13],[45,34],[60,50],[45,66],[56,87],[82,31],[82,69]],'5-3-2':[[40,13],[22,31],[34,50],[22,69],[40,87],[60,15],[54,50],[60,85],[82,31],[82,69]]};
-const mcSlots=f=>{const k=FORMAS[f]?f:'4-3-3',[d,m]=FORMAS[k];return[['P',8.5,50],...LUG[k].map(([x,y],i)=>[i<d?'D':i<d+m?'M':'A',x,y])];};"""+s[j:]
+s=s[:i]+"""const LUG={'4-3-3':[[31,13],[25,38],[25,62],[31,87],[54,13],[49,50],[54,87],[78,15],[84,50],[78,85]],'4-4-2':[[31,13],[25,38],[25,62],[31,87],[56,13],[48,37],[48,63],[56,87],[80,31],[80,69]],
+  '4-2-3-1':[[31,13],[25,38],[25,62],[31,87],[46,34],[46,66],[66,15],[62,50],[65,85],[85,50]],'3-5-2':[[31,16],[27,50],[31,84],[57,12],[44,34],[62,50],[44,66],[57,88],[82,31],[82,69]],'5-3-2':[[42,13],[24,29],[36,50],[24,71],[42,87],[62,15],[57,50],[62,85],[82,31],[82,69]]};
+const mcSlots=f=>{const k=FORMAS[f]?f:'4-3-3',[d,m]=FORMAS[k];return[['P',8,50],...LUG[k].map(([x,y],i)=>[i<d?'D':i<d+m?'M':'A',x,y])];};"""+s[j:]
+# en la canchita, el nivel va al lado de la camiseta y el nombre solo abajo: así un apellido largo no choca con nada
+rep("""`<span class="${mcEn(k)<68?'cans':''}">${esc(apellidoJ(j[0],j[3]))} <em>${Math.round(mcRinde(j,p))}</em></span>`""","""jugNom(j,mcEn(k)<68)+jugNv(Math.round(mcRinde(j,p)))""")
+rep("function vMcEq(){","""// el apellido, más chico cuanto más largo, y el nivel en su chapa
+const jugNom=(j,can)=>{const a=apellidoJ(j[0],j[3]);return`<span class="jn${can?' cans':''}${a.length>12?' xl':a.length>9?' l':''}">${esc(a)}</span>`;},jugNv=n=>`<em class="jv ${nvC(n)}">${n}</em>`;
+function vMcEq(){""")
 css=r"""
 /* ===== el estilo del logo, en todo el juego =====
    La forma de las piezas (inclinadas, en dos tonos y con borde fino) sale de las letras del logo. Va al final para mandar sobre lo anterior. */
@@ -65,12 +70,14 @@ body:not(.en-inicio)::before,.mcw::before{content:"";position:fixed;inset:0;z-in
 .nv.n1,.nv.n2,.nv.n3,.nv.n4,.nv.n5{position:relative;isolation:isolate;justify-self:end;box-sizing:border-box;min-width:42px;padding:5px 0;text-align:center!important;font:800 20px/1 var(--tit);color:var(--fondo);font-variant-numeric:tabular-nums}
 .nv.n1::before,.nv.n2::before,.nv.n3::before,.nv.n4::before,.nv.n5::before{content:"";position:absolute;inset:0 2px;z-index:-1;transform:skewX(-14deg);border-radius:4px;background:linear-gradient(var(--na) 50%,var(--nb) 50%)}
 .n1{--na:#7586AB;--nb:#66779D}.n2{--na:#8FB0E4;--nb:#7C9FD7}.n3{--na:#7CCBF7;--nb:#5DB6EA}.n4{--na:#90E6A2;--nb:#74D48A}.n5{--na:#FADB66;--nb:#F0C534}
-.mc-lista .jf{grid-template-columns:22px minmax(0,1fr) 28px 40px;gap:5px;padding:0 6px 0 8px}.mc-lista .nv{min-width:38px!important;font-size:18px!important}@media(min-width:701px) and (max-width:999px){.mc-eq{grid-template-columns:minmax(0,1fr) 278px}}
+.mc-lista .jf{grid-template-columns:22px minmax(0,1fr) 28px 40px;gap:5px;padding:0 6px 0 8px}.mc-lista .nv{min-width:38px!important;font-size:18px!important}@media(min-width:701px) and (max-width:999px){.mc-eq{grid-template-columns:minmax(0,1fr) 270px}}@media(min-width:701px) and (max-width:790px){.mc-eq{grid-template-columns:minmax(0,1fr) 236px}.ju .jn{font-size:11px}.ju .jn.l{font-size:10px}.ju .jn.xl{font-size:9.5px}}
 /* la cancha */
 .cancha{border:1.5px solid var(--bd2)!important;border-radius:12px!important}
 .cancha{background:#175640!important}.cancha svg.f{filter:brightness(.8) saturate(.95)}
 .ju .cam{filter:drop-shadow(0 2px 2px rgba(3,16,12,.45))}.ju .cam>path:last-of-type{stroke:rgba(242,244,248,.5);stroke-width:.9}.ju .cam text{stroke:rgba(8,18,36,.8);stroke-width:2.6;font-size:15px}
-.ju span{margin-top:1px;font-size:12px;text-shadow:0 1px 2px rgba(3,18,12,.95)}.ju span em{margin-left:2px}.ju .cans{color:#FFD08A;border-bottom:2px solid #FFB25B;padding-bottom:1px}
+.ju .jn{margin-top:1px;font-size:12px;text-shadow:0 1px 2px rgba(3,18,12,.95)}.ju .jn.l{font-size:11px;letter-spacing:-.01em}.ju .jn.xl{font-size:10px;letter-spacing:-.02em}.ju .cans{color:#FFD08A;padding-bottom:2px;background:linear-gradient(#FFB25B,#FFB25B) bottom/100% 1.5px no-repeat}
+.ju .jv{position:absolute;left:calc(50% + 17px);top:8px;isolation:isolate;min-width:21px;padding:2px 0;font:800 13px/1 var(--tit);text-align:center;color:var(--fondo)}.ju .jv::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-14deg);border-radius:3px;background:linear-gradient(var(--na) 50%,var(--nb) 50%)}
+@media(min-width:1000px) and (min-height:600px){.ju .jn{font-size:15px!important}.ju .jv{left:calc(50% + 28px);top:16px;min-width:29px;padding:4px 0;font-size:18px}}
 .est.rol .ju span{line-height:1.05;margin:0}.est.rol .ju .ro{line-height:1.1;font-size:11px;color:#CFE3D8}
 /* la insignia de la temporada, los modos, la tienda y las cajas que se tocan */
 .bug-f{clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);padding-right:8px}.bug{border:1px solid var(--bd);border-radius:8px}
