@@ -1,0 +1,16 @@
+src=open('/home/claude/scripts/v17.py').read().split("    await pg.click('.bv-pk[data-v=mundo]')")[0] if False else open('/home/claude/scripts/v17.py').read()
+src=src.replace("D='/home/claude/master-futbol-paquetes/'","D='/home/claude/pq/'").replace('v17-','mc-')
+i=src.index("await pg.click('.bv-pk[data-v=mundo]')")
+exec(src[:i]+"""await pg.wait_for_timeout(400)
+    # partida del simulador y después Mi club
+    await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.elige',timeout=30000);await pg.click('.pais[data-v=URU]');await pg.click('[data-act=miPais]');await foto('0inicio')
+    await pg.click('[data-act=mcIr]');await pg.wait_for_selector('.bv-pk[data-v=sudamerica]');await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.mc-dt',timeout=30000)
+    await pg.fill('.mc-form input','Bruno Olivera');await pg.click('[data-act=mcAClub]');await pg.click('[data-act=mcVerClubes]');await pg.click('[data-act=mcFirma]');await pg.click('[data-act=mcFirma]')
+    r=await ev('''()=>{S.config.ritmo='todos';const o=[];for(let y=0;y<5;y++){while(!S.se.fin){if(S.se.fecha%4===0)mcMejores();jugarFecha();}const e=ec(),h=S.mc.his[S.mc.his.length-1];o.push([h.y,h.pos,h.ok,plata(Math.abs(S.mc.plata)),S.mc.plata<0,Object.values(e.ins).join(''),lv(S.mc.club),JSON.stringify(e.an)]);S.mc.fuera=false;S.mc.hasta=S.year+3;nuevaTemporada();if(y===2)for(const k of['est','med'])ecObra(k);}for(let i=0;i<9;i++)jugarFecha();ui.tab='mcSem';render();return o}''')
+    for x in r: print(x)
+    for k,s in [('sem','mcSem'),('merc','mcMerc'),('can','mcCan'),('club','mcClub')]:
+        await pg.click(f'[data-act=tab][data-v={s}]');await foto('z'+k)
+    await pg.click('[data-act=ecVer][data-v=cuentas]');await foto('zcu');await pg.click('[data-act=ecVer][data-v=ins]');await foto('zin')
+    t=await ev("()=>{const a=performance.now();guardarYa();return[Math.round(performance.now()-a),JSON.stringify(S.mc).length]}");print(t,'errores',err);await b.close()
+asyncio.run(main())
+""")

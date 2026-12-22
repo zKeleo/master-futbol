@@ -95,3 +95,42 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - Planteles juntados (22-12-2026, autorizado): tarea de GitHub en la rama `planteles-datos` del repo de paquetes. Corre al cambiar `planteles/pedir.txt` (TODOS, países, o TITULOS para los nombres puestos a mano en `titulos.json`) y deja `planteles/planteles.json`: 1.494 de 1.634 clubes, unos 43.000 jugadores. Volver a correrla cuando cierre el mercado de enero.
 - `herramientas/niveles.py` le pone a cada jugador edad (completa con Reep), nivel (según el club, minutos, goles y selección), techo y valor propio. No se copian valores de Transfermarkt.
 - Lo que sigue: pasar los planteles al simulador (pantallas ya aprobadas): ficha con plantel, ficha del jugador, goleadores reales, edad, retiro, juveniles y pases entre temporadas.
+
+## Con jugadores (publicado en v19, 22-12-2026)
+- El juego con planteles se arma con `herramientas/planteles/parche_jug.py` (toma `main:index.html` y le agrega `jugadores.js` y `valor.js`). No editar `index.html` de esta rama a mano.
+- **El nivel del club sale de sus jugadores** (`fuerzaJ`: 1 arquero, 4, 3 y 3 mejores). `evolucionar` ya no cambia el nivel: deja un objetivo (`t.ob`), y con su caja (`t.cj`) el club sale a comprar. El nivel es lo que consiguió. Cambiar el nivel a mano mueve a todo el plantel (`moverPlantel`).
+- Medido en 40 temporadas de Sudamérica y 25 de Europa (`compara.py`): sin deriva (58 a 58,3 y 64,1 a 64,6), ligas menos desparejas que con el modelo viejo, los grandes ganan la mayoría.
+- Tomado de Trazado: algunos duran más años (`dura`), la buena temporada de un joven lo hace crecer más y le sube el techo, y cada club gasta de su propia caja. Para Mi club quedan por tomar: ánimo del jugador, cláusula y años de contrato, y retiros anunciados.
+- Valores propios (`niveles.py`, `valor.js`): partidos por año en el club, goles, selección, popularidad en Wikipedia, edad y mercado del país. `valida.py` los compara con cifras de prensa. No se copian valores de otros sitios.
+- **Con jugadores o solo clubes**: se elige en la pantalla del país (lienzo, página "Con o sin jugadores"). Espera el ok del usuario. Solo clubes borra `S.jug` y usa el modelo viejo.
+- Para publicar: datos nuevos de `planteles-datos`, `niveles.py`, `empaca.py`, actualizar `bytes` en `paquetes.json`, unir la rama y pasar a v19.
+- El usuario aprobó la pantalla "Con o sin jugadores" (22-12). Se publica con los planteles cuando estén los datos nuevos.
+- **Cantera en el simulador**: `juvenil` pone los que hacen falta; las joyas (`TALENTO` por país) salen de cualquier club. Medido con `cantera.py` en 30 temporadas: a los 25 años no queda ningún jugador real, el total sigue en unos 44.500 y los de nivel 90 o más oscilan entre 14 y 57 (al empezar, 48).
+- **Mi club, dibujado y esperando ok** (lienzo, página "Técnico, club propio y cantera"): crear director técnico, fundar un club, ofertas de otros clubes al terminar la temporada y manejar la cantera. En el simulador, una pestaña "Retiros y cantera" en el libro de pases. De Trazado se toman las funciones, nunca sus pantallas (pedido del usuario).
+
+## Mi club (publicado en v19, 22-12-2026)
+- Se arma con `parche_jug.py` y después `parche_mc.py` (mete `miclub.js` y `micantera.js`). Anda de punta a punta: técnico, elegir o fundar club, contrato con cláusula, semana, equipo, tabla, ofertas de otros clubes al terminar el año y cantera (juveniles, ojeadores, los que salieron).
+- Los partidos del club salen de los once elegidos (`mcFuerza`), con cansancio, lesiones e idea de juego (`IDEAS`: toque, presión, contragolpe, directo, cerrojo, equilibrado).
+- Dibujado y falta programar: ajustes finos de estrategia, roles y pelota quieta (página "Estrategia").
+- Tienda (página "Tienda y ayudas"): se programa recién con la app de Android. Reglas del usuario: que se pueda ganar sin pagar; el anuncio siempre opcional; la atención médica especial va por cupos al año, no por plata, y el anuncio resta una fecha más con cualquier plan. Precios a revisar.
+- Todavía "Guardar" y publicar esperan los datos nuevos de `planteles-datos`.
+
+## Mi club: economía, estadio y control económico (publicado en v19, 22-12-2026)
+- **Economía** (`mieconomia.js`): todo movimiento de plata pasa por `mcMover(rubro, monto, texto)`; `S.mcEco[club]` guarda instalaciones, hinchada y las cuentas del año.
+- **Estadio**: 4 escalones de 5 niveles (2.000 a 100.000 lugares, `EC_CAP`). Arranca según la capacidad real. Pasar de escalón tarda 20 fechas y cuesta 1,5 veces más. Las otras instalaciones siguen en 5.
+- **Deudas**: si el club arranca el año debiendo, la directiva vende (`ecDeuda`, hasta 4 jugadores) y lo cuenta en La semana. Sin esto, un club sin ventas terminaba debiendo cientos de millones.
+- **Control económico** (`micontrol.js`, aprobado por el usuario): solo primera división de Europa y Brasil. Límite 70 %. Cuenta el 78 % de los sueldos del club (jugadores y técnico) más lo gastado en pases repartido en 3 años. Año 1 multa (3 % de lo que entra), año 2 no ficha hasta volver al límite, año 3 un año sin copas internacionales (lo aplica `clasificados`). Los clubes arrancan entre 30 y 66 %. La plata de un inversor de la tienda no tiene que entrar en `fpCuenta`.
+- **Sin probar**: Brasil con el control, celular real, partidas largas comprando a mano.
+- **Paquetes y juego**: el juego trae el motor; el paquete trae clubes, escudos, torneos y planteles (`pl`). Las partidas viejas siguen sin jugadores. Sin planteles, `armarPlanteles` los inventa (torneos propios).
+
+## Tienda, segunda vuelta (22-12-2026)
+- El usuario mantiene la tienda ya dibujada (sin anuncios, técnico intocable, editor, inversor, todos sanos, ojeador) y los anuncios opcionales. **Descartado por él**: "versión completa" con personalización del club, modo dios y "qué hubiera pasado si" en el Simulador.
+- **Aprobado**: 8 retos gratis en Mi club y 2 extra que se abren con cualquier compra (no se venden aparte; van con fondo verde). Inversor y ojeador, una vez por temporada como mucho.
+- **Aprobado**: anuncios opcionales para restar una fecha de lesión y para repetir un partido. Repetir: dos veces por partido y cinco por temporada, vale el resultado nuevo, y nunca dentro de un reto. Van con la app de Android.
+
+## v19 (22-12-2026): jugadores reales y Mi club
+- Publicado: planteles dentro de los paquetes (42.111 jugadores de 1.507 clubes; a unos 8.000 no se les encontró la fecha de nacimiento y la edad es estimada), niveles desde los jugadores, mercado, cantera, estrategia, economía, estadio y control económico.
+- `herramientas/planteles/parche_jug.py` arma siempre desde el commit 7b5bf26 (la v18). **No editar index.html a mano**: se cambia en `herramientas/planteles/` y se arma con `armar_todo.sh`.
+- Los datos se juntan en la rama `planteles-datos` del repo de paquetes: `pedir.txt` = TODOS (una hora y media) o COMPLETAR (2 minutos, fichas en inglés de los clubes sacados del artículo en español). `mezcla.py` suma las bajadas, después `niveles.py`, `valida.py`, `empaca.py`.
+- En los paquetes hay que cambiar `actualizado` en `paquetes.json` para que los que ya lo bajaron lo vuelvan a bajar.
+- Medido: 3 temporadas con el paquete Mundo, menos de 1 segundo cada una en la computadora de pruebas; la partida pesa unos 5 MB.

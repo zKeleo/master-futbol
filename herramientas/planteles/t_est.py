@@ -1,0 +1,16 @@
+src=open('/home/claude/scripts/v17.py').read().split("    await pg.click('.bv-pk[data-v=mundo]')")[0] if False else open('/home/claude/scripts/v17.py').read()
+src=src.replace("D='/home/claude/master-futbol-paquetes/'","D='/home/claude/pq/'").replace('v17-','mc-')
+i=src.index("await pg.click('.bv-pk[data-v=mundo]')")
+exec(src[:i]+"""await pg.wait_for_timeout(400)
+    # partida del simulador y después Mi club
+    await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.elige',timeout=30000);await pg.click('.pais[data-v=URU]');await pg.click('[data-act=miPais]');await foto('0inicio')
+    await pg.click('[data-act=mcIr]');await pg.wait_for_selector('.bv-pk[data-v=sudamerica]');await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.mc-dt',timeout=30000)
+    await pg.fill('.mc-form input','Bruno Olivera');await foto('e0');await pg.click('[data-act=mcAClub]');await pg.click('[data-act=mcIdeaN][data-v=presion]');await foto('e1');await pg.click('[data-act=mcVerClubes]');await pg.click('[data-act=mcFirma]');await pg.click('[data-act=mcFirma]')
+    await pg.click('[data-act=tab][data-v=mcEq]');await foto('e2');await pg.click('[data-act=estT][data-v=como]');await foto('e3');await pg.click('[data-act=estAj][data-id=alt][data-v="2"]');await pg.click('[data-act=estT][data-v=rol]');await foto('e4');await pg.click('[data-act=estR][data-v="6"]');await pg.click('[data-act=estRol] >> nth=1');await pg.click('[data-act=estT][data-v=quieta]');await pg.select_option('[data-id=pg]','cerrojo');await foto('e5')
+    print(await ev("()=>[JSON.stringify(S.mc.tac),mcQuimica(),mcFuerza(),mcAjustes(0)]"))
+    print('errores',err);await b.close();return
+    r=await ev('''()=>{S.config.ritmo='todos';const t0=JSON.stringify(S),o={};for(const es of Object.keys(IDEAS))for(const x of['base','loco']){let g=0,c=0,p=0,n=0;for(let k=0;k<6;k++){S=normalizar(JSON.parse(t0));S.mc.dt.es=es;S.mc.tac={alt:1,sal:1,por:1,int:1,rol:{},pg:'',pp:''};if(x==='loco'){S.mc.tac.int=2;S.mc.tac.alt=2;S.mc.tac.pg='cerrojo';S.mc.tac.pp='presion';}while(!S.se.fin)jugarFecha();const h=S.hist[0],r=Object.values(h.ligas).flatMap(l=>l.tabla).find(r=>r[0]===S.mc.club);g+=r[5]/r.slice(2,5).reduce((a,b)=>a+b);c+=r[6]/r.slice(2,5).reduce((a,b)=>a+b);p+=S.mc.his[0].pos;}o[es+' '+x]=[(g/6).toFixed(2),(c/6).toFixed(2),(p/6).toFixed(1),mcQuimica()];}S=normalizar(JSON.parse(t0));render();return o}''')
+    for k in r: print(k,r[k])
+    print('errores',err);await b.close()
+asyncio.run(main())
+""")
