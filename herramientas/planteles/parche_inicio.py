@@ -5,7 +5,7 @@ f='/home/claude/master-futbol/index.html';s=open(f).read()
 def rep(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:110]);s=s.replace(a,b)
-rep("if(enBienvenida()){setTimeout(bvPreguntar);return vBienvenida();}","if(ui.nm)return vModo();\n  if(enBienvenida()&&(ui.modoOk||ui.cambiaPack)){setTimeout(bvPreguntar);return vBienvenida();}")
+rep("if(enBienvenida()){setTimeout(bvPreguntar);return vBienvenida();}","if(ui.pf&&PF)return vPerfil();\n  if(ui.nm)return vModo();\n  if(enBienvenida()&&(ui.modoOk||ui.cambiaPack)){setTimeout(bvPreguntar);return vBienvenida();}")
 i=s.index("  const se=S.se,d=comp(ui.liga),L=se.ligas[ui.liga],nh=S.hist.length;\n  const estado=");j=s.index("${S.miPais?'':vElegirPais()}</div>`;\n}",i)
 s=s[:i]+r"""  // la última partida: la que está abierta o, si quedó una a medio crear, la última que se jugó
   const x=S.sinElegir?ptUltima():null,hay=!S.sinElegir||!!x,se=S.se,mc=x?x.mc:S.mc,g=x||PT.l.find(p=>p.id===(S.gid||'p1'))||{};
@@ -15,7 +15,7 @@ s=s[:i]+r"""  // la última partida: la que está abierta o, si quedó una a med
   const u=x&&(x.top||[])[0],cel=mc?x?u?u.e?`<img src="${esc(u.e)}" alt="">`:`<i class="dot" style="--c1:${esc(u.c[0])};--c2:${esc(u.c[1])}"></i>`:'':dot(S.mc.club):ICO('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5c0 3 1.3 4.5 3.2 4.8M16 6h3c0 3-1.3 4.5-3.2 4.8"/><path d="M12 13v4M8.5 20h7M10 17h4v3h-4z"/>',30);
   const bot=(k,act,c,t,sm)=>`<button class="ib ${k}" data-act="${act}"><span class="ib-c">${c}</span><span class="ib-t"><b>${t}</b>${sm?`<small${sm.length>34?' class="l"':''}>${esc(sm)}</small>`:''}</span>${k==='ib-k'?'<svg class="ib-f" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>':''}</button>`;
   const entra=!ui.inVisto;ui.inVisto=true;
-  return `<div class="inicio">${escenaEstadio()}
+  return `<div class="inicio">${escenaEstadio()}${pfTop()}
 <div class="in-c"><h1><img src="nombre.webp" alt="Master Fútbol" width="1000" height="309"></h1>
 <nav class="in-bt${entra?' entra':''}" aria-label="Inicio">${hay?bot('ib-k','seguir',cel,'Continuar mi partida',sub)+bot('ib-p','partidas',ICO('<path d="M8 4h11a1 1 0 0 1 1 1v11"/><rect x="4" y="8" width="12" height="12" rx="1.5"/><path d="M7.5 12h5M7.5 16h3"/>',23),'Mis partidas'):bot('ib-k','paNueva',ICO('<path d="M12 5v14M5 12h14"/>',30),'Nueva partida','Elegís el modo y dónde jugar')}${tiHay()?bot('ib-t2','tiAbrir',ICO('<path d="M5 8h14l1 12H4z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/>',23),'Tienda'):''}</nav></div>
 """+(s[j:].replace("${S.miPais?'':vElegirPais()}</div>`;\n}","""${S.miPais||S.sinElegir?'':vElegirPais()}</div>`;
@@ -41,7 +41,7 @@ rep("<h1>Tus partidas</h1>","<h1>Mis partidas</h1>")
 rep("<p>Con un paquete o con tus propios torneos. La que tenés queda guardada.</p>","<p>Elegís el modo y dónde jugar. ${PT.l.length?'La que tenés queda guardada.':''}</p>")
 # los accesos viejos por modo ya no se usan
 i=s.index("    case'mcIr':");j=s.index("    case'",s.index("    case'simIr':")+10);s=s[:i]+s[j:]
-rep('<link rel="preload" as="image" href="carga.webp">\n','<link rel="preload" as="image" href="carga.webp">\n<link rel="preload" as="image" href="nombre.webp">\n')
+rep('<link rel="preload" as="image" href="escudo.webp">\n','<link rel="preload" as="image" href="escudo.webp">\n<link rel="preload" as="image" href="nombre.webp">\n')
 css="""/* el inicio: el nombre entre las dos luces y los tres botones en el medio */
 .in-c{position:relative;z-index:1;box-sizing:border-box;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;padding:21vh 24px max(14px,env(safe-area-inset-bottom))}
 .in-c h1{margin:0;line-height:0;flex:none}.in-c h1::after{display:none}.in-c img{display:block;width:auto;height:min(18vh,150px)}
