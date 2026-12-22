@@ -42,12 +42,12 @@ Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 21/12/
 - Publicado: pantalla para elegir paquete (`vBienvenida`, `bvBajar`, `S.sinElegir`, `ui.cambiaPack`), clubes inventados (`packInventado`), ligas por etapas (`c.etapas`, `c.campeon`, `c.descenso`; explicado en el comentario del motor), editor con modelos y ficha del club. Los formatos reales están en `docs/formatos-2026.md`.
 - Crear torneos propios (aprobado y publicado): sin paquete se entra a crear los torneos propios (`ui.cr`, `vCrear`, `crPack`), con dibujo de cada formato (`dibujoTorneo`). El motor suma: eliminación directa sola, mejores terceros, tercer puesto, series al mejor de 3/5/7, gol de visitante, fase liga con pocos partidos, rondas sueltas (repechajes), hasta cuatro ruedas, tabla partida con arrastre entero, a la mitad o en cero, puntos por ganar y desempates.
 
-## Rama `copas` (incluye `partidas`): lista, espera el ok del usuario a la página "Partidas y paquetes" del lienzo
+## Europa, varias partidas y copas por etapas (aprobado y publicado el 21/12/2026, v15)
 
 - Varias partidas guardadas y lista de paquetes (`PT`, `PQ`, `vPartidas`).
 - Copas por etapas: una copa con `c.etapas` usa el motor de las ligas (`cup.L`). Con eso la Champions es fase de liga de 36, repechaje y llaves.
 - Cupos nuevos en `fuentes`: `{copa,sino}`, `{lista,cuantos,sino}`; `c.sin`, `c.inicio`; origen de etapa `entrada`; `equipo.filial` (no sube ni juega copas). Goleadores con nombres de cada país (`NOM_PAIS`).
-- Paquete Europa armado y simulado 12 temporadas sin fallas: 14 países, 368 clubes, 55 competiciones; segunda división solo en ENG, ESP, ITA, GER y FRA (en los otros nueve nadie desciende). Escudos: los 368 están (con contorno blanco los muy oscuros). El paquete final está en la rama `europa` del repo de paquetes: al publicar, pasarla a `main` y pasar `copas` a `main` (caché ya en v15).
+- Paquete Europa armado y simulado 12 temporadas sin fallas: 14 países, 368 clubes, 55 competiciones; segunda división solo en ENG, ESP, ITA, GER y FRA (en los otros nueve nadie desciende). Escudos: los 368 están (con contorno blanco los muy oscuros). Publicado en `europa.json`.
 
 ## Plata: ideas anotadas (pedido del usuario, sin decidir)
 
@@ -61,8 +61,8 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 
 ## Lo que sigue
 
-1. Varias partidas guardadas (ver arriba): dibujar primero la pantalla.
-2. Más paquetes: Europa, Norteamérica y el resto. Con más de uno, la pantalla de bienvenida necesita una lista para elegir (dibujarla primero).
+1. Segundas divisiones de los nueve países de Europa que no la tienen (hoy ahí no desciende nadie).
+2. Más paquetes: Norteamérica y el resto.
 3. Los clásicos de los clubes nuevos y sus colores (varios sin color cargado).
 4. Jugadores reales: esperar al mercado de pases de enero. Antes hay que darle al juego planteles de verdad (edad, retiro, pases).
 5. La partida crece unos 35 KB por temporada con el paquete completo; el navegador permite unos 5 MB (alrededor de 140 temporadas). Achicar el historial antes de eso y avisar si no se pudo guardar (hoy `guardarYa` falla en silencio).
