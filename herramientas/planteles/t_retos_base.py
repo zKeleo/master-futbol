@@ -23,10 +23,11 @@ def corre(cuerpo,pq='sudamerica',w=844,h=390):
       async def ruta(r): await r.fulfill(body=open(D+r.request.url.split('/')[-1].split('?')[0],'rb').read(),headers={'access-control-allow-origin':'*'})
       await pg.route(RAW+'**',ruta);ev=lambda q:pg.evaluate('q=>__t(q)()',q)
       async def foto(n): await pg.wait_for_timeout(300);await pg.screenshot(path=IMG+n+'.png')
-      await pg.goto('http://localhost:8765/index.html');await pg.wait_for_timeout(400)
+      await pg.goto('http://localhost:8765/index.html');await pg.wait_for_timeout(400);await pg.evaluate("document.getElementById('carga')&&document.getElementById('carga').remove()")
+      if await pg.query_selector('.in-bt [data-act=paNueva]'): await pg.click('[data-act=paNueva]');await pg.click('[data-act=nmModo][data-v=sim]') # primera vez
       x=f'.bv-pk[data-v={pq}]'
       await pg.click(x);await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.elige',timeout=30000);await pg.click('.pais');await pg.click('[data-act=miPais]')
-      await pg.click('[data-act=mcIr]');await pg.wait_for_selector(x);await pg.click(x);await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.mc-dt',timeout=30000)
+      await pg.evaluate("document.querySelector('[data-act=paNueva]')||document.querySelector('.in-bt [data-act=partidas]').click()");await pg.click('[data-act=paNueva]');await pg.click('[data-act=nmModo][data-v=mc]');await pg.wait_for_selector(x);await pg.click(x);await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.mc-dt',timeout=30000)
       await pg.fill('.mc-form input','Bruno Olivera');await pg.click('[data-act=mcAClub]');await pg.click('[data-act=mcVerClubes]')
       await cuerpo(pg,ev,foto);print('errores',err);await b.close()
   asyncio.run(main())

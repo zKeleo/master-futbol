@@ -7,7 +7,7 @@ exec(src[:i]+r"""await pg.wait_for_timeout(400)
     corta=lambda:pg.evaluate("(()=>{const o=[];if(document.documentElement.scrollWidth>innerWidth)o.push('scroll horizontal');document.querySelectorAll('#vista button,#vista b,#vista h2,#vista p,#vista span,#vista select').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&(r.right>innerWidth+1||r.left<-1))o.push(e.textContent.slice(0,30));});document.querySelectorAll('#vista button,#vista select').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height<43.5)o.push(r.height+' '+e.textContent.slice(0,20))});return o})()")
     await ev("()=>{window.__dup=()=>{const c={};for(const t in S.jug)for(const j of S.jug[t]){const k=jk(j);(c[k]=c[k]||[]).push(t);}return Object.entries(c).filter(x=>x[1].length>1).map(x=>x[0]);};window.__min=()=>Object.keys(S.jug).filter(t=>S.jug[t].length<18||S.jug[t].filter(j=>j[2]==='P').length<2).length;}")
     await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.elige',timeout=30000);await pg.click('.pais[data-v=URU]');await pg.click('[data-act=miPais]')
-    await pg.click('[data-act=mcIr]');await pg.wait_for_selector('.bv-pk[data-v=sudamerica]');await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.mc-dt',timeout=30000)
+    await nueva('mc');await pg.wait_for_selector('.bv-pk[data-v=sudamerica]');await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.mc-dt',timeout=30000)
     await pg.fill('.mc-form input','Bruno Olivera');await pg.click('[data-act=mcAClub]');await pg.click('[data-act=mcVerClubes]');await pg.click('.mc-c:not(:disabled) >> nth=0');await pg.click('[data-act=mcFirma]');await pg.click('[data-act=mcFirma]')
     await ev("()=>{S.config.ritmo='todos'}");dup0=set(await ev("()=>__dup()"));min0=await ev("()=>__min()");print('repetidos de fabrica',len(dup0),'clubes ya cortos',min0)
     # buscador
@@ -17,7 +17,7 @@ exec(src[:i]+r"""await pg.wait_for_timeout(400)
     await pg.fill('.mrc-b input','suarez');await pg.wait_for_timeout(200);print('suarez',await pg.evaluate("[...document.querySelectorAll('#mrcL .mf .no')].slice(0,4).map(x=>x.textContent)"));await pg.fill('.mrc-b input','zzzz');await pg.wait_for_timeout(200);await foto('3nada')
     await pg.click('[data-act=mrcTodos]');await pg.fill('.mrc-b input','');await pg.click('[data-act=mrcAl]');await pg.click('[data-act=mrcMas]')
     # oferta: que digan que no, tres veces
-    await pg.click('#mrcL button.mf >> nth=3');await foto('4oferta');print('cortado',await corta())
+    await pg.click('#mrcL button.mf >> nth=3');await pg.click('.fj>.btn');await foto('4oferta');print('cortado',await corta())
     await ev("()=>{const j=mrcJ(ui.mrcO),I=mrcInfo(ui.mrcO.t,j);mrcMonto(I.no*.6)}");await foto('5baja');await pg.click('[data-act=mrcMandar]');await foto('6no')
     ok('rechazo',await ev("()=>ui.mrcO.r.t==='no'"));await pg.click('[data-act=mrcOtra]');await pg.click('[data-act=mrcMandar]');await pg.click('[data-act=mrcOtra]');await pg.click('[data-act=mrcMandar]');ok('sin mas ofertas',await pg.query_selector('[data-act=mrcOtra]') is None)
     await ev("()=>{ui.mrcO.r=null;render()}");await foto('7tope');ok('tope de 3',await pg.query_selector('[data-act=mrcMandar]') is None);await pg.click('[data-act=mrcVolver]')
@@ -33,7 +33,7 @@ exec(src[:i]+r"""await pg.wait_for_timeout(400)
     await ev("()=>{ui.mrcR=null;if(!mrcOf().length)for(const j of mcL())if(mrcOferta(jk(j)))break;const o=mrcOf()[0];ui.tab='mcSem';ui.mrcR={k:o.k};render()}")
     r=await ev("()=>{const o=mrcOf()[0],p=S.mc.plata,c=mrcCaja(o.t),n=mcL().length;ui.mrcR={k:o.k};mrcResponder('si');render();return[S.mc.plata-p===o.m,c-S.teams[o.t].cj===o.m,mcL().length===n-1,S.jug[o.t].some(j=>jk(j)===o.k),!S.mc.on.includes(o.k),S.mc.on.every(k=>k&&mcJ(k))]}");ok('venta '+str(r),all(r));await foto('16vendido');await pg.click('[data-act=mrcReemp]');await foto('17reemplazo')
     # media temporada: fuera de la ventana, abre, y los goles viejos no cambian
-    await ev("()=>{jugarFecha();jugarFecha();ui.tab='mcMerc';render()}");await foto('18cerrado');await pg.click('#mrcL button.mf >> nth=1');await foto('19cerrado');await pg.click('[data-act=mrcVolver]')
+    await ev("()=>{jugarFecha();jugarFecha();ui.tab='mcMerc';render()}");await foto('18cerrado');await pg.click('#mrcL button.mf >> nth=1');await pg.click('.fj>.btn');await foto('19cerrado');await pg.click('[data-act=mrcVolver]')
     r=await ev('''()=>{let n=0;while(!mrcVentana().ab&&!S.se.fin){jugarFecha();n++;}const foto=()=>{const o={};for(const cid of[...Object.keys(S.se.ligas),...Object.keys(S.se.copas)])for(const x of jugadosDe(cid))o[mrcCl(cid,...x)]=JSON.stringify(goles(cid,...x).map((g,k)=>g.map(([i,mi])=>plantel(x[k+1],S.year)[i].n+mi)));return o;};
       const A=foto(),L0=tablaGoleadores(mcLiga().id).slice(0,30).map(x=>x.nom+x.n).join(),R=Math.random,he=[];S.mc.plata=5e8;
       // tres compras a los que mas goles hicieron y dos ventas, incluida una de uno que jugo
@@ -52,7 +52,7 @@ exec(src[:i]+r"""await pg.wait_for_timeout(400)
     print('repetidos nuevos',set(await ev("()=>__dup()"))-dup0,'clubes cortos',await ev("()=>__min()"),'en mi club',await ev("()=>{const s=new Set(mcL().map(jk));return[s.size,mcL().length]}"))
     print('chances',await ev("()=>{const o={};for(const p of['','A'])for(const al of[true,false]){Object.assign(mrcQ(),{pu:p,al,q:''});for(const[j,t]of mrcBusca()){const d=mrcInfo(t,j).dice.split(':')[0];o[d.slice(0,28)]=(o[d.slice(0,28)]||0)+1;}}return o}"))
     # tablet
-    await pg.set_viewport_size({'width':1180,'height':820});await ev("()=>{Object.assign(mrcQ(),{pu:'',al:true,q:''});ui.tab='mcMerc';ui.mrcO=null;render()}");await foto('t1lista');await pg.click('#mrcL button.mf >> nth=2');await foto('t2oferta')
+    await pg.set_viewport_size({'width':1180,'height':820});await ev("()=>{Object.assign(mrcQ(),{pu:'',al:true,q:''});ui.tab='mcMerc';ui.mrcO=null;render()}");await foto('t1lista');await pg.click('#mrcL button.mf >> nth=2');await pg.click('.fj>.btn');await foto('t2oferta')
     await ev("()=>{if(!mrcOf().length)for(const j of mcL())if(mrcOferta(jk(j)))break;ui.tab='mcSem';ui.mrcR={k:mrcOf()[0].k};render()}");await foto('t3responder')
     print('errores',err);await b.close()
 asyncio.run(main())

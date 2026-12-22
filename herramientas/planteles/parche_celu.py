@@ -14,4 +14,7 @@ css="""/* celular: las tablas y los resultados entran justos */
 @media(min-width:641px) and (max-width:899px){.liga-grid{grid-template-columns:minmax(0,1fr) minmax(320px,1.12fr);gap:14px}}
 """
 i=s.index("/* Mi club: los retos */");s=s[:i]+css+s[i:]
+# el nombre de los cansados no puede usar la clase .can, que es la pantalla Cantera
+a="${mcEn(k)<68?'can':''}";assert s.count(a)==1;s=s.replace(a,"${mcEn(k)<68?'cans':''}")
+a=".ju .can{color:#FFD7A0}";assert s.count(a)==1;s=s.replace(a,".ju .cans{color:#FFD7A0}")
 open(f,'w').write(s);print('celu ok',n)

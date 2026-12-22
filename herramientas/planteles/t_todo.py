@@ -1,0 +1,15 @@
+import sys;sys.path.insert(0,'/home/claude/scripts')
+from mkfp import arma
+exec(arma("""    async def v(n,js): 
+        await ev("()=>{"+js+";render();scrollTo(0,0)}");await pg.wait_for_timeout(350);await pg.screenshot(path=f'/home/claude/ref/v-{n}.png')
+    await ev("()=>{localStorage.setItem('master-futbol.prueba','1');S.config.ritmo='todos';while(!S.se.fin)jugarFecha();S.mc.fuera=false;S.mc.hasta=S.year+3;S.mc.ofs=[];nuevaTemporada();for(let i=0;i<14;i++)jugarFecha();ui.rev=null}")
+    for k,t in [('equipo','mcEq'),('mercado','mcMerc'),('tabla','ligas'),('cantera','mcCan'),('club','mcClub')]: await v(k,f"ui.tab='{t}'")
+    await v('como',"ui.tab='mcEq';ui.estT='como'");await v('rol',"ui.estT='rol'");await v('fija',"ui.estT='fija'");await v('palma',"ui.estT='once';ui.tab='palmares'");await v('copas',"ui.tab='copas'")
+    await pg.click('[data-act=tab][data-v=mcClub]');await pg.click('[data-act=ecVer][data-v=ins]');await pg.wait_for_timeout(300);await pg.screenshot(path='/home/claude/ref/v-inst.png');await pg.click('[data-act=ecVer][data-v=cuentas]');await pg.wait_for_timeout(300);await pg.screenshot(path='/home/claude/ref/v-cuentas.png')
+    await pg.click('[data-act=tab][data-v=mcMerc]');await pg.click('.fj>.btn');await pg.wait_for_timeout(300);await pg.screenshot(path='/home/claude/ref/v-oferta.png')
+    await v('tienda',"ui.mrcO=null;ui.tab='inicio';ui.ti='tienda'");await v('partidas',"ui.ti=null;ui.partidas=true");await v('modo',"ui.partidas=false;ui.nm=true");await v('armado',"ui.nm=false;ui.tab='armado'")
+    await ev("()=>{ui.tab='inicio';render()}");await pg.click('[data-act=partidas]');await pg.click('.pa-c:not(.act) [data-act=paAbrir]');await pg.wait_for_timeout(1300)
+    await ev("()=>{S.config.ritmo='todos';for(let i=0;i<9;i++)jugarFecha();ui.rev=null}")
+    for k,t in [('s-temp','temporada'),('s-liga','ligas'),('s-equipos','equipos')]: await v(k,f"ui.tab='{t}'")
+    await v('bv',"PT.l=PT.l.slice(0,1);S.sinElegir=true;ui.modoOk=true;ui.tab='inicio'")
+""",'URU','sudamerica'))
