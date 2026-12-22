@@ -146,5 +146,9 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - **Escondido hasta la app de Android**: tienda, anuncios opcionales, repetir partido (2 por partido, 5 por temporada, los otros resultados de la fecha no cambian), una fecha menos de obra o de lesión, una oferta más, un juvenil por año, y los 2 retos extra. Se ven con `?tienda=prueba` en la dirección (queda activado en ese navegador; `?tienda=no` lo saca). No cobra nada.
 - **Puente con la app**: `window.MFApp={comprar(id), anuncio(), precios}`; las dos funciones devuelven una promesa con true o false. Ids: sin, jefe, edi, inv, san, ojo. Falta restaurar compras al reinstalar.
 - "Sin anuncios" da las ayudas directo y 4 lugares para partidas. En un reto no hay ayudas ni compras.
-- **Falta**: el editor (dibujado en el lienzo, esperando el ok), la app de Android (Google Play Billing y los anuncios), y el celular real.
+- **Falta**: la app de Android (Google Play Billing y los anuncios), y el celular real.
 - Google Play, cuentas personales nuevas: prueba cerrada con 12 personas durante 14 días seguidos antes de publicar. El registro cuesta US$ 25, una vez. La cuenta la tiene que crear el usuario.
+
+## v22 (22-12-2026): editor
+- El editor (aprobado) está en `miayudas.js`: nivel, techo y edad de cualquier jugador, y la plata de cualquier club. `S.edi` guarda cómo estaba cada uno. Cambiar la edad cambia la clave del jugador (`nombre|año`), por eso `edPone` la reemplaza en todo `S.mc`. Se abre desde la tienda y desde la ficha del club, pestaña Plantel. No anda en los retos. Escondido como el resto de la tienda.
+- Francia, revisado: el Lens campeón 11 de 25 fue una racha de una sola prueba. En las repeticiones PSG ganó 13 y 18 de 25.

@@ -92,8 +92,8 @@ const TI_T={sin:['Sin anuncios','US$ 3,99',1],jefe:['Técnico intocable','US$ 2,
 const tiPrecio=k=>(tiApp()&&tiApp().precios||{})[k]||TI_T[k][1],tiAnio=k=>(S.mc.co||{}).y===S.year&&!!S.mc.co[k];
 const tiMal=()=>S.mc?mcL().filter(j=>tiFalta(jk(j))>0&&!(S.mc.rt&&S.mc.rt.sin===jk(j))):[],tiSuma=()=>Math.max(S.mc.plata,mcCaja(S.mc.club));
 function tiDice(k){ // [qué dice abajo del nombre, se puede comprar]
-  if(k==='edi')return['Todavía no está listo',false];
-  if(TI_T[k][2]){if(tiTiene(k))return['Ya es tuyo',false];return[{sin:'Las ayudas directo, y 4 partidas',jefe:'La directiva no te puede echar'}[k],true];}
+  if(k==='edi'&&tiTiene('edi'))return rtAnda()?['En un reto no se puede',false]:S.jug?['Tocá para abrirlo',true]:['Necesita una partida con jugadores',false];
+  if(TI_T[k][2]){if(tiTiene(k))return['Ya es tuyo',false];return[{sin:'Las ayudas directo, y 4 partidas',jefe:'La directiva no te puede echar',edi:'Cambiá nivel, edad y plata'}[k],true];}
   if(!S.mc)return['Es para el modo Mi club',false];if(rtAnda())return['En un reto no se puede',false];if(S.mc.sinTi)return['La ocultaste en esta partida',false];
   if(k==='san'){const n=tiMal().length;return n?[n===1?'Vuelve el lesionado, y todos frescos':`Vuelven los ${n}, y todos frescos`,true]:['No tenés lesionados',false];}
   if(tiAnio(k))return[k==='inv'?'Ya llegó uno este año':'Ya trabajó este año',false];
@@ -109,20 +109,83 @@ function tiDar(k){
   ui.tiM=c.n===1?t+'. También se abrieron los 2 retos extra':t;guardar();
 }
 function tiCompra(k){
-  if(TI_OC||!tiDice(k)[1])return;const A=tiApp();if(!A){ui.tiC=k;return;}
+  if(TI_OC||!tiDice(k)[1])return;if(k==='edi'&&tiTiene(k)){edAbrir(S.mc?S.mc.club:null);return;}const A=tiApp();if(!A){ui.tiC=k;return;}
   TI_OC=true;Promise.resolve(A.comprar(k)).then(ok=>{TI_OC=false;if(ok)tiDar(k);render();},()=>{TI_OC=false;ui.tiM='No se pudo comprar. No se cobró nada';render();});
 }
 function vTienda(){
-  const it=k=>{const[s,ok]=tiDice(k),tu=TI_T[k][2]&&tiTiene(k);return`<button class="ti-c" data-act="tiCompra" data-v="${k}"${ok?'':' disabled'}>${ICO(TI_I[k],30)}<span><b>${TI_T[k][0]}</b><small>${s}</small></span><em class="num">${tu?'Tuyo':k==='edi'?'Pronto':tiPrecio(k)}</em></button>`;},C=ui.tiC;
+  const it=k=>{const[s,ok]=tiDice(k),tu=TI_T[k][2]&&tiTiene(k);return`<button class="ti-c" data-act="tiCompra" data-v="${k}"${ok?'':' disabled'}>${ICO(TI_I[k],30)}<span><b>${TI_T[k][0]}</b><small>${s}</small></span><em class="num">${tu?k==='edi'?'Abrir':'Tuyo':tiPrecio(k)}</em></button>`;},C=ui.tiC;
   const pie=C?`<div class="ti-pi pr" role="alertdialog" aria-label="Compra de prueba"><span><b>${TI_T[C][0]}, ${tiPrecio(C)}</b>Es una prueba: no se cobra nada. En la app, acá se abre el pago de Google Play.</span><button class="btn" data-act="tiNo">Cancelar</button><button class="btn prim" data-act="tiSi">Probar la compra</button></div>`
     :`<div class="ti-pi">${ICO(TI_I.ret,24)}<span aria-live="polite"><b>${ui.tiM||(rtExtra()?'Ya tenés los 2 retos extra':'Con cualquier compra se abren 2 retos extra')}</b>El inversor y el ojeador, una vez por año. Si sos menor, pedile permiso a un adulto antes de comprar.</span></div>`;
   return`<div class="mcw"><header class="mc-top">${CASA_BTN('tiCerrar','','Volver')}<div class="mc-tit"><h1>Tienda</h1><p>Nada de esto hace falta para ganar</p></div>${S.mc?`<button class="ti-oc" data-act="tiOculta" role="switch" aria-checked="${!!S.mc.sinTi}">Ocultar en esta partida<i></i></button>`:''}</header>
 <div class="ti-g"><section><h2>Se paga una vez</h2>${it('sin')}${it('jefe')}${it('edi')}</section><section><h2>Una mano para tu club</h2>${it('inv')}${it('san')}${it('ojo')}</section></div>${pie}</div>`;
 }
+/* --- el editor: S.edi = {clave del jugador: [nivel, techo, año en que nació]} como estaba antes del primer cambio --- */
+const edPuede=()=>tiTiene('edi')&&!!S.jug&&!rtAnda();
+const edPlata=t=>mcMio(t)?S.mc.plata:mrcCaja(t);
+function edAbrir(t){
+  if(!edPuede())return;const l=ligas().find(l=>l.teams.some(x=>S.jug[x]))||{teams:[]};t=t&&S.jug[t]?t:(comp(ui.liga)||l).teams.find(x=>S.jug[x])||l.teams.find(x=>S.jug[x]);if(!t)return;
+  ui.ed={t,q:'j',de:ui.ti==='tienda'?'tienda':null};edJug(edLista(t)[0]);ui.ti='edi';ui.panel=null;scrollTo(0,0);
+}
+const edLista=t=>S.jug[t].slice().sort((a,b)=>'PDMA'.indexOf(a[2])-'PDMA'.indexOf(b[2])||b[5]-a[5]);
+function edJug(j){const E=ui.ed;E.q='j';E.k=j?jk(j):null;E.v=j?[j[5],j[6],edadJ(j)]:null;E.ok='';}
+const edJ=()=>S.jug[ui.ed.t].find(j=>jk(j)===ui.ed.k);
+function edSuma(i,d){ // cambia el número sin volver a dibujar la pantalla, para que se pueda dejar apretado
+  const E=ui.ed;
+  if(i==='pl'){const p=mrcPasoDe(d<0?E.pl-1:E.pl)*5;E.pl=Math.max(0,Math.min(3e9,mrcRed(E.pl+d*p)));}
+  else{const v=E.v;i=+i;v[i]=i===2?Math.max(15,Math.min(45,v[2]+d)):Math.max(1,Math.min(99,v[i]+d));if(i===0)v[1]=Math.max(v[1],v[0]);if(i===1)v[0]=Math.min(v[0],v[1]);}
+  document.querySelectorAll('[data-ed]').forEach(e=>{const k=e.dataset.ed;e.textContent=k==='pl'?ecP(E.pl):E.v[+k];});const b=$('.ed-ok');if(b)b.disabled=!edCambio();
+}
+const edCambio=()=>{const E=ui.ed;if(E.q==='pl')return E.pl!==edPlata(E.t);const j=edJ();return!!j&&(E.v[0]!==j[5]||E.v[1]!==j[6]||E.v[2]!==edadJ(j));};
+function edPone(j,lv,te,an){
+  const t=ui.ed.t,T=S.teams[t],k0=jk(j),k1=j[0]+'|'+an;if(k1!==k0&&S.jug[t].some(x=>x!==j&&jk(x)===k1)){ui.ed.ok='Ya hay otro con ese nombre y esa edad en el club';return false;}
+  const l0=T.lv;j[5]=lv;j[6]=te;j[4]=an;
+  if(k1!==k0){if(S.mc){const c=k=>JSON.stringify(k).slice(1,-1);S.mc=JSON.parse(JSON.stringify(S.mc).split(c(k0)).join(c(k1)));}if(S.edi&&S.edi[k0]){S.edi[k1]=S.edi[k0];delete S.edi[k0];}ui.ed.k=k1;}
+  PLANT.clear();S.jugN=(S.jugN||0)+1;T.lv=nivelJ(t);if(T.ob!=null)T.ob+=T.lv-l0;return true;
+}
+function edGuarda(){
+  const E=ui.ed;if(!edCambio())return;
+  if(E.q==='pl'){if(mcMio(E.t))S.mc.plata=E.pl;else S.teams[E.t].cj=E.pl;E.ok='Guardado';guardar();return;}
+  const j=edJ(),k=E.k;S.edi=S.edi||{};const nu=!S.edi[k];if(nu)S.edi[k]=[j[5],j[6],j[4]];
+  if(edPone(j,E.v[0],E.v[1],S.year-E.v[2])){E.ok='Guardado';guardar();}else if(nu)delete S.edi[k];
+}
+function edVuelve(){const j=edJ(),o=j&&S.edi&&S.edi[ui.ed.k];if(!o)return;if(edPone(j,...o)){delete S.edi[ui.ed.k];edJug(j);ui.ed.ok='Quedó como estaba';guardar();}}
+function vEdi(){
+  const E=ui.ed,t=E.t,T=S.teams[t],pas=(k,n,s,v)=>`<div class="ed-n"><span><b>${n}</b><small>${s}</small></span><button data-act="tiEdN" data-id="${k}" data-v="-1" aria-label="Bajar ${n.toLowerCase()}">−</button><strong class="num" data-ed="${k}" aria-live="polite">${v}</strong><button data-act="tiEdN" data-id="${k}" data-v="1" aria-label="Subir ${n.toLowerCase()}">+</button></div>`;
+  if(E.q==='club'){
+    const A=ligas().filter(l=>l.teams.some(x=>S.jug[x])),ps=[...new Set(A.map(l=>l.p))],p=E.p&&ps.includes(E.p)?E.p:T.p,ls=A.filter(l=>l.p===p),l=ls.find(x=>x.id===E.l)||ls.find(x=>x.teams.includes(t))||ls[0];
+    return`<div class="mcw"><header class="mc-top">${CASA_BTN('tiEdJ','','Volver al club')}<h1>¿Qué club?</h1></header><div class="mc-filtro"><select data-ch="edPais" aria-label="País">${ps.map(q=>`<option value="${q}"${q===p?' selected':''}>${esc(PAISES[q]||q)}</option>`).join('')}</select><div class="chips linea">${ls.map(x=>chip('tiEdL',x.id,x.name,x===l)).join('')}</div></div>
+<div class="mc-clubes">${l?l.teams.filter(x=>S.jug[x]).sort((a,b)=>S.teams[b].lv-S.teams[a].lv).map(x=>`<button class="mc-c" data-act="tiEdT" data-v="${x}" aria-pressed="${x===t}">${dot(x)}<b>${esc(nombre(x))}</b><span><i class="num">${lv(x)}</i> nivel</span><span>${plata(edPlata(x))}</span></button>`).join(''):''}</div></div>`;
+  }
+  const j=edJ(),o=j&&S.edi&&S.edi[E.k],pie=(b,x)=>`<p class="ed-av" role="status">${E.ok||(E.q==='pl'?'Dejá apretado el botón para ir más rápido':'')}</p><div class="ed-b">${b}<button class="btn prim ed-ok" data-act="tiEdOk" ${edCambio()?'':'disabled'}>Guardar</button></div>`;
+  return`<div class="mcw"><header class="mc-top">${CASA_BTN('tiEdSale','','Volver')}<button class="mc-yo" data-act="tiEdQ" data-v="club">${dot(t)}<span><b>${esc(nombre(t))}</b><small>Tocá para cambiar de club</small></span></button><div class="mc-pl"><b class="num">${ecP(edPlata(t))}</b><small>para fichar</small></div><button class="btn" data-act="tiEdQ" data-v="${E.q==='pl'?'j':'pl'}">${E.q==='pl'?'Ver jugadores':'Cambiar la plata'}</button></header>
+<div class="ed-g"><section class="ed-l">${edLista(t).map(x=>{const k=jk(x);return`<button data-act="tiEdJ" data-v="${esc(k)}" aria-pressed="${E.q==='j'&&k===E.k}"><i class="num">${x[1]||''}</i><span><b>${esc(x[0])}</b><small>${PUESTO[x[2]]}, ${edadJ(x)} años</small></span><em class="num">${x[5]}</em></button>`;}).join('')}</section>
+<section class="mc-p">${E.q==='pl'?`<div class="ed-h"><h2>La plata del club</h2></div>${pas('pl','Para fichar','',ecP(E.pl))}${pie('')}`:j?`<div class="ed-h"><h2>${esc(j[0])}</h2>${o?`<span>Antes tenía nivel ${o[0]}</span>`:''}</div>${pas(0,'Nivel','Cómo juega hoy',E.v[0])}${pas(1,'Puede llegar','El techo que tiene',E.v[1])}${pas(2,'Edad','Años',E.v[2])}${pie(o?'<button class="btn" data-act="tiEdV">Dejarlo como estaba</button>':'')}`:'<p class="nota">Elegí un jugador.</p>'}</section></div></div>`;
+}
+let ED_T=null,ED_M=false;
+function edAct(a,v,id){
+  const E=ui.ed;if(a==='tiEdAbre'){edAbrir(v);return true;}if(!E)return false;
+  if(a!=='tiEdN'){const L=$('.ed-l');E.sc=a==='tiEdT'||!L?0:L.scrollTop;Promise.resolve().then(()=>{const L=$('.ed-l');if(L&&ui.ed)L.scrollTop=E.sc;});}
+  switch(a){
+    case'tiEdN':if(ED_M){ED_M=false;return false;}edSuma(id,+v);return false;
+    case'tiEdJ':{const j=v&&S.jug[E.t].find(x=>jk(x)===v);if(j)edJug(j);else edJug(edJ()||edLista(E.t)[0]);return true;}
+    case'tiEdQ':E.ok='';E.q=v;if(v==='pl')E.pl=edPlata(E.t);if(v==='j')edJug(edJ()||edLista(E.t)[0]);if(v==='club'){E.p=S.teams[E.t].p;E.l=null;}return true;
+    case'tiEdL':E.l=v;return true;
+    case'tiEdT':E.t=v;edJug(edLista(v)[0]);return true;
+    case'tiEdOk':edGuarda();return true;
+    case'tiEdV':edVuelve();return true;
+    case'tiEdSale':ui.ti=E.de;ui.ed=null;return true;
+  }return false;
+}
+if(typeof document!=='undefined'&&document.addEventListener){ // dejar apretado para ir más rápido
+  const para=()=>{clearTimeout(ED_T);clearInterval(ED_T);ED_T=null;};
+  document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-act=tiEdN]');if(!b)return;ED_M=false;para();ED_T=setTimeout(()=>{ED_M=true;ED_T=setInterval(()=>ui.ed?edSuma(b.dataset.id,+b.dataset.v):para(),80);},380);});
+  for(const k of['pointerup','pointercancel'])document.addEventListener(k,para);
+}
 /* --- moverse --- */
-const tiPant=()=>!!ui.ti&&(ui.ti==='tienda'?tiHay():!!S.mc);
-const vTi=()=>ui.ti==='tienda'?vTienda():ui.ti==='les'?vTiLes():vTiRes();
-function tiAct(a,v){
+const tiPant=()=>!!ui.ti&&(ui.ti==='tienda'?tiHay():ui.ti==='edi'?edPuede():!!S.mc);
+const vTi=()=>ui.ti==='tienda'?vTienda():ui.ti==='edi'?vEdi():ui.ti==='les'?vTiLes():vTiRes();
+function tiAct(a,v,id){
+  if(/^tiEd/.test(a))return edAct(a,v,id);
   switch(a){
     case'tiAbrir':if(!tiHay())return false;ui.ti='tienda';ui.tiM='';ui.tiC=null;scrollTo(0,0);return true;
     case'tiCerrar':ui.ti=null;ui.tiC=null;return true;
