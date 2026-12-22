@@ -497,9 +497,14 @@ body.fija .pa{height:100%;overflow:hidden auto;overscroll-behavior:none;scrollba
 .conts button{flex:0 0 auto;min-height:40px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--texto2);font:700 17px 'Saira Condensed',system-ui;cursor:pointer;white-space:nowrap}
 .conts button[aria-pressed=true]{color:var(--texto);border-bottom-color:var(--texto)}
 .copas-fila{display:flex;align-items:center;gap:10px;margin-bottom:var(--s3)}.copas-fila .chips{flex:1 1 auto;min-width:0;margin:0}
-.otras{flex:0 0 auto}.otras .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.otras select{min-height:44px;max-width:180px;border-radius:22px;border:1px solid var(--linea);background:var(--panel);color:var(--texto);font:600 14px system-ui;padding:0 14px}
-.otras.on select{background:var(--texto);color:var(--fondo)}
+.copas-fila>.chip{flex:none;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.desp{background:var(--panel);border-radius:14px;padding:6px 14px 14px;margin:0 0 var(--s4)}
+.desp>.conts{margin:0 -4px 10px;border-bottom:1px solid var(--linea)}.desp>.conts button{padding:0 12px}
+.desp-paises{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 10px;padding:0 14px}.desp>.desp-paises:first-child{margin-top:8px}
+.desp-paises .chip{flex:none;background:var(--panel2);border-color:transparent}.desp-paises .chip[aria-pressed=true]{background:var(--texto);color:var(--fondo)}
+.desp-comps{display:flex;flex-wrap:wrap;gap:6px}.desp>.desp-comps:first-child{margin-top:8px}
+.desp-comps button{min-height:40px;padding:0 14px;border:1.5px solid var(--marca);border-radius:10px;background:none;color:var(--texto);font:600 14px/1.2 system-ui,sans-serif;cursor:pointer}
+.desp-comps button[aria-pressed=true]{border-color:var(--texto);background:var(--resalta)}
 /* crear los torneos propios */
 .cr{position:relative;z-index:1;min-height:100vh;min-height:100dvh;padding:14px max(3vw,24px) 24px;display:flex;flex-direction:column;gap:14px}
 .cr h1{font:800 clamp(28px,3.8vw,42px)/1 var(--tit);margin:0}
@@ -925,7 +930,7 @@ function historial(a,b){
 }
 
 let S=null;
-const ui={tab:'inicio',pais:'URU',liga:'uru1',ronda:{},copa:'copa-americana',pal:'campeones',palComp:'uru1',palPais:'TODOS',histLiga:'uru1',eqPais:'URU',eqQ:'',nVarias:10,panel:null,conf:null,recien:false,ocupado:false,rev:null,flip:false,irFecha:false,miOtros:false,portal:false,ptAnim:false,ptVisto:{},elige:null};
+const ui={cajaCopa:false,cajaPal:false,caja:{},tab:'inicio',pais:'URU',liga:'uru1',ronda:{},copa:'copa-americana',pal:'campeones',palComp:'uru1',palPais:'TODOS',histLiga:'uru1',eqPais:'URU',eqQ:'',nVarias:10,panel:null,conf:null,recien:false,ocupado:false,rev:null,flip:false,irFecha:false,miOtros:false,portal:false,ptAnim:false,ptVisto:{},elige:null};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -1741,7 +1746,7 @@ const NUM_TXT=['cero','un','dos','tres','cuatro','cinco','seis','siete','ocho','
 const ORD_F=['','primera','segunda','tercera','cuarta','quinta','sexta','séptima','octava','novena','décima'];
 const cant=(n,s,p,fem)=>`${n===1?(fem?'una':'un'):n<=10?NUM_TXT[n]:n} ${n===1?s:(p||s+'s')}`;
 const Mayus=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const artCopa=n=>/^(copa|liga|supercopa|promoci)/i.test(n)?'la':'el';
+const artCopa=n=>/^playoffs/i.test(n)?'los':/^(copa|coppa|coupe|liga|supercopa|supercoppa|supertaça|taça|promoci|recopa|champions|europa league|conference|leagues cup|fa cup|carabao|efl|community)/i.test(n)?'la':'el';
 const artLiga=n=>/^(torneo|campeonato|apertura|clausura|reducido|brasileir)/i.test(n)?'el':'la';
 const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
 const quedan=q=>`${q===1?'queda':'quedan'} ${cant(q,'fecha',0,1)}`;
@@ -1767,32 +1772,87 @@ function deEquipo(id,ms){
   return null;
 }
 const fraseRes=(r,fuerte)=>r.gf>r.gc?`${fuerte&&r.gf-r.gc>=3?'goleó':'le ganó'} ${r.gf}-${r.gc} a ${nombre(r.riv)}`:r.gf===r.gc?`empató ${r.gf}-${r.gc} con ${nombre(r.riv)}`:`perdió ${r.gc}-${r.gf} con ${nombre(r.riv)}`;
-// elige una plantilla por año, fecha y clave; nunca la misma que eligió la fecha anterior con la misma clave
-function elegirIdx(n,clave,f,prof=3){
-  const raw=hash(`${S.se.year}|${f}|${clave}`)%n;
-  if(n<2||prof<=0||f<=1)return raw;
-  const prev=elegirIdx(n,clave,f-1,prof-1);
-  return raw===prev?(raw+1)%n:raw;
-}
-// lo que dice la gente: cada plantilla recibe los datos y devuelve el texto (o null si le falta algo)
+// lo que dice la gente: cada plantilla recibe los datos y devuelve el texto (o null si le falta algo).
+// d.p es el país del club: rio() y las otras guardan los giros propios de cada lugar.
+const segunPais=l=>fn=>d=>l.includes(d.p)?fn(d):null;
+const rio=segunPais(['URU','ARG']),esp=segunPais(['ESP']),mex=segunPais(['MEX']),andes=segunPais(['CHI','COL','PER','ECU','BOL','VEN']);
 const HINCHAS={
   puntero:[
     d=>`Ni me quiero ilusionar, pero cómo juega este equipo. Así da gusto ir a la cancha.`,
     d=>d.q>3?`Que nadie se agrande, faltan ${cant(d.q,'fecha',0,1)}. Igual, mirar la tabla y vernos arriba no tiene precio.`:null,
     d=>d.r&&d.r.gf>d.r.gc?`Le ganamos a ${nombre(d.r.riv)} y seguimos punteros. Este año hay equipo, se nota en cada pelota.`:null,
-    d=>`Mi viejo dice que no festeje antes de tiempo. Yo ya estoy pensando en la vuelta olímpica.`,
+    d=>`Mi padre dice que no festeje antes de tiempo. Yo ya estoy pensando en la vuelta olímpica.`,
     d=>`Partido a partido, como dice el técnico. Pero arriba de todo se está muy cómodo.`,
     d=>d.gap>=3?`Arriba y con ${cant(d.gap,'punto')} de margen. Hacía rato que no veía al equipo tan seguro.`:null,
     d=>`En el barrio no se habla de otra cosa. Que sigan así, que la gente acompaña.`,
+    d=>`Saqué una captura de la tabla y la puse de fondo de pantalla. Que dure.`,
+    d=>`Lo que más me gusta es que ganan también los días que juegan mal. Eso hacen los campeones.`,
+    d=>`Primero en la tabla y todavía hay gente que se queja del técnico. No los entiendo.`,
+    d=>`El vestuario se ve unido y eso se nota en la cancha. Corren todos para todos.`,
+    d=>d.q<=5&&d.q>1?`Faltan ${cant(d.q,'fecha',0,1)} y dependemos de nosotros. No quiero saber de otros resultados.`:null,
+    d=>d.q<=5?`A esta altura ya no duermo bien los días de partido. Lindo problema.`:null,
+    d=>d.gap===0?`Arriba por diferencia de gol, así de finito. Cada gol va a contar.`:null,
+    d=>d.gap>=6?`${Mayus(cant(d.gap,'punto'))} de ventaja. Me da miedo decirlo en voz alta, así que lo escribo.`:null,
+    d=>`Tengo una camiseta para los partidos importantes y no la lavo desde que somos punteros.`,
+    d=>`Ahora todos nos juegan a muerte. Es lo que pasa cuando vas primero.`,
+    d=>d.r&&d.r.gf===d.r.gc?`Un empate con ${nombre(d.r.riv)} no es drama si seguimos arriba. Pero la próxima hay que ganarla.`:null,
+    d=>`Cambié las vacaciones para no perderme el final del campeonato. En casa no están contentos.`,
+    d=>`El año pasado mirábamos esto desde lejos. Hoy nos miran a nosotros.`,
+    d=>`Hay banco, hay defensa y hay gol. ¿Qué más se puede pedir?`,
+    rio(d=>`Yo no digo nada, pero ya averigüé cuánto sale embanderar el auto.`),
+    esp(d=>`Líderes, y jugando de maravilla. A ver quién nos baja de ahí.`),
+    mex(d=>`Vamos de líderes y la afición está encendida. Que no se relajen, por favor.`),
+    andes(d=>`Vamos punteros y la hinchada llena todas las canchas. Esto se vive con todo.`),
+  ],
+  arriba:[
+    d=>`Estamos ${d.pos}.º, ahí nomás. Un tropiezo de los de arriba y nos metemos.`,
+    d=>d.dif?`A ${cant(d.dif,'punto')} de la punta. No regalemos nada y vemos qué pasa.`:null,
+    d=>`Calladitos estamos mejor. Que hablen de los otros mientras sumamos.`,
+    d=>`Hace un tiempo firmaba este puesto con los ojos cerrados. Ahora quiero más.`,
+    d=>`Si traen un delantero más, este equipo pelea hasta la última fecha.`,
+    d=>d.q>1?`Con ${cant(d.q,'fecha',0,1)} por jugar, cualquiera que nos descarte se equivoca.`:null,
+    d=>`No somos los favoritos y eso me encanta. Nadie nos ve venir.`,
+    d=>`Me enganché con este equipo otra vez. Pelean cada pelota como si fuera la última.`,
+    d=>`Yo hago cuentas con papel y lápiz todas las semanas. Y dan.`,
+    d=>`Lo importante es no aflojar en las canchas chicas. Ahí se pierden los campeonatos.`,
+    d=>d.r&&d.r.gf>d.r.gc?`El triunfo contra ${nombre(d.r.riv)} nos mantiene en la pelea. Eso vale mucho.`:null,
+    d=>`Con este ritmo, como mínimo jugamos una copa. Después se verá.`,
+  ],
+  mitad:[
+    d=>`${d.pos}.º, ni para reír ni para llorar. Este equipo es un misterio.`,
+    d=>`Una semana parecemos candidatos y a la otra no damos dos pases seguidos.`,
+    d=>`Mitad de tabla otra vez. Por lo menos no sufrimos, dice mi señora.`,
+    d=>`Yo pondría a los juveniles. A esta altura no hay mucho que perder.`,
+    d=>`Nos falta eso que tienen los de arriba: ganar cuando no lo merecés.`,
+    d=>`Si ganamos dos seguidas, miramos para arriba. El problema es ganar dos seguidas.`,
+    rio(d=>`Voy a la cancha igual, por costumbre y por el choripán. El equipo acompaña poco.`),
+    d=>`Un campeonato tranquilo también se disfruta. No todos los años hay que sufrir.`,
+    d=>`Somos el equipo más parejo del torneo: ganamos una, empatamos una, perdemos una.`,
+    d=>`El técnico pide tiempo. Tiempo tuvo, lo que falta es juego.`,
   ],
   mala:[
     d=>`Van ${cant(d.n,'partido')} sin ganar. Así no se puede, algo tiene que cambiar ya.`,
     d=>`Pago la cuota todos los meses para ver esto. Pido aunque sea que dejen todo en la cancha.`,
     d=>`Yo no pido salir campeón, pido que el equipo tenga una idea. Hoy no se le ve ninguna.`,
     d=>`Otra vez lo mismo: arrancamos bien y nos desinflamos. ${Mayus(cant(d.n,'fecha',0,1))} sin ganar ya es demasiado.`,
-    d=>`El domingo llevé a mi hijo a la cancha y se aburrió. Eso lo dice todo.`,
+    d=>`Llevé a mi hijo a la cancha y se aburrió. Eso lo dice todo.`,
     d=>d.r?`Hay que hablar menos y correr más. Contra ${nombre(d.r.riv)} fue más de lo mismo.`:null,
     d=>`No hay que tirar todo abajo, pero hace falta una sacudida. Así el año se nos va.`,
+    d=>`Ya no me enojo, y eso es lo que más me preocupa.`,
+    d=>`Nos llegan una vez y es gol. Nosotros llegamos diez y nada. Hay que cortar esta mala racha.`,
+    d=>`Cambiamos de sistema tres veces en un mes. Ni los jugadores saben dónde pararse.`,
+    d=>`Mi hermano me pregunta para qué sigo yendo. No tengo respuesta, pero la próxima voy igual.`,
+    d=>`Falta un líder que grite en la cancha. Cuando nos hacen un gol, bajan todos la cabeza.`,
+    d=>d.n>=6?`${Mayus(cant(d.n,'partido'))} sin una victoria. Ya probé cambiar de asiento, de camiseta y de radio.`:null,
+    d=>`Los dirigentes tienen que dar la cara. No puede ser que nadie explique nada.`,
+    d=>`Una victoria, una sola, y cambia el humor. Ojalá llegue pronto.`,
+    d=>d.r&&d.r.gf===d.r.gc?`Otro empate, ahora con ${nombre(d.r.riv)}. Nos estamos acostumbrando y es peligroso.`:null,
+    d=>`Se nota que juegan con miedo. La pelota les quema.`,
+    d=>`Antes salía de la cancha afónico de cantar. Ahora, de protestar.`,
+    rio(d=>`Hay que poner huevo, muchachos. Con la camiseta sola no alcanza.`),
+    esp(d=>`Esto no hay quien lo aguante. Llevamos semanas sin tirar a puerta.`),
+    mex(d=>`Ya estuvo bueno de excusas. La afición paga boleto y merece otra cosa.`),
+    andes(d=>`La gente cumple, el equipo no. Así de sencillo.`),
   ],
   descenso:[
     d=>`Miro la tabla de abajo antes que la de arriba. Ojalá reaccionemos a tiempo.`,
@@ -1801,6 +1861,18 @@ const HINCHAS={
     d=>`Hay que sumar como sea, aunque sea de a uno. Bajar sería durísimo.`,
     d=>`Con este plantel no podemos estar ahí abajo. Hay que ponerse las pilas ya.`,
     d=>`Mi abuela prende una vela cada fecha. Por ahora no alcanza.`,
+    d=>`Me aprendí de memoria los partidos que les quedan a los de abajo. Así estamos.`,
+    d=>`Ahora no quiero buen juego, quiero puntos. Aunque sea con un gol de rebote.`,
+    d=>`En las malas se ve quién es hincha. Yo voy a estar hasta la última fecha.`,
+    d=>`Se vendió a los mejores y nadie trajo reemplazos. Las consecuencias están en la tabla.`,
+    d=>d.q<=5?`Llegó la hora de la calculadora. Odio la calculadora.`:null,
+    d=>`Cada vez que entro a mirar la tabla lo hago con un ojo cerrado.`,
+    d=>`Nos salvamos en peores. Este equipo no se entrega.`,
+    d=>d.r?`Partidos como el de ${nombre(d.r.riv)} son los que después te mandan abajo.`:null,
+    d=>`Que jueguen los que sienten esto. El resto, al banco.`,
+    d=>`Pensar en jugar en la otra categoría me da escalofríos. Hay que despertarse.`,
+    d=>`La cancha tiene que ser una caldera de acá al final. Nosotros vamos a hacer nuestra parte.`,
+    d=>`Ya no miro los goles en contra, miro los minutos que faltan.`,
   ],
   golGano:[
     d=>`${d.r.gf}-${d.r.gc} y pudo ser más. Hacía rato que no me iba tan contento de la cancha.`,
@@ -1808,6 +1880,21 @@ const HINCHAS={
     d=>`Que lo repitan en la tele. Ese ${d.r.gf}-${d.r.gc} lo guardo para siempre.`,
     d=>`Una goleada así te cambia el ánimo de la semana. Ahora a sostenerlo.`,
     d=>`Por fin el equipo que todos queríamos ver. A ${nombre(d.r.riv)} no le dimos ni la pelota.`,
+    d=>`Perdí la voz en el tercer gol. Los otros los festejé en silencio.`,
+    d=>`Si jugamos siempre así, no nos para nadie. El tema es el «siempre».`,
+    d=>`${Mayus(cant(d.r.gf,'gol','goles'))}. Los conté dos veces por las dudas.`,
+    d=>`Llegué cinco minutos tarde y ya me había perdido uno. No me quejo.`,
+    d=>`Hasta los suplentes entraron enchufados. Qué lindo es ver a todos con hambre.`,
+    d=>!d.r.loc?`Golear de visitante es otra cosa. El viaje de vuelta fue una fiesta.`:null,
+    d=>d.r.loc?`En casa nos hicimos respetar. Que el próximo que venga lo piense dos veces.`:null,
+    d=>`Mi hijo eligió este partido para debutar en la tribuna. Ahora cree que siempre es así.`,
+    d=>d.r.gc===0?`Goleamos y encima no nos hicieron ninguno. Partido redondo.`:null,
+    d=>`Esa jugada del segundo gol la voy a mirar toda la semana.`,
+    d=>`Ganar por un gol me pone nervioso. Ganar ${d.r.gf}-${d.r.gc} me deja comer tranquilo.`,
+    rio(d=>`Un baile. No hay otra palabra: ${nombre(d.r.riv)} se comió un baile.`),
+    esp(d=>`Menudo repaso le hemos dado a ${nombre(d.r.riv)}. Un partidazo de principio a fin.`),
+    mex(d=>`Les metimos ${d.r.gf} y nos quedamos con ganas de más. ¡Qué partidazo!`),
+    andes(d=>`Goleada y fiesta en la tribuna. Así se sale a jugar siempre.`),
   ],
   golPerdio:[
     d=>`${d.r.gc}-${d.r.gf}. No hay mucho para decir, nos bailaron de principio a fin.`,
@@ -1815,49 +1902,248 @@ const HINCHAS={
     d=>`Una cosa es perder y otra es lo de hoy contra ${nombre(d.r.riv)}. Así no.`,
     d=>`La hinchada no se merece un ${d.r.gc}-${d.r.gf}. Espero que los jugadores salgan a hablar.`,
     d=>`Hay que dar vuelta la página rápido. Pero que no se repita nunca más.`,
+    d=>`Apagué el teléfono para no leer los mensajes de mis amigos.`,
+    d=>`La defensa fue una invitación. Entraban caminando.`,
+    d=>`Nos hicieron ${cant(d.r.gc,'gol','goles')} y el arquero fue el mejor de los nuestros. Con eso digo todo.`,
+    d=>`Le dije a mi mujer que apagara la tele en el tercero. Ella ya la había apagado en el segundo.`,
+    d=>`Un mal día lo tiene cualquiera. Pero esto no fue un mal día, fue una falta de respeto.`,
+    d=>`Que el lunes entrenen doble turno y que nadie se queje.`,
+    d=>!d.r.loc?`Horas de viaje para ver un ${d.r.gc}-${d.r.gf}. La próxima lo escucho por radio.`:null,
+    d=>d.r.loc?`Que te hagan ${d.r.gc} en tu propia cancha duele el doble.`:null,
+    d=>`Lo único bueno es que vale los mismos puntos que perder 1-0.`,
+    d=>`Al segundo gol se cayó el equipo entero. Falta carácter.`,
+    d=>`Salí a caminar para que se me pasara. Todavía estoy caminando.`,
+    d=>`No quiero escuchar que «hay que levantar la cabeza». Quiero verlo.`,
+    esp(d=>`Un desastre, sin paliativos. ${nombre(d.r.riv)} nos ha pasado por encima.`),
+    mex(d=>`Qué pena de partido. Nos exhibieron y nadie metió la pierna.`),
+    rio(d=>`Un papelón. Me tuve que bancar las cargadas toda la noche.`),
   ],
   alivio:[
     d=>`Por fin. Después de ${cant(d.n,'partido')} volvimos a ganar y se respira distinto.`,
     d=>`Ni me acordaba lo que era gritar una victoria. Que sea el arranque de algo.`,
     d=>d.r.gf-d.r.gc===1?`Sufrimos hasta el final con ${nombre(d.r.riv)}, pero los tres puntos son nuestros. Necesitábamos esto.`:null,
     d=>`Hacía ${cant(d.n,'fecha',0,1)} que no ganábamos. Hoy dormimos tranquilos.`,
+    d=>`Se cortó. No sé si jugamos bien y no me importa.`,
+    d=>`Me abracé con un desconocido en la tribuna. Los dos lo necesitábamos.`,
+    d=>`Este triunfo vale más que tres puntos. Vale volver a creer.`,
+    d=>`Se vio otra actitud contra ${nombre(d.r.riv)}. Ahí estaba el equipo que extrañábamos.`,
+    d=>`Volví a casa cantando. Los vecinos ya pensaban que me había mudado.`,
+    d=>`Que no se queden en el festejo. Una golondrina no hace verano.`,
+    d=>`Bien los muchachos, que aguantaron semanas complicadas. Se lo merecían.`,
+    d=>`Cuando terminó el partido hubo un suspiro en todo el estadio. Se escuchó clarito.`,
+    d=>`Hoy dejé que mi hijo se quedara despierto para ver los goles. Era un día especial.`,
   ],
   batacazo:[
     d=>`Nadie daba un peso por nosotros contra ${nombre(d.r.riv)}. Este triunfo es de los que se cuentan.`,
     d=>`Le ganamos a ${nombre(d.r.riv)} con la camiseta y el corazón. Qué lindo es esto.`,
     d=>`Que hablen ahora. Contra los de arriba también se puede.`,
-    d=>`Ayer en el trabajo me cargaban. Hoy voy a llegar primero que nadie.`,
+    d=>`Ayer en el trabajo se reían de nosotros. Hoy voy a llegar primero que nadie.`,
+    d=>`Con la mitad de presupuesto y el doble de ganas. Así se gana.`,
+    d=>`${nombre(d.r.riv)} tiene figuras, nosotros tenemos equipo.`,
+    d=>`Me ofrecieron apostar por nosotros y me reí. Todavía me arrepiento.`,
+    d=>`Los minutos finales no pasaban más. Creo que envejecí un año.`,
+    d=>`El técnico les ganó la partida con la pizarra. Lo estudió bien a ${nombre(d.r.riv)}.`,
+    d=>`Un ${d.r.gf}-${d.r.gc} para enmarcar y colgar en la sede.`,
+    d=>`Los clubes chicos también tenemos derecho a noches así.`,
+    d=>`Mañana es la tapa de todos lados. Dejen que lo disfrute.`,
+    d=>`Mi abuelo me contó de un triunfo parecido hace cuarenta años. Ahora yo tengo el mío.`,
+    d=>`Salieron a jugarles de igual a igual y miren lo que pasó.`,
+  ],
+  racha:[
+    d=>`${Mayus(cant(d.n,'victoria',0,1))} al hilo. No toquen nada, que siga todo igual.`,
+    d=>`Desde que me siento en este lugar no perdimos más. No me muevo.`,
+    d=>`Ganar se hizo costumbre, y qué linda costumbre.`,
+    d=>`El equipo entra a la cancha sabiendo que va a ganar. Eso no se entrena.`,
+    d=>`${nombre(d.r.riv)} también cayó. ¿Quién sigue?`,
+    d=>`Con ${cant(d.n,'triunfo')} seguidos uno se empieza a imaginar cosas.`,
+    d=>`Mis amigos dicen que es suerte. ${Mayus(cant(d.n,'vez','veces',1))} seguidas, mucha suerte tenemos.`,
+    d=>`No me hablen de cansancio. Con esta racha juegan hasta descalzos.`,
+    d=>`El capitán está en su mejor momento y contagia a todos.`,
+    d=>`Ya no hay entradas para el próximo partido. Así responde la gente.`,
+    d=>`Que la racha se corte cuando termine el campeonato, no antes.`,
   ],
   campeonMal:[
     d=>`Hace un año dábamos la vuelta y hoy estamos ${d.pos}.º. Algo se rompió en el camino.`,
     d=>`Del título a esto. Hay que volver a lo que nos hizo campeones.`,
     d=>`Se fueron las figuras y se nota. Con este plantel no alcanza para pelear arriba.`,
+    d=>`Todavía tengo el póster del campeón en la pared. Este equipo se le parece poco.`,
+    d=>`Nos creímos que ganábamos con el nombre. El fútbol te baja rápido.`,
+    d=>`Salir campeón es difícil. Repetir, parece que imposible.`,
+    d=>`Los rivales nos estudiaron toda la pretemporada y nosotros no cambiamos nada.`,
+    d=>`El festejo duró demasiado. Había que ponerse a trabajar antes.`,
+    d=>`No reniego: el título no me lo saca nadie. Pero esto duele de ver.`,
   ],
   clasicoGano:[
     d=>`Ganar el clásico es otra cosa. Esta semana voy a ir a trabajar con la camiseta.`,
     d=>`${d.r.gf}-${d.r.gc} al eterno rival. Lo demás puede esperar.`,
     d=>`El clásico no se juega, se gana. Y hoy lo ganamos bien.`,
     d=>`Mi vecino es de ${nombre(d.r.riv)}. Hoy no salió a regar las plantas.`,
+    d=>`Podemos perder todos los que quedan, que yo ya tengo mi año hecho.`,
+    d=>`Mi cuñado es de ${nombre(d.r.riv)} y el domingo comemos juntos. No veo la hora.`,
+    d=>`No comí en todo el día de los nervios. Ahora me como todo.`,
+    d=>`Se ganó en cada pelota dividida. Ahí se definen estos partidos.`,
+    d=>`De este ${d.r.gf}-${d.r.gc} se va a hablar hasta el próximo clásico.`,
+    d=>!d.r.loc?`Y en su cancha. ¿Se puede pedir algo mejor?`:null,
+    d=>d.r.loc?`En casa mandamos nosotros. Que lo anoten.`:null,
+    d=>`Les escribí a todos mis amigos de ${nombre(d.r.riv)}. No contestó ninguno.`,
+    d=>`Los jugadores entendieron lo que es este partido. Se les vio en la cara desde el himno.`,
+    d=>`Hoy la ciudad tiene un solo color.`,
+    d=>`Mañana en la escuela mi hija va a entrar como una reina.`,
+  ],
+  clasicoPerdio:[
+    d=>`Perder el clásico te arruina la semana. Que nadie me hable hasta el jueves.`,
+    d=>`Contra ${nombre(d.r.riv)} no se puede jugar así. A ese partido hay que entrar mordiendo.`,
+    d=>`Lo que más bronca me da es que lo perdimos solos.`,
+    d=>`Mañana entro a trabajar por la puerta de atrás.`,
+    d=>`Un clásico se puede perder, pero dejando la piel. Hoy no la dejaron.`,
+    d=>`Ya estoy contando los días para la revancha.`,
+    d=>`Silencié el grupo de la familia. La mitad es de ${nombre(d.r.riv)}.`,
+    d=>`Se definió por detalles, y los detalles siempre caen para el mismo lado.`,
+    d=>`No vi ni los goles. Con el resultado me alcanza y me sobra.`,
+    d=>`El resto del año se olvida. Este partido, no.`,
+  ],
+  gano:[
+    d=>`${d.r.gf}-${d.r.gc} a ${nombre(d.r.riv)} y a otra cosa. Tres puntos son tres puntos.`,
+    d=>`No fue brillante, pero ganamos. Firmo quince partidos así.`,
+    d=>`Buen triunfo. Me gustó que no se metieran atrás después del gol.`,
+    d=>`Se ganó y eso tapa todo. Mañana hablamos de lo que faltó.`,
+    d=>d.r.gf-d.r.gc===1?`Otra vez ganamos sufriendo. El corazón me va a pasar factura.`:null,
+    d=>d.r.gc===0?`Arco en cero y victoria. Desde atrás se arma todo.`:null,
+    d=>!d.r.loc?`Ganar afuera siempre vale más. Bien los muchachos.`:null,
+    d=>d.r.loc?`En casa no se escapan puntos. Así tiene que ser.`:null,
+    d=>`Partido para verlo una sola vez, pero el resultado es hermoso.`,
+    d=>`Me gustó el mediocampo. Hacía tiempo que no recuperábamos tan rápido.`,
+    d=>`El cambio del segundo tiempo lo ganó el técnico. Hay que decirlo.`,
+    d=>`Salí contento y con frío. Lo del frío ya se me pasó.`,
+  ],
+  perdio:[
+    d=>`Perdimos ${d.r.gc}-${d.r.gf} con ${nombre(d.r.riv)} y no se puede decir que fue injusto.`,
+    d=>`Una derrota que duele porque estaba al alcance.`,
+    d=>`Nos faltó el último pase. Llegamos bien hasta la puerta del área y ahí nos perdemos.`,
+    d=>`No es para hacer un drama, pero estos puntos se extrañan al final.`,
+    d=>d.r.gc-d.r.gf===1?`Perder por un gol da más bronca que perder por tres.`:null,
+    d=>d.r.gf===0?`Si no la metemos, es imposible. Hay que entrenar definición hasta de noche.`:null,
+    d=>`El técnico tardó una eternidad en hacer los cambios.`,
+    d=>`Regalamos el primer tiempo. En esta liga eso se paga.`,
+    d=>`El arquero nos salvó tres veces. A la cuarta no llegó nadie.`,
+    d=>`Hay que felicitar a ${nombre(d.r.riv)}, que hizo un partido muy inteligente.`,
+    d=>`Me voy con bronca, pero la semana que viene estoy de nuevo.`,
+  ],
+  empato:[
+    d=>`${d.r.gf}-${d.r.gc} con ${nombre(d.r.riv)}. Un punto que no enoja ni alegra a nadie.`,
+    d=>`Merecimos más, pero merecer no suma.`,
+    d=>d.r.gf===0?`Cero a cero. Lo mejor de la tarde fue el café.`:null,
+    d=>d.r.gf>=2?`Un partido de ida y vuelta. El que pagó la entrada no se puede quejar.`:null,
+    d=>!d.r.loc?`Traerse un punto de esa cancha no está mal. No todos lo van a lograr.`:null,
+    d=>d.r.loc?`En casa hay que ganar. El empate se siente como una derrota.`:null,
+    d=>`Los dos equipos parecían firmar el empate desde el arranque.`,
+    d=>`Si entraba la última, hoy estábamos hablando de otra cosa.`,
+    d=>`Un punto es un punto, decía mi abuelo. Mi abuelo era muy paciente.`,
+    d=>`Dejamos pasar la oportunidad. ${nombre(d.r.riv)} estaba para ganarle.`,
   ],
   campeon:[
     d=>`Lo soñé todo el año y se dio. Gracias a cada uno de los jugadores.`,
     d=>`Campeones. Que no termine nunca esta noche.`,
-    d=>`Mi viejo me trajo a la cancha por primera vez y hoy lo abracé dando la vuelta. Esto es el fútbol.`,
+    d=>`Mi padre me trajo a la cancha por primera vez y hoy lo abracé dando la vuelta. Esto es el fútbol.`,
     d=>`Dijeron que no nos daba. Acá está la copa.`,
+    d=>`Hace dos días que no duermo y no pienso empezar ahora.`,
+    d=>`Le puse a mi perro el nombre del goleador. Lo prometí y lo cumplí.`,
+    d=>`Se me cayeron las lágrimas con el pitazo final. No me da vergüenza decirlo.`,
+    d=>`Un año entero de viajes, frío y gargantas rotas. Valió cada minuto.`,
+    d=>`Mi hija me preguntó por qué lloraba. Ya lo va a entender.`,
+    d=>`Quiero agradecerles también a los que no juegan nunca y entrenan igual que todos.`,
+    d=>`La caravana llegó hasta la puerta de mi casa. Yo vivo lejísimos.`,
+    d=>`Esta estrella se la dedico a mi abuela, que me hizo hincha de ${nombre(d.id)}.`,
+    d=>`Fuimos los mejores y lo sabe todo el mundo, aunque a algunos les cueste.`,
+    d=>`Guardé la entrada del último partido en un marco. Es lo más valioso que tengo.`,
+    d=>`Hoy ${nombre(d.id)} es el club más grande del mundo. Mañana vemos.`,
+    d=>`Ganamos en la cancha, sin excusas y sin ayudas. Así se festeja mejor.`,
+    d=>`Me tatué el año antes de que terminara el campeonato. Una locura, pero salió bien.`,
+    d=>`Cuando levantaron el trofeo miré al cielo. El que tiene que saberlo, lo sabe.`,
+    d=>`Mi jefe es del otro equipo. El lunes le llevo el desayuno.`,
+    d=>`No fue un partido ni dos. Fue todo el año siendo más que los demás.`,
+    d=>`Se cortó la luz en la mitad del festejo y a nadie le importó.`,
+    d=>`Cuarenta años siguiendo a ${nombre(d.id)} y sigo temblando como el primer día.`,
+    d=>`Los chicos que hoy están en la tribuna van a contar esto toda la vida.`,
+    d=>`Pedí el día libre antes de que me lo ofrecieran.`,
+    d=>`Que descansen una semana y a pensar en el próximo. Quiero otro.`,
+    d=>`El técnico pidió paciencia en la primera fecha. Tenía razón.`,
+    d=>`Abrí la botella que tenía guardada desde hace años. Estaba horrible. Me la tomé igual.`,
+    d=>`Canté tanto que me quedé sin voz. Mi familia también lo festeja.`,
+    d=>`En la plaza había gente que no veía desde la escuela. Todos abrazados.`,
+    d=>`Este plantel ya tiene su lugar en la historia del club.`,
+    d=>`Me compré la camiseta con la estrella nueva antes de que saliera a la venta. No pregunten cómo.`,
+    d=>`Los que se bajaron del barco en la mala fecha, bienvenidos de vuelta. Hay lugar para todos.`,
+    rio(d=>`¡Dale campeón! No tengo más palabras, me las gasté en la cancha.`),
+    rio(d=>`Mi viejo me decía que algún día me iba a tocar verlo. Hoy me tocó, viejo.`),
+    esp(d=>`¡Campeones! Nos vemos todos en la fuente, que hoy no se acuesta nadie.`),
+    mex(d=>`¡Campeones, señores! La ciudad entera salió a la calle.`),
+    andes(d=>`¡Campeones! La caravana no termina y nadie quiere que termine.`),
+  ],
+  sub:[
+    d=>`Segundos. Hoy duele, pero dentro de unos meses vamos a valorar este año.`,
+    d=>d.dif?`${Mayus(cant(d.dif,'punto'))} nos separaron del título. Me acuerdo de cada uno que dejamos en el camino.`:null,
+    d=>`Nadie se acuerda del segundo, dicen. Yo sí me voy a acordar de este equipo.`,
+    d=>`Aplaudí a los jugadores hasta que se apagaron las luces.`,
+    d=>`Con dos refuerzos, el año que viene es nuestro.`,
+    d=>`Estuvimos ahí hasta el final. Que no desarmen el plantel, por favor.`,
+    d=>`Hay que felicitar al campeón y empezar a trabajar mañana mismo.`,
+    d=>`Tan cerca que casi la toco. Voy a tardar en olvidarme.`,
+    d=>`Perdimos el título en las canchas donde teníamos que ganar caminando.`,
   ],
   bajo:[
     d=>`Duele mucho, pero el club es más grande que un descenso. Vamos a volver.`,
     d=>`Ojalá aprendamos de esto. Hay que rearmarse desde abajo y con gente del club.`,
-    d=>`Lloré en la tribuna. El año que viene voy a estar igual, en la B o donde sea.`,
+    d=>`Lloré en la tribuna. El año que viene voy a estar igual, en la categoría que sea.`,
+    d=>`Ya renové el abono. En la mala es cuando más hay que estar.`,
+    d=>`Esto no empezó hoy. Se hicieron mal las cosas durante años.`,
+    d=>`El último partido lo miré parado, sin hablar. No sabía qué decir.`,
+    d=>`Vamos a conocer canchas nuevas y a volver con más hinchas que antes.`,
+    d=>`Que se queden los que quieran pelearla. Los demás, buena suerte.`,
+    d=>`Mi hijo me preguntó si dejábamos de existir. Le dije que recién empezamos.`,
+    d=>`Se bajó de categoría, no de historia.`,
+    d=>`Me quedé sentado en la tribuna hasta que cerraron el estadio.`,
+    d=>`No busco culpables hoy. Mañana sí, y la lista es larga.`,
+    d=>`Los rivales festejan. Que festejen, ya nos vamos a volver a cruzar.`,
+    d=>`Bajar así, peleando hasta el final, duele distinto. Por lo menos hubo orgullo.`,
+    d=>`En esta ciudad ${nombre(d.id)} es más que fútbol. Hoy está todo en silencio.`,
+  ],
+  subio:[
+    d=>`¡Subimos! Los años en la otra categoría ya son una anécdota.`,
+    d=>`Volvemos al lugar donde tenemos que estar. Y para quedarnos.`,
+    d=>`Conocí todas las canchas de la categoría siguiendo a ${nombre(d.id)}. Valió la pena.`,
+    d=>`El ascenso se festeja igual que un campeonato. Pregúntenle a mi garganta.`,
+    d=>`El año que viene jugamos contra los grandes. Ya quiero ver el fixture.`,
+    d=>`Un ascenso con chicos del club. Más lindo, imposible.`,
+    d=>`Ahora a reforzarse, que arriba no perdonan. Pero hoy se festeja.`,
+    d=>`Mi pueblo no dormía tan tarde desde hace años.`,
+    d=>`Me hice hincha cuando estábamos en lo peor. Hoy cobro todo junto.`,
+    d=>`Pensé que no iba a llegar a verlo. Gracias, muchachos.`,
+    d=>`Subir es difícil, mantenerse es más difícil. Mañana lo pensamos.`,
+  ],
+  sorpresa:[
+    d=>`${d.pos}.º con este plantel. Si me lo decían en la primera fecha, me reía.`,
+    d=>`Nos daban para pelear abajo. Que alguien guarde esos pronósticos.`,
+    d=>`El mejor año que le vi a ${nombre(d.id)}. Ojalá no nos compren a todos.`,
+    d=>`Con poco se hizo muchísimo. El mérito es del cuerpo técnico.`,
+    d=>`No salimos campeones, pero en el barrio nos saludan como si lo fuéramos.`,
+    d=>`Cada fecha esperaba que se terminara el sueño. Y no se terminó.`,
+    d=>`Ahora viene lo difícil: demostrar que no fue casualidad.`,
   ],
 };
+const VOCES=['Hincha de','Hincha de','En la tribuna de','Hincha de toda la vida de','Hincha de','Del grupo de hinchas de','Hincha de','Mensaje de la gente de'];
+/* Cada liga arranca en un lugar distinto de la lista y avanza de a una frase por fecha: dos ligas seguidas no
+   dicen lo mismo y una misma liga recorre toda la lista antes de repetirse. ptOrd es el número de la liga. */
+let ptOrd=0;
+const mcd=(a,b)=>b?mcd(b,a%b):a,pasoDe=(n,l)=>l.find(x=>mcd(x,n)===1)||1;
+const turnoDe=(n,clave,f)=>(ptOrd*pasoDe(n,[7,5,3,11])+f+S.se.year*pasoDe(n,[13,11,17])+hash(clave))%n;
+const vari=(clave,f,l)=>l[turnoDe(l.length,clave,f)];
 function frase(tipo,id,f,d){
-  // lo que dura (puntero, mala racha...) se sortea por equipo; lo de una sola fecha, por tipo, así no se repite entre fechas seguidas
-  const L=HINCHAS[tipo],n=L.length,i0=elegirIdx(n,/^(puntero|mala|descenso|campeonMal)$/.test(tipo)?tipo+'|'+id:tipo,f);
-  for(let k=0;k<n;k++){const t=L[(i0+k)%n](d);if(t)return t;}
+  const L=HINCHAS[tipo],n=L.length,x={...d,id,p:S.teams[id]&&S.teams[id].p},i0=turnoDe(n,tipo,f),k0=pasoDe(n,[11,7,5,3]);
+  for(let k=0;k<n;k++){const t=L[(i0+k*k0)%n](x);if(t)return t;}
   return null;
 }
-const itemGente=(tipo,id,f,d,titulo,peso)=>{const t=frase(tipo,id,f,d);return t?{tipo:'gente',titulo,texto:t,autor:'Hincha de '+nombre(id),equipos:[id],peso}:null;};
+const itemGente=(tipo,id,f,d,titulo,peso)=>{const t=frase(tipo,id,f,d);return t?{tipo:'gente',titulo,texto:t,autor:VOCES[(ptOrd+f+hash(id+tipo))%VOCES.length]+' '+nombre(id),equipos:[id],peso}:null;};
 // partidos de copa jugados en una fecha dada: [local, visitante, goles local, goles visitante] y el estado de cada llave
 function partidosCopa(cup,F){
   const i=cup.fechas?cup.fechas.indexOf(F):-1;if(i<0||!cup.teams||!cup.plan)return null;
@@ -1945,7 +2231,7 @@ function textoHistorial(h,a,b){
   const[w,x,y]=ga>gb?[a,ga,gb]:[b,gb,ga];
   return`En el historial manda ${nombre(w)}: ${x} triunfos contra ${y}${e?` y ${cant(e,'empate')}`:''} en ${pj} partidos.`;
 }
-const artEt=n=>/^(fase|final|semifinal)/i.test(n)?'la':/^(playoffs|cuadrangulares)/i.test(n)?'los':'el';
+const artEt=n=>/^(fase|final|gran final|semifinal)/i.test(n)?'la':/^(playoffs|cuadrangulares)/i.test(n)?'los':'el';
 // zonas, cuadrangulares, playoffs y finales: qué pasó y qué viene
 function portalCorto(id,V,p){
   const out=[...itemsClasico(V),...itemsCopa(p,V.F)],L=S.se.ligas[id],e=V.et,f=V.fg;
@@ -1962,6 +2248,7 @@ function portalCorto(id,V,p){
   const gol=V.ronda.filter(m=>m[2]!=null).sort((a,b)=>Math.abs(b[2]-b[3])-Math.abs(a[2]-a[3]))[0];
   if(gol&&Math.abs(gol[2]-gol[3])>=3&&!V.pasada){const w=gol[2]>gol[3]?0:1;col(`Goleada de ${nombre(gol[w])}`,`${Mayus(fraseRes(deEquipo(gol[w],[gol]),1))}${w===0?' en su cancha':' de visitante'}.`,[gol[w],gol[1-w]],55);
     const g=itemGente('golGano',gol[w],f,{r:deEquipo(gol[w],[gol])},`Después del ${Math.max(gol[2],gol[3])}-${Math.min(gol[2],gol[3])} a ${nombre(gol[1-w])}`,46);if(g)out.push(g);}
+  if(!V.pasada&&!out.some(x=>x.tipo==='gente')){const j=V.ronda.filter(m=>m[2]!=null);if(j.length){const m=j[(ptOrd+f)%j.length],w=(ptOrd+f)%2?m[0]:m[1],r=deEquipo(w,[m]),g=itemGente(r.gf>r.gc?'gano':r.gf<r.gc?'perdio':'empato',w,f,{r},'',40);if(g)out.push(g);}}
   return out.sort((a,b)=>b.peso-a.peso).slice(0,6);
 }
 function columnaTemporada(id,V){
@@ -1972,11 +2259,11 @@ function columnaTemporada(id,V){
   else if(gap>3*q)s.push(`${nombre(L0.id)} ya ${V.et?`ganó ${artEt(V.et.n)} ${V.et.n}`:'es campeón'}: le saca ${gap} puntos a ${nombre(L1.id)} y ${quedan(q)}, así que nadie lo puede alcanzar.`);
   else{
     const N=q>=10?6:3,cerca=t.slice(1).filter(r=>L0.pts-r.pts<=N);
-    if(!cerca.length)s.push([`${nombre(L0.id)} se está escapando: le saca ${cant(gap,'punto')} a ${nombre(L1.id)} y ${quedan(q)}.`,`${Mayus(cant(gap,'punto'))} separan a ${nombre(L0.id)} de ${nombre(L1.id)}, su escolta, y ${quedan(q)}.`,`Con ${cant(gap,'punto')} de ventaja sobre ${nombre(L1.id)}, ${nombre(L0.id)} toma distancia; ${quedan(q)}.`][f%3]);
-    else if(cerca.length===1)s.push(gap?`${nombre(L1.id)}, a ${cant(gap,'punto')}, es el único que le sigue el ritmo a ${nombre(L0.id)}; ${quedan(q)}.`:`${nombre(L0.id)} y ${nombre(L1.id)} van igualados en ${L0.pts} puntos (${nombre(L0.id)} queda primero por diferencia de gol) y ${quedan(q)}: mano a mano por el título.`);
+    if(!cerca.length)s.push([`${nombre(L0.id)} se está escapando: le saca ${cant(gap,'punto')} a ${nombre(L1.id)} y ${quedan(q)}.`,`${Mayus(cant(gap,'punto'))} separan a ${nombre(L0.id)} de ${nombre(L1.id)}, su escolta, y ${quedan(q)}.`,`Con ${cant(gap,'punto')} de ventaja sobre ${nombre(L1.id)}, ${nombre(L0.id)} toma distancia; ${quedan(q)}.`,`Hoy el campeonato tiene dueño provisorio: ${nombre(L0.id)}, con ${cant(gap,'punto')} de margen y ${cant(q,'fecha',0,1)} por jugar.`,`Alcanzar a ${nombre(L0.id)} se hace cuesta arriba: ${nombre(L1.id)}, el más cercano, está a ${cant(gap,'punto')} y ${quedan(q)}.`][turnoDe(5,'esc',f)]);
+    else if(cerca.length===1)s.push(gap?[`${nombre(L1.id)}, a ${cant(gap,'punto')}, es el único que le sigue el ritmo a ${nombre(L0.id)}; ${quedan(q)}.`,`El título es cosa de dos: ${nombre(L0.id)} y ${nombre(L1.id)}, separados por ${cant(gap,'punto')}, y ${quedan(q)}.`,`Con ${cant(q,'fecha',0,1)} por delante, solo ${nombre(L1.id)} aguanta el paso de ${nombre(L0.id)}: está a ${cant(gap,'punto')}.`][turnoDe(3,'dos',f)]:`${nombre(L0.id)} y ${nombre(L1.id)} van igualados en ${L0.pts} puntos (${nombre(L0.id)} queda primero por diferencia de gol) y ${quedan(q)}: mano a mano por el título.`);
     else if(cerca.length===2)s.push(`La pelea por el título está abierta: ${nombre(cerca[0].id)} está a ${cerca[0].pts===L0.pts?'igual puntaje':cant(L0.pts-cerca[0].pts,'punto')} de ${nombre(L0.id)} y ${nombre(cerca[1].id)}, a ${cant(L0.pts-cerca[1].pts,'punto')}; ${quedan(q)}.`.replace('está a igual puntaje de','tiene los mismos puntos que'));
     else if(f<8){const c3=t.slice(1).filter(r=>L0.pts-r.pts<=3).length;s.push(c3>=2?`Recién van ${cant(f,'fecha',0,1)} y la tabla está apretada: ${nombre(L0.id)} lidera con ${L0.pts} puntos y hay ${cant(c3,'equipo')} a tres puntos o menos.`:`${nombre(L0.id)} arrancó firme: lidera con ${L0.pts} puntos en ${cant(f,'fecha',0,1)}${gap?`, ${cant(gap,'punto')} más que ${nombre(L1.id)}`:''}.`);}
-    else s.push(`Hay ${cant(cerca.length+1,'equipo')} separados por ${cant(N,'punto')} o menos en la parte de arriba y ${quedan(q)}: el campeonato está para cualquiera.`);
+    else s.push([`Hay ${cant(cerca.length+1,'equipo')} separados por ${cant(N,'punto')} o menos en la parte de arriba y ${quedan(q)}: el campeonato está para cualquiera.`,`Nadie se despega: ${cant(cerca.length+1,'equipo')} entran en ${cant(N,'punto')} y ${quedan(q)}.`,`${nombre(L0.id)} manda, pero con ${cant(cerca.length,'equipo')} respirándole en la nuca. ${Mayus(quedan(q))}.`,`Campeonato parejo como pocos: ${cant(cerca.length+1,'equipo')} pelean arriba en un pañuelo de ${cant(N,'punto')}.`][turnoDe(4,'par',f)]);
     if(cerca.length)eqs.push(...cerca.slice(0,2).map(r=>r.id));
   }
   const bj=V.L.baja,n=bj?Math.min(bj.n|0,t.length-1):0;
@@ -1993,10 +2280,12 @@ function columnaTemporada(id,V){
   }
   const c=ultimoCampeonLiga(id),pc=t.findIndex(r=>r.id===c);
   if(c&&pc>0&&q>0&&s.length<3)s.push(`El campeón ${S.se.year-1}, ${nombre(c)}, marcha ${pc+1}.º a ${cant(L0.pts-t[pc].pts,'punto')} de la punta.`);
-  else if(c&&pc===0&&q>0&&s.length<3)s.push([`${nombre(c)}, el campeón defensor, es el que manda.`,`${nombre(c)}, campeón ${S.se.year-1}, no afloja y sigue primero.`,`Y arriba está ${nombre(c)}, el mismo que dio la vuelta el año pasado.`][f%3]);
+  else if(c&&pc===0&&q>0&&s.length<3)s.push([`${nombre(c)}, el campeón defensor, es el que manda.`,`${nombre(c)}, campeón ${S.se.year-1}, no afloja y sigue primero.`,`Y arriba está ${nombre(c)}, el mismo que dio la vuelta el año pasado.`][turnoDe(3,'def',f)]);
   return{tipo:'temporada',titulo:'Cómo viene la temporada',texto:s.join(' '),equipos:[...new Set(eqs)],peso:q===0?90:55};
 }
+const ponerOrd=id=>{ptOrd=Math.max(0,ligas().findIndex(l=>l.id===id));};
 function portalFecha(ligaId){
+  ponerOrd(ligaId);
   const se=S.se,V=se&&vistaLiga(ligaId);if(!V)return[];
   const d=comp(ligaId),p=d?d.p:paisComp(ligaId),out=[];
   // la liga ya terminó: copas de la fecha y el resumen final
@@ -2012,14 +2301,18 @@ function portalFecha(ligaId){
     const r=deEquipo(L0.id,ronda);
     if(P0&&P0.id!==L0.id){
       const rp=deEquipo(P0.id,ronda);
-      dato(`${nombre(L0.id)}, nuevo puntero`,`${r?Mayus(fraseRes(r))+(r.riv===P0.id?`, que era el puntero, y lo pasó`:rp&&rp.gf<=rp.gc?` y aprovechó que ${nombre(P0.id)} ${fraseRes(rp)}`:''):`Descansó y aprovechó que ${nombre(P0.id)} ${rp?fraseRes(rp):'no sumó'}`}. ${gap?`Queda arriba por ${cant(gap,'punto')}.`:`Quedó igualado en ${L0.pts} puntos con ${nombre(L1.id)}, pero lo supera por diferencia de gol.`}`,[L0.id,P0.id],80);
+      dato(vari('nuevoP',f,[`${nombre(L0.id)}, nuevo puntero`,`Cambió la punta: ${nombre(L0.id)}`,`${nombre(L0.id)} se sube a lo más alto`,`Hay líder nuevo: ${nombre(L0.id)}`,`${nombre(L0.id)} desbancó a ${nombre(P0.id)}`]),`${r?Mayus(fraseRes(r))+(r.riv===P0.id?`, que era el puntero, y lo pasó`:rp&&rp.gf<=rp.gc?` y aprovechó que ${nombre(P0.id)} ${fraseRes(rp)}`:''):`Descansó y aprovechó que ${nombre(P0.id)} ${rp?fraseRes(rp):'no sumó'}`}. ${gap?`Queda arriba por ${cant(gap,'punto')}.`:`Quedó igualado en ${L0.pts} puntos con ${nombre(L1.id)}, pero lo supera por diferencia de gol.`}`,[L0.id,P0.id],80);
     }else{
       const g0=t0[1]?t0[0].pts-t0[1].pts:0,dg=gap-g0;
-      const tx=gap?`Tiene ${L0.pts} puntos, ${cant(gap,'punto')} más que ${nombre(L1.id)}.${dg>0?` Esta fecha estiró la ventaja${r?`: ${fraseRes(r)}`:''}.`:dg<0&&r?` ${Mayus(fraseRes(r))} y se le acercaron.`:''}`:`Comparte los ${L0.pts} puntos con ${nombre(L1.id)} y queda primero por diferencia de gol.`;
-      dato(`${nombre(L0.id)} sigue arriba`,tx,[L0.id,L1.id],dg>0?42:dg<0?48:38);
+      const res=r?fraseRes(r):'';
+      const tx=!gap?vari('igual',f,[`Comparte los ${L0.pts} puntos con ${nombre(L1.id)} y queda primero por diferencia de gol.`,`Tiene los mismos ${L0.pts} puntos que ${nombre(L1.id)}. Lo que los separa es la diferencia de gol.`,`${nombre(L1.id)} lo alcanzó en ${L0.pts} puntos, pero la diferencia de gol lo deja arriba.`])
+        :dg>0&&r?vari('estira',f,[`Tiene ${L0.pts} puntos, ${cant(gap,'punto')} más que ${nombre(L1.id)}. Esta fecha estiró la ventaja: ${res}.`,`${Mayus(res)} y ahora le saca ${cant(gap,'punto')} a ${nombre(L1.id)}.`,`Fecha redonda: ${res} y la diferencia con ${nombre(L1.id)} subió a ${cant(gap,'punto')}.`,`Se aleja. ${Mayus(res)} y suma ${L0.pts}; ${nombre(L1.id)} quedó en ${L1.pts}.`])
+        :dg<0&&r?vari('acerca',f,[`Tiene ${L0.pts} puntos, ${cant(gap,'punto')} más que ${nombre(L1.id)}. ${Mayus(res)} y se le acercaron.`,`${Mayus(res)} y ${nombre(L1.id)} quedó a ${cant(gap,'punto')}.`,`La ventaja se achicó: ${res} y ahora son ${cant(gap,'punto')} sobre ${nombre(L1.id)}.`])
+        :vari('sigue',f,[`Tiene ${L0.pts} puntos, ${cant(gap,'punto')} más que ${nombre(L1.id)}.`,`Suma ${L0.pts} y ${nombre(L1.id)}, el que lo sigue, ${L1.pts}.`,`${nombre(L1.id)} no pudo descontar y sigue a ${cant(gap,'punto')}.`,...(r?[`${Mayus(res)} y mantiene ${cant(gap,'punto')} de diferencia sobre ${nombre(L1.id)}.`]:[])]);
+      dato(vari('sigueT',f,[`${nombre(L0.id)} sigue arriba`,`${nombre(L0.id)} no suelta la punta`,`Manda ${nombre(L0.id)}`,`${nombre(L0.id)}, primero con ${L0.pts}`,`Todos persiguen a ${nombre(L0.id)}`,`La punta es de ${nombre(L0.id)}`,`${nombre(L0.id)} mira a todos desde arriba`]),tx,[L0.id,L1.id],dg>0?42:dg<0?48:38);
     }
   }else if(f===1&&L0.pts===3){
-    const r=deEquipo(L0.id,ronda);if(r)dato(`Arrancó la liga`,`${nombre(L0.id)} ${fraseRes(r,1)} y es el primer puntero del torneo.`,[L0.id],40);
+    const r=deEquipo(L0.id,ronda);if(r)dato(vari('arranca',f,[`Arrancó la liga`,`Primera fecha, primer líder`,`Se puso en marcha el torneo`,`Buen debut de ${nombre(L0.id)}`]),vari('arrancaT',f,[`${nombre(L0.id)} ${fraseRes(r,1)} y es el primer puntero del torneo.`,`El mejor arranque fue el de ${nombre(L0.id)}, que ${fraseRes(r,1)}.`,`${nombre(L0.id)} ${fraseRes(r,1)} y encabeza la primera tabla.`]),[L0.id],40);
   }
   // goleada de la fecha y sorpresa
   const jug=ronda.filter(m=>m[2]!=null),gol=jug.slice().sort((a,b)=>Math.abs(b[2]-b[3])-Math.abs(a[2]-a[3])||(b[2]+b[3])-(a[2]+a[3]))[0];
@@ -2027,15 +2320,15 @@ function portalFecha(ligaId){
   if(gol&&Math.abs(gol[2]-gol[3])>=3){
     const w=gol[2]>gol[3]?0:1,a=autoresDe(gol,w),top=a[0];
     if(top&&top[1]>=3)usados.add('hat'+gol[w]);
-    dato(`Goleada de ${nombre(gol[w])}`,`${Mayus(fraseRes(deEquipo(gol[w],[gol]),1))}${gol[w]===gol[0]?' en su cancha':' de visitante'}.${top&&top[1]>=2?` ${top[0].n} hizo ${cant(top[1],'gol','goles')}.`:''}`,[gol[w],gol[1-w]],50+Math.abs(gol[2]-gol[3])*5+(top&&top[1]>=3?8:0),'gol'+gol[w]);
+    dato(vari('gol',f,[`Goleada de ${nombre(gol[w])}`,`${nombre(gol[w])} no tuvo piedad`,`Paliza de ${nombre(gol[w])}`,`${nombre(gol[w])} lo resolvió por goleada`,`Festival de goles de ${nombre(gol[w])}`,`Tarde para olvidar de ${nombre(gol[1-w])}`]),vari('golT',f,[`${Mayus(fraseRes(deEquipo(gol[w],[gol]),1))}${gol[w]===gol[0]?' en su cancha':' de visitante'}.`,`${gol[w]===gol[0]?'En su cancha':'De visitante'}, ${fraseRes(deEquipo(gol[w],[gol]),1)}. Fue la mayor diferencia de la fecha.`,`Fue ${Math.max(gol[2],gol[3])}-${Math.min(gol[2],gol[3])} ante ${nombre(gol[1-w])}${gol[w]===gol[0]?', frente a su gente':', y de visitante'}.`])+(top&&top[1]>=2?` ${top[0].n} hizo ${cant(top[1],'gol','goles')}.`:''),[gol[w],gol[1-w]],50+Math.abs(gol[2]-gol[3])*5+(top&&top[1]>=3?8:0),'gol'+gol[w]);
   }else{
     // sin goleada: el partido con más goles, si fue de cinco o más
     const mg=jug.slice().sort((a,b)=>(b[2]+b[3])-(a[2]+a[3]))[0];
-    if(mg&&mg[2]+mg[3]>=5)dato(`El partido con más goles`,`${nombre(mg[0])} ${mg[2]}-${mg[3]} ${nombre(mg[1])}: ${mg[2]===mg[3]?'un empate de ida y vuelta':`ganó ${nombre(mg[2]>mg[3]?mg[0]:mg[1])} en un partido abierto`}.`,[mg[0],mg[1]],40+(mg[2]+mg[3])*2,'gol'+mg[0]);
+    if(mg&&mg[2]+mg[3]>=5)dato(vari('mg',f,[`El partido con más goles`,`${Mayus(cant(mg[2]+mg[3],'gol','goles'))} en un solo partido`,`El partidazo de la fecha`,`No faltaron goles`]),`${nombre(mg[0])} ${mg[2]}-${mg[3]} ${nombre(mg[1])}: ${mg[2]===mg[3]?vari('mgE',f,['un empate de ida y vuelta','ninguno se guardó nada','un punto para cada uno y aplausos para los dos']):vari('mgG',f,[`ganó ${nombre(mg[2]>mg[3]?mg[0]:mg[1])} en un partido abierto`,`se lo llevó ${nombre(mg[2]>mg[3]?mg[0]:mg[1])} después de un ida y vuelta`,`tres puntos para ${nombre(mg[2]>mg[3]?mg[0]:mg[1])} en una lluvia de goles`])}.`,[mg[0],mg[1]],40+(mg[2]+mg[3])*2,'gol'+mg[0]);
   }
   const r0Fila=id=>t0.find(r=>r.id===id);
   const sorp=jug.filter(m=>m[2]!==m[3]).map(m=>{const w=m[2]>m[3]?0:1;return{m,w:m[w],l:m[1-w],d:nivel(m[1-w])-nivel(m[w])};}).filter(z=>z.d>=14).sort((a,b)=>b.d-a.d)[0];
-  if(sorp&&!usados.has('gol'+sorp.w))dato(`Batacazo de ${nombre(sorp.w)}`,`Nadie lo esperaba: ${fraseRes(deEquipo(sorp.w,[sorp.m]))}. ${pos(sorp.l)===1?`Igual, ${nombre(sorp.l)} sigue primero.`:`${nombre(sorp.l)} queda ${pos(sorp.l)}.º.`}${r0Fila(sorp.w)&&!r0Fila(sorp.w).g&&f>3?` Además, es su primera victoria en el torneo.`:''}`,[sorp.w,sorp.l],58,'win'+sorp.w);
+  if(sorp&&!usados.has('gol'+sorp.w))dato(vari('bat',f,[`Batacazo de ${nombre(sorp.w)}`,`${nombre(sorp.w)} dio la sorpresa`,`El golpe de la fecha`,`${nombre(sorp.w)} hizo tropezar a ${nombre(sorp.l)}`,`Contra todos los pronósticos`]),`${vari('batT',f,['Nadie lo esperaba','Era el partido más desparejo de la fecha y pasó lo impensado','Llegaba como punto y se fue con los tres','Ni sus hinchas lo tenían en los planes'])}: ${nombre(sorp.w)} ${fraseRes(deEquipo(sorp.w,[sorp.m]))}. ${pos(sorp.l)===1?`Igual, ${nombre(sorp.l)} sigue primero.`:`${nombre(sorp.l)} queda ${pos(sorp.l)}.º.`}${r0Fila(sorp.w)&&!r0Fila(sorp.w).g&&f>3?` Además, es su primera victoria en el torneo.`:''}`,[sorp.w,sorp.l],58,'win'+sorp.w);
   // tripletes
   for(const m of jug)for(const lado of[0,1]){const a=autoresDe(m,lado)[0];if(a&&a[1]>=3){
     const r=deEquipo(m[lado],[m]);dato(`${a[1]===3?'Triplete':a[1]===4?'Póker':'Manito'} de ${a[0].n}`,`Hizo ${cant(a[1],'gol','goles')} para ${nombre(m[lado])}, que ${fraseRes(r)}.`,[m[lado]],66+a[1]*2,'hat'+m[lado]);}}
@@ -2044,9 +2337,9 @@ function portalFecha(ligaId){
   let hito=null;for(const x of gA){const b=antes[x.t+'.'+x.j]||0;for(const M of[30,25,20,15,10,5])if(b<M&&x.n>=M){if(!hito||M>hito.M)hito={x,M};break;}}
   if(hito&&hito.M>=5){const x=hito.x,ap=plantel(x.t,S.se.year)[x.j].ap,lid=gA[0],solo=gA[1]?gA[1].n<lid.n:true;
     const tx=lid===x&&solo?`Es el goleador del torneo${gA[1]?`, ${cant(x.n-gA[1].n,'gol','goles')} arriba de ${plantel(gA[1].t,S.se.year)[gA[1].j].ap}`:''}.`:lid.n>x.n?`Está a ${cant(lid.n-x.n,'gol','goles')} de ${plantel(lid.t,S.se.year)[lid.j].ap} (${nombre(lid.t)}), que lidera la tabla.`:`Comparte la cima de la tabla de goleadores.`;
-    dato(`${ap} llegó a ${x.n} goles`,`${x.nom} (${nombre(x.t)}) ${x.n-hito.M?`pasó los ${hito.M}`:`ya tiene ${hito.M}`} en ${V.fg||f} fechas. ${tx}`,[x.t],36+hito.M*1.2);}
+    dato(vari('hito',f,[`${ap} llegó a ${x.n} goles`,`${ap} ya suma ${x.n}`,`${x.n} goles de ${ap}`,`${ap} no para: ${x.n} goles`]),`${x.nom} (${nombre(x.t)}) ${x.n-hito.M?`pasó los ${hito.M}`:`ya tiene ${hito.M}`} en ${V.fg||f} fechas. ${tx}`,[x.t],36+hito.M*1.2);}
   else if(gA[0]&&gB[0]&&f>=4&&(gA[0].t!==gB[0].t||gA[0].j!==gB[0].j)&&(!gA[1]||gA[1].n<gA[0].n)){const x=gA[0];
-    dato(`${plantel(x.t,S.se.year)[x.j].ap}, nuevo goleador`,`${x.nom} (${nombre(x.t)}) quedó solo arriba en la tabla de goleadores, con ${x.n}.`,[x.t],40);}
+    dato(`${plantel(x.t,S.se.year)[x.j].ap}, nuevo goleador`,vari('gold',f,[`${x.nom} (${nombre(x.t)}) quedó solo arriba en la tabla de goleadores, con ${x.n}.`,`Con ${x.n}, ${x.nom} es el que más convirtió. Juega en ${nombre(x.t)}.`,`${x.nom}, de ${nombre(x.t)}, pasó a todos y manda con ${x.n} goles.`]),[x.t],40);}
   // rachas
   let mejorG=null,mejorI=null,peorP=null,sinG=null;
   for(const r of t){
@@ -2060,14 +2353,30 @@ function portalFecha(ligaId){
   const r0=t0.length?Object.fromEntries(t0.map(r=>[r.id,r])):{};
   for(const m of jug){const w=m[2]>m[3]?m[0]:m[3]>m[2]?m[1]:null;if(!w||!r0[w])continue;const b=r0[w];
     if(!b.g&&b.pj>=3){dato(`Primera victoria de ${nombre(w)}`,`Tardó ${cant(b.pj+1,'fecha',0,1)} en ganar en el torneo: ${fraseRes(deEquipo(w,[m]))}.`,[w],56,'win'+w);}
-    else{const n=actualSeguidas(b.f,x=>x!=='G');if(n>=4)dato(`${nombre(w)} volvió a ganar`,`${Mayus(fraseRes(deEquipo(w,[m])))} y cortó una racha de ${cant(n,'partido')} sin victorias.`,[w],40+Math.min(n,10)*2,'win'+w);}}
-  if(mejorG)dato(`${mejorG[1]<=10?Mayus(ORD_F[mejorG[1]]):mejorG[1]+'.ª'} victoria seguida de ${nombre(mejorG[0])}`,`${Mayus(fraseRes(deEquipo(mejorG[0],ronda)))}. Es la mejor racha del torneo en este momento.`,[mejorG[0]],30+mejorG[1]*4,'racha'+mejorG[0]);
+    else{const n=actualSeguidas(b.f,x=>x!=='G');if(n>=4)dato(vari('volvio',f,[`${nombre(w)} volvió a ganar`,`Desahogo de ${nombre(w)}`,`${nombre(w)} cortó la mala racha`,`Al fin ganó ${nombre(w)}`]),vari('volvioT',f,[`${Mayus(fraseRes(deEquipo(w,[m])))} y cortó una racha de ${cant(n,'partido')} sin victorias.`,`Llevaba ${cant(n,'partido')} sin festejar y esta vez ${fraseRes(deEquipo(w,[m]))}.`,`Después de ${cant(n,'partido')} sin victorias, ${fraseRes(deEquipo(w,[m]))}.`]),[w],40+Math.min(n,10)*2,'win'+w);}}
+  if(mejorG)dato(`${mejorG[1]<=10?Mayus(ORD_F[mejorG[1]]):mejorG[1]+'.ª'} victoria seguida de ${nombre(mejorG[0])}`,`${Mayus(fraseRes(deEquipo(mejorG[0],ronda)))}. ${vari('rachaT',f,['Es la mejor racha del torneo en este momento.','Nadie viene mejor que ellos.','Hoy es el rival que nadie quiere cruzarse.','El envión ya se nota en la tabla.'])}`,[mejorG[0]],30+mejorG[1]*4,'racha'+mejorG[0]);
   const invictos=f>=6?t.filter(r=>!r.p):[];
-  if(invictos.length===1)dato(`${nombre(invictos[0].id)}, el único invicto`,`Lleva ${f} fechas sin perder: ${invictos[0].g} triunfos y ${cant(invictos[0].e,'empate')}.`,[invictos[0].id],44,'inv'+invictos[0].id);
-  else if(mejorI)dato(`${nombre(mejorI[0])} no pierde`,`Ya son ${cant(mejorI[1],'partido')} sin derrotas.`,[mejorI[0]],28+mejorI[1]*2,'inv'+mejorI[0]);
-  if(peorP)dato(`${nombre(peorP[0])} no levanta`,`Perdió los últimos ${peorP[1]} partidos y está ${pos(peorP[0])}.º.`,[peorP[0]],28+peorP[1]*5,'mal'+peorP[0]);
-  if(sinG)dato(`${nombre(sinG[0])}, sin ganar`,`Ya ${sinG[1]>1?'van':'va'} ${cant(sinG[1],'partido')} sin una victoria y está ${pos(sinG[0])}.º.`,[sinG[0]],24+sinG[1]*2,'mal'+sinG[0]);
-  if(f>=6){const df=t.slice().sort((a,b)=>b.gc-a.gc);if(df[1]&&df[0].gc>=df[1].gc+3)dato(`${nombre(df[0].id)}, la defensa más vulnerada`,`Le hicieron ${df[0].gc} goles en ${df[0].pj} partidos, ${df[0].gc-df[1].gc} más que a cualquier otro.`,[df[0].id],18);}
+  if(invictos.length===1)dato(`${nombre(invictos[0].id)}, el único invicto`,`${vari('inv',f,[`Lleva ${f} fechas sin perder`,`Pasaron ${f} fechas y nadie le pudo ganar`,`Todos los demás ya perdieron al menos una vez`])}: ${invictos[0].g} triunfos y ${cant(invictos[0].e,'empate')}.`,[invictos[0].id],44,'inv'+invictos[0].id);
+  else if(mejorI)dato(vari('noP',f,[`${nombre(mejorI[0])} no pierde`,`A ${nombre(mejorI[0])} cuesta ganarle`,`${nombre(mejorI[0])}, duro de vencer`]),vari('noPT',f,[`Ya son ${cant(mejorI[1],'partido')} sin derrotas.`,`Hace ${cant(mejorI[1],'partido')} que no se va con las manos vacías.`,`Lleva ${cant(mejorI[1],'partido')} seguidos sumando.`]),[mejorI[0]],28+mejorI[1]*2,'inv'+mejorI[0]);
+  if(peorP)dato(vari('noL',f,[`${nombre(peorP[0])} no levanta`,`La caída de ${nombre(peorP[0])}`,`${nombre(peorP[0])} está en problemas`,`Momento difícil para ${nombre(peorP[0])}`]),vari('noLT',f,[`Perdió los últimos ${peorP[1]} partidos y está ${pos(peorP[0])}.º.`,`Encadenó ${cant(peorP[1],'derrota',0,1)} y quedó ${pos(peorP[0])}.º.`,`Son ${cant(peorP[1],'derrota',0,1)} al hilo. Hoy marcha ${pos(peorP[0])}.º.`]),[peorP[0]],28+peorP[1]*5,'mal'+peorP[0]);
+  if(sinG)dato(vari('sinG',f,[`${nombre(sinG[0])}, sin ganar`,`A ${nombre(sinG[0])} se le niega el triunfo`,`${nombre(sinG[0])} no encuentra la victoria`]),`Ya ${sinG[1]>1?'van':'va'} ${cant(sinG[1],'partido')} sin una victoria y está ${pos(sinG[0])}.º.`,[sinG[0]],24+sinG[1]*2,'mal'+sinG[0]);
+  if(f>=6){const df=t.slice().sort((a,b)=>b.gc-a.gc);if(df[1]&&df[0].gc>=df[1].gc+3)dato(vari('df',f,[`${nombre(df[0].id)}, la defensa más vulnerada`,`A ${nombre(df[0].id)} le llegan fácil`,`${nombre(df[0].id)} sufre atrás`]),`Le hicieron ${df[0].gc} goles en ${df[0].pj} partidos, ${df[0].gc-df[1].gc} más que a cualquier otro.`,[df[0].id],18);}
+  // el que más escaló o cayó en la tabla, los arcos en cero, la fecha de los empates y lo que se viene
+  if(f>=4&&t0.length){
+    let sb=null,bj=null;t.forEach((r,i)=>{const k=t0.findIndex(x=>x.id===r.id)-i;if(k>=3&&(!sb||k>sb[1]))sb=[r.id,k,i+1];if(k<=-3&&(!bj||k<bj[1]))bj=[r.id,k,i+1];});
+    const rs=sb&&deEquipo(sb[0],ronda),rb=bj&&deEquipo(bj[0],ronda);
+    if(rs)dato(vari('sube',f,[`${nombre(sb[0])} pega un salto`,`${nombre(sb[0])} trepó ${cant(sb[1],'puesto')}`,`El que más subió: ${nombre(sb[0])}`]),`${Mayus(fraseRes(rs))} y pasó del ${sb[2]+sb[1]}.º al ${sb[2]}.º puesto.`,[sb[0]],33+sb[1]*2,'win'+sb[0]);
+    if(rb)dato(vari('baja',f,[`${nombre(bj[0])} se cae en la tabla`,`${nombre(bj[0])} perdió ${cant(-bj[1],'puesto')}`,`Fecha cara para ${nombre(bj[0])}`]),`${Mayus(fraseRes(rb))} y bajó del ${bj[2]+bj[1]}.º al ${bj[2]}.º puesto.`,[bj[0]],27-bj[1]*2,'mal'+bj[0]);
+  }
+  {const ceros=id=>{let n=0;for(let i=f-1;i>=0;i--){const x=deEquipo(id,V.L.rounds[i]);if(!x)continue;if(x.gc)break;n++;}return n;};let b=null;
+    for(const r of t){if(!deEquipo(r.id,ronda))continue;const n=ceros(r.id);if(n>=3&&(!b||n>b[1]))b=[r.id,n];}
+    if(b)dato(vari('cero',f,[`Arco cerrado en ${nombre(b[0])}`,`A ${nombre(b[0])} no le hacen goles`,`El muro de ${nombre(b[0])}`]),vari('ceroT',f,[`Lleva ${cant(b[1],'partido')} seguidos sin que le conviertan.`,`${Mayus(cant(b[1],'partido'))} al hilo con el arco en cero.`,`Hace ${cant(b[1],'partido')} que su arquero no va a buscar la pelota adentro.`]),[b[0]],26+b[1]*4,'cero');}
+  {const em=jug.filter(m=>m[2]===m[3]).length,tg=jug.reduce((a,m)=>a+m[2]+m[3],0),n=jug.length;
+    if(n>=5&&em>=n*.6)dato(vari('emp',f,[`La fecha de los empates`,`Nadie se sacó ventaja`,`Puntos repartidos`]),`${Mayus(cant(em,'partido'))} de los ${n<=10?NUM_TXT[n]:n} terminaron igualados.`,[],37);
+    else if(n>=5&&tg/n>=3.8)dato(vari('llu',f,[`Lluvia de goles`,`Una fecha para los delanteros`,`Los arqueros, a sufrir`]),`Hubo ${tg} goles en ${n<=10?NUM_TXT[n]:n} partidos.`,[],36);
+    else if(n>=5&&tg/n<=1.6)dato(vari('pocos',f,[`Faltaron los goles`,`La fecha de los arqueros`,`Mucha defensa y poco gol`]),`Apenas ${cant(tg,'gol','goles')} en ${n<=10?NUM_TXT[n]:n} partidos.`,[],36);}
+  if(f>=4&&V.L.rounds[f]){let b=null;for(const m of V.L.rounds[f]){const a=pos(m[0]),z=pos(m[1]);let cn=null;try{cn=clasicoNombre(m[0],m[1]);}catch(e){}const v=cn?0:a+z;if((cn||(a<=5&&z<=5))&&(!b||v<b.v))b={m,a,z,cn,v};}
+    if(b){const[x,y]=b.m;dato(b.cn?vari('vieneC',f,[`Se viene el clásico`,`La próxima hay clásico`,`Semana de clásico`]):vari('viene',f,[`Se viene un partidazo`,`El partido de la próxima fecha`,`Para agendar`,`Duelo de arriba`]),b.cn?`${nombre(x)} recibe a ${nombre(y)} la próxima fecha. Llegan ${b.a}.º y ${b.z}.º.`:vari('vieneT',f,[`${nombre(x)}, ${b.a}.º, recibe a ${nombre(y)}, ${b.z}.º.`,`${nombre(x)} y ${nombre(y)} se cruzan la próxima fecha: están ${b.a}.º y ${b.z}.º.`,`En la cancha de ${nombre(x)}, con ${nombre(y)} de visitante. Van ${b.a}.º y ${b.z}.º.`]),[x,y],b.cn?54:39);}}
   // lo que dice la gente: los dos equipos con la situación más fuerte
   const cand=[];
   const c=ultimoCampeonLiga(ligaId);
@@ -2084,13 +2393,19 @@ function portalFecha(ligaId){
     const bj=V.L.baja;if(bj&&bj.n&&po>t.length-bj.n&&f>=nR*.3&&res&&res.gf<=res.gc&&(turno||!b||t0.findIndex(x=>x.id===id)<t.length-bj.n))cand.push(['descenso',id,{q,r:res},`${nombre(id)}, en zona de descenso`,38+(f/nR)*20]);
     if(id===c&&f>=5&&po>t.length/2&&turno)cand.push(['campeonMal',id,{pos:po},`El campeón, ${po}.º`,40]);
   }
+  // situaciones de menos peso, para que siempre haya alguien opinando y no hablen siempre los mismos
+  for(const r of t){const id=r.id,res=deEquipo(id,ronda),po=pos(id),az=hash(id+'|'+f)%8;if(!res)continue;
+    const n=actualSeguidas(r.f,x=>x==='G');if(n>=4)cand.push(['racha',id,{n,r:res},'',41+n]);
+    if(f>=4&&po>1&&po<=4&&res.gf>=res.gc)cand.push(['arriba',id,{pos:po,dif:L0.pts-r.pts,q,r:res},'',26+az]);
+    else if(f>=6&&po>t.length*.35&&po<t.length*.7)cand.push(['mitad',id,{pos:po,r:res},'',20+az]);
+    cand.push([res.gf>res.gc?'gano':res.gf<res.gc?'perdio':'empato',id,{r:res},'',18+az]);}
   cand.sort((a,b)=>b[4]-a[4]);
   const vistosT=new Set(),vistosE=new Set();
   for(const[tp,id,dd,tt,ps]of cand){if(gente.length>=2)break;if(vistosT.has(tp)||vistosE.has(id))continue;
     const it=itemGente(tp,id,f,dd,tt,ps);if(it){gente.push(it);vistosT.add(tp);vistosE.add(id);}}
   // clásicos y su hincha
   const cl=itemsClasico(V);
-  for(const it of cl){const m=ronda.find(x=>x[0]===it.equipos[0]&&x[1]===it.equipos[1]);if(m&&m[2]!==m[3]){const w=m[2]>m[3]?m[0]:m[1],g=itemGente('clasicoGano',w,f,{r:deEquipo(w,[m])},`Ganó el clásico`,85);if(g){gente.unshift(g);if(gente.length>2)gente.pop();}}}
+  for(const it of cl){const m=ronda.find(x=>x[0]===it.equipos[0]&&x[1]===it.equipos[1]);if(m&&m[2]!==m[3]){const per=(hash(m[0])+f)%3===0,w=(m[2]>m[3])!==per?m[0]:m[1],g=itemGente(per?'clasicoPerdio':'clasicoGano',w,f,{r:deEquipo(w,[m])},'',85);if(g){gente.unshift(g);if(gente.length>2)gente.pop();}}}
   const col=columnaTemporada(ligaId,V),cp=itemsCopa(p,V.F);
   // armado final: lo más interesante primero, sin pasarse de tres datos ni de seis tarjetas
   datos.sort((a,b)=>b.peso-a.peso);
@@ -2102,11 +2417,11 @@ function portalFecha(ligaId){
 }
 // cierre de temporada: campeón, goleador, descensos, la sorpresa; para la liga elegida (y su país)
 function portalTemporada(ligaId){
-  const id=ligaId||ui.liga,h=S.hist[S.hist.length-1];if(!h||!S.se.fin||h.year!==S.se.year)return[];
+  const id=ligaId||ui.liga,h=S.hist[S.hist.length-1];ponerOrd(id);if(!h||!S.se.fin||h.year!==S.se.year)return[];
   const l=h.ligas[id];if(!l||!l.tabla.length)return[];
   const out=[],tb=l.tabla,[c,pts,g,e,p,gf,gc]=tb[0],seg=tb[1],T=titulos(),nt=((T[c]||{})[id]||[]).length;
   if(l.camp&&l.camp.length){const k=l.camp.length;out.push({tipo:'dato',titulo:k>1?`Los campeones de ${h.year}`:`${nombre(c)}, campeón ${h.year}`,texto:k>1?l.camp.map(([n,t])=>`${n==='Campeón'?'Tabla anual':n}: ${nombre(t)}.`).join(' '):`Ganó ${artLiga(l.name)} ${l.name}.${nt>1?` Es su título número ${nt} en el juego.`:''}`,equipos:[...new Set(l.camp.map(x=>x[1]))],peso:100});}
-  else out.push({tipo:'dato',titulo:`${nombre(c)}, campeón ${h.year}`,texto:`Ganó ${artLiga(l.name)} ${l.name}${l.p&&PAISES[l.p]&&l.p!=='OTR'?` de ${PAISES[l.p]}`:''} con ${pts} puntos${seg?`, ${seg[1]===pts?'por diferencia de gol':cant(pts-seg[1],'punto')+' más que '+nombre(seg[0])}`:''}: ${g} triunfos, ${cant(e,'empate')} y ${cant(p,'derrota',0,1)}.${p===0?' Campeón invicto.':''}${nt>1?` Es su título número ${nt} en el juego.`:nt===1&&S.hist.length>1?' Es su primer título en el juego.':''}`,equipos:[c],peso:100});
+  else out.push({tipo:'dato',titulo:vari('camp',h.year,[`${nombre(c)}, campeón ${h.year}`,`El ${h.year} fue de ${nombre(c)}`,`${nombre(c)} dio la vuelta`,`${nombre(c)} se quedó con el título`]),texto:`Ganó ${artLiga(l.name)} ${l.name}${l.p&&PAISES[l.p]&&l.p!=='OTR'?` de ${PAISES[l.p]}`:''} con ${pts} puntos${seg?`, ${seg[1]===pts?'por diferencia de gol':cant(pts-seg[1],'punto')+' más que '+nombre(seg[0])}`:''}: ${g} triunfos, ${cant(e,'empate')} y ${cant(p,'derrota',0,1)}.${p===0?' Campeón invicto.':''}${nt>1?` Es su título número ${nt} en el juego.`:nt===1&&S.hist.length>1?' Es su primer título en el juego.':''}`,equipos:[c],peso:100});
   const gl=h.gol&&h.gol[id];
   if(gl&&gl.length){const[n0,t0,k]=gl[0];out.push({tipo:'dato',titulo:gl.length>1?`Goleadores del año, con ${k}`:`${n0.split(' ').slice(1).join(' ')||n0}, goleador del año`,texto:gl.length>1?`Terminaron igualados ${lista(gl.map(([n,t])=>`${n} (${nombre(t)})`))}.`:`${n0} (${nombre(t0)}) terminó con ${k} goles.`,equipos:gl.map(x=>x[1]),peso:80});}
   if(l.desc&&l.desc.length){const ab=l.par&&h.ligas[l.par]?h.ligas[l.par].asc:[];
@@ -2114,13 +2429,18 @@ function portalTemporada(ligaId){
   // la sorpresa: el que terminó más arriba de lo que decía su nivel de siempre
   const esp=tb.map(r=>r[0]).filter(t=>S.teams[t]).sort((a,b)=>S.teams[b].base-S.teams[a].base);
   let sor=null,dec=null;tb.forEach((r,i)=>{const k=esp.indexOf(r[0]);if(k<0)return;const d=k-i;if(i<=3&&d>=4&&(!sor||d>sor[1]))sor=[r[0],d,i+1];if(k<=1&&i-k>=5&&(!dec||i-k>dec[1]))dec=[r[0],i-k,i+1];});
-  if(sor&&sor[0]!==c)out.push({tipo:'dato',titulo:`La sorpresa: ${nombre(sor[0])}`,texto:`Terminó ${sor[2]}.º, muy por encima de lo que se esperaba de su plantel.`,equipos:[sor[0]],peso:60});
-  if(dec)out.push({tipo:'dato',titulo:`El año para olvidar de ${nombre(dec[0])}`,texto:`Uno de los candidatos y terminó ${dec[2]}.º.`,equipos:[dec[0]],peso:55});
+  if(sor&&sor[0]!==c)out.push({tipo:'dato',titulo:vari('sor',h.year,[`La sorpresa: ${nombre(sor[0])}`,`El gran año de ${nombre(sor[0])}`,`${nombre(sor[0])} rompió los pronósticos`]),texto:vari('sorT',h.year,[`Terminó ${sor[2]}.º, muy por encima de lo que se esperaba de su plantel.`,`Por plantel no estaba entre los primeros, y acabó ${sor[2]}.º.`,`Quedó ${sor[2]}.º, ${cant(sor[1],'puesto')} más arriba de lo que decía su nivel.`]),equipos:[sor[0]],peso:60});
+  if(dec)out.push({tipo:'dato',titulo:vari('dec',h.year,[`El año para olvidar de ${nombre(dec[0])}`,`La decepción: ${nombre(dec[0])}`,`¿Qué le pasó a ${nombre(dec[0])}?`]),texto:vari('decT',h.year,[`Uno de los candidatos y terminó ${dec[2]}.º.`,`Arrancó entre los favoritos y acabó ${dec[2]}.º.`,`Tenía plantel para pelear arriba y quedó ${dec[2]}.º.`]),equipos:[dec[0]],peso:55});
   for(const cid in h.copas){const cp=h.copas[cid];if(cp.promo||!S.teams[cp.champ])continue;const pa=paisComp(id);if(cp.p!==pa&&S.teams[cp.champ].p!==pa)continue;
     out.push({tipo:'copa',titulo:`${nombre(cp.champ)} ganó ${artCopa(cp.name)} ${cp.name}`,texto:`Le ganó la final a ${nombre(cp.sub)}${textoFinal(cp.fin)}.`,equipos:[cp.champ,cp.sub],peso:70});}
-  const fy=1000+h.year;
-  const g1=itemGente('campeon',c,fy,{},`${nombre(c)} campeón`,85);if(g1)out.push(g1);
-  if(l.desc&&l.desc[0]){const g2=itemGente('bajo',l.desc[0],fy,{},`${nombre(l.desc[0])} se fue al descenso`,50);if(g2)out.push(g2);}
+  const fy=h.year,cs=[...new Set((l.camp&&l.camp.length?l.camp.map(x=>x[1]):[c]))],sb=tb.find(r=>!cs.includes(r[0])),voz=[];
+  const dice=(tp,eq,d,peso)=>{const g=itemGente(tp,eq,fy,d,'',peso);if(g)voz.push(g);};
+  dice('campeon',cs[0],{},85);
+  const asc=l.asc||[];if(asc.length)dice('subio',asc[(ptOrd+fy)%asc.length],{},72);
+  if(l.desc&&l.desc[0])dice('bajo',l.desc[(ptOrd+fy)%l.desc.length],{},50);
+  if(sor&&!cs.includes(sor[0])&&!asc.includes(sor[0]))dice('sorpresa',sor[0],{pos:sor[2]},48);
+  if(sb&&!(l.camp&&l.camp.length)&&!asc.includes(sb[0])&&(!sor||sor[0]!==sb[0]))dice('sub',sb[0],{dif:Math.max(0,pts-sb[1])},46);
+  out.push(...voz.slice(0,3));
   const rv=h.rec&&h.rec[id],bg=h.big&&h.big[id],s=[];
   if(rv&&rv[1]>=4)s.push(`La racha del año fue de ${nombre(rv[0])}, con ${rv[1]} victorias seguidas.`);
   if(bg)s.push(`La goleada más grande: ${nombre(bg[0])} ${bg[2]}-${bg[3]} ${nombre(bg[1])}.`);
@@ -2797,12 +3117,22 @@ function paisesCopa(c,prof=0){const o=new Set();if(!c||prof>4)return o;if(c.p!==
   return o;}
 // las que sigue el jugador: las de su país, las de su continente y las mundiales
 function copaMia(c){const mio=S.miPais;if(!mio||c.p===mio)return true;if(c.p!=='INT')return false;const con=(S.continentes||[]).find(c=>c[1].includes(mio));if(!con)return true;const p=paisesCopa(c);return p.has(mio)||con[1].some(x=>p.has(x));}
-/* con pocas copas van todas a la vista; con muchas, las de tu país, las de tu continente y las mundiales, y el resto en una lista */
+/* Cajón de competiciones, igual que en Ligas: continente, país y, abajo, lo que se juega ahí.
+   cs son competiciones; e guarda el continente y el país abiertos; act es lo que se elige. */
+const paisCaja=c=>c.p==='INT'||!PAISES[c.p]?'INT':c.p;
+const contCopa=c=>[...paisesCopa(c)].map(contDe).find(Boolean)||null;
+function cajon(cs,cur,act,e){
+  const act0=cs.find(c=>c.id===cur),C=(S.continentes||[]).map(([n])=>[n,cs.filter(c=>(c.p==='INT'?contCopa(c):contDe(c.p))===n)]).filter(c=>c[1].length),suelto=cs.filter(c=>!C.some(x=>x[1].includes(c)));
+  if(suelto.length)C.push([C.length?'Mundiales':'Todos',suelto]);
+  const c=C.find(x=>x[0]===e.cont)||C.find(x=>act0&&x[1].includes(act0))||C[0];if(!c)return'';
+  const ps=[...new Set(c[1].map(paisCaja))].sort((a,b)=>(b==='INT')-(a==='INT')||ORDEN.indexOf(a)-ORDEN.indexOf(b)),p=ps.includes(e.p)?e.p:act0&&c[1].includes(act0)?paisCaja(act0):ps[0],l=c[1].filter(x=>paisCaja(x)===p);
+  return`<div class="desp">${C.length>1?`<div class="conts" role="group" aria-label="Continentes">${C.map(([n])=>`<button data-act="cajaCont" data-v="${esc(n)}" aria-pressed="${n===c[0]}">${esc(n)}</button>`).join('')}</div>`:''}${ps.length>1?`<div class="desp-paises">${ps.map(x=>chip('cajaPais',x,x==='INT'?'Internacionales':PAISES[x],x===p)).join('')}</div>`:''}<div class="desp-comps">${l.map(x=>`<button data-act="${act}" data-v="${esc(x.id)}" aria-pressed="${x.id===cur}">${esc(x.name)}</button>`).join('')}</div></div>`;
+}
 function chipsCopas(cs){
-  const mio=S.miPais;if(cs.length<=12||!mio)return`<div class="chips linea">${cs.map(c=>chip('copa',c.id,c.name,c.id===ui.copa)).join('')}</div>`;
-  const mias=cs.filter(copaMia),otras=cs.filter(c=>!mias.includes(c));
-  ui.verCopa=true;const act=otras.find(c=>c.id===ui.copa),g={};for(const c of otras){const k=c.p==='INT'?[...paisesCopa(c)].map(contDe).find(Boolean)||PAISES.INT:PAISES[c.p]||c.p;(g[k]=g[k]||[]).push(c);}
-  return`<div class="copas-fila"><div class="chips linea">${mias.map(c=>chip('copa',c.id,c.name,c.id===ui.copa)).join('')}</div><label class="otras${act?' on':''}"><span class="sr">Otras copas</span><select data-ch="copaOtra"><option value="">Otras copas</option>${Object.entries(g).map(([k,l])=>`<optgroup label="${esc(k)}">${l.map(c=>`<option value="${esc(c.id)}"${c===act?' selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>`).join('')}</select></label></div>`;
+  const mio=S.miPais,mias=mio?cs.filter(copaMia):cs,otras=cs.filter(c=>!mias.includes(c)),act=otras.find(c=>c.id===ui.copa);
+  const fila=mias.map(c=>chip('copa',c.id,c.name,c.id===ui.copa)).join('');
+  if(!otras.length)return`<div class="chips linea">${fila}</div>`;
+  return`<div class="copas-fila"><div class="chips linea">${fila}</div>${act&&!ui.cajaCopa?chip('copa',act.id,act.name,true):''}<button class="chip otros" data-act="cajaCopa" aria-expanded="${!!ui.cajaCopa}">Otras copas${CHEV}</button></div>${ui.cajaCopa?cajon(otras,ui.copa,'copa',ui.caja):''}`;
 }
 function vCopas(){
   const se=S.se,peso=c=>c.p===S.miPais?0:c.p==='INT'?1:2,cs=copas().sort((a,b)=>peso(a)-peso(b));
@@ -3188,8 +3518,17 @@ async function cargarPartida(f){
 function posicionesOk(){for(const id in S.se.ligas)posiciones(id);}
 
 /* ---------- render y eventos ---------- */
+// las filas que se deslizan con el dedo quedan donde estaban; si lo elegido cambió y quedó fuera de la vista, se acercan
+const FILAS='#vista .chips.linea,#vista .conts,#vista .desp-paises';
+function filasDe(){const n={},o=[];document.querySelectorAll(FILAS).forEach(el=>{const b=el.querySelector('button');if(!b)return;const a=el.className+'|'+b.dataset.act,k=a+'|'+(n[a]=(n[a]||0)+1),p=el.querySelector('[aria-pressed=true]');o.push({k,el,x:el.scrollLeft,v:p?p.dataset.v:null,p});});return o;}
+let filaTab=null;
+function acomodarFilas(antes){
+  const m=Object.fromEntries(antes.map(f=>[f.k,f]));
+  for(const f of filasDe()){const a=m[f.k];if(a)f.el.scrollLeft=a.x;
+    if(f.p&&(!a||a.v!==f.v)){const c=f.el.getBoundingClientRect(),r=f.p.getBoundingClientRect();if(r.right<c.left+24||r.left>c.right-24||(!a&&r.right>c.right))f.el.scrollLeft+=r.left-c.left-60;}}
+}
 function render(){
-  const antes={};
+  const antes={},filas0=filaTab===ui.tab?filasDe():[];filaTab=ui.tab;
   if(ui.flip)document.querySelectorAll('#vista tr[data-row]').forEach(tr=>antes[tr.dataset.row]=tr.getBoundingClientRect().top);
   const ini=ui.tab==='inicio';document.body.classList.toggle('en-inicio',ini);
   const fija=ini&&!(ui.cr&&crSel()),dF=document.documentElement;if(fija!==document.body.classList.contains('fija')){document.body.classList.toggle('fija',fija);dF.classList.toggle('fija',fija);scrollTo(0,0);}
@@ -3202,7 +3541,7 @@ function render(){
   }
   if(ui.irFecha&&window.innerWidth<900){const f=$('.fecha-col');if(f)f.scrollIntoView({block:'start',behavior:reduceMov()?'auto':'smooth'});}
   const cam=$('.et-camino'),pre=cam&&cam.querySelector('[aria-pressed=true]');if(pre)cam.scrollLeft=Math.max(0,pre.offsetLeft-cam.offsetLeft-120);
-  if(ui.verCopa){ui.verCopa=false;const l=$('.copas-fila .chips'),a=l&&l.querySelector('[aria-pressed=true]');if(a)l.scrollLeft=Math.max(0,a.offsetLeft-l.offsetLeft-60);}
+  acomodarFilas(filas0);
   ui.irFecha=false;ui.recien=false;ui.flip=false;ui.ptAnim=false;renderPanel();tick();logPortal();
 }
 function renderPanel(){
@@ -3262,6 +3601,9 @@ document.addEventListener('click',e=>{
     case'etapa':if(ui.tab==='copas'){const L3=S.se.copas[ui.copa].L,e=etapaDe(L3,v),f3=S.se.copas[ui.copa].fechas.filter(f=>f<=S.se.fecha).length;(ui.etapa=ui.etapa||{})[ui.copa]=v;ui.rCopa=e?{id:ui.copa,r:Math.max(e.desde+1,Math.min(f3||1,e.hasta))}:null;break;}
     {(ui.etapa=ui.etapa||{})[ui.liga]=v;const L2=S.se.ligas[ui.liga],e=etapaDe(L2,v);ui.ronda[ui.liga]=e?Math.max(e.desde+1,Math.min(S.se.fecha,e.hasta)):Math.max(1,Math.min(S.se.fecha,L2.rounds.length));break;}
     case'otros':ui.miOtros=!ui.miOtros;break;
+    case'cajaCopa':ui.cajaCopa=!ui.cajaCopa;ui.caja={};break;
+    case'cajaCont':ui.caja={cont:v};break;
+    case'cajaPais':ui.caja={...ui.caja,p:v};break;
     case'ptAbrir':ui.portal=true;ui.ptAnim=true;break;
     case'ptCerrar':ui.portal=false;break;
     case'elegirPais':ui.elige=v;break;
@@ -3387,7 +3729,6 @@ document.addEventListener('change',e=>{
     case'fPartida':{const f=el.files&&el.files[0];el.value='';if(f)cargarPartida(f);return;}
     case'palComp':ui.palComp=v;break;
     case'histLiga':ui.histLiga=v;break;
-    case'copaOtra':if(v){ui.copa=v;ui.rCopa=null;}break;
     case'eqQ':ui.eqQ=v;break;
     case'tNivel':case'lNivel':{const t=S.teams[id];t.lv=t.base=num(v,0,100);guardar();break;}
     case'tNombre':if(v.trim())S.teams[id].n=v.trim();guardar();break;

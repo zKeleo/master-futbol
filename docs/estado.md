@@ -84,3 +84,10 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - Valores: no se copian de Transfermarkt. Los calcula el juego con nivel y edad.
 - Cerca de la mitad de los jugadores no tiene fecha de nacimiento: hay que estimarles la edad. Si un club no tiene plantel, se inventa.
 - Pantallas dibujadas, esperan el ok: lienzo, página "Planteles y Mi club" (`herramientas/maq.py`, `maq_p.py`, `lienzo6.py`).
+
+## v17 (22-12-2026)
+- El usuario aprobó las pantallas de planteles y Mi club ("perfectas así como están"). Falta que mande `planteles.json` para empezar por los planteles en el simulador.
+- Barras deslizables: `filasDe`/`acomodarFilas` guardan la posición en cada `render`. Nunca vuelven al principio al tocar una opción.
+- Copas: las del país y las internacionales a la vista; el resto en `cajon()` (continente, país, copas), con el botón «Otras copas».
+- Portal: unas 230 frases de hinchas en 18 situaciones, con algunas propias de cada región (`segunPais`), titulares con variantes (`vari`) y noticias nuevas. `turnoDe` reparte por liga y fecha para que no se repitan.
+- Palmarés: el botón para elegir competición está dibujado en el lienzo y armado en la rama `palmares`; espera el ok.
