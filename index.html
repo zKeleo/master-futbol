@@ -2554,17 +2554,17 @@ const mbTxt=b=>(b/1048576).toFixed(1).replace('.',',');
 const pqBajado=q=>(ui.bvTengo||{})[q.id]===(q.actualizado||'')&&!!ui.bvTengo&&q.id in ui.bvTengo;
 function vBienvenida(){
   const B=ui.bv||(ui.bv={fase:'oferta',p:0}),L=PQ(),Q=pqSel(),M=Q.muro&&Q.muro.length>=MURO.length?Q.muro:MURO,n=MURO.length,on=B.fase==='bajando'?Math.floor(B.p*n):n;
-  const reales=B.fase==='listo'?B.reales:null,ya=pqBajado(Q);
+  const reales=B.fase==='listo'?B.reales:null,ya=pqListo(Q);
   let i=0;const muro=FILAS_MURO.map(k=>`<div class="bv-fila">${Array.from({length:k},()=>{const j=i++,r=reales&&reales[j];return`<span class="bv-esc${j>=on?' falta':''}${r?' llega':''}"${r?` style="animation-delay:${j*18}ms"`:''}>${r?`<img src="${esc(r)}" alt="">`:escudoMuro(M[j],j)}</span>`;}).join('')}</div>`).join('');
   const sin=`<button class="btn sec" data-act="bvSin"><b>Crear mis torneos</b><span>Tus clubes, tus reglas</span></button>`;
   const flecha=ICO('<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',26);
   const cont={
     oferta:()=>L.length<2?`<h1>${esc(Q.nombre)}, con sus clubes de verdad</h1><p>${Q.clubes} clubes de ${Q.paises} países, con sus escudos, sus ligas, sus copas y sus clásicos.</p>
-<div><button class="btn prim" data-act="bvBajar">${ya?`Empezar con ${esc(Q.nombre)}`:flecha+'Descargar el paquete'}</button><p class="bv-peso">${ya?'Ya lo tenés en tu celular':`Pesa ${mbTxt(Q.bytes)} MB y se baja una sola vez`}</p></div>${sin}`
-    :`<h1>¿Dónde querés jugar?</h1><div class="bv-packs" role="group" aria-label="Paquetes">${L.map(p=>`<button class="bv-pk" data-act="bvElegir" data-v="${esc(p.id)}" aria-pressed="${p===Q}"><b>${esc(p.nombre)}</b><span>${p.clubes} clubes de ${p.paises} países</span><em>${pqBajado(p)?'En tu celular':mbTxt(p.bytes)+' MB'}</em></button>`).join('')}</div>
+<div><button class="btn prim" data-act="bvBajar">${ya?`Empezar con ${esc(Q.nombre)}`:flecha+'Descargar el paquete'}</button><p class="bv-peso">${ya?'Ya lo tenés en tu celular':`Pesa ${mbTxt(pqPeso(Q))} MB y se baja una sola vez`}</p></div>${sin}`
+    :`<h1>¿Dónde querés jugar?</h1><div class="bv-packs" role="group" aria-label="Paquetes">${L.map(p=>`<button class="bv-pk" data-act="bvElegir" data-v="${esc(p.id)}" aria-pressed="${p===Q}"><b>${esc(p.nombre)}</b><span>${p.clubes} clubes de ${p.paises} países</span><em>${pqListo(p)?'En tu celular':mbTxt(pqPeso(p))+' MB'}</em></button>`).join('')}</div>
 <button class="btn prim" data-act="bvBajar">${ya?`Empezar con ${esc(Q.nombre)}`:`${flecha}Descargar ${esc(Q.nombre)}`}</button>${sin}`,
     bajando:()=>`<h1>Bajando ${esc(Q.nombre)}</h1><p>Cuando termine elegís tu país y empezás a jugar, aunque te quedes sin internet.</p>
-<div class="bv-barra" role="progressbar" aria-label="Descarga del paquete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(B.p*100)}"><i style="transform:scaleX(${B.p})"></i></div><div class="bv-est"><span class="num" id="bvMb">${mbTxt(B.p*Q.bytes)} de ${mbTxt(Q.bytes)} MB</span><b class="num" id="bvPct">${Math.round(B.p*100)} %</b></div><button class="bv-volver" data-act="bvCancelar">Cancelar</button>`,
+<div class="bv-barra" role="progressbar" aria-label="Descarga del paquete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(B.p*100)}"><i style="transform:scaleX(${B.p})"></i></div><div class="bv-est"><span class="num" id="bvMb">${mbTxt(B.p*pqPeso(Q))} de ${mbTxt(pqPeso(Q))} MB</span><b class="num" id="bvPct">${Math.round(B.p*100)} %</b></div><button class="bv-volver" data-act="bvCancelar">Cancelar</button>`,
     listo:()=>`<h1>Ya están todos</h1><p>${Q.clubes} clubes guardados en tu celular.</p>`,
     error:()=>`<h1>No se pudo bajar</h1><p class="bv-error" role="alert">${esc(B.err||'Se cortó la conexión.')} Revisá que tengas internet y probá de nuevo.</p>
 <button class="btn prim" data-act="bvBajar">Probar de nuevo</button>${sin}`}[B.fase]();
@@ -2576,7 +2576,7 @@ const enBienvenida=()=>!!S&&(S.sinElegir||!!ui.cambiaPack);
 function bvAvance(){
   const B=ui.bv,Q=pqSel(),i=$('.bv-barra i');if(!i)return;
   i.style.transform=`scaleX(${B.p})`;i.parentNode.setAttribute('aria-valuenow',Math.round(B.p*100));
-  $('#bvMb').textContent=`${mbTxt(B.p*Q.bytes)} de ${mbTxt(Q.bytes)} MB`;$('#bvPct').textContent=Math.round(B.p*100)+' %';
+  $('#bvMb').textContent=`${mbTxt(B.p*pqPeso(Q))} de ${mbTxt(pqPeso(Q))} MB`;$('#bvPct').textContent=Math.round(B.p*100)+' %';
   const on=Math.floor(B.p*MURO.length);document.querySelectorAll('.bv-esc').forEach((e,j)=>e.classList.toggle('falta',j>=on));
 }
 let bvCorte=null;
@@ -2585,32 +2585,46 @@ async function bvPreguntar(){
   if(ui.bvPregunto)return;ui.bvPregunto=true;let cambio=false;
   try{const g=await dbLeer('packs','tengo');ui.bvTengo=g||{};cambio=!!g;}catch(e){ui.bvTengo={};}
   try{const r=await fetch(PAQUETES+'paquetes.json',{cache:'no-cache'});if(r.ok){
-    const l=(await r.json()).paquetes.filter(x=>x&&/^[\w.-]+\.json$/.test(x.archivo)&&x.nombre&&+x.bytes>0&&+x.clubes>0&&+x.paises>0).map(x=>({id:String(x.archivo).replace(/\.json$/,''),nombre:String(x.nombre).slice(0,30),archivo:x.archivo,bytes:+x.bytes,clubes:+x.clubes,paises:+x.paises,actualizado:String(x.actualizado||''),muro:Array.isArray(x.muro)?x.muro.filter(m=>Array.isArray(m)&&HEX.test(m[0])&&HEX.test(m[1])&&'lfbmh'.includes(m[2])):null}));
+    const J=await r.json(),l=[...(J.paquetes||[]),...(J.nuevos||[])].filter(x=>x&&/^[\w.-]+\.json$/.test(x.archivo)&&x.nombre&&+x.bytes>0&&+x.clubes>0&&+x.paises>0).map(x=>({id:String(x.archivo).replace(/\.json$/,''),nombre:String(x.nombre).slice(0,30),archivo:x.archivo,bytes:+x.bytes,clubes:+x.clubes,paises:+x.paises,actualizado:String(x.actualizado||''),une:Array.isArray(x.une)?x.une.map(String):null,muro:Array.isArray(x.muro)?x.muro.filter(m=>Array.isArray(m)&&HEX.test(m[0])&&HEX.test(m[1])&&'lfbmh'.includes(m[2])):null}));
     if(l.length){ui.bvLista=l;cambio=true;try{localStorage.setItem('master-futbol.lista',JSON.stringify(l));}catch(e){}}}}
   catch(e){try{const l=JSON.parse(localStorage.getItem('master-futbol.lista'));if(l&&l.length){ui.bvLista=l;cambio=true;}}catch(x){}}
   if(cambio&&enBienvenida()&&(!ui.bv||ui.bv.fase==='oferta')&&ui.tab==='inicio'&&!ui.cr&&!ui.partidas)render();
 }
+/* Baja un paquete (o lo saca de los ya bajados). avance(bytes) va contando lo que llega. */
+async function pqTraer(Q,senal,avance){
+  if(pqBajado(Q)){try{const pk=JSON.parse(await dbLeer('packs',Q.id));if(pk&&(pk.une||!validarPack(pk).length)){avance(Q.bytes);return pk;}}catch(e){}}
+  const r=await fetch(PAQUETES+Q.archivo,{cache:'no-cache',signal:senal});
+  if(!r.ok)throw new Error(`El sitio de los paquetes respondió con un error (${r.status}).`);
+  const partes=[];let van=0;
+  if(r.body&&r.body.getReader){const L=r.body.getReader();for(;;){const{done,value}=await L.read();if(done)break;partes.push(value);van+=value.length;avance(Math.min(van,Q.bytes));}}
+  else partes.push(await r.arrayBuffer());
+  avance(Q.bytes);
+  const txt=await new Blob(partes).text(),pk=JSON.parse(txt);
+  if(!pk.une&&validarPack(pk).length)throw new Error('El paquete llegó con errores.');
+  try{await dbPoner('packs',Q.id,txt);const g={...(ui.bvTengo||{}),[Q.id]:Q.actualizado||''};await dbPoner('packs','tengo',g);ui.bvTengo=g;}catch(e){}
+  return pk;
+}
+/* Un paquete con une:['sudamerica','europa'…] no trae clubes: junta los de esos paquetes en una sola partida y suma
+   sus propias competiciones (el Mundial de Clubes). Así el Mundo está siempre al día con los demás. */
+function pqUnir(M,ps){
+  const o={...M,paises:{},equipos:[],competiciones:[],clasicos:[],campeones:{}};delete o.une;
+  for(const p of ps){Object.assign(o.paises,p.paises);o.equipos.push(...p.equipos);o.competiciones.push(...p.competiciones);o.clasicos.push(...(p.clasicos||[]));Object.assign(o.campeones,p.campeones||{});}
+  o.competiciones.push(...(M.competiciones||[]));Object.assign(o.campeones,M.campeones||{});return o;
+}
+const pqPartes=Q=>(Q.une||[]).map(id=>PQ().find(p=>p.id===id)).filter(Boolean);
+const pqPeso=Q=>[Q,...pqPartes(Q)].reduce((s,p)=>s+p.bytes,0),pqListo=Q=>[Q,...pqPartes(Q)].every(pqBajado);
 async function bvBajar(){
-  const Q=pqSel(),corte=bvCorte=new AbortController();
+  const Q=pqSel(),corte=bvCorte=new AbortController(),T=[Q,...pqPartes(Q)],total=T.reduce((s,p)=>s+p.bytes,0),lleva=T.map(()=>0);
   let pk=null;
-  if(pqBajado(Q)){try{pk=JSON.parse(await dbLeer('packs',Q.id));if(validarPack(pk).length)pk=null;}catch(e){pk=null;}}
-  if(!pk){
-    ui.bv={fase:'bajando',p:0};render();
-    try{
-      const r=await fetch(PAQUETES+Q.archivo,{cache:'no-cache',signal:corte.signal});
-      if(!r.ok)throw new Error(`El sitio de los paquetes respondió con un error (${r.status}).`);
-      const partes=[];let van=0;
-      if(r.body&&r.body.getReader){const L=r.body.getReader();for(;;){const{done,value}=await L.read();if(done)break;partes.push(value);van+=value.length;ui.bv.p=Math.min(.99,van/Q.bytes);bvAvance();}}
-      else partes.push(await r.arrayBuffer());
-      const txt=await new Blob(partes).text();pk=JSON.parse(txt);
-      const err=validarPack(pk);if(err.length)throw new Error('El paquete llegó con errores.');
-      try{await dbPoner('packs',Q.id,txt);const g={...(ui.bvTengo||{}),[Q.id]:Q.actualizado||''};await dbPoner('packs','tengo',g);ui.bvTengo=g;}catch(e){}
-    }catch(e){
-      if(corte.signal.aborted)return;
-      ui.bv={fase:'error',err:e instanceof TypeError?'Se cortó la conexión.':e instanceof SyntaxError?'El paquete llegó incompleto.':e.message};return render();
-    }
+  if(!T.every(pqBajado)){ui.bv={fase:'bajando',p:0};render();}
+  try{
+    const ps=[];for(let i=0;i<T.length;i++)ps.push(await pqTraer(T[i],corte.signal,b=>{lleva[i]=b;if(ui.bv&&ui.bv.fase==='bajando'){ui.bv.p=Math.min(.99,lleva.reduce((a,b)=>a+b,0)/total);bvAvance();}}));
+    pk=ps[0];if(pk.une){pk=pqUnir(pk,ps.slice(1));if(validarPack(pk).length)throw new Error('Los paquetes no encajan entre sí. Probá de nuevo más tarde.');}
+  }catch(e){
     if(corte.signal.aborted)return;
+    ui.bv={fase:'error',err:e instanceof TypeError?'Se cortó la conexión.':e instanceof SyntaxError?'El paquete llegó incompleto.':e.message};return render();
   }
+  if(corte.signal.aborted)return;
   // los escudos de colores pasan a ser los de verdad y se sigue con la elección del país
   const mejores=pk.equipos.filter(t=>/^data:image\//.test(t.escudo||'')).sort((a,b)=>b.lv-a.lv),porPais={};
   const sel=mejores.filter(t=>(porPais[t.p]=(porPais[t.p]||0)+1)<=3).slice(0,MURO.length).map(t=>t.escudo);
