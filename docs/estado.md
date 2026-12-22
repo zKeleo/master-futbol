@@ -78,3 +78,9 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 5. La partida crece unos 35 KB por temporada con el paquete completo; el navegador permite unos 5 MB (alrededor de 140 temporadas). Achicar el historial antes de eso y avisar si no se pudo guardar (hoy `guardarYa` falla en silencio).
 6. Copas: siguen con grupos y llaves; falta la fase previa de la Libertadores y que los terceros pasen a la Sudamericana.
 7. Después: app Android con Capacitor (APK con GitHub Actions), cuenta de Play Console (US$25), política de privacidad, prueba cerrada con 12 testers durante 14 días. Más adelante: Mi club, monetización (nunca anuncios en medio de una fecha, nada de sobres al azar pagos) y Mi jugador.
+
+## Planteles reales (22-12-2026)
+- `bajar-planteles.html` junta de Wikipedia el plantel de cada club de `para-planteles.json` (repo de paquetes) y la ficha de cada jugador. Se corre en el navegador del usuario (unos 20 minutos) y deja `planteles.json`. Guarda el progreso y retoma. Probada con 11 países: 312 de 365 clubes con plantel, ninguno repetido. Los que faltan son casi todos de Congo, Costa de Marfil y Bolivia.
+- Valores: no se copian de Transfermarkt. Los calcula el juego con nivel y edad.
+- Cerca de la mitad de los jugadores no tiene fecha de nacimiento: hay que estimarles la edad. Si un club no tiene plantel, se inventa.
+- Pantallas dibujadas, esperan el ok: lienzo, página "Planteles y Mi club" (`herramientas/maq.py`, `maq_p.py`, `lienzo6.py`).
