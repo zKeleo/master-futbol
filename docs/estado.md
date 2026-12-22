@@ -155,3 +155,9 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 
 ## v23 (22-12-2026): tablas y resultados en el celular
 - `parche_celu.py` (se corre último). En pantallas de menos de 900 de ancho la tabla entra justa desde el puesto hasta los puntos, sin correrse, y los nombres largos de la fecha van en dos renglones. Las llaves de las copas se siguen corriendo para el costado. `t_liga.py` revisa 10 tamaños y todas las ligas.
+
+## v24 (22-12-2026): valores corregidos, ícono y pantalla de carga
+- **Valores**: `ajusta.py` busca los pesos de `niveles.py` y la escala de `valor.js` comparando con cifras de prensa de unos 100 jugadores, y los deja en `pesos.json`. `valida100.py` mide. Con jugadores que la búsqueda no vio, el error típico pasó de x1,6-1,7 a x1,4-1,5. `retoques.json` (28 jugadores, a mano) corrige lo que la fórmula no ve, como la lesión de Musiala. Si se cambia `pesos.json`, hay que pasar la escala a `valor.js`.
+- Las cifras de prensa se usan solo para medir: no están en el juego ni en el repo.
+- **Marca**: imágenes del usuario, hechas con IA, en `docs/marca/`. Ícono: la pelota. Pantalla de carga: `carga.webp` con la barra del juego encima (`parche_carga.py`); se ve una vez al abrir y se va cuando la partida está lista. El escudo queda para la portada de Google Play.
+- Simulación, cinco corridas de 25 temporadas en Europa: Francia es la más pareja (PSG 7 a 14, Lens hasta 10).

@@ -18,7 +18,7 @@ def corre(cuerpo,pq='sudamerica',w=844,h=390):
     async with async_playwright() as p:
       b=await p.chromium.launch();c=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=1.5,service_workers='block');pg=await c.new_page();err=[]
       pg.on('pageerror',lambda e:err.append(str(e)));pg.on('dialog',lambda d:asyncio.ensure_future(d.accept()))
-      async def idx(r): await r.fulfill(body=open(MF).read().replace('render();escCargar();\n}\nlet grande','render();escCargar();\n}window.__t=c=>eval(c);\nlet grande'),content_type='text/html')
+      async def idx(r): await r.fulfill(body=open(MF).read().replace('let grande=false;','window.__t=c=>eval(c);let grande=false;'),content_type='text/html')
       await pg.route('**/index.html',idx)
       async def ruta(r): await r.fulfill(body=open(D+r.request.url.split('/')[-1].split('?')[0],'rb').read(),headers={'access-control-allow-origin':'*'})
       await pg.route(RAW+'**',ruta);ev=lambda q:pg.evaluate('q=>__t(q)()',q)

@@ -5,6 +5,8 @@ SRC=sys.argv[1];D='/home/claude/datos/'
 b=lambda s:''.join(c for c in unicodedata.normalize('NFD',(s or '').lower()) if not unicodedata.combining(c)).replace('ø','o').replace('ı','i').replace('ł','l').strip()
 P=json.load(open(SRC));R=json.load(open(D+'registro.json'));U={t['id']:t for t in json.load(open(D+'mundo-junto.json'))['equipos']}
 ANIO=2027
+# pesos.json lo escribe ajusta.py, que los busca comparando con cifras de prensa. retoques.json: a mano, cuánto sube o baja de nivel alguno que la fórmula no ve (una lesión larga, un pase recién hecho)
+W=json.load(open(D+'pesos.json'));RET={b(k):v for k,v in json.load(open(D+'retoques.json')).items()}
 GR=lambda q:'P' if 'keeper' in q else 'D' if ('back' in q or 'defen' in q and 'mid' not in q) else 'A' if ('forward' in q or 'wing' in q or 'strik' in q) else 'M' if 'mid' in q else None
 EN={'URU':'Uruguay','ARG':'Argentina','BRA':'Brazil','PAR':'Paraguay','CHI':'Chile','COL':'Colombia','ECU':'Ecuador','PER':'Peru','BOL':'Bolivia','VEN':'Venezuela','ESP':'Spain','ITA':'Italy','GER':'Germany','FRA':'France','POR':'Portugal','NED':'Netherlands','BEL':'Belgium','TUR':'Turkey','GRE':'Greece','SUI':'Switzerland','AUT':'Austria','DEN':'Denmark','NOR':'Norway','SWE':'Sweden','POL':'Poland','CZE':'Czech','CRO':'Croatia','SRB':'Serbia','UKR':'Ukraine','ROU':'Romania','ROM':'Romania','MEX':'Mexico','USA':'United States','CAN':'Canada','CRC':'Costa Rica','GUA':'Guatemala','HON':'Honduras','PAN':'Panama','JAM':'Jamaica','KSA':'Saudi','JPN':'Japan','KOR':'South Korea','AUS':'Australia','NZL':'New Zealand','CHN':'China','QAT':'Qatar','UAE':'Emirates','IRN':'Iran','UZB':'Uzbekistan','THA':'Thailand','IND':'India','EGY':'Egypt','MAR':'Morocco','ALG':'Algeria','TUN':'Tunisia','RSA':'South Africa','NGA':'Nigeria','GHA':'Ghana','CIV':'Ivory','SEN':'Senegal','COD':'Congo','CMR':'Cameroon'}
 def edad_reg(j):
@@ -18,14 +20,15 @@ SUD={'URU','ARG','PAR','CHI','COL','ECU','PER','BOL','VEN'};CINCO={'ENG','ESP','
 def mercado(t):
     if t['p'] in SUD: return .45
     if t['p']=='BRA': return .7
+    if t['p']=='ENG' and t['lv']>=62: return W['eng']
     if t['p'] in CINCO and t['lv']>=62: return 1
     return .8
 def valor(lv,ed,m=1):
-    pts=[(16,1.25),(21,1.3),(24,1.2),(27,1.05),(29,.88),(31,.64),(33,.4),(36,.11),(42,.03)];e=max(16,min(42,ed));f=1
+    pts=[(16,1.25),(21,W['a21']),(24,W['a24']),(27,W['a27']),(29,W['a29']),(31,W['a31']),(33,W['a33']),(36,.11),(42,.03)];e=max(16,min(42,ed));f=1
     for (a,x),(c,y) in zip(pts,pts[1:]):
         if a<=e<=c: f=x+(y-x)*(e-a)/(c-a);break
     # escala propia, ajustada a ojo con pases conocidos de cada nivel
-    V=[(40,4e3),(50,3e4),(61,2.5e5),(68,1e6),(74,3.5e6),(79,1.2e7),(84,3.3e7),(90,7.5e7),(94,1.55e8),(97,2.3e8)];x=max(40,min(97,lv))
+    V=[(40,4e3),(50,3e4),(61,2.5e5),(68,1e6),(74,3.5e6),(79,1.2e7),(84,W['v84']*1e7),(90,W['v90']*1e7),(94,W['v94']*1e7),(97,W['v97']*1e7)];x=max(40,min(97,lv))
     for (a,p),(c,q) in zip(V,V[1:]):
         if a<=x<=c: return p*(q/p)**((x-a)/(c-a))*f*m
 st=collections.Counter();out={}
@@ -58,19 +61,21 @@ for cid,c in P['clubes'].items():
         ed=ANIO-int(f.split('-')[0]);k=j.get('k') or [0,0];s=j.get('s') or [0,0];u=j.get('u') or [0,0,'']
         # señales, como hace la gente que valora jugadores: cuánto juega hoy, goles, selección, cuánto se lo busca y la edad
         base=3 if j.get('k') else 0
-        at=max(1,min(6,ANIO-1-(u[3] if len(u)>3 and u[3] else ANIO-3)+.5));porA=u[0]/at      # partidos de liga por año en este club
-        base+=3.2*min(1,porA/28)+min(1.5,u[0]/80)+min(2,k[0]/120)
-        base+=min(4.5,s[0]/12)+(1.5 if s[0]>0 else 0)+(min(1.5,(j.get('sj') or 0)/12) if ed<=23 else 0)
-        if j.get('p')=='A': base+=min(4.5,12*u[1]/max(45,u[0]))*.6+min(4.5,12*k[1]/max(60,k[0]))*.4
-        if j.get('p')=='M': base+=min(2.5,9*k[1]/max(60,k[0]))
-        if ed<=23: base+=min(3,k[0]/35)                    # jugar mucho siendo joven es señal de que es bueno
+        y=u[3] if len(u)>3 and u[3] else ANIO-3;at=max(.5,min(6,ANIO-1-y+.5))      # años en este club: el que llegó hace medio año se mide en medio año
+        base+=W['por']*min(1,u[0]/at/28)+W['ten']*min(1,u[0]/120)+W['car']*min(1,k[0]/240)
+        base+=min(W['sel'],s[0]/W['sd'])+(1.5 if s[0]>0 else 0)+(min(1.5,(j.get('sj') or 0)/12) if ed<=23 else 0)
+        if j.get('p')=='A': base+=W['ga']*(min(4.5,12*u[1]/max(45,u[0]))*.6+min(4.5,12*k[1]/max(60,k[0]))*.4)
+        if (j.get('p') or 'M')=='M': base+=W['gm']*min(2.5,9*k[1]/max(60,k[0]))+W['mm']
+        if j.get('p')=='D': base+=W['dd']
+        if ed<=23: base+=min(W['jov'],k[0]/35)             # jugar mucho siendo joven es señal de que es bueno
+        if y>=ANIO-1 and k[0]>=60: base+=W['nue']
         d=j.get('d') or 99;base+=1.2 if d<=11 else .4 if d<=23 else -.4
-        base-=max(0,ed-31)*.95;base-=max(0,20-ed)*.7;base+=rg.random()*.8
+        base-=max(0,ed-31)*W['ed'];base-=max(0,20-ed)*.7;base+=rg.random()*.8
         js.append([base,j,ed,f,est,rg])
     # popularidad: contra la mediana del propio club, así pesa igual en Uruguay que en Inglaterra
     vs=sorted(math.log10(max(30,x[1]['v'])) for x in js if x[1].get('v'));md=vs[len(vs)//2] if vs else 0
     for x in js:
-        if x[1].get('v'): x[0]+=max(-1.5,min(6,(math.log10(max(30,x[1]['v']))-md)*4))
+        if x[1].get('v'): x[0]+=max(-1.5,min(W['pmx'],(math.log10(max(30,x[1]['v']))-md)*W['pop']))
     js.sort(key=lambda x:-x[0]);n=len(js);fila=[]
     # el mejor once posible (1 arquero, 4, 3 y 3) promedia el nivel del club; cada uno se separa según sus señales
     cup={'P':1,'D':4,'M':3,'A':3};once=[]
@@ -80,12 +85,12 @@ for cid,c in P['clubes'].items():
     for x in js:
         if len(once)>=11: break
         if x not in once: once.append(x)
-    me=sum(x[0] for x in once)/len(once);ss=(sum((x[0]-me)**2 for x in once)/len(once))**.5 or 1;K=min(1.25,3.2/ss)
+    me=sum(x[0] for x in once)/len(once);ss=(sum((x[0]-me)**2 for x in once)/len(once))**.5 or 1;K=min(W['K'],3.2/ss)
     def lev(x):
-        o=(x[0]-me)*K;o=o if o>-3 else -3+(o+3)*.75;return max(-13,min(8.5,o))
+        o=(x[0]-me)*K;o=o if o>-3 else -3+(o+3)*.75;return max(-13,min(W['top'],o))
     aj=sum(lev(x) for x in once)/len(once)
     for ba,j,ed,f,est,rg in js:
-        lv=round(max(30,min(96,L+lev((ba,))-aj)))
+        lv=round(max(30,min(96,L+lev((ba,))-aj+(RET.get(b(j['n']),0) if L>=70 else 0))))
         pr=max(0,min(1,.35+(lv-L)/14+(.25 if j.get('sj') or (j.get('s') or [0])[0] else 0)))   # el pibe que ya se destaca tiene más techo
         techo=min(97,lv+round(max(0,26-ed)*(.35+.85*pr)*rg.uniform(.75,1.15))) if ed<26 else lv
         fila.append({'n':j['n'],'d':j.get('d'),'p':j.get('p') or 'M','c':j.get('c'),'f':f,'lv':lv,'t':techo,'v':round(valor(lv+(techo-lv)*.4,ed,mercado(U[cid]))),**({'k':j['k']} if j.get('k') else {}),**({'h':j['h']} if j.get('h') else {}),**({'e':1} if est else {})})
