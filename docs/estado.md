@@ -198,3 +198,10 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - **Tabla** (`parche_tabla.py`): una copa a la que va el 70 % o más de la liga no pinta nada; el descenso se ve siempre; cada copa con un color distinto; el renglón marcado llega hasta la diagonal.
 - Pruebas: `t_pv.py ANCHOxALTO` (con toques), `t_pv2.py` (cuatro temporadas mezclando en vivo y simulado), `t_pvrep.py` (repetir con anuncio), `t_tab.py PAIS PAQUETE`.
 - v30: el color del puesto pasó a una pieza de atrás (`td.pos::before`). Recortar la celda dejaba una línea oscura entre el puesto y el renglón marcado. `t_tab.py` lo mide píxel por píxel en seis pantallas.
+
+## v31: primero la liga y después la copa, y colores de cada torneo
+- **La fecha por partes**: `jugarFecha(true)` juega la liga y deja en `se.cop` las copas que faltan; el próximo toque juega la copa. Sin `true` juega la fecha entera (reto, simular, "Hasta el final"). En Mi club se separan solo las copas donde jugás vos, una por toque. En el Simulador, las de tu país y las internacionales con equipos de tu país, todas en un toque ("Jugar las copas"). `fePen()` dice si falta copa, `pvFe()` en qué fecha se juega lo próximo y `cuPend(id,f)` si esa fecha de copa todavía no se jugó. El descanso, la economía y el mercado de la semana corren al terminar la última parte.
+- Ya no existe `S.mc.pvH` (dos partidos seguidos el mismo toque).
+- **Tarjetas por torneo**: las claves de `S.mc.am` y `S.mc.sus` son `torneo~jugador`. Un suspendido en la liga puede jugar la copa.
+- **Colores** (`CU_COL`): Champions azul, Europa naranja, Conference verde, Libertadores dorado (más oscuro que el amarillo de campeón), Sudamericana azul. En los otros continentes, primera azul, segunda naranja, tercera verde. Las demás copas usan `CU_OT`.
+- Pruebas nuevas: `t_lc.py` (liga y copa con toques) y `t_sim.py PAIS PAQUETE` (el Simulador).

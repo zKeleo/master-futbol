@@ -883,6 +883,8 @@ body:not(.en-inicio)::before,.mcw::before{content:"";position:fixed;inset:0;z-in
 @media(max-width:700px){.pt-cs{gap:9px}.pt-c span{font-size:10px}.pt-c b{font-size:14.5px}.pt-pie .btn{padding:0 9px}.pt-pie .btn.prim{padding:0 12px;font-size:15px}.pt-pie.vivo .seg button{padding:0 9px!important}}
 @media(max-height:480px){.fin:has(.rep) .pt-3.f{grid-template-columns:212px minmax(0,1fr)}.fin:has(.rep) .pt-3.f section:last-child{display:none}.fin:has(.rep) .nts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.fin:has(.rep) .nt{min-height:36px;font-size:13px;gap:7px}.fin:has(.rep) .nt:nth-child(3){border:0}.fin:has(.rep) .nt>b{font-size:20px}.nt small{font-size:11px}}
 @media(max-height:374px){.nt{min-height:34px;font-size:13px}.nt>b{font-size:20px}}
+.pt-cab>span i{font-style:normal;font-size:11.5px;letter-spacing:-.03em}.pt-cab:has(i){gap:8px}
+:root{--cu-a:#4E9BFF;--cu-n:#FF9838;--cu-v:#45C97A;--cu-o:#D0A03E;--cu-r:#F08BC4;--cu-g:#A9B6D0}
 /* el puesto: el color va en una pieza de atrás, así el renglón marcado sigue entero hasta la diagonal, sin línea en el medio */
 .t td.pos,.t td.pos[style*="var("]{position:relative;isolation:isolate;clip-path:none;background:none}.t td.pos::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--z,transparent);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
 .t tr.ult td,.t tr.ult td.pos[style*="var("]{background:var(--marca)}.t tr.ult td.pos{box-shadow:1.5px 0 0 var(--marca)}
@@ -1838,14 +1840,22 @@ function armarTemporada(){
     });
   }
 }
-function jugarFecha(){
-  const se=S.se;if(se.fin||se.fecha>=se.total)return;
-  const f=++se.fecha;if(S.mc&&!PV_YA)mcAntes();
-  for(const id in se.ligas){const r=se.ligas[id].rounds[f-1];if(r)r.forEach(m=>{[m[2],m[3]]=jugar(m[0],m[1],m[5]);goleada(id,...m);});if(se.ligas[id].etapas)avanzarEtapas(se.ligas[id],f);}
-  for(const id in se.copas){const cup=se.copas[id],i=cup.fechas.indexOf(f);if(i>=0)jugarSlot(id,cup,i);}
-  if(S.mc){mcDespues();mrcFecha();ecFecha();rtFecha();if(S.mc)pvLlaves();}
+// paso: jugar solo lo que toca ahora (la liga, y en el próximo toque la copa). Sin paso, la fecha entera
+function jugarFecha(paso){
+  const se=S.se,copa=(id,f)=>{const cup=se.copas[id],i=cup?cup.fechas.indexOf(f):-1;if(i<0)return;PV_C=id;jugarSlot(id,cup,i);PV_C=null;};if(se.fin)return;CU_HOY=null;
+  if(fePen()){CU_HOY=[];do{const id=se.cop[0];if(S.mc&&!PV_YA){PV_C=id;mcAntes();PV_C=null;}se.cop.shift();copa(id,se.fecha);CU_HOY.push(id);}while(se.cop.length&&!(paso&&S.mc));if(se.cop.length)return;}
+  else{
+    if(se.fecha>=se.total)return;
+    const ap=paso?copasAparte(se.fecha+1):[],x=S.mc&&mcProx()[0],f=++se.fecha;if(S.mc&&!PV_YA){PV_C=x?x.c:'';mcAntes();PV_C=null;}
+    for(const id in se.ligas){const r=se.ligas[id].rounds[f-1];PV_C=id;if(r)r.forEach(m=>{[m[2],m[3]]=jugar(m[0],m[1],m[5]);goleada(id,...m);});PV_C=null;if(se.ligas[id].etapas)avanzarEtapas(se.ligas[id],f);}
+    for(const id in se.copas)if(!ap.includes(id))copa(id,f);
+    if(ap.length){se.cop=ap;if(S.mc&&m0Sus())mcMejores(true);return;}
+  }
+  delete se.cop;
+  if(S.mc){mcDespues();mrcFecha();ecFecha();rtFecha();if(S.mc){pvLlaves();if(S.mc.on.some(k=>k&&mcSus(k))){PV_C=pvComp();se.fecha++;mcMejores(true);PV_C=null;se.fecha--;}}}
   if(se.fecha>=se.total)cerrarTemporada();
 }
+const m0Sus=()=>S.mc.on.some(k=>k&&mcNo(k));
 function cerrarTemporada(){
   const se=S.se,h={year:se.year,ligas:{},copas:{},big:se.big};
   for(const id in se.ligas){const d=comp(id),Lx=se.ligas[id],t0=posiciones(id),ox=Lx.etapas?ordenFinal(id):null,t=ox?ox.map(k=>t0.find(r=>r.id===k)):t0;h.ligas[id]={name:d?d.name:id,p:d?d.p:'OTR',tier:d?d.tier:1,tabla:t.map(r=>[r.id,r.pts,r.g,r.e,r.p,r.gf,r.gc]),asc:[],desc:[]};if(Lx.etapas)h.ligas[id].camp=titulosLiga(Lx);}
@@ -2110,7 +2120,7 @@ const valorJug=t=>S.jug[t].reduce((s,j)=>s+valorJ(j,t),0);
 function mcAntes(){const m=S.mc;m.nov=[];if(m.on.some((k,i)=>!k||!mcJ(k)||mcNo(k))){const c=mcMejores(true);c.forEach(k=>m.nov.push({k:'sale',j:k}));}
   // el ayudante saca solo al que ya no da más, si hay uno en el banco que rinda mejor
   const sl=mcSlots(m.f);m.on.forEach((k,i)=>{if(!k||mcEn(k)>=52)return;const j=mcJ(k),p=sl[i][0];let b=null,bv=mcRinde(j,p);for(const x of mcL()){const q=jk(x);if(m.on.includes(q)||mcNo(q)||mcEn(q)<60)continue;const v=mcRinde(x,p);if(v>bv){bv=v;b=q;}}if(b){m.on[i]=b;m.nov.push({k:'rota',j:b,s:k});}});}
-function mcDespues(){const m=S.mc;canFecha();for(const j of mcL()){const k=jk(j);if(m.en[k]!=null){m.en[k]=Math.min(100,m.en[k]+(edadJ(j)>32?10:11));if(m.en[k]>=100)delete m.en[k];}}if(m.on.some(k=>k&&mcSus(k))){S.se.fecha++;mcMejores(true);S.se.fecha--;}}
+function mcDespues(){const m=S.mc;canFecha();for(const j of mcL()){const k=jk(j);if(m.en[k]!=null){m.en[k]=Math.min(100,m.en[k]+(edadJ(j)>32?10:11));if(m.en[k]>=100)delete m.en[k];}}}
 const mcLiga=()=>ligas().find(l=>l.teams.includes(S.mc.club));
 function mcPide(t){const l=ligas().find(l=>l.teams.includes(t));if(!l)return{t:'Hacer una buena temporada',pos:99};
   const n=l.teams.length,r=l.teams.slice().sort((a,b)=>S.teams[b].lv-S.teams[a].lv).indexOf(t)+1,b=l.baja?l.baja.n:0;
@@ -2162,11 +2172,11 @@ function vMcNuevo(){
 function mcFama(){const m=S.mc,o=m?m.dt.o:ui.mcn.dt.o;let f={futbolista:.7,ayudante:.45,juveniles:.45,cero:.1}[o];if(m)for(const h of m.his)f+=h.camp?.35:h.ok?.12:-.08;return f+(m?m.his.reduce((s,h)=>s+h.cop.length*.2,0):0);}
 function mcNoLlama(t,l,T){const r=T.indexOf(t)/Math.max(1,T.length-1),nec=l.tier>1?Math.max(0,.35-r*.5):Math.min(1,.95-r*.75)+Math.max(0,S.teams[t].lv-72)/40;return nec>mcFama()+.001?(l.tier>1?'Quiere a alguien con más camino':'Quiere a alguien que ya haya ganado'):'';}
 /* --- jugar --- */
-function mcProx(){ // el próximo partido del club: [fecha, rival, soy local, competición, neutral]
+function mcProx(f0=pvFe()){ // el próximo partido del club: [fecha, rival, soy local, competición, neutral]
   const t=S.mc.club,se=S.se,o=[];
-  for(let f=se.fecha+1;f<=se.total&&!o.length;f++){
-    for(const id in se.ligas){const r=se.ligas[id].rounds[f-1];if(r)for(const m of r)if(m[0]===t||m[1]===t)o.push({f,r:m[0]===t?m[1]:m[0],loc:m[0]===t,c:id,n:!!m[5]});}
-    for(const id in se.copas){const c=se.copas[id],i=c.fechas.indexOf(f);if(i<0)continue;const s=c.plan.slots[i];let ms=[];
+  for(let f=f0;f<=se.total&&!o.length;f++){
+    if(f>se.fecha)for(const id in se.ligas){const r=se.ligas[id].rounds[f-1];if(r)for(const m of r)if(m[0]===t||m[1]===t)o.push({f,r:m[0]===t?m[1]:m[0],loc:m[0]===t,c:id,n:!!m[5]});}
+    for(const id of f>se.fecha?Object.keys(se.copas):se.cop||[]){const c=se.copas[id],i=c.fechas.indexOf(f);if(i<0)continue;const s=c.plan.slots[i];let ms=[];
       if(c.L)ms=c.L.rounds[i]||[];else if(s&&s.k==='g')ms=(c.groups||[]).flatMap(g=>g.rounds[s.md]||[]);else if(s&&c.ko[s.r])ms=c.ko[s.r].ties.filter(x=>!x.bye).map(x=>s.legs===2&&s.leg===0?[x.b,x.a]:[x.a,x.b]);
       for(const m of ms)if(m[0]===t||m[1]===t)o.push({f,r:m[0]===t?m[1]:m[0],loc:m[0]===t,c:id,n:!!m[5]});}}
   return o;}
@@ -2174,7 +2184,7 @@ function mcForma(t){const L=S.se.ligas[(ligas().find(l=>l.teams.includes(t))||{}
 const mcPos=t=>{const l=ligas().find(l=>l.teams.includes(t)),L=l&&S.se.ligas[l.id];if(!L||!S.se.fecha)return null;const T=posiciones(l.id),i=T.findIndex(r=>r.id===t);return i<0?null:[i+1,T[i].pts,l];};
 function vMcTop(){
   const m=S.mc,se=S.se,p=mcPos(m.club),l=mcLiga();
-  const b=se.fin?`${ui.tab!=='temporada'?'<button class="btn" data-act="tab" data-v="temporada">Ver el cierre</button>':''}<button class="btn prim" data-act="${m.fuera?'mcBuscar':'mcOtra'}">${m.fuera?'Buscar otro club':ui.tab==='mcOf'&&m.ofs&&m.ofs.length?(q=>q===m.club?'Quedarme':'Irme a '+esc(nombre(q)))(ui.mcOf||m.ofs[0].t):m.ofs&&m.ofs.length?(m.ofs.length>1?`Te buscan ${m.ofs.length} clubes`:'Te busca un club'):m.hasta<=se.year?'Renovar contrato':'Empezar la '+(se.year+1)}</button>`:ui.libro&&S.pases&&ui.tab==='temporada'?`<button class="btn prim" data-act="mcSigue">Empezar la ${se.year}</button>`:`<button class="btn prim" data-act="jugar">Jugar la fecha ${se.fecha+1}</button>`;
+  const b=se.fin?`${ui.tab!=='temporada'?'<button class="btn" data-act="tab" data-v="temporada">Ver el cierre</button>':''}<button class="btn prim" data-act="${m.fuera?'mcBuscar':'mcOtra'}">${m.fuera?'Buscar otro club':ui.tab==='mcOf'&&m.ofs&&m.ofs.length?(q=>q===m.club?'Quedarme':'Irme a '+esc(nombre(q)))(ui.mcOf||m.ofs[0].t):m.ofs&&m.ofs.length?(m.ofs.length>1?`Te buscan ${m.ofs.length} clubes`:'Te busca un club'):m.hasta<=se.year?'Renovar contrato':'Empezar la '+(se.year+1)}</button>`:ui.libro&&S.pases&&ui.tab==='temporada'?`<button class="btn prim" data-act="mcSigue">Empezar la ${se.year}</button>`:`<button class="btn prim" data-act="jugar">${fePen()?esc(fePaso()):`Jugar la fecha ${se.fecha+1}`}</button>`;
   return`${CASA_BTN()}<button class="mc-yo" data-act="equipo" data-id="${m.club}">${dot(m.club)}<span><b>${esc(nombre(m.club))}</b><small>${se.fin?`Terminó la ${se.year}`:p?`${p[0]}.º en ${esc(l.name)}, fecha ${se.fecha} de ${se.total}`:`${esc(l?l.name:'')}, temporada ${se.year}`}</small></span></button><div class="mc-pl"><b class="num">${ecP(m.plata)}</b><small>${m.plata<0?'en rojo':'para fichar'}</small></div><div class="acciones">${tiPuede()?'<button class="btn" data-act="tiVer">Repetirlo</button>':''}${b}</div>`;
 }
 const MC_TABS=[['mcSem','La semana'],['mcEq','Equipo'],['mcMerc','Mercado'],['ligas','Tabla'],['copas','Copas'],['mcCan','Cantera'],['mcClub','Mi club']];
@@ -2184,10 +2194,10 @@ function vMcSem(){
   const cl=clasicoNombre(t,x.r),A=x.loc?t:x.r,B=x.loc?x.r:t,lado=q=>{const p=mcPos(q);return`<button data-act="equipo" data-id="${q}">${dot(q)}<b>${esc(nombre(q))}</b><small>${p?`${p[0]}.º, ${p[1]} puntos`:'Nivel '+(q===t?Math.round(mcFuerza()):lv(q))}</small><span class="mc-fo">${mcForma(q)}</span></button>`;};
   const f=mcFilasOfertas(),can=m.on.filter(k=>k&&mcJ(k)&&mcEn(k)<68).sort((a,b)=>mcEn(a)-mcEn(b));
   for(const k of can.slice(0,2)){const i=m.on.indexOf(k);f.push(`<div class="mc-f"><span>${esc(k.split('|')[0])} está cansado</span><button class="btn chico" data-act="mcCambiar" data-v="${i}">Cambiarlo</button></div>`);}
-  for(const k of Object.keys(m.sus||{}).filter(k=>mcJ(k)).slice(0,2))f.push(`<div class="mc-f"><span>${esc(k.split('|')[0])} está suspendido${m.sus[k]>1?' por '+m.sus[k]+' partidos':' y no juega el próximo'}</span></div>`);
+  for(const k of mcL().map(jk).filter(k=>mcSus(k)).slice(0,2))f.push(`<div class="mc-f"><span>${esc(k.split('|')[0])} está suspendido${mcSu(k)>1?' por '+mcSu(k)+' partidos':' y no juega este partido'}</span></div>`);
   for(const n of m.nov.filter(n=>n.k==='les').slice(0,2))f.push(tiFilaLes(n));
   for(const n of m.nov.filter(n=>n.k==='can').slice(0,1))f.push(`<div class="mc-f"><span>${esc(n.t)}</span></div>`);
-  if(o[1])f.push(`<div class="mc-f"><span>También jugás ${o[1].loc?'contra':'en la cancha de'} ${esc(nombre(o[1].r))}, por ${esc(nomComp(o[1].c))}</span></div>`);
+  if(o[1])f.push(`<div class="mc-f"><span>Después jugás ${o[1].loc?'contra':'en la cancha de'} ${esc(nombre(o[1].r))}, por ${artCopa(nomComp(o[1].c))} ${esc(nomComp(o[1].c))}</span></div>`);
   if(x.f>S.se.fecha+1)f.unshift(`<div class="mc-f"><span>En la fecha ${S.se.fecha+1} no jugás. Volvés en la ${x.f}</span></div>`);
   f.unshift(...rtFila(),...ecAvisos());const p=mcPos(t);f.push(`<div class="mc-f"><span><small>La directiva te pidió</small>${m.pide.t}${p?`. Vas ${p[0]}.º`:''}</span></div>`,`<div class="mc-f"><span><small>Confianza</small>${m.conf>=70?'Están contentos con vos':m.conf>=40?'Te bancan':m.conf>=22?'Hay dudas':'Tu puesto está en juego'}</span><i class="mc-bar" role="img" aria-label="${Math.round(m.conf)} de 100"><u style="width:${m.conf}%"></u></i></div>`);
   return`<div class="mc-sem"><section class="mc-p"><h2>${cl?esc(cl):`Fecha ${x.f}`}, ${esc(nomComp(x.c))}</h2><div class="mc-duelo">${lado(A)}<em>vs.</em>${lado(B)}</div></section><section class="mc-p"><h2>Antes del partido</h2>${f.slice(0,rtAnda()?3:4).join('')}</section></div>`;
@@ -2197,9 +2207,9 @@ const CANCHA='<svg class="f" viewBox="0 0 520 260" preserveAspectRatio="none" ar
 const jugNom=(j,can)=>{const a=apellidoJ(j[0],j[3]);return`<span class="jn${can?' cans':''}${a.length>12?' xl':a.length>9?' l':''}">${esc(a)}</span>`;},jugNv=n=>`<em class="jv ${nvC(n)}">${n}</em>`;
 function vMcEq(){
   const m=S.mc,sl=mcSlots(m.f),sel=ui.mcSel==null?-1:ui.mcSel,k0=m.on[sel],j0=k0&&mcJ(k0),p0=sel>=0?sl[sel][0]:null;
-  const ju=sl.map(([p,x,y],i)=>{const k=m.on[i],j=k&&mcJ(k);return`<button class="ju${i===sel?' sel':''}" style="left:${x}%;top:${y}%" data-act="mcJu" data-v="${i}" aria-pressed="${i===sel}">${j?camiseta(m.club,j[1]||'',j[2]==='P',38)+jugNom(j,mcEn(k)<68)+jugNv(Math.round(mcRinde(j,p)))+((m.am||{})[k]===4?'<i class="ta" title="Una amarilla más y se pierde un partido"></i>':''):'<span>Vacío</span>'}</button>`;}).join('');
+  const ju=sl.map(([p,x,y],i)=>{const k=m.on[i],j=k&&mcJ(k);return`<button class="ju${i===sel?' sel':''}" style="left:${x}%;top:${y}%" data-act="mcJu" data-v="${i}" aria-pressed="${i===sel}">${j?camiseta(m.club,j[1]||'',j[2]==='P',38)+jugNom(j,mcEn(k)<68)+jugNv(Math.round(mcRinde(j,p)))+(mcAm(k)===4?'<i class="ta" title="Una amarilla más y se pierde un partido"></i>':''):'<span>Vacío</span>'}</button>`;}).join('');
   const sup=mcL().filter(j=>!m.on.includes(jk(j))).sort((a,b)=>(p0?mcRinde(b,p0)-mcRinde(a,p0):b[5]-a[5]));
-  return`<div class="mc-eq"><div class="cancha">${CANCHA}${ju}</div><section class="mc-sup"><div class="chips linea">${Object.keys(FORMAS).map(f=>chip('mcFor',f,f,f===m.f)).join('')}</div><div class="mc-p"><h2>${j0?`¿Quién entra por ${esc(apellidoJ(j0[0],j0[3]))}?`:'Suplentes'}</h2><div class="mc-lista">${sup.map(j=>{const k=jk(j),su=mcSus(k),l=mcLes(k)||su;return`<button class="jf" data-act="mcSup" data-v="${esc(k)}" ${l||sel<0?'disabled':''}>${pue(j[2])}<span class="no">${esc(j[0].length>16?j[0][0]+'. '+j[0].split(' ').slice(1).join(' '):j[0])}${su?`<small>Suspendido, ${m.sus[k]===1?'1 partido':m.sus[k]+' partidos'}</small>`:l?`<small>Lesionado, ${m.les[k]-S.se.fecha} ${m.les[k]-S.se.fecha===1?'fecha':'fechas'}</small>`:mcEn(k)<68?'<small>Cansado</small>':(m.am||{})[k]===4?'<small>Al límite, 4 amarillas</small>':''}</span><span class="nv ${nvC(p0?Math.round(mcRinde(j,p0)):j[5])}">${p0?Math.round(mcRinde(j,p0)):j[5]}</span></button>`;}).join('')}</div></div></section></div>`;
+  return`<div class="mc-eq"><div class="cancha">${CANCHA}${ju}</div><section class="mc-sup"><div class="chips linea">${Object.keys(FORMAS).map(f=>chip('mcFor',f,f,f===m.f)).join('')}</div><div class="mc-p"><h2>${j0?`¿Quién entra por ${esc(apellidoJ(j0[0],j0[3]))}?`:'Suplentes'}</h2><div class="mc-lista">${sup.map(j=>{const k=jk(j),su=mcSus(k),l=mcLes(k)||su;return`<button class="jf" data-act="mcSup" data-v="${esc(k)}" ${l||sel<0?'disabled':''}>${pue(j[2])}<span class="no">${esc(j[0].length>16?j[0][0]+'. '+j[0].split(' ').slice(1).join(' '):j[0])}${su?`<small>Suspendido, ${mcSu(k)===1?'1 partido':mcSu(k)+' partidos'}</small>`:l?`<small>Lesionado, ${m.les[k]-S.se.fecha} ${m.les[k]-S.se.fecha===1?'fecha':'fechas'}</small>`:mcEn(k)<68?'<small>Cansado</small>':mcAm(k)===4?'<small>Al límite, 4 amarillas</small>':''}</span><span class="nv ${nvC(p0?Math.round(mcRinde(j,p0)):j[5])}">${p0?Math.round(mcRinde(j,p0)):j[5]}</span></button>`;}).join('')}</div></div></section></div>`;
 }
 function vMcClub(){
   const m=S.mc,D=m.dt,H=m.his.slice().reverse(),[a,b]=colores(S.teams[m.club]);
@@ -2374,12 +2384,22 @@ function mcAjustes(dif){ // cuánto cambian los goles a favor y en contra por lo
 const mcPeso=(k,i)=>{const T=mcTac();return mcRol(i)[3]*(T.pen===k?1.18:1)*(T.tl===k?1.1:1);};
 const mcPiernasT=()=>[-3,0,4][mcTac().int]+(typeof mcPiernas==='function'?0:0);
 /* ---------- Mi club: el partido en vivo ----------
-   Un solo motor para mirarlo o para saltearlo. S.mc.pv es el partido que se está jugando (se guarda, así que si se cierra el juego sigue donde
-   estaba) y S.mc.pvH los que ya terminaron de esta fecha. Los goles esperados son los de siempre (mcIdea y mcAjustes) repartidos por minuto. El
+   Un solo motor para mirarlo o para saltearlo. S.mc.pv es el partido que se está jugando: se guarda, así que si se cierra el juego sigue donde
+   estaba. Los goles esperados son los de siempre (mcIdea y mcAjustes) repartidos por minuto. El
    cansancio del partido se compara con el de los once que empezaron: si no tocás nada, da lo mismo que antes; si entra uno fresco, suma. */
 const PV_MS={1:1333,2:667,4:333},PV_CR={presion:'toque',toque:'cerrojo',cerrojo:'contra',contra:'presion'},PV_AC=[[.74,.77,.88],[1,1,1],[1.2,1.25,1.14]],PV_PO={toque:8,presion:4,contra:-7,directo:-4,cerrojo:-11,parejo:0};
-let PV_H=[],PV_U=null,PV_YA=false,tPv=null;
-const mcSus=k=>((S.mc.sus||{})[k]||0)>0,mcNo=k=>mcLes(k)||mcSus(k),pvA=()=>S&&S.mc&&S.mc.pv||null,pvVel=()=>PV_MS[AJ.vel]?AJ.vel:2;
+// la fecha se juega por partes: primero la liga y después cada copa. se.cop son las copas de esta fecha que faltan
+let PV_H=[],PV_U=null,PV_YA=false,tPv=null,PV_C=null,PV_CC=['',''],CU_HOY=null;
+const fePen=()=>S.se.cop&&S.se.cop.length?S.se.cop:null,pvFe=()=>S.se.fecha+(fePen()?0:1),cuPend=(id,f)=>!!fePen()&&f===S.se.fecha&&S.se.cop.includes(id);
+// las tarjetas cuentan por torneo: esta es la del próximo partido (o la del que se está jugando)
+function pvComp(){if(PV_C)return PV_C;const k=[S.mc.club,S.year,S.se.fecha,(S.se.cop||[]).join()].join('|');if(PV_CC[0]!==k){const x=mcProx()[0];PV_CC=[k,x?x.c:''];}return PV_CC[1];}
+function copasAparte(f){
+  const se=S.se,H=Object.keys(se.copas).filter(id=>se.copas[id].fechas.includes(f)),L=Object.keys(se.ligas).filter(id=>se.ligas[id].rounds[f-1]&&se.ligas[id].rounds[f-1].length);if(!H.length)return[];pvLlaves(f);
+  if(S.mc){const t=S.mc.club,mio=H.filter(id=>mcProx(f).some(x=>x.c===id&&x.f===f)),li=L.some(id=>se.ligas[id].rounds[f-1].some(m=>m[0]===t||m[1]===t));return li?mio:mio.slice(1);}
+  if(!L.length)return[];return H.filter(id=>{const c=se.copas[id];return c.def.p===S.miPais||c.def.p==='INT'&&(c.teams||[]).some(t=>S.teams[t]&&S.teams[t].p===S.miPais);});
+}
+const fePaso=()=>{const L=fePen(),n=nomComp(L[0]);return L.length>1&&!S.mc?'Jugar las copas':`Jugar ${artCopa(n)} ${n}`;};
+const mcSu=(k,c=pvComp())=>(S.mc.sus||{})[c+'~'+k]||0,mcSus=k=>mcSu(k)>0,mcAm=(k,c=pvComp())=>(S.mc.am||{})[c+'~'+k]||0,mcNo=k=>mcLes(k)||mcSus(k),pvA=()=>S&&S.mc&&S.mc.pv||null,pvVel=()=>PV_MS[AJ.vel]?AJ.vel:2;
 const pvCruce=(a,b)=>PV_CR[a]===b?1:PV_CR[b]===a?-1:0,pvUno=l=>l[Math.floor(Math.random()*l.length)];
 const pvAp=k=>{const j=mcJ(k);return esc(j?apellidoJ(j[0],j[3]):k.split('|')[0]);};
 // cómo juega el rival: sale del club, del año y de quién es mejor
@@ -2466,12 +2486,12 @@ function mcPartido(cid,h,a,gh,ga){
   const m=S.mc;if(m.club!==h&&m.club!==a)return;let p=PV_U;PV_U=null;if(!p||p.h!==h||p.a!==a){p=pvNuevo(cid,h,a);p.min=90;}
   const slot={},quien=[],fila=(k,i)=>{const j=mcJ(k);let x=m.pg.findIndex(q=>q[2]===k&&q[4]===i);if(x<0&&j)x=m.pg.push([j[0],apellidoJ(j[0],j[3]),k,pvW(k,i),i])-1;return x;};
   p.on.forEach((k,i)=>{if(k)slot[k]=i;});for(const g of p.go)if(!g[0]&&slot[g[1]]==null)slot[g[1]]=g[2];
-  m.sus=m.sus||{};m.am=m.am||{};for(const k in m.sus)if(--m.sus[k]<1)delete m.sus[k];p.fa=[];
+  m.sus=m.sus||{};m.am=m.am||{};const cc=cid+'~';for(const k in m.sus)if((k.startsWith(cc)||!k.includes('~'))&&--m.sus[k]<1)delete m.sus[k];p.fa=[];
   for(const k in p.en){const j=mcJ(k),mi=pvJugo(p,k);if(!j||mi<1&&!p.go.some(g=>g[1]===k))continue;const i=slot[k]==null?p.ini.includes(k)?Math.max(0,m.on.indexOf(k)):0:slot[k];quien.push(fila(k,i));
     m.pj[k]=(m.pj[k]||0)+1;m.en[k]=Math.max(20,Math.round(mcEn(k)-(10+mcPiernas()+mcPiernasT()+Math.random()*4+Math.max(0,edadJ(j)-31)*.5)*Math.max(.15,mi/90)));
     if(p.les.includes(k)){const d=1+Math.floor(Math.pow(Math.random(),2)*9*ecMedico());m.les[k]=S.se.fecha+d;m.nov.unshift({k:'les',j:k,d});}
-    const ro=p.ro.find(r=>r[0]===k);if(ro){m.sus[k]=!ro[1]&&Math.random()<.3?2:1;p.fa.push([k,m.sus[k],'roja']);}
-    else if(p.am[k]&&(m.am[k]=(m.am[k]||0)+1)>=5){m.am[k]=0;m.sus[k]=1;p.fa.push([k,1,'cinco amarillas']);}}
+    const ro=p.ro.find(r=>r[0]===k);if(ro){m.sus[cc+k]=!ro[1]&&Math.random()<.3?2:1;p.fa.push([k,m.sus[cc+k],'roja']);}
+    else if(p.am[k]&&(m.am[cc+k]=(m.am[cc+k]||0)+1)>=5){m.am[cc+k]=0;m.sus[cc+k]=1;p.fa.push([k,1,'cinco amarillas']);}}
   const q=mcClave(cid,h,a,gh,ga);m.al[q]=m.al[q]||quien;
   if(p.go.length){m.gl=m.gl||{};const o=l=>p.go.filter(g=>g[0]===l).map(g=>[l?g[1]:fila(g[1],g[2]),g[3]]).filter(g=>g[0]>=0);(m.gl[q]=m.gl[q]||[]).push([h,o(0),o(1),S.se.fecha]);}
   const d=m.club===h?gh-ga:ga-gh;m.bal[0]++;m.bal[d>0?1:d?3:2]++;
@@ -2484,36 +2504,32 @@ function pvGoles(cid,cl,a,b,ga,gb,fe){
   if(x[2].some(g=>g[0]>=n)||x[1].length!==(mcMio(a)?ga:gb)||x[2].length!==(mcMio(a)?gb:ga))return null;const c=l=>l.map(g=>g.slice());return mcMio(a)?[c(x[1]),c(x[2])]:[c(x[2]),c(x[1])];
 }
 // las llaves de la próxima fecha se sortean antes, para saber contra quién te toca
-function pvLlaves(){
-  const se=S.se,f=se.fecha+1;if(se.fin)return;
+function pvLlaves(f=S.se.fecha+1){
+  const se=S.se;if(se.fin)return;
   for(const id in se.copas){const c=se.copas[id],i=c.fechas.indexOf(f);if(i<0)continue;if(!c.teams&&f>se.L)prepararCopa(c,clasificados(c.def,'actual'));if(!c.teams||c.n<2||c.L)continue;const s=c.plan.slots[i];if(s&&s.k!=='g'&&!c.ko[s.r])c.ko[s.r]=armarRonda(c,s.r);}
+  PV_CC=['',''];
 }
-// dentro de la fecha que se está por jugar, y con lo que dejó el partido anterior si hay dos el mismo día
-function pvCon(fn){
-  const m=S.mc,en=m.en,le=m.les,su=m.sus;S.se.fecha++;
-  if(m.pvH&&m.pvH.length){m.en={...en};m.les={...le};m.sus={...(su||{})};for(const p of m.pvH){for(const k in p.en)m.en[k]=Math.max(20,Math.round(mcEn(k)-12*pvJugo(p,k)/90));for(const k of p.les)m.les[k]=S.se.fecha+1;for(const r of p.ro)m.sus[r[0]]=1;}}
-  try{return fn();}finally{S.se.fecha--;m.en=en;m.les=le;m.sus=su;}
-}
-function pvHoy(){ // los partidos tuyos de la próxima fecha que faltan jugar
-  const m=S.mc,se=S.se,t=m.club;if(se.fin)return[];m.pvH=(m.pvH||[]).filter(p=>p.f===se.fecha+1&&(p.h===t||p.a===t));
-  return mcProx().filter(x=>x.f===se.fecha+1).map(x=>{const c=se.copas[x.c],s=c&&!c.L?c.plan.slots[c.fechas.indexOf(x.f)]:null,h=x.loc?t:x.r,a=x.loc?x.r:t,ko=s&&s.k!=='g',l=ko&&c.ko[s.r]&&c.ko[s.r].ties.find(k=>k.a===t&&k.b===x.r||k.b===t&&k.a===x.r);
-    return{c:x.c,h,a,n:x.n||!!(ko&&s.r===c.plan.R-1&&s.legs===1&&c.def.finalUnica),ida:l&&s.legs===2&&s.leg===1&&l.legs[0]?(l.a===t?l.legs[0]:[l.legs[0][1],l.legs[0][0]]):null};}).filter(x=>!m.pvH.some(p=>p.h===x.h&&p.a===x.a&&p.c===x.c));
+// como si ya estuviera en la fecha y el torneo del partido
+function pvCon(fn){const c=PV_C,d=fePen()?0:1;S.se.fecha+=d;PV_C=S.mc.pv?S.mc.pv.c:c;try{return fn();}finally{S.se.fecha-=d;PV_C=c;}}
+function pvHoy(){ // tu partido de ahora: el de la liga o, si ya pasó, el de la copa
+  const m=S.mc,se=S.se,t=m.club;if(se.fin)return null;const f=pvFe(),x=mcProx()[0];if(!x||x.f!==f)return null;
+  const c=se.copas[x.c],s=c&&!c.L?c.plan.slots[c.fechas.indexOf(f)]:null,h=x.loc?t:x.r,a=x.loc?x.r:t,ko=s&&s.k!=='g',l=ko&&c.ko[s.r]&&c.ko[s.r].ties.find(k=>k.a===t&&k.b===x.r||k.b===t&&k.a===x.r);
+  return{c:x.c,h,a,n:x.n||!!(ko&&s.r===c.plan.R-1&&s.legs===1&&c.def.finalUnica),ida:l&&s.legs===2&&s.leg===1&&l.legs[0]?(l.a===t?l.legs[0]:[l.legs[0][1],l.legs[0][0]]):null};
 }
 function pvAbrir(){
-  const m=S.mc;if(S.se.fin)return false;pvLlaves();const x=pvHoy()[0];if(!x)return false;
-  if(!m.pvH.length){const P=TI_P;if(!(P&&P.re&&P.f===S.se.fecha+1&&P.y===S.year)){tiAntes();TI_R=null;}pvCon(mcAntes);}
-  m.pv=pvCon(()=>pvNuevo(x.c,x.h,x.a,x.n));if(x.ida)m.pv.ida=x.ida;ui.pvf=null;ui.pvc=null;ui.tab='mcSem';return true;
+  const m=S.mc;if(S.se.fin)return false;delete m.pvH;if(!fePen())pvLlaves();const x=pvHoy();if(!x)return false;const co=!!fePen()+x.c,P=TI_P;
+  if(!(P&&P.re&&P.f===pvFe()&&P.y===S.year&&P.co===co)){tiAntes();TI_R=null;if(TI_P)TI_P.co=co;}
+  m.pv={c:x.c};try{pvCon(mcAntes);m.pv=pvCon(()=>pvNuevo(x.c,x.h,x.a,x.n));}catch(e){delete m.pv;throw e;}if(x.ida)m.pv.ida=x.ida;ui.pvf=null;ui.pvc=null;ui.tab='mcSem';return true;
 }
 function pvSolo(p){pvCon(()=>{while(p.min<90)pvMin(p,true);});}
-// terminó: si queda otro ese día, se guarda; si no, se juega el resto de la fecha
+// terminó: se juega el resto de esa parte de la fecha
 function pvCierra(){
-  const m=S.mc,p=m.pv;delete m.pv;ui.pvc=null;clearTimeout(tPv);pvHoy();m.pvH.push(p);if(pvHoy().length){guardar();return p;}
-  PV_H=m.pvH;delete m.pvH;PV_YA=true;if(TI_P)TI_R={m:TI_P.m,re:!!TI_P.re,i:{}};ui.etapa={};ui.rCopa=null;
-  try{jugarFecha();}finally{PV_YA=false;PV_H=[];}tiDespues();if(TI_P)TI_P.re=false;guardar();return p;
+  const m=S.mc,p=m.pv;delete m.pv;ui.pvc=null;clearTimeout(tPv);PV_H=[p];PV_YA=true;if(TI_P)TI_R={m:TI_P.m,re:!!TI_P.re,i:{}};ui.etapa={};ui.rCopa=null;
+  try{jugarFecha(true);}finally{PV_YA=false;PV_H=[];}tiDespues();if(TI_P)TI_P.re=false;guardar();return p;
 }
-function pvSigue(){ // de la pantalla del final al resto de la fecha
-  ui.pvf=null;if(S.mc&&S.mc.pvH&&S.mc.pvH.length&&pvAbrir())return;despuesDeJugar();const l=S.mc&&mcLiga(),L=l&&S.se.ligas[l.id],r=L&&L.rounds[S.se.fecha-1],i=r?r.findIndex(x=>mcMio(x[0])||mcMio(x[1])):-1;
-  if(i>=0&&ui.rev){r.unshift(r.splice(i,1)[0]);ui.rev.shown[l.id]=1;} // el tuyo ya lo viste: queda primero y a la vista
+function pvSigue(){ // de la pantalla del final a los otros resultados
+  ui.pvf=null;despuesDeJugar();if(!ui.rev)return;const l=S.mc&&mcLiga(),L=l&&S.se.ligas[l.id],r=L&&L.rounds[S.se.fecha-1],i=r?r.findIndex(x=>mcMio(x[0])||mcMio(x[1])):-1;
+  if(i>=0){r.unshift(r.splice(i,1)[0]);ui.rev.shown[l.id]=1;} // el tuyo ya lo viste: queda primero y a la vista
 }
 /* --- el reloj --- */
 function pvTic(ms=0){
@@ -2539,7 +2555,7 @@ const pvBar=(n,a,b,s='')=>`<div class="es"><div><b class="num">${a}${s}</b><span
 const pvNum=p=>{const o=Math.round(p.po/Math.max(1,p.min))||50,L=p.on.filter(Boolean);return pvBar('Posesión',o,100-o,' %')+pvBar('Tiros',p.ti[0],p.ti[1])+pvBar('Al arco',p.ar[0],p.ar[1])+(p.st==='fin'?'':pvBar('Piernas',pvCon(()=>Math.round(L.reduce((s,k)=>s+pvPiernas(p,k),0)/Math.max(1,L.length))),Math.round(92-31*p.min/90),' %'));};
 const pvLug=f=>mcSlots(f).map(s=>[s[1],s[2]]);
 const pvCab=(b,t,der='')=>`<header class="pt-cab">${b?`<button class="casa" data-act="${b}" aria-label="Volver">${ICO(b==='pvInicio'?'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/>':'<path d="M15 5l-7 7 7 7"/>',22)}</button>`:''}<span>${t}</span>${der}</header>`;
-const pvTit=p=>`${S.se.ligas[p.c]?'Fecha '+p.f:esc(nomComp(p.c))}<br>${p.n?'neutral':p.loc?'local':'visitante'}`;
+const pvTit=p=>`${S.se.ligas[p.c]?'Fecha '+p.f:`<i>${esc(nomComp(p.c).replace(/^Copa (de la |de |del )?/,''))}</i>`}<br>${p.n?'neutral':p.loc?'local':'visitante'}`;
 function pvMarca(p){
   const t=S.mc.club,pre=p.st==='pre',e=mcEs(),z=pvCruce(e,p.re),pos=q=>{const x=mcPos(q);return x?x[0]+'.º, ':'';},id=(k,c)=>`<small${c?` class="${c>0?'bi':'ma'}"`:''}>${IDEAS[k][0].toLowerCase()}</small>`;
   const lado=(q,k,c,d)=>{const x=`<div><b class="${nombre(q).length>15?'xl':nombre(q).length>10?'l':''}">${esc(nombre(q))}</b>${pre?`<small>${pos(q)}</small>${id(k,c)}<span class="mc-fo">${mcForma(q)}</span>`:''}</div>`;return`<div class="pt-e${d?' d':''}">${d?x+dot(q):dot(q)+x}</div>`;};
@@ -2566,7 +2582,7 @@ function vPvCam(p,t){
   return`<div class="ptd cam2">${pvCab('pvNo',p.cam?`Cambios, ${p.cam===1?'queda 1':'quedan '+p.cam} de 5`:'Ya hiciste los cinco cambios',`<div class="pt-mm">${dot(t)}<b class="num">${p.gm} - ${p.gr}</b>${dot(p.r)}<small class="num">${p.min}'</small></div>`)}<div class="pt-2"><div class="cancha">${CANCHA}${p.on.map((k,i)=>{const j=k&&mcJ(k);return`<button class="ju pj${i===X.i?' sal':''}${j?'':' hue'}" style="left:${L[i][0]}%;top:${L[i][1]}%" data-act="pvS" data-v="${i}" aria-pressed="${i===X.i}">${j?camiseta(t,j[1]||'',j[2]==='P',32)+jugNom(j,false)+pvEner(p,k)+jugNv(Math.round(p.r0[i])):'<span>Expulsado</span>'}</button>`;}).join('')}</div><section class="mc-p"><h2>${s?`¿Quién entra por ${pvAp(s)}?`:'El banco'}</h2><div class="cbs">${B.map(j=>`<button class="cb${jk(j)===X.k?' entra':''}" data-act="pvE" data-v="${esc(jk(j))}"${s&&p.cam?'':' disabled'}>${pue(j[2])}<span class="${apellidoJ(j[0],j[3]).length>10?'l':''}">${esc(apellidoJ(j[0],j[3]))}</span><b class="nv ${nvC(nv(j))}">${nv(j)}</b></button>`).join('')}</div></section></div><footer class="pt-pie"><p>${s&&b?`Sale <b>${pvAp(s)}</b>, entra <b>${pvAp(X.k)}</b>`:X.les&&s?`Se lesionó <b>${pvAp(s)}</b>. Elegí quién entra`:s?'Elegí quién entra, o tocá a otro para cambiarlos de lugar':'Tocá al que sale'}</p><button class="btn" data-act="pvNo">Volver al partido</button><button class="btn prim" data-act="pvOk"${s&&b?'':' disabled'}>Hacer el cambio</button></footer></div>`;
 }
 function pvCopa(p){ // cómo quedó la llave
-  const c=S.se.copas[p.c],t=S.mc.club;if(!c||S.mc.pvH&&S.mc.pvH.length)return'';for(const R of(c.ko||[]).slice().reverse())if(R)for(const x of R.ties)if(!x.bye&&(x.a===t&&x.b===p.r||x.b===t&&x.a===p.r)){if(!x.w)return'La llave se define en la vuelta.';const g=x.w===t,q=x.pen&&(x.a===t?x.pen:[x.pen[1],x.pen[0]]);
+  const c=S.se.copas[p.c],t=S.mc.club;if(!c)return'';for(const R of(c.ko||[]).slice().reverse())if(R)for(const x of R.ties)if(!x.bye&&(x.a===t&&x.b===p.r||x.b===t&&x.a===p.r)){if(!x.w)return'La llave se define en la vuelta.';const g=x.w===t,q=x.pen&&(x.a===t?x.pen:[x.pen[1],x.pen[0]]);
     return c.champ===t?`¡Campeones de ${esc(nomComp(p.c))}!${q?` ${q[0]} a ${q[1]} en los penales.`:''}`:g?`Pasaron de ronda${q?`, ${q[0]} a ${q[1]} en los penales`:''}.`:`Quedaron afuera${q?`, ${q[0]} a ${q[1]} en los penales`:''}.`;}
   return'';
 }
@@ -2574,7 +2590,7 @@ function vPvFin(p,t){
   const d=p.gm-p.gr,dif=S.teams[t].lv-S.teams[p.r].lv,cop=pvCopa(p),N=Object.entries(p.no||{}).filter(([k])=>mcJ(k)).sort((a,b)=>b[1]-a[1]),fa=(p.fa||[]).filter(f=>mcJ(f[0])),P=plantel(p.r,S.se.year);
   const s=(k,i)=>p.ro.some(r=>r[0]===k)?'Expulsado':p.les.includes(k)?'Se lesionó':!i?'La figura':p.en[k]>0&&(p.gx||{})[k]?'Entró y la metió':p.no[k]<5.2?'Le costó':'';
   const fr=cop||(d>0?dif<-4?'Le ganaron a uno mejor. Se habla de ustedes toda la semana.':'Tres puntos y a pensar en el próximo.':d?dif>4?'Era para ganarlo. La hinchada se fue caliente.':'No se dio. Hay que levantar la cabeza.':dif<-4?'Un punto que vale.':'Un punto para cada uno.');
-  const rep=ui.pvf===p&&!(S.mc.pvH&&S.mc.pvH.length)&&tiPuede();
+  const rep=ui.pvf===p&&tiPuede();
   return`<div class="ptd fin">${pvCab('',pvTit(p),'<button class="btn prim" data-act="pvSeg">Seguir</button>')}${pvMarca(p)}<div class="pt-3 f"><section class="mc-p"><h2>Los goles</h2><div class="rls">${p.go.map(g=>pvRel([g[3],'gol',g[0],g[0]?esc((P[g[1]]||P[0]).ap):pvAp(g[1])])).join('')||'<p class="pt-f">No hubo goles.</p>'}</div><p class="pt-f">${fr}</p>${fa.map(([k,n,x])=>`<p class="pt-f"><b>${pvAp(k)}</b> se pierde ${n===1?'el próximo partido':'dos partidos'} por ${x}.</p>`).join('')}</section><section class="mc-p"><h2>Tus jugadores</h2><div class="nts">${N.map(([k,n],i)=>{const j=mcJ(k),x=s(k,i);return`<div class="nt">${pue(j[2])}<span>${pvAp(k)}${x?`<small>${x}</small>`:''}</span><b class="num ${n>=7?'bi':n<5.5?'ma':''}">${n.toFixed(1).replace('.',',')}</b></div>`;}).join('')}</div></section><section class="mc-p"><h2>Los números</h2>${pvNum(p)}</section></div>${rep?`<footer class="pt-pie rep">${tiBot('tiRep','jugarlo de nuevo',`Vale el resultado nuevo. Te ${tiQueda()===1?'queda 1':'quedan '+tiQueda()} de los ${TI_REP} de este año`)}</footer>`:''}</div>`;
 }
 function pvAct(a,v){
@@ -2584,7 +2600,7 @@ function pvAct(a,v){
     case'pvSale':delete S.mc.pv;ui.tab='mcSem';guardar();return true;
     case'pvEq':delete S.mc.pv;ui.tab='mcEq';ui.estT='once';ui.mcSel=null;guardar();return true;
     case'pvIr':p.st='viv';p.pa=0;guardar();return true;
-    case'pvYa':while(pvA()){pvSolo(pvA());pvCierra();if(S.mc&&S.mc.pvH&&S.mc.pvH.length)pvAbrir();}pvSigue();guardar();return true;
+    case'pvYa':pvSolo(p);pvCierra();pvSigue();guardar();return true;
     case'pvFin':pvSolo(p);ui.pvf=pvCierra();return true;
     case'pvInicio':p.pa=1;ui.tab='inicio';guardar();return true;
     case'pvPau':p.pa=p.pa?0:1;p.ent=0;return true;
@@ -3259,7 +3275,7 @@ const tiBot=(act,t,s,der='',v='')=>`<button class="ti-an" data-act="${act}"${v?`
 let TI_P=null,TI_R=null;
 const tiQueda=()=>{const r=S.mc.rep;return TI_REP-(r&&r.y===S.year?r.n:0);};
 function tiAntes(){
-  TI_P=null;TI_R=null;if(!tiAds()||S.se.fin||tiQueda()<1)return;const x=mcProx()[0];if(!x||x.f!==S.se.fecha+1)return;
+  TI_P=null;TI_R=null;if(!tiAds()||S.se.fin||tiQueda()<1)return;const x=mcProx()[0];if(!x||x.f!==pvFe())return;
   TI_P={t:JSON.stringify(S),f:x.f,y:S.year,n:0,m:{},u:null};TI_R={m:TI_P.m,re:false};
 }
 function tiDespues(){TI_R=null;if(TI_P)TI_P.fi=S.mc.plata+'|'+(S.jugN||0);}
@@ -4294,6 +4310,7 @@ const etiqueta=id=>{const p=paisComp(id);return p==='INT'?nomComp(id):`${nomComp
 const chip=(act,val,txt,on)=>`<button class="chip" data-act="${act}" data-v="${esc(val)}" aria-pressed="${on}">${esc(txt)}</button>`;
 const segm=(act,ops,cur,extra='')=>`<div class="seg">${ops.map(([v,t])=>`<button data-act="${act}" data-v="${v}" ${extra} aria-pressed="${v===cur}">${t}</button>`).join('')}</div>`;
 function nombreRonda(cup,r){const s=1<<(cup.plan.R-r);return{2:'Final',4:'Semifinales',8:'Cuartos de final',16:'Octavos de final',32:'Dieciseisavos',64:'Treintaidosavos'}[s]||`Ronda de ${s}`;}
+const CU_COL={champions:'var(--cu-a)',europaleague:'var(--cu-n)',conference:'var(--cu-v)',libertadores:'var(--cu-o)',sudamericana:'var(--cu-a)',concachampions:'var(--cu-a)',leaguescup:'var(--cu-n)',centroamericana:'var(--cu-n)',caribe:'var(--cu-v)',afc_elite:'var(--cu-a)',afc_two:'var(--cu-n)',afc_challenge:'var(--cu-v)',caf_champions:'var(--cu-a)',caf_confed:'var(--cu-n)',ofc_pro:'var(--cu-a)',ofc_champions:'var(--cu-n)'},CU_OT=['var(--z3)','var(--z2)','var(--cu-r)','var(--cu-g)'];
 const ZC=['var(--z1)','var(--z2)','var(--z3)','var(--z4)'];
 function zonas(id,n,ids){
   const Lz=S.se.ligas[id],d=comp(id),z=Array(n).fill(null),ley=[];
@@ -4309,9 +4326,9 @@ function zonas(id,n,ids){
   // si a una copa van casi todos, el color no dice nada: no se pinta
   copas().filter(c=>c.fuentes.some(f=>f.liga===id)&&(c.efecto||van(c)<n*.7)).forEach(c=>{const pintadas=ley.length;c.fuentes.forEach(f=>{
     if(f.liga!==id)return;const[a,b]=f.abajo?[n-f.hasta,n-f.desde]:[f.desde-1,f.hasta-1];
-    const l=c.efecto?'Juega el '+c.name:c.cuando==='durante'?`Clasifica a la ${c.name} ${S.year+1}`:'Juega la '+c.name;
-    for(let i=a;i<=b;i++)poner(i,ZC[k%4],l);
-  });if(ley.length>pintadas)k++;});
+    const ar=artCopa(c.name),l=c.cuando==='durante'&&!c.efecto?`Clasifica a${ar==='el'?'l':' '+ar} ${c.name} ${S.year+1}`:`Juega ${ar} ${c.name}`;
+    for(let i=a;i<=b;i++)poner(i,CU_COL[c.id]||CU_OT[k%4],l);
+  });if(ley.length>pintadas&&!CU_COL[c.id])k++;});
   if(bd){if(prom){const b=bajanHoy(id);ids.forEach((t,i)=>{if(b.has(t)){z[i]='var(--desc)';if(!ley.some(x=>x[1]===txt))ley.push(['var(--desc)',txt+' (por promedio)']);}});const k=ley.filter(x=>x[1].startsWith(txt));k.slice(1).forEach(x=>ley.splice(ley.indexOf(x),1));}else{const q=ley.findIndex(x=>x[1]===txt);if(q>=0)ley.push(...ley.splice(q,1));}}
   return{z,ley};
 }
@@ -4345,7 +4362,7 @@ function vTop(){
   if(S.mc)return mrcTop(vMcTop());
   const se=S.se,pct=se.fin?100:se.fecha/se.total*100;
   const prog=se.fin?'Terminada':se.fecha===0?`Por empezar, ${se.total} fechas`:`Fecha ${se.fecha} de ${se.total}`;
-  const acc=ui.libro&&S.pases&&!se.fin&&ui.tab==='temporada'?`<button class="btn prim" data-act="libroFin">${se.fecha?'Volver a la temporada':'Empezar la '+se.year}</button>`:ui.ocupado?`<button class="btn prim" disabled>Simulando…</button>`:se.fin?`${ui.tab!=='temporada'?'<button class="btn" data-act="tab" data-v="temporada">Ver el cierre</button>':''}<button class="btn prim" data-act="nueva">Empezar temporada ${se.year+1}</button>`:`<button class="btn" data-act="hastaFin">Hasta el final</button><button class="btn prim" data-act="jugar">Jugar fecha ${se.fecha+1}</button>`;
+  const acc=ui.libro&&S.pases&&!se.fin&&ui.tab==='temporada'?`<button class="btn prim" data-act="libroFin">${se.fecha?'Volver a la temporada':'Empezar la '+se.year}</button>`:ui.ocupado?`<button class="btn prim" disabled>Simulando…</button>`:se.fin?`${ui.tab!=='temporada'?'<button class="btn" data-act="tab" data-v="temporada">Ver el cierre</button>':''}<button class="btn prim" data-act="nueva">Empezar temporada ${se.year+1}</button>`:`<button class="btn" data-act="hastaFin">Hasta el final</button><button class="btn prim" data-act="jugar">${fePen()?esc(fePaso()):`Jugar fecha ${se.fecha+1}`}</button>`;
   return `<button class="casa" data-act="tab" data-v="inicio" aria-label="Volver al inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></svg></button><div class="marca">Master Fútbol</div><div class="bug"><span class="bug-f num">${se.fin?'FIN':'F'+Math.max(1,se.fecha)}</span><div class="estado"><div class="temp">Temporada ${se.year}</div><div class="prog num">${prog}</div><div class="barra"><i style="width:${pct}%"></i></div></div></div><div class="acciones">${acc}</div>`;
 }
 const simVarias=()=>`<div class="simvarias"><span>Simular</span><select data-ch="nVarias" aria-label="Cantidad de temporadas">${[1,5,10,20,50].map(n=>`<option ${n==ui.nVarias?'selected':''}>${n}</option>`).join('')}</select><span>temporadas de una, sin ver los partidos</span><button class="btn riesgo chico" data-act="varias" ${ui.ocupado?'disabled':''}>${ui.conf==='varias'?'Tocá de nuevo para confirmar':'Simular'}</button></div>`;
@@ -4357,7 +4374,7 @@ const vTabs=()=>(S.mc?MC_TABS:TABS).map(([k,t])=>`<button data-act="tab" data-v=
 function estadoCopa(cup){
   const se=S.se;
   if(cup.champ)return cup.def.efecto?`Ganan lugar: ${ganadoresPromo(cup).map(eq).join(' ')}`:`Campeón: ${eq(cup.champ)}`;
-  const i=cup.fechas.findIndex(f=>f>se.fecha);if(i<0)return'Terminada';
+  const i=cup.fechas.findIndex(f=>f>se.fecha||cuPend(cup.def.id,f));if(i<0)return'Terminada';
   const s=cup.plan.slots[i],f=cup.fechas[i];
   if(i===0)return cup.def.cuando==='despues'||cup.def.efecto?`Empieza en la fecha ${f}, cuando terminen las ligas`:`Empieza en la fecha ${f}`;
   if(s.k==='e')return`${esc(nomFecha(cup.L||armarEtapas({teams:Array(cup.n).fill(0),etapas:cup.def.etapas}),i+1))}: se juega en la fecha ${f}`;
@@ -5064,14 +5081,14 @@ function vCopas(){
   else h+=`<p class="nota">${estadoCopa(cup)}</p>`;
   if(!cup.teams){const pre=clasificados(cup.def,'actual');return h+`<h2>Clasificarían hoy</h2><p class="nota">Se define con las tablas finales de esta temporada${cup.def.fuentes.some(f=>f.copa)?' y con lo que pase en las copas de las que toma equipos':''}.</p><div class="scroll"><table class="t"><tbody>${pre.map((id,i)=>`<tr><td class="pos n">${i+1}</td><td>${eq(id)}</td><td class="muted">${esc(ligaDe(id)?ligaDe(id).name:PAISES[S.teams[id].p])}</td></tr>`).join('')||'<tr><td class="muted">Todavía no se sabe.</td></tr>'}</tbody></table></div>`;}
   if(cup.L){
-    const f0=cup.fechas.filter(f=>f<=se.fecha).length,r=Math.max(1,Math.min(ui.rCopa&&ui.rCopa.id===ui.copa?ui.rCopa.r:f0||1,cup.L.rounds.length)),E=cuerpoEtapas(ui.copa,new Set(),null,cup.L,f0).split('\u0001'),ms=cup.L.rounds[r-1]||[];
+    const f0=cup.fechas.filter(f=>f<=se.fecha&&!cuPend(ui.copa,f)).length,r=Math.max(1,Math.min(ui.rCopa&&ui.rCopa.id===ui.copa?ui.rCopa.r:f0||1,cup.L.rounds.length)),E=cuerpoEtapas(ui.copa,new Set(),null,cup.L,f0).split('\u0001'),ms=cup.L.rounds[r-1]||[];
     h+=`${E[0]}<div class="liga-grid"><div>${E[1]}${cuadroGoleadores(ui.copa)}</div><div class="fecha-col"><div class="fecha-cab"><button class="flecha" data-act="rCopa" data-v="${r-1}" aria-label="Fecha anterior" ${r<=1?'disabled':''}>‹</button><b>${esc(nomFecha(cup.L,r))}${r>f0?' <span class="muted" style="font-weight:400;font-size:14px">por jugar</span>':''}</b><button class="flecha" data-act="rCopa" data-v="${r+1}" aria-label="Fecha siguiente" ${r>=cup.L.rounds.length?'disabled':''}>›</button></div>${ms.length?ms.map(m=>partido(m,{gl:lineaGoles(ui.copa,'',m)})).join(''):'<p class="nota">Los cruces salen de lo que se juega antes.</p>'}</div></div>`;
     return h;
   }
   if(cup.groups){
     const pasan=cup.def.formato==='todos'?0:Math.max(1,cup.def.pasan|0);
     h+=`<h2>${cup.def.formato==='todos'?(cup.groups.length>1?'Grupos':'Liguilla'):'Fase de grupos'}</h2><div class="grupos">${cup.groups.map(g=>{const t=tabla(g.t,g.rounds.flat());return`<div>${cup.groups.length>1?`<h3>Grupo ${g.n}</h3>`:''}<table class="t"><thead><tr><th class="n">#</th><th>Equipo</th><th class="n">PJ</th><th class="n">DG</th><th class="n">Pts</th></tr></thead><tbody>${t.map((r,i)=>`<tr><td class="pos n" style="--z:${i<pasan?'var(--asc)':'transparent'}">${i+1}</td><td>${eq(r.id)}</td><td class="n">${r.pj}</td><td class="n">${r.gf-r.gc}</td><td class="n pts">${r.pts}</td></tr>`).join('')}</tbody></table></div>`;}).join('')}</div>`;
-    const gs=cup.plan.slots.map((s,i)=>[s,cup.fechas[i]]).filter(([s,f])=>s.k==='g'&&f<=se.fecha);
+    const gs=cup.plan.slots.map((s,i)=>[s,cup.fechas[i]]).filter(([s,f])=>s.k==='g'&&f<=se.fecha&&!cuPend(ui.copa,f));
     if(gs.length){const md=gs[gs.length-1][0].md;h+=`<h2>Fecha ${md+1} de grupos</h2>${cup.groups.flatMap(g=>g.rounds[md]||[]).map(m=>partido(m,{gl:lineaGoles(ui.copa,'g',m)})).join('')}`;}
   }
   if(cup.plan.R){
@@ -5467,6 +5484,7 @@ function render(){
   if(ui.irFecha&&window.innerWidth<900){const f=$('.fecha-col');if(f)f.scrollIntoView({block:'start',behavior:reduceMov()?'auto':'smooth'});}
   const cam=$('.et-camino'),pre=cam&&cam.querySelector('[aria-pressed=true]');if(pre)cam.scrollLeft=Math.max(0,pre.offsetLeft-cam.offsetLeft-120);
   acomodarFilas(filas0);
+  if(ui.irCopa){const q=[...document.querySelectorAll('#vista h2')].find(h=>/^(Fecha \d+ de grupos|Eliminatorias)/.test(h.textContent));if(q)q.scrollIntoView({block:'start'});}ui.irCopa=false;
   ui.irFecha=false;ui.recien=false;ui.flip=false;ui.ptAnim=false;renderPanel();tick();pvTic();logPortal();
 }
 function renderPanel(){
@@ -5491,7 +5509,7 @@ async function simularVarias(n){
   ui.ocupado=false;guardarYa();ui.tab='temporada';render();
 }
 function despuesDeJugar(){
-  const se=S.se,f=se.fecha;ui.ronda={};ui.recien=true;
+  const se=S.se,f=se.fecha;ui.ronda={};ui.recien=true;if(CU_HOY&&CU_HOY.length){ui.rev=null;ui.rCopa=null;ui.tab='copas';if(!CU_HOY.includes(ui.copa))ui.copa=CU_HOY[0];ui.irCopa=true;return;}
   ui.rev={f,shown:{},pausa:false};
   const cupHoy=id=>se.copas[id]&&se.copas[id].fechas.includes(f);
   const ligaHoy=id=>se.ligas[id]&&se.ligas[id].rounds[f-1];
@@ -5570,7 +5588,7 @@ document.addEventListener('click',e=>{
     case'mcAuto':ui.mcSel=null;mcMejores();guardar();break;
     case'seguir':if(S.sinElegir){const u=ptUltima();if(u)ptEntrar(u.id);return;}if(S.mc){ui.tab=S.se.fin?'temporada':'mcSem';break;}ui.tab=S.se.fin||!S.se.fecha?'temporada':'ligas';ui.conf=null;break;
     case'cierreLiga':{ui.liga=v;const d=comp(v);if(d)ui.pais=d.p;break;}
-    case'jugar':if(S.mc&&pvAbrir()){guardar();break;}ui.etapa={};ui.rCopa=null;tiAntes();jugarFecha();tiDespues();despuesDeJugar();guardar();break;
+    case'jugar':if(S.mc&&pvAbrir()){guardar();break;}ui.etapa={};ui.rCopa=null;tiAntes();jugarFecha(true);tiDespues();despuesDeJugar();guardar();break;
     case'hastaFin':while(!S.se.fin)jugarFecha();ui.ronda={};ui.rev=null;ui.tab='temporada';guardar();break;
     case'nueva':nuevaTemporada();ui.tab='temporada';ui.libro=!!S.pases;ui.lpP=S.miPais;ui.lpMas=false;scrollTo(0,0);guardar();break;
     case'libro':ui.libro=true;ui.lpP=S.miPais;ui.lpMas=false;scrollTo(0,0);break;

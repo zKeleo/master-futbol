@@ -1,10 +1,20 @@
 /* ---------- Mi club: el partido en vivo ----------
-   Un solo motor para mirarlo o para saltearlo. S.mc.pv es el partido que se está jugando (se guarda, así que si se cierra el juego sigue donde
-   estaba) y S.mc.pvH los que ya terminaron de esta fecha. Los goles esperados son los de siempre (mcIdea y mcAjustes) repartidos por minuto. El
+   Un solo motor para mirarlo o para saltearlo. S.mc.pv es el partido que se está jugando: se guarda, así que si se cierra el juego sigue donde
+   estaba. Los goles esperados son los de siempre (mcIdea y mcAjustes) repartidos por minuto. El
    cansancio del partido se compara con el de los once que empezaron: si no tocás nada, da lo mismo que antes; si entra uno fresco, suma. */
 const PV_MS={1:1333,2:667,4:333},PV_CR={presion:'toque',toque:'cerrojo',cerrojo:'contra',contra:'presion'},PV_AC=[[.74,.77,.88],[1,1,1],[1.2,1.25,1.14]],PV_PO={toque:8,presion:4,contra:-7,directo:-4,cerrojo:-11,parejo:0};
-let PV_H=[],PV_U=null,PV_YA=false,tPv=null;
-const mcSus=k=>((S.mc.sus||{})[k]||0)>0,mcNo=k=>mcLes(k)||mcSus(k),pvA=()=>S&&S.mc&&S.mc.pv||null,pvVel=()=>PV_MS[AJ.vel]?AJ.vel:2;
+// la fecha se juega por partes: primero la liga y después cada copa. se.cop son las copas de esta fecha que faltan
+let PV_H=[],PV_U=null,PV_YA=false,tPv=null,PV_C=null,PV_CC=['',''],CU_HOY=null;
+const fePen=()=>S.se.cop&&S.se.cop.length?S.se.cop:null,pvFe=()=>S.se.fecha+(fePen()?0:1),cuPend=(id,f)=>!!fePen()&&f===S.se.fecha&&S.se.cop.includes(id);
+// las tarjetas cuentan por torneo: esta es la del próximo partido (o la del que se está jugando)
+function pvComp(){if(PV_C)return PV_C;const k=[S.mc.club,S.year,S.se.fecha,(S.se.cop||[]).join()].join('|');if(PV_CC[0]!==k){const x=mcProx()[0];PV_CC=[k,x?x.c:''];}return PV_CC[1];}
+function copasAparte(f){
+  const se=S.se,H=Object.keys(se.copas).filter(id=>se.copas[id].fechas.includes(f)),L=Object.keys(se.ligas).filter(id=>se.ligas[id].rounds[f-1]&&se.ligas[id].rounds[f-1].length);if(!H.length)return[];pvLlaves(f);
+  if(S.mc){const t=S.mc.club,mio=H.filter(id=>mcProx(f).some(x=>x.c===id&&x.f===f)),li=L.some(id=>se.ligas[id].rounds[f-1].some(m=>m[0]===t||m[1]===t));return li?mio:mio.slice(1);}
+  if(!L.length)return[];return H.filter(id=>{const c=se.copas[id];return c.def.p===S.miPais||c.def.p==='INT'&&(c.teams||[]).some(t=>S.teams[t]&&S.teams[t].p===S.miPais);});
+}
+const fePaso=()=>{const L=fePen(),n=nomComp(L[0]);return L.length>1&&!S.mc?'Jugar las copas':`Jugar ${artCopa(n)} ${n}`;};
+const mcSu=(k,c=pvComp())=>(S.mc.sus||{})[c+'~'+k]||0,mcSus=k=>mcSu(k)>0,mcAm=(k,c=pvComp())=>(S.mc.am||{})[c+'~'+k]||0,mcNo=k=>mcLes(k)||mcSus(k),pvA=()=>S&&S.mc&&S.mc.pv||null,pvVel=()=>PV_MS[AJ.vel]?AJ.vel:2;
 const pvCruce=(a,b)=>PV_CR[a]===b?1:PV_CR[b]===a?-1:0,pvUno=l=>l[Math.floor(Math.random()*l.length)];
 const pvAp=k=>{const j=mcJ(k);return esc(j?apellidoJ(j[0],j[3]):k.split('|')[0]);};
 // cómo juega el rival: sale del club, del año y de quién es mejor
@@ -91,12 +101,12 @@ function mcPartido(cid,h,a,gh,ga){
   const m=S.mc;if(m.club!==h&&m.club!==a)return;let p=PV_U;PV_U=null;if(!p||p.h!==h||p.a!==a){p=pvNuevo(cid,h,a);p.min=90;}
   const slot={},quien=[],fila=(k,i)=>{const j=mcJ(k);let x=m.pg.findIndex(q=>q[2]===k&&q[4]===i);if(x<0&&j)x=m.pg.push([j[0],apellidoJ(j[0],j[3]),k,pvW(k,i),i])-1;return x;};
   p.on.forEach((k,i)=>{if(k)slot[k]=i;});for(const g of p.go)if(!g[0]&&slot[g[1]]==null)slot[g[1]]=g[2];
-  m.sus=m.sus||{};m.am=m.am||{};for(const k in m.sus)if(--m.sus[k]<1)delete m.sus[k];p.fa=[];
+  m.sus=m.sus||{};m.am=m.am||{};const cc=cid+'~';for(const k in m.sus)if((k.startsWith(cc)||!k.includes('~'))&&--m.sus[k]<1)delete m.sus[k];p.fa=[];
   for(const k in p.en){const j=mcJ(k),mi=pvJugo(p,k);if(!j||mi<1&&!p.go.some(g=>g[1]===k))continue;const i=slot[k]==null?p.ini.includes(k)?Math.max(0,m.on.indexOf(k)):0:slot[k];quien.push(fila(k,i));
     m.pj[k]=(m.pj[k]||0)+1;m.en[k]=Math.max(20,Math.round(mcEn(k)-(10+mcPiernas()+mcPiernasT()+Math.random()*4+Math.max(0,edadJ(j)-31)*.5)*Math.max(.15,mi/90)));
     if(p.les.includes(k)){const d=1+Math.floor(Math.pow(Math.random(),2)*9*ecMedico());m.les[k]=S.se.fecha+d;m.nov.unshift({k:'les',j:k,d});}
-    const ro=p.ro.find(r=>r[0]===k);if(ro){m.sus[k]=!ro[1]&&Math.random()<.3?2:1;p.fa.push([k,m.sus[k],'roja']);}
-    else if(p.am[k]&&(m.am[k]=(m.am[k]||0)+1)>=5){m.am[k]=0;m.sus[k]=1;p.fa.push([k,1,'cinco amarillas']);}}
+    const ro=p.ro.find(r=>r[0]===k);if(ro){m.sus[cc+k]=!ro[1]&&Math.random()<.3?2:1;p.fa.push([k,m.sus[cc+k],'roja']);}
+    else if(p.am[k]&&(m.am[cc+k]=(m.am[cc+k]||0)+1)>=5){m.am[cc+k]=0;m.sus[cc+k]=1;p.fa.push([k,1,'cinco amarillas']);}}
   const q=mcClave(cid,h,a,gh,ga);m.al[q]=m.al[q]||quien;
   if(p.go.length){m.gl=m.gl||{};const o=l=>p.go.filter(g=>g[0]===l).map(g=>[l?g[1]:fila(g[1],g[2]),g[3]]).filter(g=>g[0]>=0);(m.gl[q]=m.gl[q]||[]).push([h,o(0),o(1),S.se.fecha]);}
   const d=m.club===h?gh-ga:ga-gh;m.bal[0]++;m.bal[d>0?1:d?3:2]++;
@@ -109,36 +119,32 @@ function pvGoles(cid,cl,a,b,ga,gb,fe){
   if(x[2].some(g=>g[0]>=n)||x[1].length!==(mcMio(a)?ga:gb)||x[2].length!==(mcMio(a)?gb:ga))return null;const c=l=>l.map(g=>g.slice());return mcMio(a)?[c(x[1]),c(x[2])]:[c(x[2]),c(x[1])];
 }
 // las llaves de la próxima fecha se sortean antes, para saber contra quién te toca
-function pvLlaves(){
-  const se=S.se,f=se.fecha+1;if(se.fin)return;
+function pvLlaves(f=S.se.fecha+1){
+  const se=S.se;if(se.fin)return;
   for(const id in se.copas){const c=se.copas[id],i=c.fechas.indexOf(f);if(i<0)continue;if(!c.teams&&f>se.L)prepararCopa(c,clasificados(c.def,'actual'));if(!c.teams||c.n<2||c.L)continue;const s=c.plan.slots[i];if(s&&s.k!=='g'&&!c.ko[s.r])c.ko[s.r]=armarRonda(c,s.r);}
+  PV_CC=['',''];
 }
-// dentro de la fecha que se está por jugar, y con lo que dejó el partido anterior si hay dos el mismo día
-function pvCon(fn){
-  const m=S.mc,en=m.en,le=m.les,su=m.sus;S.se.fecha++;
-  if(m.pvH&&m.pvH.length){m.en={...en};m.les={...le};m.sus={...(su||{})};for(const p of m.pvH){for(const k in p.en)m.en[k]=Math.max(20,Math.round(mcEn(k)-12*pvJugo(p,k)/90));for(const k of p.les)m.les[k]=S.se.fecha+1;for(const r of p.ro)m.sus[r[0]]=1;}}
-  try{return fn();}finally{S.se.fecha--;m.en=en;m.les=le;m.sus=su;}
-}
-function pvHoy(){ // los partidos tuyos de la próxima fecha que faltan jugar
-  const m=S.mc,se=S.se,t=m.club;if(se.fin)return[];m.pvH=(m.pvH||[]).filter(p=>p.f===se.fecha+1&&(p.h===t||p.a===t));
-  return mcProx().filter(x=>x.f===se.fecha+1).map(x=>{const c=se.copas[x.c],s=c&&!c.L?c.plan.slots[c.fechas.indexOf(x.f)]:null,h=x.loc?t:x.r,a=x.loc?x.r:t,ko=s&&s.k!=='g',l=ko&&c.ko[s.r]&&c.ko[s.r].ties.find(k=>k.a===t&&k.b===x.r||k.b===t&&k.a===x.r);
-    return{c:x.c,h,a,n:x.n||!!(ko&&s.r===c.plan.R-1&&s.legs===1&&c.def.finalUnica),ida:l&&s.legs===2&&s.leg===1&&l.legs[0]?(l.a===t?l.legs[0]:[l.legs[0][1],l.legs[0][0]]):null};}).filter(x=>!m.pvH.some(p=>p.h===x.h&&p.a===x.a&&p.c===x.c));
+// como si ya estuviera en la fecha y el torneo del partido
+function pvCon(fn){const c=PV_C,d=fePen()?0:1;S.se.fecha+=d;PV_C=S.mc.pv?S.mc.pv.c:c;try{return fn();}finally{S.se.fecha-=d;PV_C=c;}}
+function pvHoy(){ // tu partido de ahora: el de la liga o, si ya pasó, el de la copa
+  const m=S.mc,se=S.se,t=m.club;if(se.fin)return null;const f=pvFe(),x=mcProx()[0];if(!x||x.f!==f)return null;
+  const c=se.copas[x.c],s=c&&!c.L?c.plan.slots[c.fechas.indexOf(f)]:null,h=x.loc?t:x.r,a=x.loc?x.r:t,ko=s&&s.k!=='g',l=ko&&c.ko[s.r]&&c.ko[s.r].ties.find(k=>k.a===t&&k.b===x.r||k.b===t&&k.a===x.r);
+  return{c:x.c,h,a,n:x.n||!!(ko&&s.r===c.plan.R-1&&s.legs===1&&c.def.finalUnica),ida:l&&s.legs===2&&s.leg===1&&l.legs[0]?(l.a===t?l.legs[0]:[l.legs[0][1],l.legs[0][0]]):null};
 }
 function pvAbrir(){
-  const m=S.mc;if(S.se.fin)return false;pvLlaves();const x=pvHoy()[0];if(!x)return false;
-  if(!m.pvH.length){const P=TI_P;if(!(P&&P.re&&P.f===S.se.fecha+1&&P.y===S.year)){tiAntes();TI_R=null;}pvCon(mcAntes);}
-  m.pv=pvCon(()=>pvNuevo(x.c,x.h,x.a,x.n));if(x.ida)m.pv.ida=x.ida;ui.pvf=null;ui.pvc=null;ui.tab='mcSem';return true;
+  const m=S.mc;if(S.se.fin)return false;delete m.pvH;if(!fePen())pvLlaves();const x=pvHoy();if(!x)return false;const co=!!fePen()+x.c,P=TI_P;
+  if(!(P&&P.re&&P.f===pvFe()&&P.y===S.year&&P.co===co)){tiAntes();TI_R=null;if(TI_P)TI_P.co=co;}
+  m.pv={c:x.c};try{pvCon(mcAntes);m.pv=pvCon(()=>pvNuevo(x.c,x.h,x.a,x.n));}catch(e){delete m.pv;throw e;}if(x.ida)m.pv.ida=x.ida;ui.pvf=null;ui.pvc=null;ui.tab='mcSem';return true;
 }
 function pvSolo(p){pvCon(()=>{while(p.min<90)pvMin(p,true);});}
-// terminó: si queda otro ese día, se guarda; si no, se juega el resto de la fecha
+// terminó: se juega el resto de esa parte de la fecha
 function pvCierra(){
-  const m=S.mc,p=m.pv;delete m.pv;ui.pvc=null;clearTimeout(tPv);pvHoy();m.pvH.push(p);if(pvHoy().length){guardar();return p;}
-  PV_H=m.pvH;delete m.pvH;PV_YA=true;if(TI_P)TI_R={m:TI_P.m,re:!!TI_P.re,i:{}};ui.etapa={};ui.rCopa=null;
-  try{jugarFecha();}finally{PV_YA=false;PV_H=[];}tiDespues();if(TI_P)TI_P.re=false;guardar();return p;
+  const m=S.mc,p=m.pv;delete m.pv;ui.pvc=null;clearTimeout(tPv);PV_H=[p];PV_YA=true;if(TI_P)TI_R={m:TI_P.m,re:!!TI_P.re,i:{}};ui.etapa={};ui.rCopa=null;
+  try{jugarFecha(true);}finally{PV_YA=false;PV_H=[];}tiDespues();if(TI_P)TI_P.re=false;guardar();return p;
 }
-function pvSigue(){ // de la pantalla del final al resto de la fecha
-  ui.pvf=null;if(S.mc&&S.mc.pvH&&S.mc.pvH.length&&pvAbrir())return;despuesDeJugar();const l=S.mc&&mcLiga(),L=l&&S.se.ligas[l.id],r=L&&L.rounds[S.se.fecha-1],i=r?r.findIndex(x=>mcMio(x[0])||mcMio(x[1])):-1;
-  if(i>=0&&ui.rev){r.unshift(r.splice(i,1)[0]);ui.rev.shown[l.id]=1;} // el tuyo ya lo viste: queda primero y a la vista
+function pvSigue(){ // de la pantalla del final a los otros resultados
+  ui.pvf=null;despuesDeJugar();if(!ui.rev)return;const l=S.mc&&mcLiga(),L=l&&S.se.ligas[l.id],r=L&&L.rounds[S.se.fecha-1],i=r?r.findIndex(x=>mcMio(x[0])||mcMio(x[1])):-1;
+  if(i>=0){r.unshift(r.splice(i,1)[0]);ui.rev.shown[l.id]=1;} // el tuyo ya lo viste: queda primero y a la vista
 }
 /* --- el reloj --- */
 function pvTic(ms=0){
@@ -164,7 +170,7 @@ const pvBar=(n,a,b,s='')=>`<div class="es"><div><b class="num">${a}${s}</b><span
 const pvNum=p=>{const o=Math.round(p.po/Math.max(1,p.min))||50,L=p.on.filter(Boolean);return pvBar('Posesión',o,100-o,' %')+pvBar('Tiros',p.ti[0],p.ti[1])+pvBar('Al arco',p.ar[0],p.ar[1])+(p.st==='fin'?'':pvBar('Piernas',pvCon(()=>Math.round(L.reduce((s,k)=>s+pvPiernas(p,k),0)/Math.max(1,L.length))),Math.round(92-31*p.min/90),' %'));};
 const pvLug=f=>mcSlots(f).map(s=>[s[1],s[2]]);
 const pvCab=(b,t,der='')=>`<header class="pt-cab">${b?`<button class="casa" data-act="${b}" aria-label="Volver">${ICO(b==='pvInicio'?'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/>':'<path d="M15 5l-7 7 7 7"/>',22)}</button>`:''}<span>${t}</span>${der}</header>`;
-const pvTit=p=>`${S.se.ligas[p.c]?'Fecha '+p.f:esc(nomComp(p.c))}<br>${p.n?'neutral':p.loc?'local':'visitante'}`;
+const pvTit=p=>`${S.se.ligas[p.c]?'Fecha '+p.f:`<i>${esc(nomComp(p.c).replace(/^Copa (de la |de |del )?/,''))}</i>`}<br>${p.n?'neutral':p.loc?'local':'visitante'}`;
 function pvMarca(p){
   const t=S.mc.club,pre=p.st==='pre',e=mcEs(),z=pvCruce(e,p.re),pos=q=>{const x=mcPos(q);return x?x[0]+'.º, ':'';},id=(k,c)=>`<small${c?` class="${c>0?'bi':'ma'}"`:''}>${IDEAS[k][0].toLowerCase()}</small>`;
   const lado=(q,k,c,d)=>{const x=`<div><b class="${nombre(q).length>15?'xl':nombre(q).length>10?'l':''}">${esc(nombre(q))}</b>${pre?`<small>${pos(q)}</small>${id(k,c)}<span class="mc-fo">${mcForma(q)}</span>`:''}</div>`;return`<div class="pt-e${d?' d':''}">${d?x+dot(q):dot(q)+x}</div>`;};
@@ -191,7 +197,7 @@ function vPvCam(p,t){
   return`<div class="ptd cam2">${pvCab('pvNo',p.cam?`Cambios, ${p.cam===1?'queda 1':'quedan '+p.cam} de 5`:'Ya hiciste los cinco cambios',`<div class="pt-mm">${dot(t)}<b class="num">${p.gm} - ${p.gr}</b>${dot(p.r)}<small class="num">${p.min}'</small></div>`)}<div class="pt-2"><div class="cancha">${CANCHA}${p.on.map((k,i)=>{const j=k&&mcJ(k);return`<button class="ju pj${i===X.i?' sal':''}${j?'':' hue'}" style="left:${L[i][0]}%;top:${L[i][1]}%" data-act="pvS" data-v="${i}" aria-pressed="${i===X.i}">${j?camiseta(t,j[1]||'',j[2]==='P',32)+jugNom(j,false)+pvEner(p,k)+jugNv(Math.round(p.r0[i])):'<span>Expulsado</span>'}</button>`;}).join('')}</div><section class="mc-p"><h2>${s?`¿Quién entra por ${pvAp(s)}?`:'El banco'}</h2><div class="cbs">${B.map(j=>`<button class="cb${jk(j)===X.k?' entra':''}" data-act="pvE" data-v="${esc(jk(j))}"${s&&p.cam?'':' disabled'}>${pue(j[2])}<span class="${apellidoJ(j[0],j[3]).length>10?'l':''}">${esc(apellidoJ(j[0],j[3]))}</span><b class="nv ${nvC(nv(j))}">${nv(j)}</b></button>`).join('')}</div></section></div><footer class="pt-pie"><p>${s&&b?`Sale <b>${pvAp(s)}</b>, entra <b>${pvAp(X.k)}</b>`:X.les&&s?`Se lesionó <b>${pvAp(s)}</b>. Elegí quién entra`:s?'Elegí quién entra, o tocá a otro para cambiarlos de lugar':'Tocá al que sale'}</p><button class="btn" data-act="pvNo">Volver al partido</button><button class="btn prim" data-act="pvOk"${s&&b?'':' disabled'}>Hacer el cambio</button></footer></div>`;
 }
 function pvCopa(p){ // cómo quedó la llave
-  const c=S.se.copas[p.c],t=S.mc.club;if(!c||S.mc.pvH&&S.mc.pvH.length)return'';for(const R of(c.ko||[]).slice().reverse())if(R)for(const x of R.ties)if(!x.bye&&(x.a===t&&x.b===p.r||x.b===t&&x.a===p.r)){if(!x.w)return'La llave se define en la vuelta.';const g=x.w===t,q=x.pen&&(x.a===t?x.pen:[x.pen[1],x.pen[0]]);
+  const c=S.se.copas[p.c],t=S.mc.club;if(!c)return'';for(const R of(c.ko||[]).slice().reverse())if(R)for(const x of R.ties)if(!x.bye&&(x.a===t&&x.b===p.r||x.b===t&&x.a===p.r)){if(!x.w)return'La llave se define en la vuelta.';const g=x.w===t,q=x.pen&&(x.a===t?x.pen:[x.pen[1],x.pen[0]]);
     return c.champ===t?`¡Campeones de ${esc(nomComp(p.c))}!${q?` ${q[0]} a ${q[1]} en los penales.`:''}`:g?`Pasaron de ronda${q?`, ${q[0]} a ${q[1]} en los penales`:''}.`:`Quedaron afuera${q?`, ${q[0]} a ${q[1]} en los penales`:''}.`;}
   return'';
 }
@@ -199,7 +205,7 @@ function vPvFin(p,t){
   const d=p.gm-p.gr,dif=S.teams[t].lv-S.teams[p.r].lv,cop=pvCopa(p),N=Object.entries(p.no||{}).filter(([k])=>mcJ(k)).sort((a,b)=>b[1]-a[1]),fa=(p.fa||[]).filter(f=>mcJ(f[0])),P=plantel(p.r,S.se.year);
   const s=(k,i)=>p.ro.some(r=>r[0]===k)?'Expulsado':p.les.includes(k)?'Se lesionó':!i?'La figura':p.en[k]>0&&(p.gx||{})[k]?'Entró y la metió':p.no[k]<5.2?'Le costó':'';
   const fr=cop||(d>0?dif<-4?'Le ganaron a uno mejor. Se habla de ustedes toda la semana.':'Tres puntos y a pensar en el próximo.':d?dif>4?'Era para ganarlo. La hinchada se fue caliente.':'No se dio. Hay que levantar la cabeza.':dif<-4?'Un punto que vale.':'Un punto para cada uno.');
-  const rep=ui.pvf===p&&!(S.mc.pvH&&S.mc.pvH.length)&&tiPuede();
+  const rep=ui.pvf===p&&tiPuede();
   return`<div class="ptd fin">${pvCab('',pvTit(p),'<button class="btn prim" data-act="pvSeg">Seguir</button>')}${pvMarca(p)}<div class="pt-3 f"><section class="mc-p"><h2>Los goles</h2><div class="rls">${p.go.map(g=>pvRel([g[3],'gol',g[0],g[0]?esc((P[g[1]]||P[0]).ap):pvAp(g[1])])).join('')||'<p class="pt-f">No hubo goles.</p>'}</div><p class="pt-f">${fr}</p>${fa.map(([k,n,x])=>`<p class="pt-f"><b>${pvAp(k)}</b> se pierde ${n===1?'el próximo partido':'dos partidos'} por ${x}.</p>`).join('')}</section><section class="mc-p"><h2>Tus jugadores</h2><div class="nts">${N.map(([k,n],i)=>{const j=mcJ(k),x=s(k,i);return`<div class="nt">${pue(j[2])}<span>${pvAp(k)}${x?`<small>${x}</small>`:''}</span><b class="num ${n>=7?'bi':n<5.5?'ma':''}">${n.toFixed(1).replace('.',',')}</b></div>`;}).join('')}</div></section><section class="mc-p"><h2>Los números</h2>${pvNum(p)}</section></div>${rep?`<footer class="pt-pie rep">${tiBot('tiRep','jugarlo de nuevo',`Vale el resultado nuevo. Te ${tiQueda()===1?'queda 1':'quedan '+tiQueda()} de los ${TI_REP} de este año`)}</footer>`:''}</div>`;
 }
 function pvAct(a,v){
@@ -209,7 +215,7 @@ function pvAct(a,v){
     case'pvSale':delete S.mc.pv;ui.tab='mcSem';guardar();return true;
     case'pvEq':delete S.mc.pv;ui.tab='mcEq';ui.estT='once';ui.mcSel=null;guardar();return true;
     case'pvIr':p.st='viv';p.pa=0;guardar();return true;
-    case'pvYa':while(pvA()){pvSolo(pvA());pvCierra();if(S.mc&&S.mc.pvH&&S.mc.pvH.length)pvAbrir();}pvSigue();guardar();return true;
+    case'pvYa':pvSolo(p);pvCierra();pvSigue();guardar();return true;
     case'pvFin':pvSolo(p);ui.pvf=pvCierra();return true;
     case'pvInicio':p.pa=1;ui.tab='inicio';guardar();return true;
     case'pvPau':p.pa=p.pa?0:1;p.ent=0;return true;
