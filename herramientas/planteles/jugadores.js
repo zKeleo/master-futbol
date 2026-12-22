@@ -51,14 +51,14 @@ function anotarJugadores(){
 function dura(j){let h=7;for(const c of j[0]+j[4])h=(h*31+c.charCodeAt(0))%9973;return h%7?0:2+h%3;}
 function mercadoJugadores(antes){
   const J=S.jug,az=Math.random,ids=Object.keys(J).filter(t=>S.teams[t]),P=[];
-  const total={},sale={},llega={},nuevo=new Set();
+  const total={},sale={},llega={},nuevo=new Set(),RET=[],CAN=[],BAL={};
   for(const t of ids){J[t]=J[t].filter(j=>{const lg=dura(j),e0=edadJ(j)-(j[2]==='P'?3:0),e=e0>29?Math.max(29,e0-lg):e0,ul=j[10]&&j[10][j[10].length-1],bien=ul&&ul[0]===S.year-1?ul[2]>=20?1.25:ul[2]<8?.6:1:1;
       // una gran temporada de joven sube el techo
       if(e<23&&ul&&ul[0]===S.year-1&&ul[2]>=20&&j[5]>=S.teams[t].lv&&az()<(j[6]<86?.4:.25))j[6]=Math.min(97,j[6]+1);
       if(e<27&&j[5]<j[6])j[5]+=Math.min(j[6]-j[5],Math.round((e<=20?1.7:e<=23?1.2:.8)*bien*(j[6]-j[5]>14?2:1)*(j[5]>=88?.8:1)*az()*1.6));
       else if(e>=30)j[5]-=Math.round((e>=35?3.6:e>=33?2.8:1.6)*az());else if(az()<.3)j[5]+=az()<.5?1:-1;
       j[5]=Math.max(18,Math.min(97,j[5]));if(e>=27||j[6]<j[5])j[6]=j[5];
-      const er=edadJ(j)-lg;return !(er>=34&&az()<(er-33)*.13+(j[5]<S.teams[t].lv-8?.25:0));});
+      const er=edadJ(j)-lg,se=er>=34&&az()<(er-33)*.13+(j[5]<S.teams[t].lv-8?.25:0);if(se)RET.push([j[0],j[2],edadJ(j),t,j[7],j[8],Math.max(j[5],...(j[10]||[]).map(r=>r[4])),j[1]]);return !se;});
     total[t]=J[t].reduce((s,j)=>s+valorJ(j,t),0);const T=S.teams[t];T.cj=Math.min(total[t]*.7+3e5,(T.cj==null?total[t]*.25:T.cj)+total[t]*.13+1.2e5);}
   const pozo=[];for(const t of ids)for(const j of J[t])(pozo[j[5]]=pozo[j[5]]||[]).push([t,j]);
   for(const t of shuffle(ids.slice())){const T=S.teams[t],L=J[t],ob=T.ob==null?T.lv:T.ob,dif=ob-fuerzaJ(L);let n=Math.round(1.4+dif*.55+gauss()*1.1);n=Math.max(L.length<22?2:0,Math.min(6,n));
@@ -73,11 +73,11 @@ function mercadoJugadores(antes){
         const v=valorJ(j,f)*(e>=33?.3:.8+az()*.5);if(v>T.cj||(v>6e7&&az()<.6)||(v>1.3e8&&az()<.7))continue;
         const pt=(F.p===T.p?3:mc?1.4:0)+(j[3]===T.p?1.6:0)+(vuelve?3:0)+(contClub(T.p)==='E'&&contClub(F.p)==='S'&&e<27?2:0)+(e<27?.6:0)+(e<28&&j[5]>F.lv+5?4+(contClub(T.p)==='E'?2:0):0)+az()*3;if(!b||pt>b.pt)b={pt,f,j,v,e};}
       if(!b)continue;const{f,j,v,e}=b;J[f].splice(J[f].indexOf(j),1);sale[f]=(sale[f]||0)+1;nuevo.add(j);j[11]=S.year;if(j[10]==null)j[10]=null;j[1]=numLibre(L,j[1]);L.push(j);
-      const c=az()<(e>=32?.45:.07)?0:Math.round(v/5e4)*5e4||5e4;T.cj-=c;S.teams[f].cj=(S.teams[f].cj||0)+c*.85;P.push([j[0],j[2],e,f,t,c]);}
+      const c=az()<(e>=32?.45:.07)?0:Math.round(v/5e4)*5e4||5e4;BAL[t]=BAL[t]||[0,0];BAL[t][1]+=c;BAL[f]=BAL[f]||[0,0];BAL[f][0]+=c;T.cj-=c;S.teams[f].cj=(S.teams[f].cj||0)+c*.85;P.push([j[0],j[2],e,f,t,c,j[1]]);}
   }
   for(const t of ids){const T=S.teams[t],L=J[t],ob=T.ob==null?T.lv:T.ob;
-    for(const[p,m]of[['P',3],['D',8],['M',8],['A',5]]){let n=L.filter(j=>j[2]===p).length;while(n++<m)juvenil(L,T,p,ob);}
-    if(az()<.6)juvenil(L,T,'DMMAA'[Math.floor(az()*5)],ob);
+    for(const[p,m]of[['P',3],['D',8],['M',8],['A',5]]){let n=L.filter(j=>j[2]===p).length;while(n++<m)CAN.push([juvenil(L,T,p,ob),t]);}
+    if(az()<.6)CAN.push([juvenil(L,T,'DMMAA'[Math.floor(az()*5)],ob),t]);
     while(L.length>30){let k=-1;L.forEach((j,i)=>{if(edadJ(j)>21&&L.filter(x=>x[2]===j[2]).length>(j[2]==='P'?2:6)&&(k<0||j[5]<L[k][5]))k=i;});if(k<0)break;L.splice(k,1);}
     // el trabajo del año (entrenador, preparación, momento del club) empuja un poco a todo el plantel hacia donde apunta
     const g=ob-fuerzaJ(L),a=Math.sign(g)*Math.min(Math.abs(g)*.6,2.2);for(const j of L){const d=Math.floor((a>0&&(j[5]>=88||edadJ(j)>=31)?a*.25:a)+az());if(d){j[5]=Math.max(18,Math.min(97,j[5]+d));if(j[6]<j[5]||edadJ(j)>=27)j[6]=j[5];}}
@@ -86,13 +86,15 @@ function mercadoJugadores(antes){
   PLANT.clear();
   // para el libro: los más caros que tocan a cada país, sin guardar los miles que no se miran
   P.sort((a,b)=>b[5]-a[5]);const c={},g=[];P.forEach((x,i)=>{const p=S.teams[x[3]].p,q=S.teams[x[4]].p,lim=k=>k===S.miPais?60:10;if(i<25||(c[p]||0)<lim(p)||(c[q]||0)<lim(q)){c[p]=(c[p]||0)+1;if(q!==p)c[q]=(c[q]||0)+1;g.push(x);}});
-  S.pases={y:S.year,l:g,niv:antes||{},n:P.length};
+  const porP=(l,n,cl)=>{const c={};return l.filter(x=>{const p=S.teams[cl(x)].p;return(c[p]=(c[p]||0)+1)<=(p===S.miPais?n*2:n);});};
+  RET.sort((a,b)=>b[6]*4+Math.min(b[4],600)/10-a[6]*4-Math.min(a[4],600)/10);CAN.sort((a,b)=>b[0][6]-a[0][6]||b[0][5]-a[0][5]);
+  S.pases={y:S.year,l:g,niv:antes||{},n:P.length,r:porP(RET,3,x=>x[3]),c:porP(CAN,3,x=>x[1]).map(([j,t])=>[j[0],j[2],edadJ(j),t,j[6]]),b:Object.fromEntries(Object.entries(BAL).filter(([t])=>{const l=ligas().find(l=>l.teams.includes(t));return l&&l.tier===1;}).map(([t,x])=>[t,x.map(v=>Math.round(v/1e4)*1e4)]))};
 }
 // cantera: el club pone el punto de partida; las joyas dependen de lo futbolero que es el país y pueden salir de cualquier club
 const TALENTO={BRA:3,ARG:3,URU:2.6,FRA:3,ESP:3,ENG:2.6,GER:2.4,POR:2.6,NED:2.4,ITA:2.2,BEL:1.8,CRO:1.8,COL:1.8,SEN:1.8,CIV:1.6,NGA:1.6,MAR:1.6,ECU:1.6,NOR:1.4,DEN:1.4,GHA:1.4,PAR:1.3,CHI:1.2,SRB:1.4,USA:1,JPN:1.2,KOR:1.1,MEX:1};
 function juvenil(L,T,p,ob=T.lv){const e=17+Math.floor(Math.random()*3),lv=Math.max(18,Math.min(80,Math.round(ob-5-Math.random()*7))),joya=ob>=48&&Math.random()<.012*(TALENTO[T.p]||.6);
   let te=lv+3+Math.random()*6+(Math.random()<.08?5:0);if(joya)te=Math.max(te,81+Math.random()*15);if(te>90)te=90+(te-90)*.75;
-  L.push([nombreNuevo(T.p),numLibre(L,30+Math.floor(Math.random()*20)),p,T.p,S.year-e,joya?Math.max(lv,Math.min(68,lv+4)):lv,Math.min(97,Math.round(te)),0,0,null]);}
+  L.push([nombreNuevo(T.p),numLibre(L,30+Math.floor(Math.random()*20)),p,T.p,S.year-e,joya?Math.max(lv,Math.min(68,lv+4)):lv,Math.min(97,Math.round(te)),0,0,null]);return L[L.length-1];}
 /* lo que se ve */
 const FRANJAS=new Set('Peñarol,Barcelona,Atlético de Madrid,Inter,Milan,Juventus,Newcastle United,Racing Club,Estudiantes,San Lorenzo,Grêmio,Botafogo,Atlético Mineiro,Real Sociedad,Athletic Club,Betis,Atalanta,Sunderland,Rayados,Monterrey,Chivas,Guadalajara,PSV,Porto,Alianza Lima,Junior,River Plate Montevideo'.split(','));
 let camN=0;
@@ -120,10 +122,18 @@ function pJugador(tid,i){
 function golesDe(tid,i){let g=0;for(const cid of[...Object.keys(S.se.ligas).filter(k=>S.se.ligas[k].teams.includes(tid)),...Object.keys(S.se.copas)])for(const[cl,a,b,ga,gb]of jugadosDe(cid)){if(a!==tid&&b!==tid)continue;const k=a===tid?0:1;if(!(k?gb:ga))continue;const P=plantel(tid,S.se.year);goles(cid,cl,a,b,ga,gb)[k].forEach(([x])=>{if(P[x].j===i)g++;});}return{g};}
 const FLE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 function vPases(){
-  const X=S.pases,ps=[...new Set(X.l.flatMap(x=>[x[3],x[4]]).map(t=>S.teams[t]&&S.teams[t].p).filter(Boolean))].sort((a,b)=>(b===S.miPais)-(a===S.miPais)||ORDEN.indexOf(a)-ORDEN.indexOf(b)),v=ui.lpP==='TODOS'||ps.includes(ui.lpP)?ui.lpP:ps[0]||'TODOS';
-  const de=v==='TODOS'?X.l:X.l.filter(x=>[x[3],x[4]].some(t=>S.teams[t]&&S.teams[t].p===v)),l=de.slice(0,ui.lpMas?60:8);
-  const q=ligas().filter(c=>v==='TODOS'||c.p===v).filter(c=>c.tier===1).flatMap(c=>c.teams).filter(t=>X.niv[t]!=null).sort((a,b)=>S.teams[b].lv-S.teams[a].lv).slice(0,v==='TODOS'?8:16);
-  return`<div class="lp-cab"><h1>Libro de pases</h1><p class="sub">Entre la temporada ${X.y-1} y la ${X.y}</p></div><div class="chips linea">${ps.length>1?[ps[0],'TODOS',...ps.slice(1)].map(p=>chip('lpPais',p,p==='TODOS'?'Todo el mundo':PAISES[p],p===v)).join(''):''}</div>
-<div class="p3"><section class="pp"><h2>Los más caros</h2>${l.map(([n,p,e,f,t,c])=>`<div class="ps"><span class="no"><b>${esc(n)}</b><small>${PUESTO[p]}, ${e} años</small></span><button data-act="equipo" data-id="${f}" aria-label="${esc(nombre(f))}">${dot(f)}</button><span class="fl">${FLE}</span><button data-act="equipo" data-id="${t}" aria-label="${esc(nombre(t))}">${dot(t)}</button><span class="num">${c?plata(c):'Libre'}</span></div>`).join('')||'<p class="nota">No hubo pases.</p>'}${de.length>8&&!ui.lpMas?`<button class="btn lp-mas" data-act="lpMas">Ver más pases</button>`:''}</section>
-<section class="pp"><h2>Cómo quedaron</h2>${q.map(t=>{const d=lv(t)-X.niv[t];return`<button class="cq" data-act="equipo" data-id="${t}">${dot(t)}<span class="no">${esc(nombre(t))}</span><span class="num${d>0?' sb':d<0?' bj':''}">${d>0?'▲ ':d<0?'▼ ':''}${lv(t)}</span></button>`;}).join('')}</section></div>`;
+  const X=S.pases,ps=[...new Set(X.l.flatMap(x=>[x[3],x[4]]).map(t=>S.teams[t]&&S.teams[t].p).filter(Boolean))].sort((a,b)=>(b===S.miPais)-(a===S.miPais)||ORDEN.indexOf(a)-ORDEN.indexOf(b)),v=ui.lpP==='TODOS'||ps.includes(ui.lpP)?ui.lpP:ps[0]||'TODOS',tb=X.r&&ui.lpT==='ret'?'ret':'pas',es=t=>S.teams[t]&&(v==='TODOS'||S.teams[t].p===v);
+  const cab=`<div class="lp-cab"><div><h1>Libro de pases</h1><p class="sub">Entre la temporada ${X.y-1} y la ${X.y}</p></div>${X.r?`<div class="seg mc-pasos"><button data-act="lpTab" data-v="pas" aria-pressed="${tb==='pas'}">Pases</button><button data-act="lpTab" data-v="ret" aria-pressed="${tb==='ret'}">Retiros y cantera</button></div>`:''}</div><div class="chips linea">${ps.length>1?[ps[0],'TODOS',...ps.slice(1)].map(p=>chip('lpPais',p,p==='TODOS'?'Todo el mundo':PAISES[p],p===v)).join(''):''}</div>`;
+  const cl=t=>`<button data-act="equipo" data-id="${t}" aria-label="${esc(nombre(t))}">${dot(t)}</button>`;
+  if(tb==='ret'){
+    const R=X.r.filter(x=>es(x[3])),C=X.c.filter(x=>es(x[3])),g=R[0],fi=(t,n,s,q)=>`<div class="sv2">${cl(t)}<span class="no"><b>${esc(n)}</b><small>${s}</small></span><b class="num">${q}</b></div>`;
+    return cab+`<div class="lp3 ig"><section class="lp-es"><h2>Se va un grande</h2>${g?`${camiseta(g[3],g[7]||'',g[1]==='P',78)}<h3>${esc(g[0])}</h3><p>Se retira a los ${g[2]} en ${esc(nombre(g[3]))}</p><div class="lp-tri"><span><b class="num">${g[4]}</b>partidos</span><span><b class="num">${g[5]}</b>goles</span><span><b class="num">${g[6]}</b>mejor nivel</span></div>`:'<p>Este año no se retiró nadie.</p>'}</section>
+<section class="pp"><h2 class="h2d">También se retiran<small>Partidos</small></h2>${R.slice(1,ui.lpMas?20:5).map(x=>fi(x[3],x[0],`${PUESTO[x[1]]}, ${x[2]} años`,x[4])).join('')||'<p class="nota">Nadie más.</p>'}</section>
+<section class="pp"><h2 class="h2d">Suben de la cantera<small>Puede llegar a</small></h2>${C.slice(0,ui.lpMas?20:4).map(x=>fi(x[3],x[0],`${PUESTO[x[1]]}, ${x[2]} años`,x[4])).join('')||'<p class="nota">No subió nadie.</p>'}</section></div>${(R.length>5||C.length>4)&&!ui.lpMas?'<button class="btn lp-mas" data-act="lpMas">Ver más</button>':''}`;
+  }
+  const de=X.l.filter(x=>es(x[3])||es(x[4])),T=de[0]&&de[0][5]?de[0]:null,l=de.slice(T?1:0,ui.lpMas?60:T?5:9),f=t=>S.teams[t]&&S.teams[t].p===v;
+  const B=X.b?Object.entries(X.b).filter(([t])=>es(t)).sort((a,b)=>Math.max(...b[1])-Math.max(...a[1])).slice(0,5):[],mx=Math.max(1,...B.flatMap(x=>x[1]));
+  const cuentas=B.length?`<section class="pp"><h2>Cuentas del año</h2><div class="lp-ley"><span><i class="ve"></i>Vendió</span><span><i class="ga"></i>Gastó</span></div>${B.map(([t,[a,b]])=>`<div class="lp-b">${cl(t)}<span><i class="ve" style="width:${a/mx*100}%"></i><i class="ga" style="width:${b/mx*100}%"></i></span><b class="num ${a>=b?'sb':'bj'}">${a>=b?'+':'−'}${plata(Math.abs(a-b)).replace('US$ ','')}</b></div>`).join('')}</section>`:'';
+  return cab+`<div class="lp3">${T?`<section class="lp-es"><h2>El pase del año</h2><div class="lp-v">${camiseta(T[3],T[6]||'',T[1]==='P',60)}<span class="fl">${FLE}</span>${camiseta(T[4],T[6]||'',T[1]==='P',60)}</div><h3>${esc(T[0])}</h3><b class="lp-pl">${plata(T[5])}</b><p>${PUESTO[T[1]]}, ${T[2]} años. De ${esc(nombre(T[3]))} a ${esc(nombre(T[4]))}</p></section>`:''}
+<section class="pp"><h2>${T?'Los que siguen':'Los más caros'}</h2>${l.map(([n,p,e,a,b,c])=>`<div class="ps"><span class="no"><b>${esc(n)}</b><small>${PUESTO[p]}, ${e} años</small></span>${cl(a)}<span class="fl">${FLE}</span>${cl(b)}<span class="num">${c?plata(c):'Libre'}</span></div>`).join('')||'<p class="nota">No hubo más pases.</p>'}${de.length>l.length+1&&!ui.lpMas?'<button class="btn lp-mas" data-act="lpMas">Ver más pases</button>':''}</section>${cuentas}</div>`;
 }

@@ -107,3 +107,10 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - El usuario aprobó la pantalla "Con o sin jugadores" (22-12). Se publica con los planteles cuando estén los datos nuevos.
 - **Cantera en el simulador**: `juvenil` pone los que hacen falta; las joyas (`TALENTO` por país) salen de cualquier club. Medido con `cantera.py` en 30 temporadas: a los 25 años no queda ningún jugador real, el total sigue en unos 44.500 y los de nivel 90 o más oscilan entre 14 y 57 (al empezar, 48).
 - **Mi club, dibujado y esperando ok** (lienzo, página "Técnico, club propio y cantera"): crear director técnico, fundar un club, ofertas de otros clubes al terminar la temporada y manejar la cantera. En el simulador, una pestaña "Retiros y cantera" en el libro de pases. De Trazado se toman las funciones, nunca sus pantallas (pedido del usuario).
+
+## Mi club (rama `planteles`, en prueba, 22-12-2026)
+- Se arma con `parche_jug.py` y después `parche_mc.py` (mete `miclub.js` y `micantera.js`). Anda de punta a punta: técnico, elegir o fundar club, contrato con cláusula, semana, equipo, tabla, ofertas de otros clubes al terminar el año y cantera (juveniles, ojeadores, los que salieron).
+- Los partidos del club salen de los once elegidos (`mcFuerza`), con cansancio, lesiones e idea de juego (`IDEAS`: toque, presión, contragolpe, directo, cerrojo, equilibrado).
+- Dibujado y falta programar: ajustes finos de estrategia, roles y pelota quieta (página "Estrategia").
+- Tienda (página "Tienda y ayudas"): se programa recién con la app de Android. Reglas del usuario: que se pueda ganar sin pagar; el anuncio siempre opcional; la atención médica especial va por cupos al año, no por plata, y el anuncio resta una fecha más con cualquier plan. Precios a revisar.
+- Todavía "Guardar" y publicar esperan los datos nuevos de `planteles-datos`.

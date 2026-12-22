@@ -1,0 +1,12 @@
+src=open('/home/claude/scripts/v17.py').read().split("    await pg.click('.bv-pk[data-v=mundo]')")[0] if False else open('/home/claude/scripts/v17.py').read()
+src=src.replace("D='/home/claude/master-futbol-paquetes/'","D='/home/claude/pq/'").replace('v17-','mc-')
+i=src.index("await pg.click('.bv-pk[data-v=mundo]')")
+exec(src[:i]+"""await pg.wait_for_timeout(400)
+    # partida del simulador y después Mi club
+    await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.elige',timeout=30000);await pg.click('.pais[data-v=URU]');await pg.click('[data-act=miPais]');await foto('0inicio')
+    await pg.click('[data-act=mcIr]');await pg.wait_for_selector('.bv-pk[data-v=sudamerica]');await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.mc-dt',timeout=30000)
+    r=await ev('''()=>{S.config.ritmo='todos';const o={},t0=JSON.stringify(S);for(const n of['Peñarol','Liverpool','Danubio','Cerro']){for(const es of['parejo','presion','contra','toque','cerrojo','directo']){const P=[];let df=0,c=0;for(let k=0;k<14;k++){S=normalizar(JSON.parse(t0));const t=Object.values(S.teams).find(x=>x.n===n&&x.p==='URU').id;ui.mcn={paso:'club',dt:{n:'X',p:'URU',e:40,o:'futbolista',es,c:0}};mcFirmar(t);while(!S.se.fin){jugarFecha();df+=mcFuerza()-S.teams[t].lv;c++;}P.push(S.mc.his[0].pos);}o[n+' '+es]=[(P.reduce((a,b)=>a+b)/14).toFixed(1),(df/c).toFixed(1),mcPide(S.mc.club).t];}}return o}''')
+    for k in r: print(k,r[k])
+    print(err);await b.close()
+asyncio.run(main())
+""")
