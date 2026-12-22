@@ -4,7 +4,7 @@ exec(arma("""    await ev("()=>{localStorage.setItem('master-futbol.prueba','1')
     nb='data:image/webp;base64,'+base64.b64encode(open('/home/claude/marca/nombre.webp','rb').read()).decode()
     async def hoja(n):
         t=await pg.content();t=re.sub(r'<script.*?</script>','',t,flags=re.S);t=re.sub(r'<link[^>]*(preload|manifest|icon)[^>]*>','',t);open(f'/home/claude/img/{n}.html','w').write(t.replace('src="nombre.webp"',f'src="{nb}"'))
-    for w,h in [(844,390),(667,331),(932,430),(1180,820)]:
+    for w,h in [(844,390),(667,331),(740,340),(932,430),(1180,820)]:
         await pg.set_viewport_size({'width':w,'height':h});await foto(f'i{w}')
         if w in(844,1180):await hoja(f'n-i{w}')
     await pg.set_viewport_size({'width':844,'height':390});await pg.click('[data-act=partidas]');await foto('ipa')
@@ -14,4 +14,4 @@ exec(arma("""    await ev("()=>{localStorage.setItem('master-futbol.prueba','1')
     await pg.click('[data-act=nmModo][data-v=sim]');await pg.wait_for_selector('.bv-pk');await foto('ibv');await pg.click('[data-act=bvModo]');await pg.click('[data-act=nmVolver]');await pg.click('[data-act=paVolver]');await foto('icont')
     await pg.click('[data-act=seguir]');await pg.wait_for_timeout(1200);print('volvió',await ev('()=>[!!S.mc,S.se.fecha,S.gid,ui.tab,!!S.sinElegir]'));await foto('ivol')
     await ev("()=>{ui.tab='inicio';render()}");await pg.click('[data-act=tiAbrir]');await foto('iti')
-""",'URU','sudamerica'))
+""",'URU','sudamerica').replace("await nueva('sim');","await pg.wait_for_timeout(1500);await foto('i0');await nueva('sim');"))
