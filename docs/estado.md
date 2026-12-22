@@ -122,3 +122,7 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - **Control económico** (`micontrol.js`, aprobado por el usuario): solo primera división de Europa y Brasil. Límite 70 %. Cuenta el 78 % de los sueldos del club (jugadores y técnico) más lo gastado en pases repartido en 3 años. Año 1 multa (3 % de lo que entra), año 2 no ficha hasta volver al límite, año 3 un año sin copas internacionales (lo aplica `clasificados`). Los clubes arrancan entre 30 y 66 %. La plata de un inversor de la tienda no tiene que entrar en `fpCuenta`.
 - **Sin probar**: Brasil con el control, celular real, partidas largas comprando a mano.
 - **Paquetes y juego**: el juego trae el motor; el paquete trae clubes, escudos, torneos y planteles (`pl`). Las partidas viejas siguen sin jugadores. Sin planteles, `armarPlanteles` los inventa (torneos propios).
+
+## Tienda, segunda vuelta (22-12-2026)
+- El usuario mantiene la tienda ya dibujada (sin anuncios, técnico intocable, editor, inversor, todos sanos, ojeador) y los anuncios opcionales. **Descartado por él**: "versión completa" con personalización del club, modo dios y "qué hubiera pasado si" en el Simulador.
+- Propuesto, esperando su ok: retos en Mi club (8: 3 gratis, 5 con un pago único o una prueba con anuncio), dibujados en el lienzo, página "Tienda y ayudas". Inversor y ojeador, una vez por temporada como mucho.
