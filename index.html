@@ -737,6 +737,8 @@ function validarPack(pk){
       else for(const f of c.fuentes){
         if(!f||typeof f!=='object'){e(`Un cupo de la copa ${q} está mal escrito.`);continue;}
         if(f.equipo!=null){if(!ids.has(f.equipo))e(`La copa ${q} nombra un equipo que no existe ("${f.equipo}").`);continue;}
+        if(f.paises!=null){if(!Array.isArray(f.paises)||!(f.cuantos>=1))e(`La copa ${q} tiene una lista de países que no cierra.`);continue;}
+        if(f.ultimas!=null){if(cids.get(f.copa)!=='copa'||!(f.ultimas>=1))e(`La copa ${q} toma campeones de una copa que no existe.`);continue;}
         if(f.lista!=null){if(!Array.isArray(f.lista)||!(f.cuantos>=1)||f.lista.some(t=>!ids.has(t)))e(`La copa ${q} tiene una lista de equipos que no cierra.`);continue;}
         if(f.sino!=null&&cids.get(f.sino)!=='liga')e(`La copa ${q} toma equipos de una liga que no existe ("${f.sino}").`);
         if(f.copa!=null){if(cids.get(f.copa)!=='copa')e(`La copa ${q} toma equipos de una copa que no existe ("${f.copa}").`);}
@@ -1144,7 +1146,7 @@ function empezarEtapa(L,e){
     const ts=entrantes(L,e);e.teams=ts;if(ts.length<2){e.gana=ts[0]||null;e.dir=1;return;}
     e.cup={def:{formato:'eliminacion',cruces:e.cruces||'posicion',fuentes:[]},teams:ts,seed:{},ko:[],plan:{R:rondasEt(e,ts.length)}};
     // cruces 'zona': mientras queden varios de cada conferencia, se enfrentan entre ellos; la final es entre los dos campeones
-    if(e.cruces==='zona'){const g=L.etapas.slice(0,L.etapas.indexOf(e)).reverse().find(x=>x.grupos&&x.grupos.length>1);if(g){e.cup.zn={};g.grupos.forEach((l,k)=>l.forEach(t=>e.cup.zn[t]=k));}}
+    if(e.cruces==='zona'){const g=L.etapas.slice(0,L.etapas.indexOf(e)).reverse().find(x=>x.grupos&&x.grupos.length>1);if(g){const deR=k=>{if(!g.regiones)return k;let n=0;for(let i=0;i<g.regiones.length;i++){n+=g.regiones[i].z;if(k<n)return i;}return 0;};e.cup.zn={};g.grupos.forEach((l,k)=>l.forEach(t=>e.cup.zn[t]=deR(k)));}}
     llaveRonda(L,e,0);return;
   }
   const ts=entrantes(L,e),tag=e.suma===false||(e.puestos&&e.arrastra&&e.arrastra!=='todo')?2:0;let gs;
@@ -1152,6 +1154,11 @@ function empezarEtapa(L,e){
   else{
     const z=Math.max(1,Math.min(e.zonas||1,Math.floor(ts.length/2)));gs=Array.from({length:z},()=>[]);
     if(z===1)gs[0]=ts.slice();
+    else if(e.regiones){
+      // regiones [{p:[países],z:cuántos grupos}]: cada grupo es de clubes de la misma región; dentro de ella, por sorteo con bombos
+      gs=[];for(const g of e.regiones){const de=ts.filter(t=>g.p.includes(S.teams[t].p)).sort((a,b)=>S.teams[b].lv-S.teams[a].lv),q=Array.from({length:g.z},()=>[]);for(let i=0;i<de.length;i+=g.z)shuffle(de.slice(i,i+g.z)).forEach((t,k)=>q[k].push(t));gs.push(...q);}
+      for(const t of ts)if(!gs.some(g=>g.includes(t)))gs.reduce((a,b)=>b.length<a.length?b:a).push(t);
+    }
     else if(e.fijos&&e.fijos.length===z){
       // conferencias o grupos fijos (e.fijos: una lista de clubes o de países por zona); el que no está en ninguna, por un ascenso, va a la más chica
       gs=e.fijos.map(l=>ts.filter(t=>l.includes(t)||l.includes(S.teams[t].p)));for(const t of ts)if(!gs.some(g=>g.includes(t)))gs.reduce((a,b)=>b.length<a.length?b:a).push(t);
@@ -1303,6 +1310,9 @@ function ordenTabla(ligaId,modo){
    {liga,desde,hasta} o {liga,desde,hasta,abajo}   puestos de una liga
    {copa,desde,hasta,sino:'liga'}                  puestos de otra copa; si ya entró por otro lado, pasa al siguiente de esa liga
    {equipo}                                        siempre el mismo
+   {copa,ultimas:4}                                los campeones de esas últimas ediciones
+   {paises:[…],cuantos,tope}                       los de mejor nivel de esos países hasta llegar a 'cuantos' (tope por país)
+   c.cada={n:4,desde:2029}: la copa se juega cada tantos años.
    {lista:[ids],cuantos,sino}                      algunos de una lista: cada temporada los que lleguen mejor (los países sin liga en el paquete)
    c.sin = copas que se arman antes: el que juega una de esas no juega esta. c.inicio = los de la primera temporada, si se conocen.
    Un filial (equipo.filial) no juega copas ni sube. */
@@ -1315,6 +1325,16 @@ function clasificados(c,modo){
     if(f.equipo){add(f.equipo,99);continue;}
     if(f.lista){f.lista.filter(t=>S.teams[t]&&!usados.has(t)).map(t=>[t,S.teams[t].lv+gauss()*5]).sort((a,b)=>b[1]-a[1]).slice(0,f.cuantos).forEach(([t],k)=>add(t,k+1));
       const q=f.cuantos-f.lista.filter(t=>out.some(x=>x.id===t)).length;if(q>0&&f.sino)ordenTabla(f.sino,modo).filter(t=>S.teams[t]&&!usados.has(t)).slice(0,q).forEach((t,k)=>add(t,k+1));continue;}
+    if(f.paises){ // los mejores de esos países hasta juntar 'cuantos', contando los que ya entraron, con un tope por país
+      const de=t=>S.teams[t]&&f.paises.includes(S.teams[t].p),por={};out.forEach(x=>{if(de(x.id)){const p=S.teams[x.id].p;por[p]=(por[p]||0)+1;}});
+      let n=f.cuantos-out.filter(x=>de(x.id)).length;
+      for(const t of Object.keys(S.teams).filter(t=>de(t)&&!usados.has(t)&&!S.teams[t].filial).sort((a,b)=>S.teams[b].lv-S.teams[a].lv)){if(n<=0)break;const p=S.teams[t].p;if((por[p]||0)>=(f.tope||99))continue;por[p]=(por[p]||0)+1;add(t,50);n--;}
+      continue;
+    }
+    if(f.copa&&f.ultimas){ // campeones de las últimas ediciones ya terminadas
+      const y=new Map();for(const[a,t]of(S.campeones&&S.campeones[f.copa])||[])y.set(a,t);for(const h of S.hist)if(h.year<S.year&&h.copas[f.copa])y.set(h.year,h.copas[f.copa].champ);
+      [...y].filter(([a])=>a>=S.year-f.ultimas&&a<S.year).sort((a,b)=>b[0]-a[0]).forEach(([,t])=>add(t,1));continue;
+    }
     let o=[];
     if(f.copa){const cup=S.se&&S.se.copas[f.copa];if(modo==='actual'&&cup)o=rankingCopa(cup);else if(modo==='anterior')o=copaAnterior(f.copa);}
     else o=ordenTabla(f.liga,modo);
@@ -1336,7 +1356,7 @@ function copaAnterior(id){
 function contar(c,prof=0){
   if(!c||prof>5)return 0;let n=0;
   for(const f of c.fuentes){
-    if(f.equipo){n++;continue;}if(f.lista){n+=Math.min(f.cuantos|0,f.lista.length);continue;}if(f.sino){n+=f.hasta-f.desde+1;continue;}
+    if(f.equipo){n++;continue;}if(f.lista){n+=Math.min(f.cuantos|0,f.lista.length);continue;}if(f.paises){n+=f.cuantos|0;continue;}if(f.ultimas)continue;if(f.sino){n+=f.hasta-f.desde+1;continue;}
     const tot=f.copa?contar(comp(f.copa),prof+1):ordenTabla(f.liga,'definicion').filter(t=>!(S.teams[t]&&S.teams[t].filial)).length;
     n+=Math.max(0,Math.min(f.hasta,tot)-f.desde+1);
   }
@@ -1455,6 +1475,9 @@ function jugarSlot(cid,cup,i){
 
 /* ---------- temporada ---------- */
 const bajaDe=id=>{const x=S.se&&S.se.ligas[id];if(x&&x.baja!==undefined)return x.baja;const d=comp(id);return d&&d.baja||null;};
+// las copas que tocan este año
+const tocaCopa=(c,y)=>!c.cada||(y>=c.cada.desde&&(y-c.cada.desde)%c.cada.n===0);
+const proximaCopa=(c,y)=>{if(!c.cada)return y;const{n,desde}=c.cada;return y<=desde?desde:desde+Math.ceil((y-desde)/n)*n;};
 function armarTemporada(){
   const se={year:S.year,fecha:0,ligas:{},copas:{},fin:false,big:{},L:1,total:1};
   S.se=se;
@@ -1462,12 +1485,12 @@ function armarTemporada(){
     const rounds=todosContraTodos(c.teams,c.formato==='iv');se.ligas[c.id]={teams:c.teams.slice(),rounds,baja:c.baja?clone(c.baja):null};if(c.puntos||c.desempate)se.ligas[c.id].reg={p:c.puntos||null,d:c.desempate||null};se.L=Math.max(se.L,rounds.length);}
   se.total=se.L;
   const alta=(c,n,fechas)=>{const pl=plan(c,n);se.copas[c.id]={def:clone(c),n,plan:pl,fechas,teams:null,groups:null,qual:null,ko:[],champ:null,sub:null};se.total=Math.max(se.total,fechas[fechas.length-1]);return se.copas[c.id];};
-  for(const c of copas().filter(c=>c.cuando==='durante'&&!c.efecto)){
+  for(const c of copas().filter(c=>c.cuando==='durante'&&!c.efecto&&tocaCopa(c,S.year))){
     const ts=clasificados(c,'anterior');if(ts.length<2)continue;
     prepararCopa(alta(c,ts.length,repartir(plan(c,ts.length).slots.length,se.L)),ts);
   }
   // las de después de las ligas, en orden: si una toma equipos de otra copa, empieza cuando esa termina
-  let pend=copas().filter(c=>c.cuando==='despues'||c.efecto),vueltas=0;
+  let pend=copas().filter(c=>(c.cuando==='despues'||c.efecto)&&tocaCopa(c,S.year)),vueltas=0;
   while(pend.length&&vueltas++<20){
     pend=pend.filter(c=>{
       const refs=c.fuentes.filter(f=>f.copa).map(f=>f.copa);
@@ -2876,13 +2899,13 @@ function vEquipos(){
   return h+`<p class="nota" style="margin-top:16px">Tocá un equipo para ver su historia o cambiarle el nivel, el nombre y los colores.</p>`;
 }
 // títulos de toda la historia: los que trae el paquete más los ganados en esta partida
-const NOM_TIT={libertadores:'Copa Libertadores',sudamericana:'Copa Sudamericana',recopa:'Recopa Sudamericana',intercontinental:'Copa Intercontinental',champions:'Champions League',europaleague:'Europa League',conference:'Conference League',recopa_europa:'Recopa de Europa',supercopa_europa:'Supercopa de Europa',copaliga:'Copa de la Liga',concachampions:'Copa de Campeones de la Concacaf',leaguescup:'Leagues Cup',centroamericana:'Copa Centroamericana',caribe:'Copa del Caribe',campeonescup:'Campeones Cup',afc_elite:'Champions de Asia',afc_two:'Champions de Asia 2',caf_champions:'Champions de África',caf_confed:'Copa Confederación',ofc_champions:'Champions de Oceanía',mundial_clubes:'Mundial de Clubes'};
+const NOM_TIT={libertadores:'Copa Libertadores',sudamericana:'Copa Sudamericana',recopa:'Recopa Sudamericana',intercontinental:'Copa Intercontinental',champions:'Champions League',europaleague:'Europa League',conference:'Conference League',recopa_europa:'Recopa de Europa',supercopa_europa:'Supercopa de Europa',copaliga:'Copa de la Liga',concachampions:'Copa de Campeones de la Concacaf',leaguescup:'Leagues Cup',centroamericana:'Copa Centroamericana',caribe:'Copa del Caribe',campeonescup:'Campeones Cup',afc_elite:'Champions de Asia',afc_two:'Champions de Asia 2',caf_champions:'Champions de África',caf_confed:'Copa Confederación',ofc_champions:'Champions de Oceanía',mundial_clubes:'Mundial de Clubes',intercontinental_fifa:'Intercontinental de la FIFA',caf_supercopa:'Supercopa de África',ofc_pro:'Liga Profesional de Oceanía',afc_challenge:'Challenge League de Asia'};
 function vitrinaClub(id){
   const t=S.teams[id],I=(t.info&&t.info.tit)||{},T=titulos()[id]||{},l=ligaDe(id),mias={};
   const clave=c=>c.tit||(c.type==='liga'&&c.p===t.p?(c.tier===1?'liga':c.tier===2?'segunda':null):null);
   const nom={...NOM_TIT};
   for(const c of S.comps){const k=clave(c);if(!k||(c.p!==t.p&&c.p!=='INT'))continue;nom[k]=c.name;mias[k]=(mias[k]||0)+((T[c.id]||[]).length);}
-  return['liga','copa','champions','libertadores','concachampions','afc_elite','caf_champions','ofc_champions','mundial_clubes','intercontinental','europaleague','sudamericana','conference','recopa_europa','supercopa_europa','recopa','afc_two','caf_confed','leaguescup','centroamericana','caribe','campeonescup','copaliga','segunda'].map(k=>{const v=+I[k]||0,m=mias[k]||0;return v+m?`<li><b>${v+m}</b><span>${esc(nom[k]||(k==='copa'?'Copa nacional':k==='segunda'?'Segunda división':'Primera división'))}</span>${m?`<small>${m} en tu partida</small>`:''}</li>`:'';}).join('');
+  return['liga','copa','champions','libertadores','concachampions','afc_elite','caf_champions','ofc_champions','mundial_clubes','intercontinental_fifa','ofc_pro','intercontinental','europaleague','sudamericana','conference','recopa_europa','supercopa_europa','recopa','afc_two','caf_confed','caf_supercopa','afc_challenge','leaguescup','centroamericana','caribe','campeonescup','copaliga','segunda'].map(k=>{const v=+I[k]||0,m=mias[k]||0;return v+m?`<li><b>${v+m}</b><span>${esc(nom[k]||(k==='copa'?'Copa nacional':k==='segunda'?'Segunda división':'Primera división'))}</span>${m?`<small>${m} en tu partida</small>`:''}</li>`:'';}).join('');
 }
 function pEquipo(id){
   const t=S.teams[id],l=ligaDe(id),T=titulos()[id]||{},I=t.info||{},mil=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
@@ -3054,6 +3077,7 @@ function pCopa(id){
   h+=`<h2>Clasificados</h2>`;
   h+=c.fuentes.map((f,i)=>{
     if(f.equipo)return`<div class="fuente">${eq(f.equipo)}<button class="x" data-act="quitarF" data-i="${i}" aria-label="Quitar">×</button></div>`;
+    if(f.paises||f.ultimas)return`<div class="fuente"><span style="flex:1 1 auto">${f.ultimas?`Campeones de las últimas ${f.ultimas} ediciones de ${esc(nomComp(f.copa))}`:`Los mejores de ${f.paises.length} países, hasta juntar ${f.cuantos}`}</span><button class="x" data-act="quitarF" data-i="${i}" aria-label="Quitar">×</button></div>`;
     if(f.lista)return`<div class="fuente"><span style="flex:1 1 auto">${f.cuantos} de ${f.lista.length} clubes de otros países</span><button class="x" data-act="quitarF" data-i="${i}" aria-label="Quitar">×</button></div>`;
     if(f.copa)return`<div class="fuente"><select data-ch="fCopa" data-i="${i}">${otrasCopas.map(o=>`<option value="${o.id}" ${o.id===f.copa?'selected':''}>${esc(o.name)}</option>`).join('')}</select><span class="lbl">puestos del</span><input type="number" min="1" value="${f.desde}" data-ch="fDesde" data-i="${i}" aria-label="Desde"><span class="lbl">al</span><input type="number" min="1" value="${f.hasta}" data-ch="fHasta" data-i="${i}" aria-label="Hasta"><button class="x" data-act="quitarF" data-i="${i}" aria-label="Quitar">×</button></div>`;
     return`<div class="fuente"><select data-ch="fLiga" data-i="${i}">${ligas().map(l=>`<option value="${l.id}" ${l.id===f.liga?'selected':''}>${esc(l.name)} (${PAISES[l.p]})</option>`).join('')}</select><select data-ch="fLado" data-i="${i}" aria-label="Desde arriba o desde abajo" style="flex:0 0 auto"><option value="arriba" ${f.abajo?'':'selected'}>puestos</option><option value="abajo" ${f.abajo?'selected':''}>los últimos</option></select>${f.abajo?`<input type="number" min="1" value="${f.hasta}" data-ch="fUlt" data-i="${i}" aria-label="Cantidad">`:`<span class="lbl">del</span><input type="number" min="1" value="${f.desde}" data-ch="fDesde" data-i="${i}" aria-label="Desde"><span class="lbl">al</span><input type="number" min="1" value="${f.hasta}" data-ch="fHasta" data-i="${i}" aria-label="Hasta">`}<button class="x" data-act="quitarF" data-i="${i}" aria-label="Quitar">×</button></div>`;
