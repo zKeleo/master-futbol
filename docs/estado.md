@@ -95,3 +95,12 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - Planteles juntados (22-12-2026, autorizado): tarea de GitHub en la rama `planteles-datos` del repo de paquetes. Corre al cambiar `planteles/pedir.txt` (TODOS, países, o TITULOS para los nombres puestos a mano en `titulos.json`) y deja `planteles/planteles.json`: 1.494 de 1.634 clubes, unos 43.000 jugadores. Volver a correrla cuando cierre el mercado de enero.
 - `herramientas/niveles.py` le pone a cada jugador edad (completa con Reep), nivel (según el club, minutos, goles y selección), techo y valor propio. No se copian valores de Transfermarkt.
 - Lo que sigue: pasar los planteles al simulador (pantallas ya aprobadas): ficha con plantel, ficha del jugador, goleadores reales, edad, retiro, juveniles y pases entre temporadas.
+
+## Con jugadores (rama `planteles`, sin publicar, 22-12-2026)
+- El juego con planteles se arma con `herramientas/planteles/parche_jug.py` (toma `main:index.html` y le agrega `jugadores.js` y `valor.js`). No editar `index.html` de esta rama a mano.
+- **El nivel del club sale de sus jugadores** (`fuerzaJ`: 1 arquero, 4, 3 y 3 mejores). `evolucionar` ya no cambia el nivel: deja un objetivo (`t.ob`), y con su caja (`t.cj`) el club sale a comprar. El nivel es lo que consiguió. Cambiar el nivel a mano mueve a todo el plantel (`moverPlantel`).
+- Medido en 40 temporadas de Sudamérica y 25 de Europa (`compara.py`): sin deriva (58 a 58,3 y 64,1 a 64,6), ligas menos desparejas que con el modelo viejo, los grandes ganan la mayoría.
+- Tomado de Trazado: algunos duran más años (`dura`), la buena temporada de un joven lo hace crecer más y le sube el techo, y cada club gasta de su propia caja. Para Mi club quedan por tomar: ánimo del jugador, cláusula y años de contrato, y retiros anunciados.
+- Valores propios (`niveles.py`, `valor.js`): partidos por año en el club, goles, selección, popularidad en Wikipedia, edad y mercado del país. `valida.py` los compara con cifras de prensa. No se copian valores de otros sitios.
+- **Con jugadores o solo clubes**: se elige en la pantalla del país (lienzo, página "Con o sin jugadores"). Espera el ok del usuario. Solo clubes borra `S.jug` y usa el modelo viejo.
+- Para publicar: datos nuevos de `planteles-datos`, `niveles.py`, `empaca.py`, actualizar `bytes` en `paquetes.json`, unir la rama y pasar a v19.

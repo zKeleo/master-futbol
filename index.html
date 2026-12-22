@@ -450,6 +450,9 @@ body.en-inicio .inicio{display:block;max-width:none}
 .fc-tit span{display:block;font-size:13px;line-height:1.25}.fc-tit small{display:block;font-size:12px;color:var(--lima)}
 .fc-ed{margin-top:var(--s5);border-top:1px solid var(--linea)}
 .fc-ed summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font:700 18px/1 var(--tit)}
+.el-cab{display:flex;align-items:baseline;gap:16px}.el-cab .pack{margin-left:auto;font-size:12px;color:var(--texto2)}.el-cab .pack button{border:0;background:none;color:var(--texto);text-decoration:underline;text-underline-offset:3px;font:600 12px system-ui;padding:12px 0 12px 8px;margin:-12px 0;cursor:pointer}
+.elige footer .seg{flex:none;flex-wrap:nowrap}.elige footer .seg button{min-height:44px}.el-q{font-size:12.5px;line-height:1.35;color:var(--texto2);white-space:nowrap}
+@media(max-width:700px){.elige footer{flex-wrap:wrap}.elige footer .btn.prim{flex:1 1 100%}}
 /* planteles, ficha del jugador y libro de pases */
 .cam{display:block;flex:none}.cam text{font:800 23px var(--tit)}
 .fc-tabs{display:flex;gap:4px;border-bottom:1px solid var(--linea);margin:0 0 10px}.fc-tabs button{min-height:44px;padding:0 12px;border:0;background:none;cursor:pointer;font:700 17px/1 var(--tit);color:var(--texto2);border-bottom:3px solid transparent;margin-bottom:-1px}.fc-tabs button[aria-current=true]{color:var(--texto);border-color:var(--lima)}
@@ -1699,9 +1702,9 @@ const fuerzaJ=L=>{let s=0,n=0;for(const p in ONCE){const x=L.filter(j=>j[2]===p)
 const nivelJ=t=>Math.max(1,Math.min(99,Math.round(fuerzaJ(S.jug[t])*10)/10));
 // cambiar el nivel de un club a mano mueve a todos sus jugadores
 function moverPlantel(t,d){d=Math.round(d);if(d)for(const j of S.jug[t]){j[5]=Math.max(1,Math.min(99,j[5]+d));j[6]=Math.max(j[5],Math.min(99,j[6]+d));}PLANT.clear();S.jugN=(S.jugN||0)+1;S.teams[t].lv=nivelJ(t);}
-function valorDe(lv,te,e,t){const V=[[18,300],[30,2e3],[40,6e3],[50,4e4],[61,2.5e5],[68,1e6],[74,3.5e6],[79,1.2e7],[84,3.8e7],[90,8.5e7],[94,1.6e8],[99,2.8e8]],A=[[16,1.25],[21,1.3],[24,1.2],[27,1.05],[29,.85],[31,.55],[33,.28],[36,.08],[42,.03]];
+function valorDe(lv,te,e,t){const V=[[18,300],[30,2e3],[40,6e3],[50,4e4],[61,2.5e5],[68,1e6],[74,3.5e6],[79,1.2e7],[84,3.3e7],[90,7.5e7],[94,1.55e8],[97,2.3e8],[99,2.8e8]],A=[[16,1.25],[21,1.3],[24,1.2],[27,1.05],[29,.85],[31,.55],[33,.28],[36,.08],[42,.03]];
   const inter=(P,x,lg)=>{x=Math.max(P[0][0],Math.min(P[P.length-1][0],x));for(let i=1;i<P.length;i++)if(x<=P[i][0]){const[a,p]=P[i-1],[c,q]=P[i],k=(x-a)/(c-a);return lg?p*Math.pow(q/p,k):p+(q-p)*k;}return P[P.length-1][1];};
-  const c=contClub(t.p),m=c==='S'?(t.p==='BRA'?.7:.45):/^(ENG|ESP|ITA|GER|FRA)$/.test(t.p)&&t.lv>=62?1+.8*Math.max(0,Math.min(1,(90-t.lv)/14)):.8;
+  const c=contClub(t.p),m=c==='S'?(t.p==='BRA'?.7:.45):/^(ENG|ESP|ITA|GER|FRA)$/.test(t.p)&&t.lv>=62?1:.8;
   return inter(V,lv+(te-lv)*.4,1)*inter(A,e)*m;}
 function plata(v){return v>=9.95e5?'US$ '+(v>=9.95e7?Math.round(v/1e6):(v/1e6).toFixed(1).replace('.',',').replace(',0',''))+' M':v>=1e4?'US$ '+Math.round(v/1e4)*10+' mil':'US$ '+Math.max(1,Math.round(v/1e3))+' mil';}
 const valorJ=(j,tid)=>valorDe(j[5],j[6],edadJ(j),S.teams[tid]);
@@ -1731,14 +1734,18 @@ function anotarJugadores(){
 }
 /* El mercado entre dos temporadas: cada uno cumple un año, mejora o baja, algunos se retiran; los clubes compran según cuánto les
    falta para su nivel y su plata; los huecos se llenan con juveniles. Deja en S.pases lo que se ve en el libro de pases. */
+// idea de Trazado: uno de cada siete envejece más tarde (sale del nombre, no se guarda)
+function dura(j){let h=7;for(const c of j[0]+j[4])h=(h*31+c.charCodeAt(0))%9973;return h%7?0:2+h%3;}
 function mercadoJugadores(antes){
   const J=S.jug,az=Math.random,ids=Object.keys(J).filter(t=>S.teams[t]),P=[];
   const total={},sale={},llega={},nuevo=new Set();
-  for(const t of ids){J[t]=J[t].filter(j=>{const e=edadJ(j)-(j[2]==='P'?3:0);
-      if(e<27&&j[5]<j[6])j[5]+=Math.min(j[6]-j[5],Math.round((e<=20?1.7:e<=23?1.2:.8)*az()*1.6));
+  for(const t of ids){J[t]=J[t].filter(j=>{const lg=dura(j),e0=edadJ(j)-(j[2]==='P'?3:0),e=e0>29?Math.max(29,e0-lg):e0,ul=j[10]&&j[10][j[10].length-1],bien=ul&&ul[0]===S.year-1?ul[2]>=20?1.25:ul[2]<8?.6:1:1;
+      // una gran temporada de joven sube el techo
+      if(e<23&&ul&&ul[0]===S.year-1&&ul[2]>=20&&j[5]>=S.teams[t].lv&&az()<.4)j[6]=Math.min(97,j[6]+1);
+      if(e<27&&j[5]<j[6])j[5]+=Math.min(j[6]-j[5],Math.round((e<=20?1.7:e<=23?1.2:.8)*bien*az()*1.6));
       else if(e>=30)j[5]-=Math.round((e>=35?3.2:e>=33?2.2:1.1)*az());else if(az()<.3)j[5]+=az()<.5?1:-1;
       j[5]=Math.max(18,Math.min(97,j[5]));if(e>=27||j[6]<j[5])j[6]=j[5];
-      const er=edadJ(j);return !(er>=34&&az()<(er-33)*.13+(j[5]<S.teams[t].lv-8?.25:0));});
+      const er=edadJ(j)-lg;return !(er>=34&&az()<(er-33)*.13+(j[5]<S.teams[t].lv-8?.25:0));});
     total[t]=J[t].reduce((s,j)=>s+valorJ(j,t),0);const T=S.teams[t];T.cj=Math.min(total[t]*.7+3e5,(T.cj==null?total[t]*.25:T.cj)+total[t]*.13+1.2e5);}
   const pozo=[];for(const t of ids)for(const j of J[t])(pozo[j[5]]=pozo[j[5]]||[]).push([t,j]);
   for(const t of shuffle(ids.slice())){const T=S.teams[t],L=J[t],ob=T.ob==null?T.lv:T.ob,dif=ob-fuerzaJ(L);let n=Math.round(1.4+dif*.55+gauss()*1.1);n=Math.max(L.length<22?2:0,Math.min(6,n));
@@ -1749,7 +1756,7 @@ function mercadoJugadores(antes){
         if(j[2]!==pu||f===t||nuevo.has(j)||(sale[f]||0)>=4||J[f].length<20||F.filial===t||T.filial===f)continue;
         // el que llegó hace poco se queda, y a otro continente se va el que da un salto, el que vuelve a su país o el que sigue la plata
         if(j[11]&&S.year-j[11]<3&&!(F.lv>T.lv+2))continue;const mc=contClub(F.p)===contClub(T.p);if(!mc&&!(contClub(T.p)==='E'&&T.lv>=60)&&!/^(KSA|USA|MEX|QAT|UAE|JPN|CHN)$/.test(T.p)&&j[3]!==T.p)continue;
-        const sube=F.lv<T.lv-1.5,sobra=F.lv>T.lv+2&&j[5]<F.lv-3,vuelve=e>=31&&j[3]===T.p&&F.p!==T.p;if(!sube&&!sobra&&!vuelve)continue;if(clasicoNombre(f,t)&&az()<.95)continue;
+        const sube=F.lv<T.lv-1.5,sobra=F.lv>T.lv+2&&j[5]<F.lv-3&&j[6]<F.lv,vuelve=e>=31&&j[3]===T.p&&F.p!==T.p;if(!sube&&!sobra&&!vuelve)continue;if(clasicoNombre(f,t)&&az()<.95)continue;
         const v=valorJ(j,f)*(e>=33?.3:.8+az()*.5);if(v>T.cj||(v>6e7&&az()<.6)||(v>1.3e8&&az()<.7))continue;
         const pt=(F.p===T.p?3:mc?1.4:0)+(j[3]===T.p?1.6:0)+(vuelve?3:0)+(contClub(T.p)==='E'&&contClub(F.p)==='S'&&e<27?2:0)+(e<27?.6:0)+az()*3;if(!b||pt>b.pt)b={pt,f,j,v,e};}
       if(!b)continue;const{f,j,v,e}=b;J[f].splice(J[f].indexOf(j),1);sale[f]=(sale[f]||0)+1;nuevo.add(j);j[11]=S.year;if(j[10]==null)j[10]=null;j[1]=numLibre(L,j[1]);L.push(j);
@@ -2932,7 +2939,7 @@ function vElegirPais(){
   const card=p=>{const ids=Object.keys(S.teams).filter(k=>S.teams[k].p===p).sort((a,b)=>S.teams[b].lv-S.teams[a].lv).slice(0,3),nl=ligas().filter(l=>l.p===p).length;
     return`<button class="pais" data-act="elegirPais" data-v="${p}" aria-pressed="${p===sel}"><b>${esc(PAISES[p]||p)}</b><span class="esc">${ids.map(dot).join('')}</span><small>${nl} ${nl===1?'división':'divisiones'}</small></button>`;};
   const pk=S.pack||{},K=chipsCont(ps,ui.contE||contDe(sel),'contE');
-  return`<div class="elige-velo"></div><section class="elige" role="dialog" aria-label="Elegí tu país"><h2>¿De qué país es tu partida?</h2><p>Vas a seguir sus ligas y la copa en la que juegan sus clubes. Los demás países se juegan igual, por detrás.</p>${K.h}<div class="paises${K.ps.length>15?' muchos':''}">${K.ps.map(card).join('')}</div><footer><span class="pack">Paquete: ${esc(pk.nombre||'Sin nombre')}<button data-act="cambiarPack">Cambiar paquete</button></span><button class="btn prim" data-act="miPais" data-v="${sel}">Empezar con ${esc(PAISES[sel]||sel)}</button></footer></section>`;
+  return`<div class="elige-velo"></div><section class="elige" role="dialog" aria-label="Elegí tu país"><div class="el-cab"><h2>¿De qué país es tu partida?</h2><span class="pack">Paquete: ${esc(pk.nombre||'Sin nombre')}<button data-act="cambiarPack">Cambiar</button></span></div><p>Vas a seguir sus ligas y la copa en la que juegan sus clubes. Los demás países se juegan igual, por detrás.</p>${K.h}<div class="paises${K.ps.length>15?' muchos':''}">${K.ps.map(card).join('')}</div><footer>${S.jug?`<div class="seg" role="group" aria-label="Con jugadores o solo clubes"><button data-act="conJug" data-v="si" aria-pressed="${!ui.soloClubes}">Con jugadores</button><button data-act="conJug" data-v="no" aria-pressed="${!!ui.soloClubes}">Solo clubes</button></div><small class="el-q">${ui.soloClubes?'Cada club tiene su nivel y listo.<br>Más liviano.':'Planteles, goleadores y pases.<br>El nivel sale del plantel.'}</small>`:''}<button class="btn prim" data-act="miPais" data-v="${sel}">Empezar con ${esc(PAISES[sel]||sel)}</button></footer></section>`;
 }
 /* ---------- crear los torneos propios (jugar sin paquete) ----------
    ui.cr es el borrador: {torneos:[…], clubes:{id:{…}}, sel, tab}. Un torneo es una liga común (con o sin etapas) o una
@@ -3777,7 +3784,8 @@ document.addEventListener('click',e=>{
     case'contE':{ui.contE=v;const c=(S.continentes||[]).find(c=>c[0]===v),p=c&&c[1].find(p=>ligas().some(l=>l.p===p));if(p)ui.elige=p;break;}
     case'contP':{ui.contP=v;break;}
     case'contQ':{const c=(S.continentes||[]).find(c=>c[0]===v);if(c)ui.eqPais=c[1].find(p=>Object.values(S.teams).some(t=>t.p===p))||ui.eqPais;break;}
-    case'miPais':S.miPais=v;ui.elige=null;usarMiPais();guardarYa();break;
+    case'conJug':ui.soloClubes=v==='no';break;
+    case'miPais':if(ui.soloClubes&&S.jug){delete S.jug;for(const t of Object.values(S.teams))t.lv=t.base;}S.miPais=v;ui.elige=null;usarMiPais();guardarYa();break;
     case'cambiarPais':S.miPais=null;ui.tab='inicio';break;
     case'liga':ui.liga=v;break;
     case'ronda':{const L2=S.se.ligas[ui.liga];const cur=ui.ronda[ui.liga]||Math.max(1,Math.min(S.se.fecha,L2.rounds.length));ui.ronda[ui.liga]=Math.min(L2.rounds.length,Math.max(1,cur+(+v)));break;}
