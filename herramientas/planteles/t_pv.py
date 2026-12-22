@@ -5,7 +5,7 @@ exec(arma("""    await pg.set_viewport_size({'width':W,'height':H})
     async def f(n): await pg.wait_for_timeout(350);await pg.screenshot(path=P+n+'.png')
     await ev("()=>{localStorage.setItem('master-futbol.prueba','1');for(let i=0;i<13;i++)jugarFecha();mcMejores();ui.rev=null;ui.tab='mcSem';render()}");await f('sem')
     await pg.click('.mc-top [data-act=jugar], #top [data-act=jugar]');await f('previa')
-    await pg.click('[data-act=pvIr]');await pg.click('[data-act=pvVel][data-v="4"]')
+    await pg.click('[data-act=pvIr]')
     for i in range(80):
         await pg.wait_for_timeout(300)
         if await ev("()=>pvA()&&pvA().min>=32||!pvA()"): break

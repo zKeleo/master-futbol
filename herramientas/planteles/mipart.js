@@ -2,7 +2,7 @@
    Un solo motor para mirarlo o para saltearlo. S.mc.pv es el partido que se está jugando: se guarda, así que si se cierra el juego sigue donde
    estaba. Los goles esperados son los de siempre (mcIdea y mcAjustes) repartidos por minuto. El
    cansancio del partido se compara con el de los once que empezaron: si no tocás nada, da lo mismo que antes; si entra uno fresco, suma. */
-const PV_MS={1:1333,2:667,4:333},PV_CR={presion:'toque',toque:'cerrojo',cerrojo:'contra',contra:'presion'},PV_AC=[[.74,.77,.88],[1,1,1],[1.2,1.25,1.14]],PV_PO={toque:8,presion:4,contra:-7,directo:-4,cerrojo:-11,parejo:0};
+const PV_MS=333,PV_CR={presion:'toque',toque:'cerrojo',cerrojo:'contra',contra:'presion'},PV_AC=[[.74,.77,.88],[1,1,1],[1.2,1.25,1.14]],PV_PO={toque:8,presion:4,contra:-7,directo:-4,cerrojo:-11,parejo:0};
 // la fecha se juega por partes: primero la liga y después cada copa. se.cop son las copas de esta fecha que faltan
 let PV_H=[],PV_U=null,PV_YA=false,tPv=null,PV_C=null,PV_CC=['',''],CU_HOY=null;
 const fePen=()=>S.se.cop&&S.se.cop.length?S.se.cop:null,pvFe=()=>S.se.fecha+(fePen()?0:1),cuPend=(id,f)=>!!fePen()&&f===S.se.fecha&&S.se.cop.includes(id);
@@ -14,7 +14,7 @@ function copasAparte(f){
   if(!L.length)return[];return H.filter(id=>{const c=se.copas[id];return c.def.p===S.miPais||c.def.p==='INT'&&(c.teams||[]).some(t=>S.teams[t]&&S.teams[t].p===S.miPais);});
 }
 const fePaso=()=>{const L=fePen(),n=nomComp(L[0]);return L.length>1&&!S.mc?'Jugar las copas':`Jugar ${artCopa(n)} ${n}`;};
-const mcSu=(k,c=pvComp())=>(S.mc.sus||{})[c+'~'+k]||0,mcSus=k=>mcSu(k)>0,mcAm=(k,c=pvComp())=>(S.mc.am||{})[c+'~'+k]||0,mcNo=k=>mcLes(k)||mcSus(k),pvA=()=>S&&S.mc&&S.mc.pv||null,pvVel=()=>PV_MS[AJ.vel]?AJ.vel:2;
+const mcSu=(k,c=pvComp())=>(S.mc.sus||{})[c+'~'+k]||0,mcSus=k=>mcSu(k)>0,mcAm=(k,c=pvComp())=>(S.mc.am||{})[c+'~'+k]||0,mcNo=k=>mcLes(k)||mcSus(k),pvA=()=>S&&S.mc&&S.mc.pv||null;
 const pvCruce=(a,b)=>PV_CR[a]===b?1:PV_CR[b]===a?-1:0,pvUno=l=>l[Math.floor(Math.random()*l.length)];
 const pvAp=k=>{const j=mcJ(k);return esc(j?apellidoJ(j[0],j[3]):k.split('|')[0]);};
 // cómo juega el rival: sale del club, del año y de quién es mejor
@@ -154,13 +154,12 @@ function pvTic(ms=0){
   clearTimeout(tPv);const p=pvA();if(!p||p.st!=='viv'||p.pa||ui.pvc||!$('.ptd.viv'))return;
   tPv=setTimeout(()=>{const p=pvA();if(!p||p.st!=='viv'||p.pa||ui.pvc||!$('.ptd.viv'))return;const n=p.ev.length,r=pvCon(()=>pvMin(p));
     if(p.st==='fin'){ui.pvf=pvCierra();render();return;}
-    if(p.min===45&&pvVel()<4){p.pa=1;p.ent=1;}
     if(r==='les'&&p.cam&&p.on.some(k=>p.les.includes(k))){ui.pvc={i:p.on.findIndex(k=>k&&p.les.includes(k)),k:null,les:1};guardar();render();return;}
     if(r)guardar();if(r==='roja'||r==='les'||p.pa){render();return;}
-    pvPinta(p,n,r);pvTic(r==='gol'||r==='golr'?pvVel()<4?1500:700:0);},PV_MS[pvVel()]+ms);
+    pvPinta(p,n,r);pvTic(r==='gol'||r==='golr'?900:0);},PV_MS+ms);
 }
 function pvPinta(p,n,r){ // solo lo que cambió, para no redibujar todo cada minuto
-  const V=$('.ptd.viv'),q=s=>V.querySelector(s);q('.pt-r b').textContent=p.gm+' - '+p.gr;q('.pt-r small').textContent=p.min+"'";q('.pt-t i').style.width=p.min/90*100+'%';
+  const V=$('.ptd.viv'),q=s=>V.querySelector(s);q('.pt-r b').textContent=pvRes(p);q('.pt-r small').textContent=p.min+"'";q('.pt-t i').style.width=p.min/90*100+'%';
   const R=q('.rls');for(const e of p.ev.slice(n)){R.insertAdjacentHTML('afterbegin',pvRel(e,1));while(R.children.length>14)R.lastChild.remove();}
   const z=q('.zona');z.style.left=p.x+'%';z.style.top=p.y+'%';q('.pt-n').innerHTML=pvNum(p);
   pvCon(()=>V.querySelectorAll('.pj[data-k]').forEach(b=>{const k=b.dataset.k,s=b.querySelector('.ener s');if(p.km[k]==null)return;const e=pvPiernas(p,k);s.style.width=e+'%';s.classList.toggle('ba',e<62);if(p.am[k]&&!b.querySelector('.ta'))b.insertAdjacentHTML('beforeend','<i class="ta"></i>');}));
@@ -169,16 +168,18 @@ function pvPinta(p,n,r){ // solo lo que cambió, para no redibujar todo cada min
 /* --- lo que se ve --- */
 const PV_I={gol:'<circle cx="12" cy="12" r="8.500"/><path d="M12 8l3.500 2.600-1.300 4.100H9.800L8.500 10.600z"/>',am:'<rect x="7" y="4" width="10" height="15" rx="1.500" fill="#F7D259" stroke="none"/>',ro:'<rect x="7" y="4" width="10" height="15" rx="1.500" fill="#FF6B5E" stroke="none"/>',at:'<path d="M7 12V7.500a1.500 1.500 0 0 1 3 0V6a1.500 1.500 0 0 1 3 0v1a1.500 1.500 0 0 1 3 0v2a1.500 1.500 0 0 1 3 0v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2.500-4"/>',ca:'<path d="M7 8h11l-3-3M17 16H6l3 3"/>',ti:'<path d="M4 20V6h16v14M4 11h16"/>',le:'<path d="M12 5v14M5 12h14"/>',pi:'<circle cx="10" cy="14" r="5"/><path d="M14 10.500l6-1.500V6h-8.500"/>'};
 const pvRel=([m,t,l,h],nu)=>`<div class="rl${t==='gol'?' g':''}${l?' r':''}${nu?' nu':''}"><b class="num">${m}'</b>${ICO(PV_I[t],19)}<span>${h}</span></div>`;
-const pvBar=(n,a,b,s='')=>`<div class="es"><div><b class="num">${a}${s}</b><span>${n}</span><b class="num">${b}${s}</b></div><i><u style="width:${a+b?Math.round(a/(a+b)*100):50}%"></u></i></div>`;
-const pvNum=p=>{const o=Math.round(p.po/Math.max(1,p.min))||50,L=p.on.filter(Boolean);return pvBar('Posesión',o,100-o,' %')+pvBar('Tiros',p.ti[0],p.ti[1])+pvBar('Al arco',p.ar[0],p.ar[1])+(p.st==='fin'?'':pvBar('Piernas',pvCon(()=>Math.round(L.reduce((s,k)=>s+pvPiernas(p,k),0)/Math.max(1,L.length))),Math.round(92-31*p.min/90),' %'));};
+// lo tuyo siempre en celeste; el local a la izquierda
+const pvBar=(p,n,a,b,s='',w=a+b?Math.round(a/(a+b)*100):50,c='es')=>{const L=p.loc;return`<div class="${c}${L?'':' vi'}"><div><b class="num">${L?a:b}${s}</b><span>${n}</span><b class="num">${L?b:a}${s}</b></div><i><u style="width:${L?w:100-w}%"></u></i></div>`;};
+const pvNum=p=>{const o=Math.round(p.po/Math.max(1,p.min))||50,L=p.on.filter(Boolean);return pvBar(p,'Posesión',o,100-o,' %')+pvBar(p,'Tiros',p.ti[0],p.ti[1])+pvBar(p,'Al arco',p.ar[0],p.ar[1])+(p.st==='fin'?'':pvBar(p,'Piernas',pvCon(()=>Math.round(L.reduce((s,k)=>s+pvPiernas(p,k),0)/Math.max(1,L.length))),Math.round(92-31*p.min/90),' %'));};
 const pvLug=f=>mcSlots(f).map(s=>[s[1],s[2]]);
 const pvCab=(b,t,der='')=>`<header class="pt-cab">${b?`<button class="casa" data-act="${b}" aria-label="Volver">${ICO(b==='pvInicio'?'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/>':'<path d="M15 5l-7 7 7 7"/>',22)}</button>`:''}<span>${t}</span>${der}</header>`;
+const pvRes=p=>p.loc?p.gm+' - '+p.gr:p.gr+' - '+p.gm;
 const pvTit=p=>`${S.se.ligas[p.c]?'Fecha '+p.f:`<i>${esc(nomComp(p.c).replace(/^Copa (de la |de |del )?/,''))}</i>`}<br>${p.n?'neutral':p.loc?'local':'visitante'}`;
 function pvMarca(p){
   const t=S.mc.club,pre=p.st==='pre',e=mcEs(),z=pvCruce(e,p.re),pos=q=>{const x=mcPos(q);return x?x[0]+'.º, ':'';},id=(k,c)=>`<small${c?` class="${c>0?'bi':'ma'}"`:''}>${IDEAS[k][0].toLowerCase()}</small>`;
   const lado=(q,k,c,d)=>{const x=`<div><b class="${nombre(q).length>15?'xl':nombre(q).length>10?'l':''}">${esc(nombre(q))}</b>${pre?`<small>${pos(q)}</small>${id(k,c)}<span class="mc-fo">${mcForma(q)}</span>`:''}</div>`;return`<div class="pt-e${d?' d':''}">${d?x+dot(q):dot(q)+x}</div>`;};
-  const R=pre?`<em>vs.</em>${p.ida?`<small>Ida ${p.ida[0]} - ${p.ida[1]}</small>`:''}`:`<b class="num">${p.gm} - ${p.gr}</b><small class="num">${p.st==='fin'?'Final':p.min+"'"}</small>`;
-  return`<div class="pt-m">${lado(t,e,z,0)}<div class="pt-r">${R}</div>${lado(p.r,p.re,0,1)}${p.st==='viv'?`<div class="pt-t"><i style="width:${p.min/90*100}%"></i></div>`:''}</div>`;
+  const R=pre?`<em>vs.</em>${p.ida?`<small>Ida ${p.loc?p.ida.join(' - '):p.ida[1]+' - '+p.ida[0]}</small>`:''}`:`<b class="num">${pvRes(p)}</b><small class="num">${p.st==='fin'?'Final':p.min+"'"}</small>`;
+  const A=d=>lado(t,e,z,d),B=d=>lado(p.r,p.re,0,d);return`<div class="pt-m">${p.loc?A(0):B(0)}<div class="pt-r">${R}</div>${p.loc?B(1):A(1)}${p.st==='viv'?`<div class="pt-t"><i style="width:${p.min/90*100}%"></i></div>`:''}</div>`;
 }
 const pvJug=(t,j,x,y,w,ex='',at='')=>`<div class="ju pj" style="left:${x}%;top:${y}%"${at}>${camiseta(t,j[1]||'',j[2]==='P',w)}${jugNom(j,false)}${ex}</div>`;
 const pvEner=(p,k)=>{const e=pvPiernas(p,k);return`<u class="ener"><s class="${e<62?'ba':''}" style="width:${e}%"></s></u>${p.am[k]?'<i class="ta"></i>':''}${p.les.includes(k)?'<i class="ta le">+</i>':''}`;};
@@ -187,17 +188,17 @@ function vPv(){
 }
 function vPvPre(p,t){
   const L=pvLug(p.fo),M=pvLug(p.rf),sl=mcSlots(p.fo),lin=q=>{const a=[],b=p.ri.on.filter(o=>o.j[2]===q).map(o=>o.j[5]);p.on.forEach((k,i)=>{if(k&&sl[i][0]===q)a.push(p.r0[i]);});const m=l=>l.length?Math.round(l.reduce((x,y)=>x+y,0)/l.length):0;return[m(a),m(b)];};
-  return`<div class="ptd pre">${pvCab('pvSale',pvTit(p),'<button class="lk" data-act="pvYa">Solo el resultado</button>')}${pvMarca(p)}<div class="cancha">${CANCHA}${p.on.map((k,i)=>k&&mcJ(k)?pvJug(t,mcJ(k),L[i][0]*.5+.5,L[i][1],30):'').join('')}${p.ri.on.map((o,i)=>pvJug(p.r,o.j,99.5-M[i][0]*.5,100-M[i][1],30)).join('')}</div>
-<footer class="pt-pie"><div class="pt-cs">${[['Arco','P'],['Defensa','D'],['Medio','M'],['Ataque','A']].map(([n,q])=>{const[a,b]=lin(q);return`<div class="pt-c"><div><b class="num">${a}</b><span>${n}</span><b class="num">${b}</b></div><i><u style="width:${Math.max(8,Math.min(92,50+(a-b)*2.2))}%"></u></i></div>`;}).join('')}</div><button class="btn" data-act="pvEq">Cambiar el equipo</button><button class="btn prim" data-act="pvIr">Empezar el partido</button></footer></div>`;
+  return`<div class="ptd pre">${pvCab('pvSale',pvTit(p),'<button class="lk" data-act="pvYa">Solo el resultado</button>')}${pvMarca(p)}<div class="cancha">${CANCHA}${p.on.map((k,i)=>k&&mcJ(k)?pvJug(t,mcJ(k),p.loc?L[i][0]*.5+.5:99.5-L[i][0]*.5,p.loc?L[i][1]:100-L[i][1],30):'').join('')}${p.ri.on.map((o,i)=>pvJug(p.r,o.j,p.loc?99.5-M[i][0]*.5:M[i][0]*.5+.5,p.loc?100-M[i][1]:M[i][1],30)).join('')}</div>
+<footer class="pt-pie"><div class="pt-cs">${[['Arco','P'],['Defensa','D'],['Medio','M'],['Ataque','A']].map(([n,q])=>{const[a,b]=lin(q);return pvBar(p,n,a,b,'',Math.max(8,Math.min(92,50+(a-b)*2.2)),'pt-c');}).join('')}</div><button class="btn" data-act="pvEq">Cambiar el equipo</button><button class="btn prim" data-act="pvIr">Empezar el partido</button></footer></div>`;
 }
 function vPvViv(p,t){
   const L=pvLug(p.fo),seg=(a,o,s)=>o.map(([v,n])=>`<button data-act="${a}" data-v="${v}" aria-pressed="${v===s}">${n}</button>`).join('');
   return`<div class="ptd viv">${pvCab('pvInicio',pvTit(p),'<button class="lk" data-act="pvFin">Ir al final</button>')}${pvMarca(p)}<div class="pt-3"><section class="mc-p"><h2>El partido</h2><div class="rls">${p.ev.slice(-14).reverse().map(e=>pvRel(e)).join('')}</div></section><div class="cancha">${CANCHA}<i class="zona" style="left:${p.x}%;top:${p.y}%"></i>${p.on.map((k,i)=>k&&mcJ(k)?pvJug(t,mcJ(k),L[i][0],L[i][1],30,pvEner(p,k),` data-k="${esc(k)}"`):'').join('')}</div><section class="mc-p"><h2>Los números</h2><div class="pt-n">${pvNum(p)}</div></section></div>
-<footer class="pt-pie vivo"><button class="btn${p.pa?' prim':''}" data-act="pvPau">${p.pa?p.ent?'Segundo tiempo':'Seguir':'Pausa'}</button><div class="seg">${seg('pvVel',[[1,'x1'],[2,'x2'],[4,'x4']],pvVel())}</div><button class="btn" data-act="pvCam"${p.cam?'':' disabled'}>${p.cam?`Cambios, ${p.cam===1?'queda 1':'quedan '+p.cam}`:'Sin cambios'}</button><div class="seg der">${seg('pvAct',[[-1,'Defender'],[0,'Normal'],[1,'Atacar']],p.act)}</div></footer></div>`;
+<footer class="pt-pie vivo"><button class="btn${p.pa?' prim':''}" data-act="pvPau">${p.pa?'Seguir':'Pausa'}</button><button class="btn" data-act="pvCam"${p.cam?'':' disabled'}>${p.cam?`Cambios, ${p.cam===1?'queda 1':'quedan '+p.cam}`:'Sin cambios'}</button><div class="seg der">${seg('pvAct',[[-1,'Defender'],[0,'Normal'],[1,'Atacar']],p.act)}</div></footer></div>`;
 }
 function vPvCam(p,t){
   const L=pvLug(p.fo),sl=mcSlots(p.fo),X=ui.pvc,s=X.i==null?null:p.on[X.i],pu=X.i==null?null:sl[X.i][0],B=pvBanco(p,pu),nv=j=>Math.round(pu?mcRinde(j,pu):j[5]),b=X.k&&mcJ(X.k);
-  return`<div class="ptd cam2">${pvCab('pvNo',p.cam?`Cambios, ${p.cam===1?'queda 1':'quedan '+p.cam} de 5`:'Ya hiciste los cinco cambios',`<div class="pt-mm">${dot(t)}<b class="num">${p.gm} - ${p.gr}</b>${dot(p.r)}<small class="num">${p.min}'</small></div>`)}<div class="pt-2"><div class="cancha">${CANCHA}${p.on.map((k,i)=>{const j=k&&mcJ(k);return`<button class="ju pj${i===X.i?' sal':''}${j?'':' hue'}" style="left:${L[i][0]}%;top:${L[i][1]}%" data-act="pvS" data-v="${i}" aria-pressed="${i===X.i}">${j?camiseta(t,j[1]||'',j[2]==='P',32)+jugNom(j,false)+pvEner(p,k)+jugNv(Math.round(p.r0[i])):'<span>Expulsado</span>'}</button>`;}).join('')}</div><section class="mc-p"><h2>${s?`¿Quién entra por ${pvAp(s)}?`:'El banco'}</h2><div class="cbs">${B.map(j=>`<button class="cb${jk(j)===X.k?' entra':''}" data-act="pvE" data-v="${esc(jk(j))}"${s&&p.cam?'':' disabled'}>${pue(j[2])}<span class="${apellidoJ(j[0],j[3]).length>10?'l':''}">${esc(apellidoJ(j[0],j[3]))}</span><b class="nv ${nvC(nv(j))}">${nv(j)}</b></button>`).join('')}</div></section></div><footer class="pt-pie"><p>${s&&b?`Sale <b>${pvAp(s)}</b>, entra <b>${pvAp(X.k)}</b>`:X.les&&s?`Se lesionó <b>${pvAp(s)}</b>. Elegí quién entra`:s?'Elegí quién entra, o tocá a otro para cambiarlos de lugar':'Tocá al que sale'}</p><button class="btn" data-act="pvNo">Volver al partido</button><button class="btn prim" data-act="pvOk"${s&&b?'':' disabled'}>Hacer el cambio</button></footer></div>`;
+  return`<div class="ptd cam2">${pvCab('pvNo',p.cam?`Cambios, ${p.cam===1?'queda 1':'quedan '+p.cam} de 5`:'Ya hiciste los cinco cambios',`<div class="pt-mm">${dot(p.h)}<b class="num">${pvRes(p)}</b>${dot(p.a)}<small class="num">${p.min}'</small></div>`)}<div class="pt-2"><div class="cancha">${CANCHA}${p.on.map((k,i)=>{const j=k&&mcJ(k);return`<button class="ju pj${i===X.i?' sal':''}${j?'':' hue'}" style="left:${L[i][0]}%;top:${L[i][1]}%" data-act="pvS" data-v="${i}" aria-pressed="${i===X.i}">${j?camiseta(t,j[1]||'',j[2]==='P',32)+jugNom(j,false)+pvEner(p,k)+jugNv(Math.round(p.r0[i])):'<span>Expulsado</span>'}</button>`;}).join('')}</div><section class="mc-p"><h2>${s?`¿Quién entra por ${pvAp(s)}?`:'El banco'}</h2><div class="cbs">${B.map(j=>`<button class="cb${jk(j)===X.k?' entra':''}" data-act="pvE" data-v="${esc(jk(j))}"${s&&p.cam?'':' disabled'}>${pue(j[2])}<span class="${apellidoJ(j[0],j[3]).length>10?'l':''}">${esc(apellidoJ(j[0],j[3]))}</span><b class="nv ${nvC(nv(j))}">${nv(j)}</b></button>`).join('')}</div></section></div><footer class="pt-pie"><p>${s&&b?`Sale <b>${pvAp(s)}</b>, entra <b>${pvAp(X.k)}</b>`:X.les&&s?`Se lesionó <b>${pvAp(s)}</b>. Elegí quién entra`:s?'Elegí quién entra, o tocá a otro para cambiarlos de lugar':'Tocá al que sale'}</p><button class="btn" data-act="pvNo">Volver al partido</button><button class="btn prim" data-act="pvOk"${s&&b?'':' disabled'}>Hacer el cambio</button></footer></div>`;
 }
 function pvCopa(p){ // cómo quedó la llave
   const c=S.se.copas[p.c],t=S.mc.club;if(!c)return'';for(const R of(c.ko||[]).slice().reverse())if(R)for(const x of R.ties)if(!x.bye&&(x.a===t&&x.b===p.r||x.b===t&&x.a===p.r)){if(!x.w)return'La llave se define en la vuelta.';const g=x.w===t,q=x.pen&&(x.a===t?x.pen:[x.pen[1],x.pen[0]]);
@@ -221,8 +222,7 @@ function pvAct(a,v){
     case'pvYa':pvSolo(p);pvCierra();pvSigue();guardar();return true;
     case'pvFin':pvSolo(p);ui.pvf=pvCierra();return true;
     case'pvInicio':p.pa=1;ui.tab='inicio';guardar();return true;
-    case'pvPau':p.pa=p.pa?0:1;p.ent=0;return true;
-    case'pvVel':AJ.vel=+v;try{localStorage.setItem(AJ_CLAVE,JSON.stringify(AJ));}catch(e){}return true;
+    case'pvPau':p.pa=p.pa?0:1;return true;
     case'pvAct':p.act=+v;return true;
     case'pvCam':ui.pvc={i:null,k:null};return true;
     case'pvNo':ui.pvc=null;return true;

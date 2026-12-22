@@ -219,3 +219,11 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 
 ## Propuesta: las llaves enteras en la pantalla (dibujado, falta el ok del usuario)
 - `millav.js`, `millav.css` y `parche_llav.py`, apagado. Se arma con `LLAVES=1 bash armar_todo.sh`. Sirve para las copas y para las llaves de adentro de una liga. Prueba: `t_llav.py PAIS PAQUETE ANCHOxALTO copas [rondas]`.
+
+## v34: arreglos del primer partido del usuario (prueba en iPhone)
+- **Una sola velocidad** en el partido (medio minuto, `PV_MS`); se sacó el selector.
+- **El local va a la izquierda** en el marcador, la previa, los números y los cambios (`p.loc`, `pvRes`, `pvBar`). Lo tuyo siempre en celeste.
+- **La cámara del iPhone**: el marco (`mide()` en `parche_marco.py`) le da al juego solo el ancho libre; atrás va el estadio fuera de foco. Adentro, `--sal` y `--sar` valen 0.
+- **Portal de la fecha en el celular**: en Safari la hoja medía más que la pantalla y no se movía (`align-self:start` con `top` y `bottom`). Con la hoja abierta, lo de atrás queda quieto y los resultados de a uno esperan.
+- El motor de Safari se puede usar para probar: `python3 -m playwright install webkit`. Pruebas: `t_iph.py` (el marco con la cámara) y `t_iph2.py` (partido y portal).
+- El usuario prueba en iPhone, pero el juego sale solo en Android.
