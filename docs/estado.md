@@ -49,6 +49,17 @@ Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 21/12/
 - Cupos nuevos en `fuentes`: `{copa,sino}`, `{lista,cuantos,sino}`; `c.sin`, `c.inicio`; origen de etapa `entrada`; `equipo.filial` (no sube ni juega copas). Goleadores con nombres de cada país (`NOM_PAIS`).
 - Paquete Europa armado y simulado 12 temporadas sin fallas: 14 países, 368 clubes, 55 competiciones; segunda división solo en ENG, ESP, ITA, GER y FRA (en los otros nueve nadie desciende). Escudos: los 368 están (con contorno blanco los muy oscuros). Publicado en `europa.json`.
 
+## Rama `mundo` (sin publicar): espera el ok a la página "El Mundo" del lienzo y los escudos
+
+- Paquetes nuevos armados y simulados 12 temporadas: Norteamérica (187 clubes, 10 países), Asia y Oceanía (289, 12), África (196, 10) y Europa ampliada (610, 22 países, catorce con segunda). Mundo junta los cinco (1.634 clubes, 64 países con liga, 227 competiciones).
+- `mundo.json` no trae clubes: `une:[…]` nombra los paquetes que junta (`pqTraer`, `pqUnir`) y suma la Intercontinental y el Mundial de Clubes (`cada:{n:4,desde:2029}`). Los cupos del Mundial 2029 son los de 2025: la FIFA no publicó los nuevos.
+- Medido en un navegador 6 veces más lento: 17 ms por fecha, 0,1 s para guardar; 2 MB más 0,1 MB por temporada. Las partidas de más de 4,3 millones de letras van a IndexedDB (`guardarGrande`).
+- Motor: grupos fijos (`fijos`, `regiones`), cruces por conferencia (`cruces:'zona'`), `parejas`, `soloExtra`, cupos `{copa,ultimas}` y `{paises,cuantos,tope}`.
+- Sin segunda división (nadie desciende): los ocho países nuevos de Europa, Centroamérica, África y Asia salvo Arabia, Japón y Corea. En México, MLS y Canadá no hay descensos en la vida real.
+- Armadores en `herramientas/` (`p_eu.py`, `p_na.py`, `p_as.py`, `p_af.py`, `p_mundo.py`, `listas.py`); los ids de cada club quedan fijos en `ids.json`.
+- Escudos: el usuario los baja en `bajar-escudos.html?paquete=mundo` (854) y adjunta `mundo-completo.json`. Repartirlos en `escudos-<paquete>.json`, pasar `limpiar` y `contornear`. Hay unos 55 clubes sin escudo encontrado (Congo, Costa de Marfil, Honduras, Panamá).
+- Al publicar: caché v16; en `paquetes.json` los paquetes nuevos van en `nuevos` (la v15 solo lee `paquetes`).
+
 ## Plata: ideas anotadas (pedido del usuario, sin decidir)
 
 Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha y sin que el juego gratis se sienta trabado.
@@ -61,8 +72,8 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 
 ## Lo que sigue
 
-1. Segundas divisiones de los nueve países de Europa que no la tienen (hoy ahí no desciende nadie).
-2. Más paquetes: Norteamérica y el resto.
+1. Publicar la rama `mundo` (ver arriba).
+2. Segundas divisiones de los países que no la tienen.
 3. Los clásicos de los clubes nuevos y sus colores (varios sin color cargado).
 4. Jugadores reales: esperar al mercado de pases de enero. Antes hay que darle al juego planteles de verdad (edad, retiro, pases).
 5. La partida crece unos 35 KB por temporada con el paquete completo; el navegador permite unos 5 MB (alrededor de 140 temporadas). Achicar el historial antes de eso y avisar si no se pudo guardar (hoy `guardarYa` falla en silencio).
