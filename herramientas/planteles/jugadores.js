@@ -25,9 +25,10 @@ function nombreNuevo(p,r=Math.random){const br=p==='BRA',e=p==='ESP'?NOM_ESP:NOM
 const numLibre=(L,d)=>{const u=new Set(L.map(j=>j[1]));if(d&&!u.has(d))return d;for(let i=2;i<99;i++)if(!u.has(i))return i;return 99;};
 // un plantel inventado, siempre igual para el mismo club
 function plantelInventado(t,year){
-  const r=rng(hash(t.id+t.n+'pl')),L=[];
-  for(const[p,n]of[['P',3],['D',8],['M',8],['A',6]])for(let i=0;i<n;i++){const e=17+Math.floor(r()*r()*8+r()*12),lv=Math.max(20,Math.min(96,Math.round(t.lv+1.5-(i<ONCE[p]?i*.8:ONCE[p]*.8+2+(i-ONCE[p])*1.4)+r()*2-1)));
-    L.push([nombreNuevo(t.p,r),0,p,t.p,year-e,lv,e<27?Math.min(97,lv+Math.round((27-e)*r()*1.1)):lv,Math.round(Math.max(0,e-18)*r()*28),0,null]);}
+  const r=rng(hash(t.id+t.n+'pl')),L=[],sud=contClub(t.p)==='S'; // en Sudamérica los titulares son más veteranos: los jóvenes buenos se van
+
+  for(const[p,n]of[['P',3],['D',8],['M',8],['A',6]])for(let i=0;i<n;i++){const tit=i<ONCE[p],gr=r()<.12?0:tit?(sud?1.5+Math.max(0,Math.min(4,(t.lv-45)/4)):3.3):sud?1+Math.max(0,Math.min(2,(t.lv-50)/10)):1.5,e=Math.min(37,17+Math.floor(gr+r()*r()*8+r()*12)),lv=Math.max(20,Math.min(96,Math.round(t.lv+1.5-(i<ONCE[p]?i*.8:ONCE[p]*.8+2+(i-ONCE[p])*1.4)+r()*2-1)));
+    L.push([nombreNuevo(t.p,r),0,p,t.p,year-e,lv,e<27?Math.min(97,lv+Math.round((27-e)*r()*.9)):lv,Math.round(Math.max(0,e-18)*r()*28),0,null]);}
   L.sort((a,b)=>b[5]-a[5]).forEach((j,i)=>{j[1]=j[2]==='P'&&!L.some(x=>x[1]===1)?1:i+2;j[8]=Math.round(j[7]*(j[2]==='A'?.3:j[2]==='M'?.09:j[2]==='D'?.03:0));});return L;
 }
 function armarPlanteles(st){st.jug=st.jug||{};for(const t of Object.values(st.teams))if(!st.jug[t.id]||st.jug[t.id].length<11)st.jug[t.id]=[...(st.jug[t.id]||[]),...plantelInventado(t,st.year)].slice(0,26);for(const t of Object.values(st.teams))t.lv=Math.round(fuerzaJ(st.jug[t.id])*10)/10;}

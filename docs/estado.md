@@ -1,6 +1,6 @@
 # Master Fútbol: estado del proyecto y lo que sigue
 
-Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 21/12/2026.
+Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
 ## Dónde está todo
 
@@ -161,3 +161,10 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - Las cifras de prensa se usan solo para medir: no están en el juego ni en el repo.
 - **Marca**: imágenes del usuario, hechas con IA, en `docs/marca/`. Ícono: la pelota. Pantalla de carga: `carga.webp` con la barra del juego encima (`parche_carga.py`); se ve una vez al abrir y se va cuando la partida está lista. El escudo queda para la portada de Google Play.
 - Simulación, cinco corridas de 25 temporadas en Europa: Francia es la más pareja (PSG 7 a 14, Lens hasta 10).
+
+## v25 (22-12-2026): jugadores inventados e inicio sin atajos
+- **Jugadores inventados** (`plantelInventado`, para clubes sin planteles en el paquete y torneos propios): los titulares promediaban 24 años y los reales 27 a 29, por eso los clubes grandes salían caros. Ahora las edades siguen a las reales (en Sudamérica, más veteranos cuanto mejor es el club). Flamengo pasa de US$ 670 a 411 millones (354 con los reales) y el promedio por nivel queda a menos de un 15% de lo real, salvo en alguna franja con pocos clubes. `t_inv_*.py` y `ver_inv.py` lo miden.
+- En 12 temporadas el valor de los clubes más grandes de Sudamérica casi se duplica, con jugadores reales y con inventados. No se tocó.
+- **Inicio**: salieron los atajos Tablas, Copas, Palmarés y Armar torneos (`parche_atajos.py`). En el Simulador ya eran pestañas; en Mi club, Palmarés y Armar torneos se abren desde la pestaña Copas.
+- **Propuesta, falta el ok del usuario**: inicio nuevo con el nombre recortado de su logo (`parche_inicio.py`, se arma con `INICIO=1 bash armar_todo.sh`; necesita `nombre.webp`, guardada en `docs/marca/`, copiada a la raíz y sumada a `ARCHIVOS` de `sw.js`).
+- Mi jugador: el usuario pidió esperar con el dibujo.
