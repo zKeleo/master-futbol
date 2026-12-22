@@ -134,3 +134,9 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - Los datos se juntan en la rama `planteles-datos` del repo de paquetes: `pedir.txt` = TODOS (una hora y media) o COMPLETAR (2 minutos, fichas en inglés de los clubes sacados del artículo en español). `mezcla.py` suma las bajadas, después `niveles.py`, `valida.py`, `empaca.py`.
 - En los paquetes hay que cambiar `actualizado` en `paquetes.json` para que los que ya lo bajaron lo vuelvan a bajar.
 - Medido: 3 temporadas con el paquete Mundo, menos de 1 segundo cada una en la computadora de pruebas; la partida pesa unos 5 MB.
+
+## v20 (22-12-2026): retos en Mi club
+- 8 retos gratis (`miretos.js`, `parche_retos.py`). Las medallas van en `localStorage` `master-futbol.medallas`, aparte de la partida. Los 2 extra con cualquier compra no se muestran hasta que exista la tienda; en el dibujo van con fondo verde (falta que el usuario elija el verde).
+- Dos reglas se aflojaron porque casi no se podían ganar: Invicto es sin perder **en casa** y en Dueño del clásico empatar vale. En Ocho fechas la liga no usa promedios ese año.
+- Ganados por el ayudante solo: cantera con un grande 11/12, ocho fechas 13/30, club fundido 7/20, clásico con empates 8/40, invicto 2/16, el más chico 1/10, de abajo a la copa 1/12.
+- Sin probar: celular real, y los retos con África, Asia y Norteamérica.
