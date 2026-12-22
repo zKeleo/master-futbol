@@ -125,4 +125,5 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 
 ## Tienda, segunda vuelta (22-12-2026)
 - El usuario mantiene la tienda ya dibujada (sin anuncios, técnico intocable, editor, inversor, todos sanos, ojeador) y los anuncios opcionales. **Descartado por él**: "versión completa" con personalización del club, modo dios y "qué hubiera pasado si" en el Simulador.
-- Propuesto, esperando su ok: retos en Mi club (8: 3 gratis, 5 con un pago único o una prueba con anuncio), dibujados en el lienzo, página "Tienda y ayudas". Inversor y ojeador, una vez por temporada como mucho.
+- **Aprobado**: 8 retos gratis en Mi club y 2 extra que se abren con cualquier compra (no se venden aparte). Inversor y ojeador, una vez por temporada como mucho.
+- **Aprobado**: anuncios opcionales para restar una fecha de lesión y para repetir un partido. Propuesto: una vez por partido, tres por temporada, vale el resultado nuevo, y nunca dentro de un reto. Van con la app de Android.
