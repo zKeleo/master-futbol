@@ -5,7 +5,7 @@ exec(src[:i]+"""await pg.wait_for_timeout(400)
     # partida del simulador y después Mi club
     await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.elige',timeout=30000);await pg.click('.pais[data-v=URU]');await pg.click('[data-act=miPais]');await foto('0inicio')
     await pg.click('[data-act=mcIr]');await pg.wait_for_selector('.bv-pk[data-v=sudamerica]');await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.mc-dt',timeout=30000)
-    await pg.fill('.mc-form input','Bruno Olivera');await pg.click('[data-act=mcCara][data-v="1"]');await foto('1dt');await pg.click('[data-act=mcAClub]');await foto('2club')
+    await pg.fill('.mc-form input','Bruno Olivera');await pg.click('[data-act=mcCara][data-v="1"]');await foto('1dt');await pg.click('[data-act=mcAClub]');await pg.click('[data-act=mcVerClubes]');await foto('2club')
     await pg.click('.mc-c:not(:disabled) >> nth=2');await pg.click('[data-act=mcFirma]');await foto('2con');await pg.click('[data-act=mcFirma]');await foto('3sem')
     await pg.click('[data-act=tab][data-v=mcEq]');await pg.click('.ju >> nth=9');await foto('4eq');await pg.click('[data-act=mcSup]:not(:disabled) >> nth=1');await foto('5eq')
     await ev("()=>{S.config.ritmo='todos'}");await pg.click('[data-act=jugar]');await foto('6tabla')

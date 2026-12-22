@@ -5,7 +5,7 @@ exec(src[:i]+"""await pg.wait_for_timeout(400)
     # partida del simulador y después Mi club
     await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.elige',timeout=30000);await pg.click('.pais[data-v=URU]');await pg.click('[data-act=miPais]');await foto('x')
     await pg.click('[data-act=mcIr]');await pg.wait_for_selector('.bv-pk[data-v=sudamerica]');await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.mc-dt',timeout=30000)
-    await pg.fill('.mc-form input','Bruno Olivera');await pg.click('[data-act=mcAClub]');await pg.click('[data-act=mcFundar]')
+    await pg.fill('.mc-form input','Bruno Olivera');await pg.click('[data-act=mcAClub]');await pg.click('[data-act=mcVerClubes]');await pg.click('[data-act=mcFundar]')
     await pg.fill('[data-ch=fuN]','Atlético del Puerto');await pg.fill('[data-ch=fuCiu]','Montevideo');await pg.click('[data-act=fuPat][data-v="1"]');await foto('f1')
     await pg.set_input_files('[data-ch=fuImg]','/home/claude/master-futbol/icono-192.png');await pg.wait_for_timeout(400);await foto('f1b');await pg.click('[data-act=fuSin]')
     await pg.click('[data-act=fuPaso][data-v=fundar2] >> nth=1');await pg.select_option('[data-ch=fuRiv]',label='Cerro');await foto('f2');await pg.click('[data-act=fuListo]');await foto('f3');await pg.click('[data-act=tab][data-v=mcEq]');await foto('f3b')

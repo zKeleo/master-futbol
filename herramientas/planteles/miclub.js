@@ -10,12 +10,12 @@ const mcSlots=f=>{const[d,m,a]=FORMAS[f]||FORMAS['4-3-3'],o=[['P',9.5,50]],col=(
 const mcL=()=>S.jug[S.mc.club],mcJ=k=>mcL().find(j=>jk(j)===k);
 const mcEn=k=>S.mc.en[k]==null?100:S.mc.en[k],mcLes=k=>(S.mc.les[k]||0)>S.se.fecha;
 function mcRinde(j,p){const k=jk(j),e=mcEn(k),q=j[2]===p?0:(j[2]==='P')!==(p==='P')?34:(p==='D'&&j[2]==='A')||(p==='A'&&j[2]==='D')?14:7;return j[5]-q-Math.max(0,75-e)/6;}
-function mcFuerza(){const m=S.mc,sl=mcSlots(m.f);let s=0;sl.forEach(([p],i)=>{const j=m.on[i]&&mcJ(m.on[i]);s+=j&&!mcLes(m.on[i])?mcRinde(j,p):S.teams[m.club].lv-18;});return s/11;}
+function mcFuerza(){const m=S.mc,sl=mcSlots(m.f);let s=0;sl.forEach(([p],i)=>{const j=m.on[i]&&mcJ(m.on[i]);s+=j&&!mcLes(m.on[i])?mcRinde(j,p):S.teams[m.club].lv-18;});return s/11+Math.max(-1,(mcQuimica()-6)*.35);}
 function mcMejores(solo){ // solo: cambia nada más que los que no pueden jugar
   const m=S.mc,sl=mcSlots(m.f),usa=new Set(),on=sl.map(()=>null);
   if(solo)sl.forEach((_,i)=>{const k=m.on[i];if(k&&mcJ(k)&&!mcLes(k)&&!usa.has(k)){on[i]=k;usa.add(k);}});
   const L=mcL().filter(j=>!mcLes(jk(j)));
-  for(const p of['P','D','M','A'])sl.forEach(([q],i)=>{if(q!==p||on[i])return;let b=null,bv=-1e9;for(const j of L){const k=jk(j);if(usa.has(k))continue;const v=mcRinde(j,p);if(v>bv){bv=v;b=k;}}if(b){on[i]=b;usa.add(b);}});
+  for(const nat of[true,false])for(const p of['P','D','M','A'])sl.map((s,i)=>[s,i]).sort((a,b)=>Math.abs(a[0][2]-50)-Math.abs(b[0][2]-50)).forEach(([[q],i])=>{if(q!==p||on[i])return;let b=null,bv=-1e9;for(const j of L){const k=jk(j);if(usa.has(k)||nat&&(j[2]!==p||mcEn(k)<45))continue;const v=mcRinde(j,p);if(v>bv){bv=v;b=k;}}if(b){on[i]=b;usa.add(b);}});
   const cam=on.filter((k,i)=>k!==m.on[i]&&m.on[i]);m.on=on;return cam;
 }
 const nvP=id=>mcMio(id)?mcFuerza():S.teams[id].lv;
@@ -31,11 +31,11 @@ const mcClave=(cid,a,b,ga,gb)=>cid+'|'+[a+':'+ga,b+':'+gb].sort().join('|');
 function mcPlantel(){const m=S.mc,ix={};mcL().forEach((j,i)=>ix[jk(j)]=i);return(m.pg||[]).map(([n,ap,k,w])=>({n,ap,w,j:ix[k]==null?-1:ix[k]}));}
 function mcPartido(cid,h,a,gh,ga){
   const m=S.mc;if(m.club!==h&&m.club!==a)return;const quien=[];
-  m.on.forEach((k,i)=>{const j=k&&mcJ(k);if(!j)return;let x=m.pg.findIndex(q=>q[2]===k);
-    if(x<0){const B={P:0,D:1.1,M:3.6,A:10}[j[2]],gol=j[7]>30?Math.min(1.7,.65+1.4*j[8]/j[7]*(j[2]==='A'?1.6:j[2]==='M'?4:12)):1;x=m.pg.push([j[0],apellidoJ(j[0],j[3]),k,+(B*Math.pow(1.09,j[5]-S.teams[m.club].lv)*gol).toFixed(3)])-1;}
-    quien.push(x);m.pj[k]=(m.pj[k]||0)+1;const v=edadJ(j);m.en[k]=Math.max(20,Math.round(mcEn(k)-10-mcPiernas()-Math.random()*4-Math.max(0,v-31)*.5));
+  m.on.forEach((k,i)=>{const j=k&&mcJ(k);if(!j)return;let x=m.pg.findIndex(q=>q[2]===k&&q[4]===i);
+    if(x<0){const B={P:0,D:1.1,M:3.6,A:10}[j[2]],gol=j[7]>30?Math.min(1.7,.65+1.4*j[8]/j[7]*(j[2]==='A'?1.6:j[2]==='M'?4:12)):1;x=m.pg.push([j[0],apellidoJ(j[0],j[3]),k,+(B*Math.pow(1.09,j[5]-S.teams[m.club].lv)*gol*mcPeso(k,i)).toFixed(3),i])-1;}
+    quien.push(x);m.pj[k]=(m.pj[k]||0)+1;const v=edadJ(j);m.en[k]=Math.max(20,Math.round(mcEn(k)-10-mcPiernas()-mcPiernasT()-Math.random()*4-Math.max(0,v-31)*.5));
     if(Math.random()<.011*(mcEn(k)<60?2:1)){const d=1+Math.floor(Math.pow(Math.random(),2)*9);m.les[k]=S.se.fecha+d;m.nov.unshift({k:'les',j:k,d});}});
-  m.al[mcClave(cid,h,a,gh,ga)]=quien;const d=m.club===h?gh-ga:ga-gh;m.bal[0]++;m.bal[d>0?1:d?3:2]++;
+  {const q=mcClave(cid,h,a,gh,ga);m.al[q]=m.al[q]||quien;}const d=m.club===h?gh-ga:ga-gh;m.bal[0]++;m.bal[d>0?1:d?3:2]++;
   m.conf=Math.max(0,Math.min(100,m.conf+(d>0?2.2:d?-2.4:-.2)*(clasicoNombre(h,a)?1.8:1)));
   if(m.club===h)m.plata+=Math.round(valorJug(m.club)*.0016);
 }
@@ -78,10 +78,10 @@ const MCI=d=>ICO(d,22),CASA_BTN=(a='tab',v='inicio',l='Volver al inicio')=>`<but
 const MC_OR=[['futbolista','Fui futbolista','Te conocen. Ya te puede llamar un club de Primera'],['ayudante','Fui ayudante','Ves mejor hasta dónde puede llegar cada juvenil'],['juveniles','Vengo de las juveniles','Tu cantera saca mejores jugadores'],['cero','Empiezo de cero','Solo clubes de Segunda. Lo que ganes, lo ganaste vos']];
 function vMcNuevo(){
   const ps=[...new Set(ligas().map(l=>l.p))].filter(p=>p!=='INT'),N=ui.mcn=ui.mcn||{paso:'dt',dt:{n:'',p:ps.includes('URU')?'URU':ps[0],e:38,o:'futbolista',es:'parejo',c:0}},D=N.dt;
-  if(N.paso==='contrato')return vMcContrato();if(N.paso==='fundar1'||N.paso==='fundar2')return vMcFundar();
-  if(N.paso==='dt')return`<div class="mcw"><header class="mc-top">${CASA_BTN('mcSalir','','Salir')}<h1>Tu director técnico</h1><button class="btn prim" data-act="mcAClub">Elegir club</button></header>
+  if(N.paso==='idea')return vMcIdea();if(N.paso==='contrato')return vMcContrato();if(N.paso==='fundar1'||N.paso==='fundar2')return vMcFundar();
+  if(N.paso==='dt')return`<div class="mcw"><header class="mc-top">${CASA_BTN('mcSalir','','Salir')}<h1>Tu director técnico</h1><button class="btn prim" data-act="mcAClub">Seguir</button></header>
 <div class="mc-dt"><div class="mc-foto">${dtSvg(D.c)}<button style="left:8px" data-act="mcCara" data-v="-1" aria-label="Aspecto anterior">${MCI('<path d="M15 5l-7 7 7 7"/>')}</button><button style="right:8px" data-act="mcCara" data-v="1" aria-label="Otro aspecto">${MCI('<path d="M9 5l7 7-7 7"/>')}</button></div>
-<div class="mc-form"><label><span>Nombre</span><input type="text" maxlength="24" value="${esc(D.n)}" placeholder="Escribí tu nombre" data-ch="mcN" autocomplete="off"></label><label><span>De dónde sos</span><select data-ch="mcP">${ps.map(p=>`<option value="${p}"${p===D.p?' selected':''}>${esc(PAISES[p]||p)}</option>`).join('')}</select></label><label><span>Edad</span><select data-ch="mcE">${Array.from({length:36},(_,i)=>30+i).map(e=>`<option value="${e}"${e===D.e?' selected':''}>${e} años</option>`).join('')}</select></label><label><span>Tu idea de juego</span><select data-ch="mcS">${Object.keys(IDEAS).map(k=>`<option value="${k}"${k===D.es?' selected':''}>${IDEAS[k][0]}</option>`).join('')}</select></label></div>
+<div class="mc-form"><label><span>Nombre</span><input type="text" maxlength="24" value="${esc(D.n)}" placeholder="Escribí tu nombre" data-ch="mcN" autocomplete="off"></label><label><span>De dónde sos</span><select data-ch="mcP">${ps.map(p=>`<option value="${p}"${p===D.p?' selected':''}>${esc(PAISES[p]||p)}</option>`).join('')}</select></label><label><span>Edad</span><select data-ch="mcE">${Array.from({length:36},(_,i)=>30+i).map(e=>`<option value="${e}"${e===D.e?' selected':''}>${e} años</option>`).join('')}</select></label></div>
 <div class="mc-or" role="group" aria-label="De dónde venís"><span>De dónde venís</span>${MC_OR.map(([k,t,s])=>`<button data-act="mcOr" data-v="${k}" aria-pressed="${D.o===k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div></div></div>`;
   const C=contsCon(ps),p=N.p=N.p&&ps.includes(N.p)?N.p:D.p,ls=ligas().filter(l=>l.p===p),l=ls.find(x=>x.id===N.l)||ls[D.o==='cero'&&ls[1]?1:0];N.l=l.id;
   const T=l.teams.filter(t=>S.teams[t]&&!S.teams[t].filial).sort((a,b)=>S.teams[b].lv-S.teams[a].lv),no=t=>mcNoLlama(t,l,T),V=[...T.filter(t=>!no(t)),...T.filter(t=>no(t))];if(!T.includes(N.t)||no(N.t))N.t=T.find(t=>!no(t))||null;
@@ -120,15 +120,14 @@ function vMcSem(){
   if(o[1])f.push(`<div class="mc-f"><span>También jugás ${o[1].loc?'contra':'en la cancha de'} ${esc(nombre(o[1].r))}, por ${esc(nomComp(o[1].c))}</span></div>`);
   if(x.f>S.se.fecha+1)f.unshift(`<div class="mc-f"><span>En la fecha ${S.se.fecha+1} no jugás. Volvés en la ${x.f}</span></div>`);
   const p=mcPos(t);f.push(`<div class="mc-f"><span><small>La directiva te pidió</small>${m.pide.t}${p?`. Vas ${p[0]}.º`:''}</span></div>`,`<div class="mc-f"><span><small>Confianza</small>${m.conf>=70?'Están contentos con vos':m.conf>=40?'Te bancan':m.conf>=22?'Hay dudas':'Tu puesto está en juego'}</span><i class="mc-bar" role="img" aria-label="${Math.round(m.conf)} de 100"><u style="width:${m.conf}%"></u></i></div>`);
-  return`<div class="mc-sem"><section class="mc-p"><h2>${cl?esc(cl):`Fecha ${x.f}`}, ${esc(nomComp(x.c))}</h2><div class="mc-duelo">${lado(A)}<em>vs.</em>${lado(B)}</div></section><section class="mc-p"><h2>Antes del partido</h2>${f.slice(0,5).join('')}</section></div>`;
+  return`<div class="mc-sem"><section class="mc-p"><h2>${cl?esc(cl):`Fecha ${x.f}`}, ${esc(nomComp(x.c))}</h2><div class="mc-duelo">${lado(A)}<em>vs.</em>${lado(B)}</div></section><section class="mc-p"><h2>Antes del partido</h2>${f.slice(0,4).join('')}</section></div>`;
 }
 const CANCHA='<svg class="f" viewBox="0 0 520 260" preserveAspectRatio="none" aria-hidden="true">'+[0,2,4,6].map(i=>`<rect x="${i*65}" width="65" height="260" fill="#23754C"/>`).join('')+'<g fill="none" stroke="#F2F4F8" stroke-opacity=".38" stroke-width="1.6"><path d="M8 8H512V252H8z M8 70H76V190H8 M8 102H32V158H8 M260 8V252"/><path d="M512 70H444V190H512 M512 102H488V158H512"/></g></svg><i class="circ"></i>';
 function vMcEq(){
   const m=S.mc,sl=mcSlots(m.f),sel=ui.mcSel==null?-1:ui.mcSel,k0=m.on[sel],j0=k0&&mcJ(k0),p0=sel>=0?sl[sel][0]:null;
   const ju=sl.map(([p,x,y],i)=>{const k=m.on[i],j=k&&mcJ(k);return`<button class="ju${i===sel?' sel':''}" style="left:${x}%;top:${y}%" data-act="mcJu" data-v="${i}" aria-pressed="${i===sel}">${j?camiseta(m.club,j[1]||'',j[2]==='P',38)+`<span class="${mcEn(k)<68?'can':''}">${esc(apellidoJ(j[0],j[3]))} <em>${Math.round(mcRinde(j,p))}</em></span>`:'<span>Vacío</span>'}</button>`;}).join('');
   const sup=mcL().filter(j=>!m.on.includes(jk(j))).sort((a,b)=>(p0?mcRinde(b,p0)-mcRinde(a,p0):b[5]-a[5]));
-  return`<div class="mc-eq"><div class="cancha">${CANCHA}${ju}</div><section class="mc-sup"><div class="chips linea">${Object.keys(FORMAS).map(f=>chip('mcFor',f,f,f===m.f)).join('')}</div><div class="mc-p"><h2>${j0?`¿Quién entra por ${esc(apellidoJ(j0[0],j0[3]))}?`:'Suplentes'}</h2><div class="mc-lista">${sup.map(j=>{const k=jk(j),l=mcLes(k);return`<button class="jf" data-act="mcSup" data-v="${esc(k)}" ${l||sel<0?'disabled':''}><span class="d">${j[1]||''}</span><span class="no">${esc(j[0])}${l?`<small>Lesionado, ${m.les[k]-S.se.fecha} ${m.les[k]-S.se.fecha===1?'fecha':'fechas'}</small>`:mcEn(k)<68?'<small>Cansado</small>':''}</span><span class="r e">${{P:'ARQ',D:'DEF',M:'VOL',A:'DEL'}[j[2]]}</span><span class="nv">${p0?Math.round(mcRinde(j,p0)):j[5]}</span></button>`;}).join('')}</div></div></section>
-<footer class="mc-pie"><span>Equipo de nivel <b class="num">${Math.round(mcFuerza())}</b></span><span class="suave">${sel<0?'Tocá a un titular para cambiarlo':'Elegí quién entra, o tocá a otro titular para cruzarlos'}</span><button class="btn chico" data-act="mcAuto">Poner a los mejores</button></footer></div>`;
+  return`<div class="mc-eq"><div class="cancha">${CANCHA}${ju}</div><section class="mc-sup"><div class="chips linea">${Object.keys(FORMAS).map(f=>chip('mcFor',f,f,f===m.f)).join('')}</div><div class="mc-p"><h2>${j0?`¿Quién entra por ${esc(apellidoJ(j0[0],j0[3]))}?`:'Suplentes'}</h2><div class="mc-lista">${sup.map(j=>{const k=jk(j),l=mcLes(k);return`<button class="jf" data-act="mcSup" data-v="${esc(k)}" ${l||sel<0?'disabled':''}><span class="d">${j[1]||''}</span><span class="no">${esc(j[0])}${l?`<small>Lesionado, ${m.les[k]-S.se.fecha} ${m.les[k]-S.se.fecha===1?'fecha':'fechas'}</small>`:mcEn(k)<68?'<small>Cansado</small>':''}</span><span class="r e">${{P:'ARQ',D:'DEF',M:'VOL',A:'DEL'}[j[2]]}</span><span class="nv">${p0?Math.round(mcRinde(j,p0)):j[5]}</span></button>`;}).join('')}</div></div></section></div>`;
 }
 function vMcClub(){
   const m=S.mc,D=m.dt,H=m.his.slice().reverse(),[a,b]=colores(S.teams[m.club]);
