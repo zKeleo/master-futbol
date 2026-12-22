@@ -90,4 +90,6 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - Barras deslizables: `filasDe`/`acomodarFilas` guardan la posición en cada `render`. Nunca vuelven al principio al tocar una opción.
 - Copas: las del país y las internacionales a la vista; el resto en `cajon()` (continente, país, copas), con el botón «Otras copas».
 - Portal: unas 230 frases de hinchas en 18 situaciones, con algunas propias de cada región (`segunPais`), titulares con variantes (`vari`) y noticias nuevas. `turnoDe` reparte por liga y fecha para que no se repitan.
-- Palmarés: el botón para elegir competición está dibujado en el lienzo y armado en la rama `palmares`; espera el ok.
+- Palmarés (v18, aprobado): botón para elegir competición con el mismo cajón que Copas (`selectorComps`, `ui.cajaPal`).
+- Edades: el registro abierto Reep (github.com/withqwerty/reep, CC0) trae nacimiento, puesto y altura de unos 210.000 jugadores nacidos desde 1984. En una prueba con 45 uruguayos y argentinos sin ficha, resolvió 22 sin dudas. Se cruza por nombre y país después de tener los planteles.
+- Planteles: el usuario no quiere tener que descargar archivos. Propuesta: una tarea de GitHub en el repo de paquetes que los junte y los guarde ahí. Falta su autorización.
