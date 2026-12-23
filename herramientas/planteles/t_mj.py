@@ -5,7 +5,7 @@ W=[a for a in sys.argv[1:] if re.fullmatch(r'\d+x\d+',a)];AN,AL=map(int,(W or ['
 DI='/home/claude/scripts/'
 s=arma("""    await ev("()=>{S.config.ritmo='todos';for(let i=0;i<14;i++)jugarFecha();mcMejores();ui.rev=null;ui.tab='mcSem';render()}")
     await pg.set_viewport_size({'width':AN,'height':AL})
-    for f in [DI+'mj_base.js']+[x for x in sorted(glob.glob(DI+'mj_*.js')) if not x.endswith(('mj_base.js','_vivo.js'))]: 
+    for f in [DI+'mj_base.js']+[x for x in sorted(glob.glob(DI+'mj_*.js')) if not x.endswith(('mj_base.js','_vivo.js','mj_2d.js','mj_guion.js','mj_lienzo.js'))]: 
         try: await pg.evaluate('c=>__t(c)',open(f).read())
         except Exception as e: print('NO CARGO',f,str(e)[:400])
     await pg.add_style_tag(content=open(DI+'mipart.css').read()+''.join(open(x).read() for x in sorted(glob.glob(DI+'mj_*.css'))))

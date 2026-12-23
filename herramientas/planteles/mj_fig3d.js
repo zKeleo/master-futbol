@@ -16,6 +16,7 @@ const PO={
   festeja:{c:49,a:-4,g:0,pd:[1,-6,4],xd:0,pi:[-13,5,18],xi:50,mi:[4,23,105],md:[4,-23,105],ar:1,son:1},
   lamenta:{c:48.500,a:-3,g:0,pd:[1,-7,4],xd:0,pi:[-1,7,4],xi:0,mi:[2,6,96],md:[2,-6,96],ar:1,cab:-10,mal:1},
   llega:{c:49,a:12,g:0,pd:[11,-3.500,8],xd:24,pi:[-33,3.500,20],xi:68,mi:[25,15,75],md:[25,-15,75],son:1},
+  agarra:{c:48,a:10,g:0,pd:[1,-7,4],xd:0,pi:[-1,7,4],xi:0,mi:[17,4,63],md:[17,-4,63],cab:12},
   estira:{c:48,a:3,g:0,pi:[-3,4,4],xi:55,pd:[-9,-5,17],xd:45,mi:[9,3,106],md:[8,-5,104],ar:.4,cu:9,ro:.1}};
 for(const[n,o]of[['corre2','corre'],['trota2','trota'],['marca2','marca']]){const p=PO[o],q=([a,b,c])=>[a,-b,c];PO[n]={...p,g:-p.g,pd:q(p.pi),pi:q(p.pd),xd:p.xi,xi:p.xd,md:q(p.mi),mi:q(p.md)};}
 const dobla=(a,b,l1,l2,polo)=>{let v=men(b,a),d=lar(v);const mx=(l1+l2)*.99;if(d>mx){v=v.map(x=>x*mx/d);d=mx;}const u=uni(v),t=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-t*t)),w=uni(mas(polo,u,-pun(polo,u)));return[mas(mas(a,u,t),w,h),mas(a,v)];};
@@ -94,7 +95,7 @@ function fig(P,j){
   const pelos=sua(cas(ES.filter(n=>n[2]>-.55).map(n=>Q(H([n[0],n[1],n[2]],1.090))))),nuca=sua(cas(ES.filter(n=>n[2]<.1).map(n=>Q(H(n,.96)))));
   const nariz=mira([1,0,-.1])>-.35?`<path d="${mus(H([.88,0,.02]),H([1.030,0,-.16]),1.100,1.250)}" fill="${piel}"/>`:'';
   const cabeza=`<path d="${mus(T(0,0,29),mas(hc,[0,0,-4]),3.700,3.500)}" fill="${som}"/><path d="${nuca}" fill="${som}"/><path d="${pelos}" fill="${pelo}"/><path d="${piel2(n=>n[2]<.02&&n[0]>-.5)}" fill="${piel}"/><path d="${piel2(n=>n[0]>.12&&n[2]<.56)}" fill="${piel}"/>${nariz}${cor===1?`<path d="${zona([.8,0,-.62],46,1.020)}" fill="${pelo}" opacity=".85"/>`:''}${oreja(1)}${oreja(-1)}${disco([.93,.36,.03],1.050,'#1B1512',1.150)}${disco([.93,-.36,.03],1.050,'#1B1512',1.150)}${p.son?disco([.82,0,-.56],2.100,'#fff',.5):cor===1?'':disco([.82,0,-.56],1.700,som,.28)}`;
-  const arr=[{e:eT,h:tr},{e:Math.max(eT+.001,E(hc)),h:cabeza},...A.map(a=>{const d=(ve(uni(men(a.m,T(0,0,24))))+ve(uni(men(a.c,T(0,0,24)))))/2;return{e:a.al?(d>0?1e6:eT-1):d>-.08?1e6+d:eT-1,h:dibB(a)};})];
+  const arr=[{e:eT,h:tr},{e:Math.max(eT+.001,E(hc)),h:cabeza},...A.map(a=>{const d=(ve(uni(men(a.m,T(0,0,24))))+ve(uni(men(a.c,T(0,0,24)))))/2;const eH=E(hc),del=(a.al?E(a.c,a.m):E(a.h,a.c))>eH,ad=a.al?d>0:d>-.08;return{e:!ad?eT-1:del?1e6+d:Math.max(eT+.001,eH)-1e-6,h:dibB(a)};})];
   // con los brazos en alto, la cabeza queda entre los dos
   return`<g>${dib(l1,1)}${dib(l2,0)}${po(arr)}</g>`;
 }
@@ -103,7 +104,7 @@ const R2=n=>Math.round(n*100)/100,pol2=l=>'M'+l.map(q=>R2(q[0])+' '+R2(q[1])).jo
 const giro0=([x,y,z])=>{const a=.42,b=.62,c=.2,y1=y*Math.cos(a)-z*Math.sin(a),z1=y*Math.sin(a)+z*Math.cos(a),x2=x*Math.cos(b)+z1*Math.sin(b),z2=-x*Math.sin(b)+z1*Math.cos(b);return[x2*Math.cos(c)-y1*Math.sin(c),x2*Math.sin(c)+y1*Math.cos(c),z2];};
 const IC=[];for(const a of[-1,1])for(const b of[-FI,FI])IC.push([0,a,b],[a,b,0],[b,0,a]);const IV=IC.map(v=>uni(giro0(v))),GA=[],CO=[];
 IV.forEach((v,i)=>{const ne=IV.filter((w,k)=>k!==i&&pun(v,w)>.4),e1=uni(men(ne[0],mas([0,0,0],v,pun(ne[0],v)))),e2=[v[1]*e1[2]-v[2]*e1[1],v[2]*e1[0]-v[0]*e1[2],v[0]*e1[1]-v[1]*e1[0]],an=w=>Math.atan2(pun(w,e2),pun(w,e1)),pv=ne.sort((a,b)=>an(a)-an(b)).map(w=>uni(me(v,w,.35))),l=[];pv.forEach((q,k)=>{const w=pv[(k+1)%5];for(let t=0;t<4;t++)l.push(uni(me(q,w,t/4)));});GA.push(l);IV.forEach((w,k)=>{if(k>i&&pun(v,w)>.4)CO.push([uni(me(v,w,.35)),uni(me(v,w,.65))]);});});
-window.mj3d={fig,PO,ALTO,aV,S,uni,
+window.mj3d={GAJ:{GA,CO},fig,PO,ALTO,aV,S,uni,
   /* la pelota: 12 gajos negros y 20 blancos, como una de verdad. g: cuánto rodó (radianes), d: hacia qué lado de la pantalla rueda */
   pelota(P,x,y,z=0,s=1,g=0,d=0,sombra=1){
     const[a,b,e]=P(x,y,z+.17),r=e*.23*s,[c,q]=P(x,y,0),cg=Math.cos(g),sg=Math.sin(g),cd=Math.cos(d),sd=Math.sin(d);

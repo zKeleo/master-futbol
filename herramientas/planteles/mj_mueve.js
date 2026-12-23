@@ -33,11 +33,20 @@ const punta=(p,l)=>{const v=p.v,i=l<0?3:6,L=v[0];return[0,1,2].map(q=>p.r[q]+L[q
 
 const HZ=60,DP=.2;
 /* de una patada: en qué cuadro va, su peso, y su pose. z: {k:'pega',t,a:[x,y],toma:1..3,zur:1} */
-const pat=z=>{const c=CAP['pega'+(z.toma||1)],vel=z.vel||1.150;return{c,vel,t0:z.t-c.imp/vel,t1:z.t+(c.T-c.imp)/vel,k:'pega'+(z.toma||1)};};
+const pat=z=>{const k=z.cab?'cabezazo':'pega'+(z.toma||1),c=CAP[k],vel=z.vel||(z.cab?1.050:1.150);return{c,vel,t0:z.t-c.imp/vel,t1:z.t+(c.T-c.imp)/vel,k};};
 const pPat=(z,t)=>{const q=pat(z),p=cua(q.k,(t-q.t0)*q.vel*q.c.fps);return z.zur?esp(p):p;},wPat=(z,t)=>{const q=pat(z);return su((t-q.t0)/DP)*(1-su((t-q.t1+.400)/.400));};
 const lejos=(A,B)=>{let s=0;for(let i=2;i<13;i++)for(let q=0;q<3;q++)s+=(A.v[i][q]-B.v[i][q])**2*(i<9?2:1);return s;};
 const fase=(v,p)=>{let m=1e9,f=0;for(let i=0;i<48;i++){const d=lejos(paso(v,i/48),p);if(d<m){m=d;f=i/48;}}return f;};
 /* prepara una jugada: recorre el tiempo una vez y guarda dónde está cada uno, hacia dónde mira y en qué parte del paso va */
+// inclinar el cuerpo entero desde los pies: ro hacia el costado izquierdo, ca hacia adelante (radianes)
+const inclina=(p,ro,ca)=>{if(Math.abs(ro)+Math.abs(ca)<.004)return p;const a=Math.cos(ro),b=Math.sin(ro),c=Math.cos(ca),d=Math.sin(ca),g=([f,l,u])=>{const l2=l*a+u*b,u2=u*a-l*b;return[f*c+u2*d,l2,u2*c-f*d];};return{...p,v:p.v.map(g),r:g(p.r)};};
+const mano=(p,l)=>{const v=p.v,i=l<0?9:11,U=v[2],H=uni(v[1]),k=H[0]*U[0]+H[1]*U[1]+H[2]*U[2],L=uni(H.map((x,q)=>x-U[q]*k));return[0,1,2].map(q=>p.r[q]+U[q]*26+L[q]*l*10.300+v[i][q]*15.500+v[i+1][q]*(14.500+4));};
+const frente=p=>[0,1,2].map(q=>p.r[q]+p.v[2][q]*46+(q===0?7:0));
+/* el pie o las manos van a buscar la pelota: a.toca=[{t,que:'pie'|'manos',p:[x,y,z],an,de}] */
+function alcanza(p,q,a,t){for(const z of a.toca||[]){const d=t-z.t,w=d<0?su(1+d/(z.an||.180)):z.queda?1:su(1-d/(z.de||.200));if(w<=0)continue;const c=Math.cos(q.ya),s=Math.sin(q.ya),X=(z.p[0]-q.x)/S,Y=(z.p[1]-q.y)/S,m=[X*c+Y*s,Y*c-X*s,(z.p[2]+.200)/S];const v=p.v.slice();
+    if(z.que==='pie'){const e=l=>{const u=punta(p,l);return Math.hypot(u[0]-m[0],u[1]-m[1]);},l=z.l??=e(-1)<=e(1)?-1:1,i=l<0?3:6,h=[0,1,2].map(k=>p.r[k]+v[0][k]*l*4.700-(k===2?1.500:0)),an=h.map((x,k)=>x+v[i][k]*23+v[i+1][k]*22),dh=Math.hypot(m[0]-h[0],m[1]-h[1])||1,ob=[m[0]-(m[0]-h[0])/dh*12,m[1]-(m[1]-h[1])/dh*12,Math.max(6,m[2]-2)],g=an.map((x,k)=>x+(ob[k]-x)*w);const o=dob([0,0,0],g.map((x,k)=>x-h[k]),23,22,[1,l*.150,.2]);v[i]=o[0];v[i+1]=o[1];}
+    else for(const l of[-1,1]){const i=l<0?9:11,U=v[2],k0=v[1][0]*U[0]+v[1][1]*U[1]+v[1][2]*U[2],L=uni(v[1].map((x,k)=>x-U[k]*k0)),h=[0,1,2].map(k=>p.r[k]+U[k]*26+L[k]*l*10.300),an=h.map((x,k)=>x+v[i][k]*15.500+v[i+1][k]*14.500),ob=[m[0]-3,m[1]+l*4.500*Math.abs(L[1]),m[2]+l*4.500*L[2]],g=an.map((x,k)=>x+(ob[k]-x)*w);const o=dob([0,0,0],g.map((x,k)=>x-h[k]),15.500,14.500,[-.4,l*.6,-.5]);v[i]=o[0];v[i+1]=o[1];}
+    p={...p,v};}return p;}
 function arma(j){
   const N=Math.ceil(j.dura*HZ)+1;
   const pos=(r,t)=>{if(t<=r[0][0])return r[0].slice(1,3);for(let i=0;i<r.length-1;i++)if(t<=r[i+1][0]){const a=r[Math.max(0,i-1)],b=r[i],c=r[i+1],d=r[Math.min(r.length-1,i+2)],h=c[0]-b[0],u=(t-b[0])/h,u2=u*u,u3=u2*u;return[1,2].map(k=>{const va=i===0?(c[k]-b[k])/h:(c[k]-a[k])/(c[0]-a[0]),vb=i+2>=r.length?0:(d[k]-b[k])/(d[0]-b[0]);return(2*u3-3*u2+1)*b[k]+(u3-2*u2+u)*h*va+(-2*u3+3*u2)*c[k]+(u3-u2)*h*vb;});}return r[r.length-1].slice(1,3);};
@@ -46,22 +55,25 @@ function arma(j){
     for(let n=0;n<N;n++){const t=n/HZ,p0=pos(a.r,t),p1=pos(a.r,t+1/HZ);let vx=(p1[0]-p0[0])*HZ,vy=(p1[1]-p0[1])*HZ;
       T.push({x,y});
       for(const z of PG){const q=pat(z),w=wPat(z,t);if(z.yk==null&&t>=q.t0-.250)z.yk=Math.atan2(z.a[1]-y,z.a[0]-x);if(w>0){const i=(t-q.t0)*q.vel*q.c.fps,g=k=>{const r=cua(q.k,k).r;return[r[0],r[1]*(z.zur?-1:1)];},b0=g(i),b1=g(i+.500),k=S*q.vel*q.c.fps*2,f=(b1[0]-b0[0])*k,l=(b1[1]-b0[1])*k,c=Math.cos(z.yk),s=Math.sin(z.yk);vx=mz(vx,f*c-l*s,w);vy=mz(vy,f*s+l*c,w);}}
-      if(VG&&t>VG.t-.300){const d=t-VG.t,w=su((d+.300)/.200),v=vlat(d)*(VG.fz||1),h=(VG.ya??Math.PI)+VG.s*Math.PI/2;vx=mz(vx,Math.cos(h)*v,w);vy=mz(vy,Math.sin(h)*v,w);}
+      if(VG&&t>VG.t-.300&&t<VG.t+1.600){const d=t-VG.t,w=su((d+.300)/.200),v=vlat(d)*(VG.fz||1),h=(VG.ya??Math.PI)+VG.s*Math.PI/2;vx=mz(vx,Math.cos(h)*v,w);vy=mz(vy,Math.sin(h)*v,w);}
       else{const en=PG.some(z=>wPat(z,t)>.500);if(!en){vx+=cl((p0[0]-x)*2.200,-1.600,1.600);vy+=cl((p0[1]-y)*2.200,-1.600,1.600);}}
       T[n].vx=vx;T[n].vy=vy;x+=vx/HZ;y+=vy/HZ;}
     T[N-1].vx=T[N-2].vx;T[N-1].vy=T[N-2].vy;let v=Math.hypot(T[0].vx,T[0].vy);for(const q of T){const w=Math.hypot(q.vx,q.vy);v+=(w-v)*.160;q.v=v;}
+    { // cuánto acelera, suavizado: para inclinarse en las curvas y al arrancar o frenar
+      const s=[];for(let n=0;n<N;n++){const i=Math.max(0,n-7),k=Math.min(N-1,n+7),h=(k-i)/HZ||1;s.push([(T[k].vx-T[i].vx)/h,(T[k].vy-T[i].vy)/h]);}let ax=0,ay=0;{let h=null,g=0;for(const q of T){const v=Math.hypot(q.vx,q.vy),o=Math.atan2(q.vy,q.vx);if(h===null)h=v>.600?o:a.ya0??0;const d=v>.900?cl(dan(o-h)*.160,-.095,.095):0;g+=(d-g)*.300;h+=g;q.hb=h;}}T.forEach((q,n)=>{ax+=(s[n][0]-ax)*.150;ay+=(s[n][1]-ay)*.150;q.ax=ax;q.ay=ay;});}
     return{...a,T};});
   /* la pelota */
-  const B=[];const pie=(i,z)=>{const q=A[i].T[Math.round(z.t*HZ)],p=pPat(z,z.t),u=punta(p,z.zur?1:-1),c=Math.cos(z.yk),s=Math.sin(z.yk),f=u[0]*S+.200,l=u[1]*S;return[q.x+f*c-l*s,q.y+f*s+l*c,Math.max(0,u[2]*S-.250)];};
+  const B=[];const pie=(i,z)=>{const q=A[i].T[Math.min(N-1,Math.round(z.t*HZ))],p=pPat(z,z.t),u=z.cab?frente(p):punta(p,z.zur?1:-1),c=Math.cos(z.yk),s=Math.sin(z.yk),f=u[0]*S+.200,l=u[1]*S;return[q.x+f*c-l*s,q.y+f*s+l*c,Math.max(0,u[2]*S-(z.cab?.200:.250))];};
   /* el paso de cada uno: se acomoda para llegar bien parado a la patada */
   for(const a of A){const PG=(a.gestos||[]).filter(z=>z.k==='pega'),D=[0];for(let n=1;n<N;n++)D.push(D[n-1]+a.T[n].v/HZ/largo(a.T[n].v));let c=a.f0||0;
     if(PG[0]){const q=pat(PG[0]),n=cl(Math.round(q.t0*HZ),0,N-1);c=fase(Math.max(1.500,a.T[n].v),pPat(PG[0],q.t0+.080))-D[n]-.02;}
     a.T.forEach((q,n)=>{const t=n/HZ;for(const z of PG)if(!z.ok&&wPat(z,t)>.980&&t>z.t){z.ok=1;const p=pat(z),m=cl(Math.round((p.t1-.200)*HZ),0,N-1);z.sal=[n,fase(Math.max(1.500,a.T[m].v),pPat(z,p.t1-.200))-D[m]];}const z=PG.filter(z=>z.sal&&n>=z.sal[0]).pop();q.f=D[n]+(z?z.sal[1]:c);});let l=0;for(const q of a.T){q.fl=l;l+=q.v/HZ/DL;}}
-  const Z=s=>s.pie==null?null:A[s.pie].gestos.filter(z=>z.k==='pega')[s.cual||0];
-  for(const s of j.pelota)if(s.pie!=null)s.de=pie(s.pie,Z(s));
+  const Z=s=>s.pie==null?null:A[s.pie].gestos.find(z=>z.k==='pega'&&Math.abs(z.t-s.t0)<.020);
+  // el que le pega de primera se acomoda para estar justo donde llega la pelota
+  j.pelota.forEach((s,i)=>{const b=j.pelota[i-1];if(s.pie==null)return;const z=Z(s);if(b&&b.lleva==null&&b.a){const m=pie(s.pie,z);let ex=b.a[0]-m[0],ey=b.a[1]-m[1];const d=Math.hypot(ex,ey),k=Math.min(1,1.800/(d||1));ex*=k;ey*=k;A[s.pie].T.forEach((q,n)=>{const t=n/HZ-s.t0,w=t<0?su(1+t/1.100):su(1-t/1.300);q.x+=ex*w;q.y+=ey*w;});}s.de=pie(s.pie,z);});
   // llevándola: cada toque la adelanta un poco y el que corre la alcanza; nunca se para ni vuelve
-  const lle=(i,n)=>{n=cl(n,0,N-1);const q=A[i].T[n],h=q.v>.500?Math.atan2(q.vy,q.vx):A[i].ya0,k=fr(q.f+.080),to=.850+.300*largo(q.v)*cl(q.v/3)*k*(1-k);return[q.x+Math.cos(h)*to+Math.sin(h)*.150,q.y+Math.sin(h)*to-Math.cos(h)*.150,0];};
-  const PZ=j.pelota;PZ.forEach((s,i)=>{const q=PZ[i+1];if(s.lleva==null&&q&&q.lleva!=null){s.a=lle(q.lleva,Math.round(q.t0*HZ));q.de=null;}if(i&&s.lleva==null&&s.pie==null&&!s.de)s.de=PZ[i-1].a;});
+  const lle=(i,n)=>{n=cl(n,0,N-1);const q=A[i].T[n],h=q.hb,k=fr(q.f+.080),to=.850+.300*largo(q.v)*cl(q.v/3)*k*(1-k);return[q.x+Math.cos(h)*to+Math.sin(h)*.150,q.y+Math.sin(h)*to-Math.cos(h)*.150,0];};
+  const PZ=j.pelota;PZ.forEach((s,i)=>{const q=PZ[i+1];if(s.lleva==null&&q&&q.pie!=null)s.a=pie(q.pie,Z(q));else if(s.lleva==null&&q&&q.lleva!=null){const n=Math.round(q.t0*HZ);s.a=A[q.lleva].arq?s.a:lle(q.lleva,n);if(!A[q.lleva].arq)(A[q.lleva].toca??=[]).push({t:q.t0,que:'pie',p:s.a});q.de=null;}if(s.lleva==null&&s.pie==null&&!s.de)s.de=!i?s.a:PZ[i-1].a||lle(PZ[i-1].lleva,Math.round(s.t0*HZ));});
   const her=(p0,v0,p1,v1,T,u)=>{const u2=u*u,u3=u2*u;return[0,1].map(k=>(2*u3-3*u2+1)*p0[k]+(u3-2*u2+u)*T*v0[k]+(3*u2-2*u3)*p1[k]+(u3-u2)*T*v1[k]).concat(0);};
   let M=[[1,0,0],[0,1,0],[0,0,1]],w=[0,0,0];
   for(let n=0;n<N;n++){const t=n/HZ;let b=null,sg=null;for(const s of PZ)if(t>=s.t0||!b){if(t<s.t0)break;sg=s;const u=cl((t-s.t0)/(s.t1-s.t0));
@@ -75,29 +87,44 @@ function arma(j){
     w=w.map((x,i)=>x+(W[i]-x)*.250);const g=Math.hypot(...w)/HZ;if(g>1e-5){const u=uni(w),c=Math.cos(g),q=Math.sin(g);M=M.map(m=>{const d=u[0]*m[0]+u[1]*m[1]+u[2]*m[2],x=[u[1]*m[2]-u[2]*m[1],u[2]*m[0]-u[0]*m[2],u[0]*m[1]-u[1]*m[0]];return m.map((k,i)=>k*c+x[i]*q+u[i]*d*(1-c));});}
     B.push({x:b[0],y:b[1],z:b[2],v,M});}
   /* hacia dónde mira: al correr, hacia donde va; quieto o marcando, a la pelota. Gira de a poco */
-  for(const a of A){const v0=a.T[0];if(!a.arq&&!a.marca&&v0.v>1.800)a.ya0=Math.atan2(v0.vy,v0.vx);let ya=a.ya0,vg=0;for(let n=0;n<N;n++){const q=a.T[n],b=B[n],t=n/HZ,al=Math.atan2(b.y-q.y,b.x-q.x),en=(a.marca||[]).some(m=>t>=m[0]&&t<m[1]);const vd=Math.atan2(q.vy,q.vx);let ob=a.arq||q.v<1||en&&(q.v<2.200||Math.cos(al-vd)>-.250)?al:vd,rap=.110;
+  for(const a of A){const v0=a.T[0];if(!a.arq&&!a.marca&&v0.v>1.800)a.ya0=Math.atan2(v0.vy,v0.vx);let ya=a.ya0,vg=0;for(let n=0;n<N;n++){const q=a.T[n],b=B[n],t=n/HZ,al=Math.atan2(b.y-q.y,b.x-q.x),en=(a.marca||[]).some(m=>t>=m[0]&&t<m[1]);const vd=Math.atan2(q.vy,q.vx);let ob=a.arq||q.v<1?al:en?(q.v<1.800?al:vd+cl(dan(al-vd),-1,1)*cl(Math.abs(dan(al-vd)),0,mz(1.700,.350,su((q.v-1.800)/2.200)))):vd,rap=.110;
+      if(a.arq){const k=PZ.find(s=>s.lleva!=null&&A[s.lleva]===a);if(k&&t>=k.t0-.050)ob=a.yh??=ya;}
       for(const m of a.mira||[])if(t>=m[0]&&t<m[1])ob=Math.atan2(m[3]-q.y,m[2]-q.x);
-      for(const z of a.gestos||[]){if(z.k==='pega'){const p=pat(z);if(t>p.t0-.250&&t<p.t1-.250){ob=z.yk;rap=.160;}}if(z.k==='vuela'&&t>z.t-.350){ob=z.ya??Math.PI;}}
+      for(const z of a.gestos||[]){if(z.k==='pega'){const p=pat(z);if(t>p.t0-.250&&t<p.t1-.250){ob=z.yk;rap=.160;}}if(z.k==='vuela'&&t>z.t-.350&&t<z.t+1.900){ob=z.ya??Math.PI;}}
       const ve=cl(dan(ob-ya)*.200,-rap,rap);vg+=(ve-vg)*.350;ya+=vg;q.ya=ya;}}
+  for(const s of PZ)if(s.lleva!=null&&A[s.lleva].arq){const a=A[s.lleva],n0=Math.round(s.t0*HZ),p0=B[Math.max(0,n0-1)],h0=[p0.x,p0.y,p0.z];(a.agarra??=[]).push([s.t0,s.t1]);if(!(a.toca||[]).some(z=>z.que==='manos'&&Math.abs(z.t-s.t0)<.300))(a.toca??=[]).push({t:s.t0,que:'manos',p:h0,an:.300,de:.350});
+    for(let n=n0;n<=Math.min(N-1,Math.round(s.t1*HZ));n++){const q=a.T[n],p=cuerpoDe(a,q,n/HZ),d=mano(p,-1),e=mano(p,1),c=Math.cos(q.ya),v=Math.sin(q.ya),m=[0,1,2].map(k=>(d[k]+e[k])/2),w=su((n-n0)/14),X=[q.x+(m[0]*c-m[1]*v)*S,q.y+(m[0]*v+m[1]*c)*S,Math.max(0,m[2]*S-.200)];B[n]={...B[n],x:mz(h0[0],X[0],w),y:mz(h0[1],X[1],w),z:mz(h0[2],X[2],w),v:0,M:p0.M,mano:1};}}
   /* el pie apoyado queda clavado en el pasto: se busca cada apoyo, se elige un punto fijo y se guarda cuánto hay que correr el pie en cada cuadro */
   for(const a of A){const Q=a.T.map((q,n)=>{const{p}=pose(a,q,n/HZ),c=Math.cos(q.ya),s=Math.sin(q.ya);return[-1,1].map(l=>{const u=punta(p,l);return[q.x+(u[0]*c-u[1]*s)*S,q.y+(u[0]*s+u[1]*c)*S,u[2]];});});
     [0,1].forEach(l=>{const X=new Array(N).fill(null),ap=n=>{if(n<1||n>=N-1)return false;const b=Q[n-1][l],c=Q[n+1][l];return Q[n][l][2]<9.500&&Q[n][l][2]<Q[n][1-l][2]+5&&Math.hypot(c[0]-b[0],c[1]-b[1])*HZ/2<.600+.420*a.T[n].v;};
       for(let n=0;n<N;){if(!ap(n)){n++;continue;}let m=n;while(m<N&&ap(m))m++;if(m-n>2){let x=0,y=0;const lg=m-n;if(lg<70){for(let i=n;i<m;i++){x+=Q[i][l][0]/lg;y+=Q[i][l][1]/lg;}for(let i=n;i<m;i++)X[i]=[x-Q[i][l][0],y-Q[i][l][1]];}}n=m;}
       const Y=X.map(v=>v||[0,0]);for(let k=0;k<3;k++){const Z=Y.map(v=>v.slice());for(let n=1;n<N-1;n++)for(const q of[0,1])Y[n][q]=X[n]&&X[n-1]&&X[n+1]?Z[n][q]:(Z[n-1][q]+Z[n][q]*2+Z[n+1][q])/4;}
       a.T.forEach((q,n)=>{(q.pi??=[])[l]=Y[n];});});}
-  return{...j,A,B,N};
+  return hornea({...j,A,B,N});
 }
 const dob=(a,b,l1,l2,po)=>{let v=b.map((x,i)=>x-a[i]),d=Math.hypot(...v)||1e-6;const mx=(l1+l2)*.998;if(d>mx){v=v.map(x=>x*mx/d);d=mx;}const u=v.map(x=>x/d),t=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-t*t)),k=po[0]*u[0]+po[1]*u[1]+po[2]*u[2],w=uni(po.map((x,i)=>x-u[i]*k)),r=u.map((x,i)=>x*t+w[i]*h);return[uni(r),uni(v.map((x,i)=>x-r[i]))];};
 function clava(p,q){const c=Math.cos(q.ya),s=Math.sin(q.ya),v=p.v.slice();[0,1].forEach(l=>{const[dx,dy]=q.pi[l];if(Math.abs(dx)+Math.abs(dy)<.002)return;const i=l?6:3,f=(dx*c+dy*s)/S,g=(-dx*s+dy*c)/S,a=[0,0,0],m=v[i].map((x,k)=>x*23+v[i+1][k]*22+(k===0?f:k===1?g:0));const po=v[i].map((x,k)=>x-v[i+1][k]);po[0]+=.150;[v[i],v[i+1]]=dob(a,m,23,22,po);});return{...p,v};}
+// ningún pie se hunde en el pasto: el que quedaría abajo se levanta doblando la rodilla
+function suelo(p){if(p.v[2][2]<.500)return p;const v=p.v;let o=null;for(const l of[-1,1]){const i=l<0?3:6,F=v[i+2],h=p.r[2]+v[0][2]*l*4.700-1.500,t=h+v[i][2]*23+v[i+1][2]*22,d=-Math.sqrt(Math.max(0,1-F[2]*F[2])),s=Math.min(t+d*3.500,t+F[2]*8.600+d*2.500-1.700);if(s<-.200){o??=v.slice();const m=[0,1,2].map(k=>v[i][k]*23+v[i+1][k]*22-(k===2?s:0)),k=v[i].map((x,q)=>x-v[i+1][q]);k[0]+=.300;[o[i],o[i+1]]=dob([0,0,0],m,23,22,k);}}return o?{...p,v:o}:p;}
+const cuerpoDe=(a,q,t)=>suelo(alcanza(q.pi?clava(pose(a,q,t).p,q):pose(a,q,t).p,q,a,t));
+/* deja listas todas las poses de una jugada y alisa los saltos: ningún brazo ni pierna gira más rápido que los de una persona */
+function hornea(J){for(const a of J.A){const V=a.V=a.T.map((q,n)=>cuerpoDe(a,q,n/HZ)),N=V.length,an=(u,w)=>Math.acos(cl(u[0]*w[0]+u[1]*w[1]+u[2]*w[2],-1,1))*HZ/rad;
+    for(let h=0;h<13;h++){const X=V.map(p=>p.v[h]),tope=h<3?700:h===4||h===7?1900:1500;for(let vu=0;vu<4;vu++){let algo=0;const m=new Float32Array(N);for(let n=1;n<N;n++)if(an(X[n],X[n-1])>tope){algo=1;for(let i=-7;i<=6;i++){const k=n+i;if(k>0&&k<N-1)m[k]=Math.max(m[k],1-Math.abs(i+.500)/7.500);}}if(!algo)break;const Y=X.slice();for(let n=1;n<N-1;n++)if(m[n]>0){const s=[0,0,0];for(let i=-4;i<=4;i++){const x=Y[cl(n+i,0,N-1)],w=Math.exp(-i*i/8);for(let k=0;k<3;k++)s[k]+=x[k]*w;}const u=uni(s);X[n]=uni(Y[n].map((x,k)=>x+(u[k]-x)*m[n]));}}
+      V.forEach((p,n)=>{if(p.v[h]!==X[n]){V[n]={...p,v:p.v.slice()};V[n].v[h]=X[n];}});}
+    // la cadera sube y baja sin golpes
+    for(let n=2;n<N-2;n++)if(Math.abs(V[n].r[2]-V[n-1].r[2])>3.200){for(let i=-3;i<=3;i++){const k=cl(n+i,1,N-2);V[k]={...V[k],r:[V[k].r[0],V[k].r[1],(V[k-1].r[2]+V[k].r[2]*2+V[k+1].r[2])/4]};}}}
+  return J;}
 function pose(a,q,t){
   let p=paso(q.v,q.f),al=0;const h=dan(Math.atan2(q.vy,q.vx)-q.ya),co=a.arq?1:su((Math.abs(Math.sin(h))-.550)/.350)*su((q.v-.500)/.8);
   {const at=a.arq?0:su((-Math.cos(h)-.350)/.350);if(at>0)p=mzV(p,paso(q.v,-q.f),at);}
-  if(co>0){const L=cua('lado',q.fl,1),iz=(Math.sin(h)>0)!==(CAP.lado.sg>0);p=mzV(p,iz?esp(L):L,co);}
+  if(co>0){const L=cua('lado',q.fl,1),iz=(Math.sin(h)>0)!==(CAP.lado.sg>0);p=mzV(p,iz?esp(L):L,co*(a.arq?1:.800));}
   const re=a.arq?mzV(aV('ataja'),piso({...cua('lado',.25,1),r:[0,0,0]}),.25+.12*Math.sin(t*7+(a.f0||0)*6)):quieto(t+(a.f0||0)*9);
   p=mzV(re,p,su((q.v-.150)/(a.arq?1.100:1)));
+  {const c=Math.cos(q.ya),s=Math.sin(q.ya),k=a.arq?.4:1;p=inclina(p,cl((q.ay*c-q.ax*s)/9.800*.550,-.260,.260)*k,cl((q.ax*c+q.ay*s)/9.800*.340,-.200,.180)*k);}
+  for(const[t0,t1]of a.agarra||[])if(t>t0-.050&&t<t1+.200){const w=su((t-t0-.120)/.300)*(1-su((t-t1)/.200)),k=su((t-t0-.250)/.550)*(1-su((q.v-.600)/.8));p=mzV(brazos(p,'agarra',w),{...aV('agarra')},k*w);}
   for(const z of a.gestos||[]){const d=t-z.t;
-    if(z.k==='pega'){const w=wPat(z,t);if(w>0){const g=pPat(z,t);p=mzV(p,{...g,r:[0,0,g.r[2]],cab:14},w);}}
-    if(z.k==='vuela'&&d>-.360)p=mzV(p,(k=>({...k,r:[0,0,k.r[2]+(d>.060&&d<.480?Math.sin((d-.060)/.420*Math.PI)*11*(z.alto??1):0)]}))(vuela(d,z.s)),su((d+.360)/.120));
+    if(z.k==='pega'){const w=wPat(z,t);if(w>0){const g=pPat(z,t);p=mzV(p,{...g,r:[0,0,g.r[2]],cab:z.cab?-6:14},w*(z.su??1));}}
+    if(z.k==='vuela'&&d>-.360)p=mzV(p,(k=>({...k,r:[0,0,k.r[2]+(d>.060&&d<.480?Math.sin((d-.060)/.420*Math.PI)*11*(z.alto??1):0)]}))(vuela(d,z.s)),su((d+.360)/.120)*(1-su((d-1.350)/.750)));
     if(z.k==='salta'&&d>-.500&&d<.500){const c=CAP.salto,g=cua('salto',(d+.500)*30);p=mzV(p,{...g,r:[0,0,g.r[2]]},su((d+.500)/.150)*(1-su((d-.300)/.200)));}
     if(z.k==='festeja'&&d>0)p=brazos(brazos(p,'llega',su(d/.300)),'festeja',su((d-.180)/.400)*(.880+.120*Math.sin(t*9+(a.f0||0)*5)));
     if(z.k==='lamenta'&&d>0)p=brazos(p,'lamenta',su(d/.450)*(1-su((q.v-2)/1.500)));}
@@ -108,11 +135,19 @@ const estela=(P,J,n,c)=>{const v=J.B[n].v,k=cl((v-11)/10);if(k<=0||n<5)return'';
 /* un cuadro: devuelve el svg de los futbolistas y la pelota, de lejos a cerca */
 function cuadro(J,P,t,vi){
   const x=cl(t,0,J.dura)*HZ,n=Math.min(J.N-2,Math.floor(x)),u=x-n,m=(a,b,k)=>mz(a[k],b[k],u),b0=J.B[n],b1=J.B[n+1],b={x:m(b0,b1,'x'),y:m(b0,b1,'y'),z:m(b0,b1,'z')};
-  const L=J.A.filter(a=>{if(!vi)return 1;const q=a.T[n],p=P(q.x,q.y);return p[0]>vi[0]&&p[0]<vi[2]&&p[1]>vi[1]&&p[1]<vi[3];}).map(a=>{const q0=a.T[n],q1=a.T[n+1],q={};for(const k of['x','y','v','f','fl','vx','vy'])q[k]=m(q0,q1,k);if(Math.abs(q1.f-q0.f)>.200)q.f=q0.f;q.ya=q0.ya+dan(q1.ya-q0.ya)*u;q.pi=[0,1].map(l=>[0,1].map(k=>mz(q0.pi[l][k],q1.pi[l][k],u)));let{p,al}=pose(a,q,t);p=clava(p,q);return{e:P(q.x,q.y)[2],h:()=>mj3d.pone(P,{...a.base,x:q.x,y:q.y,ya:q.ya/rad,m:null,mi:[b.x,b.y],po:p,al})};});
+  const L=J.A.filter(a=>{if(!vi)return 1;const q=a.T[n],p=P(q.x,q.y);return p[0]>vi[0]&&p[0]<vi[2]&&p[1]>vi[1]&&p[1]<vi[3];}).map(a=>{const q0=a.T[n],q1=a.T[n+1],q={};for(const k of['x','y','v','f','fl','vx','vy','ax','ay'])q[k]=m(q0,q1,k);if(Math.abs(q1.f-q0.f)>.200)q.f=q0.f;q.ya=q0.ya+dan(q1.ya-q0.ya)*u;q.pi=[0,1].map(l=>[0,1].map(k=>mz(q0.pi[l][k],q1.pi[l][k],u)));let{p,al}=pose(a,q,t);p=alcanza(clava(p,q),q,a,t);return{e:P(q.x,q.y)[2],h:()=>mj3d.pone(P,{...a.base,x:q.x,y:q.y,ya:q.ya/rad,m:null,mi:[b.x,b.y],po:p,al})};});
   const s0=P(b.x,b.y),pe=estela(P,J,n,b)+mj3d.pelota(P,b.x,b.y,b.z,1,(u<.5?b0:b1).M);
   const den=b.x>.12&&b.y>-3.700; // adentro del arco (o detrás, del lado de allá)
  if(!den)L.push({e:s0[2],h:()=>pe});
   return{gente:L.sort((a,c)=>a.e-c.e).map(l=>l.h()).join(''),red:den?pe:'',b};
 }
-window.mjMueve={clava,pose,punta,arma,cuadro,paso,su,cl,CAP};
+/* lo mismo, pero para pintar en el lienzo: la lista de futbolistas (de lejos a cerca), la pelota y su estela */
+function escena(J,P,t,vi){
+  const x=cl(t,0,J.dura)*HZ,n=Math.min(J.N-2,Math.floor(x)),u=x-n,b0=J.B[n],b1=J.B[n+1],b={x:mz(b0.x,b1.x,u),y:mz(b0.y,b1.y,u),z:mz(b0.z,b1.z,u),M:(u<.5?b0:b1).M,v:mz(b0.v,b1.v,u)},L=[];
+  for(const a of J.A){const q0=a.T[n],p0=P(q0.x,q0.y);if(vi&&(p0[0]<vi[0]||p0[0]>vi[2]||p0[1]<vi[1]||p0[1]>vi[3]))continue;const q1=a.T[n+1];
+    L.push({...a.base,e:p0[2],x:mz(q0.x,q1.x,u),y:mz(q0.y,q1.y,u),ya:(q0.ya+dan(q1.ya-q0.ya)*u)/rad,mi:[b.x,b.y],po:u<.020?a.V[n]:mzV(a.V[n],a.V[n+1],u),yo:a.yo});}
+  L.sort((a,c)=>a.e-c.e);let es=null;const k=cl((b.v-11)/10);if(k>0&&n>5&&!b0.mano){es={k,p:[]};for(let i=0;i<6;i++){const c=i?J.B[n+1-i]:b;es.p.push(P(c.x,c.y,c.z+.200));}}
+  return{L,b,eb:P(b.x,b.y)[2],es,den:b.x>.120&&b.y>-3.700};
+}
+window.mjMueve={escena,cuerpoDe,clava,pose,punta,arma,cuadro,paso,su,cl,CAP};
 })()
