@@ -2,12 +2,12 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (23/12/2026, versión publicada v50)
+## Empezar acá (23/12/2026, versión publicada v51)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 51 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 52 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
@@ -381,3 +381,9 @@ De los ocho de `elige_toque.py`, el usuario eligió el 7: `click1` del paquete U
 - **Lo que deja**: cansancio, lesiones y algo de hinchada en tu club. En Mi carrera, la franja de abajo muestra la camiseta de tu país con partidos y goles.
 - **Medido** (`t_mjug_sim.py`): una gran carrera uruguaya debuta a los 20 a 22 y termina con 84 a 110 partidos; una del montón, de 0 a 21; una floja, casi nunca.
 - **Pruebas**: `t_sel.py [ANCHOxALTO] [PAIS] [paquete] [puesto]` (todo con toques, cerrando el juego en el medio) y `t_sel_car.py`.
+
+## v51 (23/12/2026): volver a tu liga, escudos de las partidas y Mi club en cuatro botones
+
+- **Volver a lo tuyo** (`parche_vuelta.py`, `volverALoMio`): en Mi club y Mi jugador, al terminar tu partido se muestra tu liga, o la copa que jugaste, aunque antes estuvieras mirando otro país. En el Simulador no cambia nada. Prueba: `t_vuelta.py`.
+- **Mis partidas** (`parche_partidas.py`): al borrar la partida abierta, la tarjeta de la otra quedaba sin escudos porque se anotaba antes de cargar las imágenes. Los escudos nunca se borraban: cada partida guarda los suyos. Las tarjetas ya rotas se completan solas al abrir (`ptSana`). Una partida nueva nunca pisa el lugar de otra. Prueba: `t_partidas.py`.
+- **Mi club**: Mi plantel, Instalaciones, Las cuentas, Control económico (solo donde existe; en el celular dice Control) y Mi carrera (`vMcCarrera`: la ficha del técnico, el contrato y su historial). Pedido del usuario.
