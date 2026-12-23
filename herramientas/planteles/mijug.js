@@ -290,7 +290,7 @@ function mjAct(a,v){
     case'mjTemp':ui.tab='temporada';scrollTo(0,0);return true;
     case'mjLe':ui.mjL=v;return true;
     case'mjCura':mjCura();ui.tab=ui.mjV||'mcSem';ui.mjV=null;guardar();return true;
-    case'mjHasta':while(!S.se.fin)jugarFecha();ui.rev=null;ui.ronda={};ui.tab='temporada';guardarYa();return true;
+    case'mjHasta':while(!S.se.fin&&!mcProx().length)jugarFecha();if(!S.se.fin){ui.rev=null;ui.tab='mcSem';guardarYa();return true;}ui.rev=null;ui.ronda={};ui.tab='temporada';guardarYa();return true;
     case'mjOtra':ui.partidas=true;ui.tab='inicio';return true;
   }return false;
 }
@@ -359,19 +359,33 @@ function vMjOfer(O){
 }
 /* --- arriba: tu club y el botón de jugar --- */
 function vMjTop(){
-  const m=S.mc,se=S.se,M=S.mj,p=mcPos(m.club),l=mcLiga(),ult=!se.fin&&!mcProx().length;
-  const b=M.ret?mjBoton('mjOtra','Nueva carrera'):se.fin?mjBoton('mjTemp','Ver tu año'):M.le?mjBoton('jugar','Ver la lesión'):ult?mjBoton('mjHasta','Terminar la temporada'):mjBoton('jugar',fePen()?esc(fePaso()):`${mcProx()[0]&&mcProx()[0].f===pvFe()?'Jugar':'Pasar'} la fecha ${se.fecha+1}`);
+  const m=S.mc,se=S.se,M=S.mj,p=mcPos(m.club),l=mcLiga(),sin=!se.fin&&!mcProx().length,ult=sin&&!mcQueda();
+  const b=M.ret?mjBoton('mjOtra','Nueva carrera'):se.fin?mjBoton('mjTemp','Ver tu año'):M.le?mjBoton('jugar','Ver la lesión'):sin?mjBoton('mjHasta',ult?'Terminar la temporada':'Ir al próximo partido'):mjBoton('jugar',fePen()?esc(fePaso()):`${mcProx()[0]&&mcProx()[0].f===pvFe()?'Jugar':'Pasar'} la fecha ${se.fecha+1}`);
   return`${CASA_BTN()}<button class="mc-yo" data-act="equipo" data-id="${m.club}">${dot(m.club)}<span><b>${esc(nombre(m.club))}</b><small>${se.fin?`Terminó la ${se.year}`:p?`${p[0]}.º en ${esc(l.name)}, fecha ${se.fecha} de ${se.total}`:`${esc(l?l.name:'')}, temporada ${se.year}`}</small></span></button><div class="acciones">${b}</div>`;
 }
 /* --- la semana --- */
 const MJ_OF=['arquero','lateral','zaguero','lateral','cinco','volante','enganche','extremo','extremo','delantero'],mjFechas=n=>n===1?'1 fecha':n+' fechas';
+// sin partido fijado, ¿a tu club le puede quedar algo? Una etapa que no se sorteó (el Clausura mientras se juega la final del Intermedio), una llave o una copa en la que seguís vivo.
+// Devuelve lo que sigue, o '' si de verdad terminó el año para vos
+function mcQueda(){
+  const t=S.mc.club,se=S.se;if(se.fin)return'';
+  const fuera=(ko,ts)=>{let v=ts?ts.includes(t):true;for(const r of ko||[]){const x=r.ties.find(x=>x.a===t||x.b===t);if(!x)v=false;else if(x.w)v=x.w===t;else v=true;}return!v;};
+  const et=(L,h)=>{if(!L||!L.etapas||se.fecha>=h)return'';for(const e of L.etapas){if(!e.empezo)return e.n;if(e.tipo==='llave'&&e.cup&&!e.gana&&!fuera(e.cup.ko,e.teams))return e.n;}return'';};
+  const l=mcLiga(),L=l&&se.ligas[l.id],q=et(L,L?L.rounds.length:0);if(q)return q;
+  for(const id in se.copas){const c=se.copas[id],u=c.fechas&&c.fechas[c.fechas.length-1];if(c.champ||!u||se.fecha>u||se.fecha===u&&!(se.cop||[]).includes(id))continue;
+    // un repechaje o una liguilla de fin de año que todavía no se armó: con la tabla de hoy, ¿entrás?
+    if(!c.teams){let v=false;try{v=clasificados(c.def,'actual').some(x=>(x&&x.id||x)===t);}catch(e){}if(v)return nomComp(id);continue;}
+    if(!c.teams.includes(t))continue;
+    if(c.L){if(et(c.L,1e9))return nomComp(id);continue;}if(!(c.ko||[]).length||!fuera(c.ko))return nomComp(id);}
+  return'';
+}
 function vMjSem(){
   mjCarga();const M=S.mj,m=S.mc,j=mjJ(),k=jk(j),x=mcProx()[0],hoy=x&&x.f===pvFe(),t=m.club,ya=mjHecho(),el=ya?M.sem.id:mjElige(),e=mcEn(k),d=tiFalta(k);
   const P=hoy?mjCtx(mjPlan):null,co=P&&P.co&&mcJ(P.co),con=co?esc(apellidoJ(co[0],co[3])):'',Q=q=>{const p=mcPos(q),n=nombre(q).length;return`<button data-act="equipo" data-id="${q}">${dot(q)}<b class="${n>15?'xl':n>11?'l':''}">${esc(nombre(q))}</b><small>${p?p[0]+'.º':'Nivel '+lv(q)}</small></button>`;};
-  let ti;if(d>0)ti=['ma','Estás lesionado',`Volvés en ${mjFechas(d)}`];else if(!hoy)ti=['',x?`En la fecha ${pvFe()} no jugás`:'No te quedan partidos este año',x?`Volvés en la ${x.f}`:'Falta que terminen las copas'];
+  let ti;if(d>0)ti=['ma','Estás lesionado',`Volvés en ${mjFechas(d)}`];else if(!hoy){const q=x?'':mcQueda();ti=['',x?`En la fecha ${pvFe()} no jugás`:q?'Esta semana no jugás':'No te quedan partidos este año',x?`Volvés en la ${x.f}`:q?`Lo que sigue: ${esc(q)}`:'Falta que terminen las copas'];}
   else if(P.no==='sus')ti=['ma','Estás suspendido','No podés jugar este partido'];else if(P.ch)ti=['bi','Te dan una oportunidad',con?`${con} descansa y arrancás vos`:'Arrancás de titular'];else if(P.ti)ti=['bi','Vas de titular',con?`${con}, tu competencia, va al banco`:'Nadie te pelea el puesto'];
   else ti=['re','Vas al banco',mcEn(k)<42?'El técnico te quiere dar descanso':con?P.d<-6?`${con} te lleva bastante ventaja`:P.d<-2.5?`Hoy ${con} está mejor que vos`:`${con} te gana por poco`:'Le toca a otro'];
-  const cl=x&&clasicoNombre(t,x.r),tit=!x?'La temporada':cl&&hoy?esc(cl):`${S.se.ligas[x.c]?`Fecha ${x.f}`:esc(nomComp(x.c).replace(/^CONMEBOL |^UEFA /,''))}, ${x.n?'en cancha neutral':x.loc?'de local':'de visitante'}`;
+  const cl=x&&clasicoNombre(t,x.r),tit=!x?(mcQueda()?'Semana libre':'La temporada'):cl&&hoy?esc(cl):`${S.se.ligas[x.c]?`Fecha ${x.f}`:esc(nomComp(x.c).replace(/^CONMEBOL |^UEFA /,''))}, ${x.n?'en cancha neutral':x.loc?'de local':'de visitante'}`;
   return`<div class="mj-se">${mjFoto(`${edadJ(j)} años, ${MJ_OF[M.pu]}`,mjNv(j[5]))}
 <section class="mc-p mj-px"><h2 class="${tit.length>27?'l':''}">${tit}</h2>${x?`<div class="mj-du${Math.max(nombre(t).length,nombre(x.r).length)>11?' la':''}">${Q(x.loc?t:x.r)}<em>vs.</em>${Q(x.loc?x.r:t)}</div>`:''}<div class="mj-ti ${ti[0]}"><b>${ti[1]}</b><span>${ti[2]}</span></div></section>
 <section class="mc-p mj-tr"><h2>${ya?'Lo que hiciste esta semana':'¿Qué hacés esta semana?'}</h2><div>${mjOps().map(o=>{const[n,a,b]=mjEj(o);return`<button class="mj-op" data-act="mjSel" data-v="${o}" aria-pressed="${o===el}"${d>0||ya&&o!==el?' disabled':''}><b>${n}</b><small>${a}<br>${b}</small></button>`;}).join('')}</div></section>
@@ -391,7 +405,7 @@ function vMjYo(){
 }
 /* --- el equipo: lo arma el técnico, vos mirás --- */
 function vMjEq(){
-  const M=S.mj,m=S.mc,yo=mjJ(),sl=mcSlots(m.f),fin=S.se.fin||!mcProx().length;if(!fin)mjCtx(()=>{mjOnce();});
+  const M=S.mj,m=S.mc,yo=mjJ(),sl=mcSlots(m.f),fin=S.se.fin||!mcProx().length&&!mcQueda();if(!fin)mjCtx(()=>{mjOnce();});
   const nom=(j,l)=>esc(apellidoJ(j[0],j[3])),fila=j=>{const k=jk(j),l=mcLes(k);return`<div class="jf${j===yo?' yo':''}">${puj(j)}<span class="no">${esc(j[0])}${l?`<small>Lesionado, ${mjFechas(tiFalta(k))}</small>`:''}</span><span class="nv ${nvC(j[5])}">${j[5]}</span></div>`;};
   const sup=mcL().filter(j=>!m.on.includes(jk(j))).sort((a,b)=>b[5]-a[5]);
   return`<div class="mc-eq mj-eq"><div class="cancha">${CANCHA}${sl.map(([,x,y],i)=>{const j=m.on[i]&&mcJ(m.on[i]);return j?`<div class="ju pj${j===yo?' yo':''}" style="left:${x}%;top:${y}%">${camiseta(m.club,j[1]||'',j[2]==='P',38)}${jugNom(j,false)}${jugNv(j[5])}</div>`:'';}).join('')}</div><section class="mc-sup"><p class="mj-eqd"><b>${m.f}</b>${m.on.includes(jk(yo))?'El técnico te pone de entrada':tiFalta(jk(yo))?'Te esperan de vuelta':'Por ahora, mirás desde el banco'}</p><div class="mc-p"><h2>Suplentes</h2><div class="mc-lista">${sup.map(fila).join('')}</div></div></section></div>`;

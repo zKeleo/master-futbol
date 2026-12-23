@@ -77,6 +77,9 @@ rep("['uno','Primer título','copa','Ganá una liga o una copa en Mi club']","['
 # --- partidas viejas: todo campo nuevo tiene su valor ---
 rep("  usarPaises(s.paises);\n  return s;\n}","  if(s.mj){const M=s.mj,V={tec:50,hin:45,sel:null,sem:null,pl:null,vis:[],his:[],le:null,leV:0,of:null,fs:null,ret:null};for(const k in V)if(M[k]===undefined)M[k]=V[k];if(!M.q0)M.q0={...M.q};if(!M.an)M.an=mjAnio();}\n  usarPaises(s.paises);\n  return s;\n}")
 i=s.index("</style>");s=s[:i]+open(R+'mijug.css').read().replace('overflow:hidden auto','overflow:var(--ox,hidden) auto')+s[i:]
+# Mi club: la semana sin partido no es lo mismo que haber terminado el año (el Clausura se sortea después de la final del Intermedio)
+rep("'Terminó la temporada':'No te quedan partidos este año'}</h2>","'Terminó la temporada':mcQueda()?'Esta semana no jugás':'No te quedan partidos este año'}</h2>")
+rep("'Mirá el cierre y empezá la que viene.':'Seguí jugando las fechas para ver cómo terminan las copas.'","'Mirá el cierre y empezá la que viene.':mcQueda()?`Lo que sigue: ${esc(mcQueda())}.`:'Seguí jugando las fechas para ver cómo terminan las copas.'")
 # los créditos que piden los movimientos y las jugadas
 rep("con licencia SIL Open Font. El logo","con licencia SIL Open Font. Los movimientos de los futbolistas salen de la base de captura de la Universidad Carnegie Mellon (mocap.cs.cmu.edu), hecha con fondos de NSF EIA-0196217, y las jugadas, de los datos abiertos de SkillCorner. El logo")
 open(f,'w').write(s)
