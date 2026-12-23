@@ -12,7 +12,7 @@ Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/
 
 ### Qué sigue
 
-- **Mi jugador**: primera vuelta dibujada (22/12, hoja "Mi jugador" del lienzo), **las nueve pantallas están aprobadas**; las jugadas por puesto y la tienda esperan el ok. Ver "Mi jugador", al final.
+- **Mi jugador**: primera vuelta dibujada (22/12, hoja "Mi jugador" del lienzo), **las nueve pantallas están aprobadas**; las jugadas por puesto también; los futbolistas rehechos, la tienda y los anuncios esperan el ok. Con eso, se programa. Ver "Mi jugador", al final.
 - **Música y más sonidos** (pito, hinchada, "uuh"): los hechos por código no le gustaron. Usar audios que mande él. Falta que diga qué estilo de música imagina.
 - **Preguntado y sin respuesta**: que atacar, defender y los cambios pesen más en el partido (hoy mueven poco).
 - **App de Android**: trabada en horizontal, compras y anuncios, cuenta de Google Play y prueba cerrada con 12 personas durante 14 días.
@@ -287,6 +287,8 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 ## Mi jugador, segunda vuelta (22/12/2026, falta el ok)
 - El usuario aprobó la primera vuelta y que las jugadas se decidan en el partido. **Pedido por él**: que las jugadas cambien según el puesto, y que al defensa le toque cerrar y defender. Lo de entre partidos queda así por ahora; más adelante se suma.
 - Dibujado (`lienzo21.py`): jugadas de defensa, arquero y volante; tienda, vestuario y repetir con anuncio. Al atacar, el arco rival va a la derecha; al defender, el propio a la izquierda. Las cualidades cambian con el puesto (quite, marca, reflejos, salida): la ficha tiene que mostrar las del puesto.
-- **Anuncios propuestos** (siempre optativos, nunca en medio de un partido): repetir la última jugada al terminar (una por partido, cinco por año; solo la última, porque repetir una del medio cambiaría lo que vino después), una cosa más en la semana (cinco por año), una fecha menos de lesión, una oferta más por mercado.
-- **Compras propuestas**: vestuario completo (una vez), representante estrella (una por año), recuperación completa, un año más (desde los 33). Sin anuncios y Editor son los que ya había. Precios de ejemplo.
+- **Futbolistas de la cancha** (`fig` en `mj_jugada.js`): el usuario marcó que la anatomía estaba mal. Rehechos con huesos de largo fijo: cada pose (`PO`) da cadera, inclinación, tobillos y manos, y `dobla` calcula codos y rodillas. Para una pose nueva, sumar una línea a `PO`. **Revisar siempre de cerca**: `python3 t_mj.py poses` y `python3 zoom.py`.
+- **Anuncios** (siempre optativos, nunca en medio de un partido), con lo que decidió el usuario: repetir la última jugada al terminar; recuperación completa de una lesión (antes era una compra); desde los 33, en el fin de temporada, que la bajada por edad sea la mitad, hasta cierta edad (antes era la compra "Un año más"; los 37 son propuesta). También una cosa más en la semana y una oferta más. Los topes por año son propuesta.
+- **Compras de Mi jugador**: botines y festejos sueltos a US$ 0,99, representante estrella y entrenador personal (este último es nuevo, sin ok) a US$ 1,99. No hay pack de vestuario.
+- **Sin anuncios y Editor son de todo el juego**, no de un modo (decidido por el usuario): la tienda pasa a tener tres partes, "Para todo el juego", "Mi club" y "Mi jugador". Al programar, mover también los de la tienda de Mi club.
 - No se propone vender goles ni jugadas aseguradas.

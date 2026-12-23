@@ -49,33 +49,49 @@ function red(P){ // lo de atrás: piso, red del fondo y de los costados
   return`<path d="${pol(P,[[0,-a],[0,a],[f,a],[f,-a]])}" fill="#0C2E22" opacity=".45"/><path d="${pol(P,[[f,-a],[f,a],[s,a,h],[s,-a,h]])}${pol(P,[[0,a],[f,a],[s,a,h],[0,a,h]])}" fill="#0E1A36" opacity=".28"/><path d="${d}" stroke="#DCE5F2" stroke-opacity=".5" stroke-width=".8" fill="none"/><path d="${l([f,-a,0],[f,a,0])}${l([f,-a,0],[s,-a,h])}${l([f,a,0],[s,a,h])}${l([s,-a,h],[s,a,h])}${l([0,-a,h],[s,-a,h])}${l([0,a,h],[s,a,h])}${l([0,-a,0],[f,-a,0])}${l([0,a,0],[f,a,0])}" stroke="#A9B6CF" stroke-width="1.3" fill="none"/>`;
 }
 function palos(P){const{a,h}=G,[x1,y1,e]=P(0,a,0),[x2,y2]=P(0,a,h),[x3,y3]=P(0,-a,h),[x4,y4]=P(0,-a,0),w=e*.17;return`<path d="M${R(x1)} ${R(y1)}L${R(x2)} ${R(y2)}L${R(x3)} ${R(y3)}L${R(x4)} ${R(y4)}" stroke="#fff" stroke-width="${R(w)}" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M${R(x3+w*.28)} ${R(y3+2)}L${R(x4+w*.28)} ${R(y4)}" stroke="#B9C5DA" stroke-width="${R(w*.36)}" fill="none"/>`;}
-/* --- los futbolistas: pies en 0,0 y 100 de alto. n: el lado cercano, f: el lejano --- */
+/* --- los futbolistas: pies en 0,0 y 100 de alto. Cada pose dice dónde va la cadera (c), cuánto se inclina (a), los tobillos y las manos; las rodillas y los
+   codos los calcula la cuenta de dos huesos, así brazos y piernas miden siempre lo mismo. n: el lado cercano, f: el lejano. Miran hacia la derecha.
+   De frente, el lado cercano queda a la izquierda del dibujo; de espaldas, a la derecha --- */
 const PO={
-  lleva:{c:[1,-49],h:[9,-79],t:[14,-92.500],g:9,n:[[15,-33],[9,-8]],f:[[-9,-29],[-25,-19]],bn:[[-9,-65],[-17,-55]],bf:[[22,-69],[29,-60]],w:11.500,dado:1},
-  corre:{c:[0,-49],h:[9,-79],t:[14,-92.500],g:10,n:[[-7,-28],[-23,-17]],f:[[16,-34],[13,-7]],bn:[[19,-66],[27,-75]],bf:[[-7,-68],[-13,-57]],w:10},
-  parado:{c:[0,-47],h:[1,-77],t:[3,-91],g:1,n:[[10,-26],[11,-4]],f:[[-10,-26],[-13,-4]],bn:[[17,-63],[24,-54]],bf:[[-16,-63],[-24,-56]],w:12},
-  marca:{c:[-2,-43],h:[4,-71],t:[8,-84.500],g:8,n:[[11,-27],[7,-4]],f:[[-13,-23],[-19,-4]],bn:[[19,-60],[28,-64]],bf:[[-11,-56],[-20,-49]],w:12},
-  trota:{c:[0,-48],h:[5,-78],t:[9,-91.500],g:6,n:[[11,-30],[6,-6]],f:[[-6,-27],[-17,-13]],bn:[[-5,-65],[4,-55]],bf:[[17,-67],[22,-56]],w:11},
-  ataja:{c:[-1,-36],h:[4,-61],t:[8,-74],g:9,n:[[14,-25],[12,-4]],f:[[-15,-23],[-16,-4]],bn:[[20,-49],[30,-51]],bf:[[-13,-46],[-24,-44]],w:13},
-  festeja:{c:[0,-49],h:[1,-79],t:[2,-93],g:1,n:[[13,-34],[4,-15]],f:[[-6,-26],[-8,-4]],bn:[[19,-93],[17,-113]],bf:[[-18,-93],[-20,-113]],w:12.500},
-  lamenta:{c:[0,-47],h:[-1,-76],t:[-3,-88],g:-14,n:[[9,-26],[10,-4]],f:[[-9,-26],[-12,-4]],bn:[[17,-88],[4,-98]],bf:[[-19,-87],[-9,-97]],w:12},
-  llega:{c:[0,-49],h:[8,-79],t:[13,-92.500],g:9,n:[[-7,-28],[-22,-17]],f:[[15,-33],[12,-6]],bn:[[21,-85],[32,-95]],bf:[[23,-73],[33,-80]],w:10}};
-const BR=()=>{const[a,b]=colores(S.teams[M.bos]);return{a,b,fr:1,sh:'#14263A',me:b,mv:a,bo:'#F2F4F8'};},NA={a:'#F4F6FA',b:'#2A4FA8',sh:'#2A4FA8',me:'#2A4FA8',mv:'#E2483F',bo:'#1B2230'},AR={a:'#E79A45',b:'#C97C2B',sh:'#26324A',me:'#E79A45',mv:'#C97C2B',bo:'#F2F4F8',gu:'#F2F4F8'};
+  lleva:{c:[0,-46.5],a:11,n:[11,-4],f:[-21,-13],mn:[-13,-57],mf:[21,-62]},
+  corre:{c:[0,-47],a:12,n:[-23,-16],f:[15,-5],mn:[19,-69],mf:[-13,-57]},
+  trota:{c:[0,-47.500],a:7,n:[8,-4],f:[-16,-11],mn:[-10,-58],mf:[21,-65]},
+  parado:{c:[0,-47.500],a:2,n:[-9,-4],f:[9,-4],mn:[-17,-53],mf:[17,-54]},
+  marca:{c:[-1,-41.500],a:15,n:[-15,-4],f:[13,-4],mn:[-11,-47],mf:[25,-54]},
+  ataja:{c:[-1,-38.500],a:15,n:[-16,-4],f:[15,-4],mn:[-15,-42],mf:[30,-49],cn:-1},
+  festeja:{c:[0,-47.500],a:-2,n:[-8,-4],f:[8,-15],mn:[-19,-111],mf:[17,-111],cn:1,cf:-1},
+  lamenta:{c:[0,-47.500],a:3,n:[-8,-4],f:[8,-4],mn:[-6,-97],mf:[11,-96],cn:1,cf:-1,g:10},
+  llega:{c:[0,-47],a:13,n:[-22,-15],f:[14,-5],mn:[27,-86],mf:[31,-79],cn:-1},
+  estira:{c:[0,-47],a:5,n:[-12,-6],f:[7,-2],mn:[12,-109],mf:[19,-104],cn:1,cf:-1,g:8}};
+const BR=()=>{const[a,b]=colores(S.teams[M.bos]);return{a,b,fr:1,sh:'#14263A',me:b,mv:a,bo:'#F2F4F8'};},NA={a:'#F4F6FA',b:'#2A4FA8',sh:'#2A4FA8',me:'#2A4FA8',mv:'#E2483F',bo:'#1B2230'},AR={a:'#E79A45',b:'#A8641C',sh:'#26324A',me:'#E79A45',mv:'#A8641C',bo:'#F2F4F8',gu:'#F2F4F8'};
 let id=0;
+const ROD=[23.500,21.500],COD=[15.500,14.500];
+// la articulación del medio entre a y b, para huesos de largo l; q dice hacia qué lado dobla. Si b queda muy lejos, se acerca
+const dobla=(a,b,l,q)=>{let dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1;const mx=(l[0]+l[1])*.985;if(d>mx){dx*=mx/d;dy*=mx/d;d=mx;}const t=(l[0]*l[0]-l[1]*l[1]+d*d)/(2*d),h=Math.sqrt(Math.max(0,l[0]*l[0]-t*t))*q,u=[dx/d,dy/d];return[[a[0]+u[0]*t-u[1]*h*-1,a[1]+u[1]*t+u[0]*h*-1],[a[0]+dx,a[1]+dy]];};
+// un músculo: dos redondeles de distinto tamaño unidos
+const hz=(a,b,r,s)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1])||.01,t=Math.atan2(b[1]-a[1],b[0]-a[0]),f=Math.acos(Math.max(-1,Math.min(1,(r-s)/d))),p=(c,q,o)=>`${R(c[0]+q*Math.cos(o))} ${R(c[1]+q*Math.sin(o))}`;
+  return`M${p(a,r,t+f)}L${p(b,s,t+f)}A${s} ${s} 0 ${s>r?1:0} 0 ${p(b,s,t-f)}L${p(a,r,t-f)}A${r} ${r} 0 ${r>=s?1:0} 0 ${p(a,r,t+f)}Z`;};
 function fig(po,k,{piel='#D9A27C',som='#B98160',pelo='#2A1C16',atras=0,num='',cor=0,izq=0}={}){
-  const p=PO[po],i='jgf'+(++id),s=(a,b,w,c,o='')=>`<path d="M${a.join(' ')}L${b.join(' ')}" stroke="${c}" stroke-width="${w}"${o}/>`,mez=(a,b,t)=>[R(a[0]+(b[0]-a[0])*t),R(a[1]+(b[1]-a[1])*t)];
-  const W=p.w,dx=p.h[0]-p.c[0],ho=W-1.5;
-  const pierna=([r,t],hx,osc)=>{const c=[p.c[0]+hx,p.c[1]+2],m=mez(c,r,.68),v=[t[0]-r[0],t[1]-r[1]],l=Math.hypot(...v),aj=Math.atan2(v[1],v[0])*180/Math.PI-90;
-    return s(c,r,8.500,osc?som:piel)+s(r,t,6.500,osc?som:piel)+s(mez(r,t,.24),t,7.600,k.me)+s(mez(r,t,.2),mez(r,t,.34),8.200,k.mv,' stroke-linecap="butt"')+`<path d="M-4.200 -2.500C-4.600 1 -4.600 4 -3.800 4H9.500C10.500 1.500 7.500 -.5 4 -1.500L3.600 -3Z" transform="translate(${t[0]} ${t[1]}) rotate(${R(Math.max(-8,Math.min(62,aj)))})" fill="${k.bo}"/>`+s(c,m,12,k.sh)+(osc?s(c,m,12,'#050B1C',' opacity=".22"'):'');};
-  const brazo=([e,m],lx,osc)=>{const h=[p.h[0]+lx,p.h[1]+4],q=mez(h,e,.78);return(osc?'':s(h,q,10.600,'#0B1530',' opacity=".18"'))+s(h,e,5.800,osc?som:piel)+s(e,m,5.200,osc?som:piel)+(k.gu?s(m,m,9,k.gu):s(m,m,6,osc?som:piel))+s(h,q,8.600,k.a)+s(mez(h,e,.6),mez(h,e,.9),8.800,k.b,' stroke-linecap="butt"')+(osc?s(h,q,8.600,'#050B1C',' opacity=".2"'):'');};
-  const T=`M${-W} -31C${-W+2} -35 -5 -36 0 -36C5 -36 ${W-2} -35 ${W} -31L${ho+1} -14L${ho} 3C4 5 -4 5 ${-ho} 3L${-ho-1} -14Z`,an=Math.atan2(dx,30)*180/Math.PI;
-  const [tx,ty]=p.t;
-  const cara=atras?`<path d="M-7.800 1C-9.500 -8 -5 -11 0 -11C5.500 -11 9 -7.500 7.900 0C7 4 4.500 7 0 7.200C-4 7 -7 5 -7.800 1Z" fill="${pelo}"/><path d="M6.500 -2C8.500 -1 8.300 4 5.500 6.500C5 4 5.500 0 6.500 -2Z" fill="${piel}"/>`
-    :`<path d="M-7.500 -1C-7.500 -8 -4 -10.500 1 -10.500C6 -10.500 8 -7 7.600 -1C7.300 4.500 4.500 9 1.500 9C-3 9 -7 5 -7.500 -1Z" fill="${piel}"/>${cor===1?`<path d="M-4 4C-1 6 5 6 7 3C6.500 7 4 9.200 1.500 9.200C-1.500 9.200 -3.500 7 -4 4Z" fill="${pelo}" opacity=".85"/>`:''}<path d="M-8 1C-10 -7 -6 -12.500 1 -12.300C7 -12.200 9.600 -8 8 -4.500C4 -4 0 -5 -2.500 -6.500C-3 -3 -5 0 -5.500 2.500Z" fill="${pelo}"/><circle cx="2" cy="-.6" r="1.050" fill="#1B1512"/><circle cx="6" cy="-.8" r=".95" fill="#1B1512"/>${po==='festeja'||po==='llega'?'<path d="M1 3.200Q4 4.200 6.600 2.800Q6 6.800 3.600 6.800Q1.500 6.600 1 3.200Z" fill="#fff"/>':''}`;
-  const cerca=brazo(p.bn,(p.dado?-1:1)*(W-3.500),0);
-  return`<g fill="none" stroke-linecap="round" stroke-linejoin="round">${brazo(p.bf,(p.dado?1:-1)*(W-3.500),1)}${pierna(p.f,-4,1)}${pierna(p.n,4,0)}${p.dado?cerca:''}
-<g transform="translate(${p.c[0]} ${p.c[1]}) rotate(${R(an)})"><clipPath id="${i}"><path d="${T}"/></clipPath><path d="${T}" fill="${k.a}"/><g clip-path="url(#${i})">${k.fr?[-8.600,-1.900,4.800].map(x=>`<rect x="${x}" y="-40" width="3.800" height="50" fill="${k.b}"/>`).join(''):''}<path d="M${-W-2} -40H${-W+4.500}L${-ho+3} 8H${-W-2}Z" fill="#0B1530" opacity=".16"/></g>${num?`<text class="jg-nu"${izq?' transform="scale(-1 1)"':''} x="0" y="${atras?-12.500:-7}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff" stroke="#0B1530" stroke-width="3.500" paint-order="stroke">${num}</text>`:''}</g>
-<path d="M${p.h[0]} ${p.h[1]}L${tx-1} ${ty+5}" stroke="${som}" stroke-width="7"/><g transform="translate(${tx} ${ty}) rotate(${p.g*.6})">${cara}</g>${p.dado?'':cerca}</g>`;
+  const p0=PO[po],p=atras?{...p0,n:p0.f,f:p0.n,mn:p0.mf,mf:p0.mn,cn:p0.cf,cf:p0.cn,...(p0.mf[1]>-75?{mn:[p0.c[0]+19+p0.a*.35,-51],cn:1}:{})}:p0,i='jgf'+(++id),an=p.a*Math.PI/180,L=(x,y)=>[p.c[0]+x*Math.cos(an)-y*Math.sin(an),p.c[1]+x*Math.sin(an)+y*Math.cos(an)],me=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],n=atras?1:-1;
+  const B=(a,b,w,c,o)=>[c,...(o?['#071022']:[])].map((q,j)=>`<path d="M${R(a[0])} ${R(a[1])}L${R(b[0])} ${R(b[1])}" stroke="${q}" stroke-width="${w}"${j?' opacity=".2"':''}/>`).join('');
+  const O=d=>`<path d="${d}" fill="#071022" opacity=".18"/>`,F=(d,c,o)=>`<path d="${d}" fill="${c}"/>${o?O(d):''}`;
+  const pierna=(t,l,o)=>{const c=L(l*4.200,-1),[r,q]=dobla(c,t,ROD,1),pl=o?som:piel,an2=Math.atan2(q[1]-r[1],q[0]-r[0])*180/Math.PI-90,lev=t[1]<-7,g=lev?Math.max(-10,Math.min(70,an2*.95)):Math.max(-6,Math.min(6,an2*.2)),ga=me(r,q,.36);
+    return F(hz(c,r,6,4.300),pl)+F(hz(r,me(r,q,.3),4.100,3.900),pl)
+      +F(hz(me(r,q,.24),ga,4.050,4.300)+hz(ga,q,4.300,2.700),k.me,o)+B(me(r,q,.13),me(r,q,.27),8.300,k.mv,o)
+      +`<g transform="translate(${R(q[0])} ${R(q[1])}) rotate(${R(g)})"><path d="M-3.100 -2.600C-4.400 .5 -4.600 2.600 -4 4H9.200C10.400 1.800 7.600 .2 4.600 -.8C3.200 -1.400 3 -2 2.900 -2.800Z" fill="${k.bo}"/>${o?'<path d="M-3.100 -2.600C-4.400 .5 -4.600 2.600 -4 4H9.200C10.400 1.800 7.600 .2 4.600 -.8C3.200 -1.400 3 -2 2.900 -2.800Z" fill="#071022" opacity=".18"/>':''}</g>`
+      +F(hz(c,me(c,r,.72),7,6.300),k.sh,0)+(o?O(hz(c,me(c,r,.72),7,6.300)):'');};
+  const brazo=(t,l,o,q)=>{const h=L(l*(l===n?9.600:8.200),-26.200),[c,m]=dobla(h,t,COD,q),pl=o?som:piel,ma=me(c,m,1.120);
+    if(k.gu)return F(hz(h,c,4.900,3.900)+hz(c,me(c,m,.92),3.900,3.200),k.a,o)+B(me(c,m,.8),me(c,m,.98),7.200,k.b,o)+F(hz(me(c,m,1),me(c,m,1.260),3.700,4.300)+hz(me(c,m,1.050),[me(c,m,1.200)[0]+(m[1]-c[1])*.24,me(c,m,1.200)[1]-(m[0]-c[0])*.24],1.700,1.700),k.gu,o);
+    return F(hz(h,c,3.900,3.200)+hz(c,m,3.200,2.300),pl)+F(hz(m,ma,2.500,2.700),pl)+(o?'':`<path d="${hz([h[0]+1,h[1]+1.300],[me(h,c,.8)[0]+1,me(h,c,.8)[1]+1.300],4.900,4.900)}" fill="#071022" opacity=".16"/>`)+F(hz(h,me(h,c,.5),4.900,4.900),k.a,o)+B(me(h,c,.5),me(h,c,.74),9.800,k.a,o)+B(me(h,c,.74),me(h,c,.9),9.800,k.b,o);};
+  const T='M-4.200 -31.600C-7 -31 -12.200 -30.600 -13 -25.500C-12.400 -20 -10.600 -15 -10 -9L-10 2.500C-5 5 5 5 9.600 2.500L9.600 -9C10.200 -15 11.600 -20 12 -25.500C11.400 -30.400 7 -31 4.200 -31.600Q0 -29 -4.200 -31.600Z';
+  const cu=L(0,-30),ca=[cu[0]+Math.sin(an*.7)*11.800+1.200,cu[1]-Math.cos(an*.7)*11.800],gi=R(p.a*.45+(p.g||0));
+  const cara=atras?`<ellipse cx="7" cy="1" rx="1.700" ry="2.500" fill="${som}"/><path d="M-7.400 1.500C-9 -7 -5 -10.800 0 -10.800C5.600 -10.800 8.700 -7 7.300 1C6.500 5 4 7.600 0 7.600C-3.800 7.600 -6.700 5.200 -7.400 1.500Z" fill="${piel}"/><path d="M-7.900 1.500C-9.800 -7.500 -5.300 -11.800 0 -11.800C6 -11.800 9.400 -7.500 7.900 .5C7 1.500 6.500 -.5 6 -1.500C5.600 2.500 4 5 0 5.200C-3.800 5 -6.600 4.600 -7.900 1.500Z" fill="${pelo}"/>`
+    :`<path d="M-6.900 -1.500C-7 -8 -3.500 -10.300 1 -10.300C5.800 -10.300 7.700 -7 7.300 -1.500C7 3.800 4.600 8.300 1.700 8.300C-2.500 8.300 -6.500 4.500 -6.900 -1.500Z" fill="${piel}"/>${cor===1?`<path d="M-4.500 2.500C-2 5 4 5.400 6.900 2.400C6.400 6.400 4 8.700 1.700 8.700C-1.300 8.700 -3.700 6.300 -4.500 2.500Z" fill="${pelo}" opacity=".85"/>`:''}<path d="M-7.600 -.5C-9.600 -8 -5.200 -12.300 1 -12.100C7 -12 9.300 -8.200 7.700 -4.600C5 -6.800 1.500 -6 -2.600 -6.900C-3.600 -4.600 -4.600 -3.300 -5 -.8Z" fill="${pelo}"/><ellipse cx="-5.700" cy="-.2" rx="1.700" ry="2.400" fill="${som}"/><circle cx="1.700" cy="-1.200" r="1" fill="#1B1512"/><circle cx="5.500" cy="-1.300" r=".9" fill="#1B1512"/>${po==='festeja'||po==='llega'?'<path d="M.8 2.700Q3.600 3.900 6 2.400Q5.500 6 3.200 6Q1.300 5.800 .8 2.700Z" fill="#fff"/>':cor===1?'':`<path d="M2.200 4.200Q3.800 4.800 5.200 4" stroke="${som}" stroke-width="1" fill="none" stroke-linecap="round"/>`}`;
+  const cabeza=`<path d="${hz(cu,[ca[0]-1,ca[1]+3],3.700,3.500)}" fill="${som}"/><g transform="translate(${R(ca[0])} ${R(ca[1])}) rotate(${gi})">${cara}</g>`;
+  const cn=p.cn??-1,cf=p.cf??-1,arr=p.mn[1]<-80; // con los brazos arriba, la cabeza va adelante del brazo lejano y el cercano no tapa la cara
+  return`<g>${brazo(p.mf,-n,1,cf)}${pierna(p.f,-n,1)}${pierna(p.n,n,0)}
+<g transform="translate(${p.c[0]} ${p.c[1]}) rotate(${p.a})"><clipPath id="${i}"><path d="${T}"/></clipPath><path d="M-10 -1H9.600V4C6 8 -6 8 -10 4Z" fill="${k.sh}"/><path d="${T}" fill="${k.a}"/><g clip-path="url(#${i})">${k.fr?[-10.400,-4.800,.8,6.400].map(x=>`<rect x="${x}" y="-40" width="2.900" height="50" fill="${k.b}"/>`).join(''):''}<path d="M${-n*14} -40H${-n*7.500}C${-n*5.500} -20 ${-n*6.500} -8 ${-n*6} 8H${-n*14}Z" fill="#071022" opacity=".14"/></g><path d="M-4.200 -31.400Q0 -28.400 4.200 -31.400" stroke="${k.fr?k.a:k.b}" stroke-width="1.700" fill="none" stroke-linecap="round"/>${num?`<text class="jg-nu"${izq?' transform="scale(-1 1)"':''} x="0" y="${atras?-11:-8.500}" text-anchor="middle" font-size="${atras?18:14}" font-weight="800" fill="#fff" stroke="#0B1530" stroke-width="3.200" stroke-linejoin="round" paint-order="stroke">${num}</text>`:''}</g>
+${arr&&po!=='lamenta'?brazo(p.mn,n,0,cn)+cabeza:cabeza+brazo(p.mn,n,0,cn)}</g>`;
 }
 const ALTO=2.5; // un poco más altos que en la realidad, para que se lean en el celular
 // j: {x,y,po,k,izq,al,...}: al = salto en metros
@@ -139,6 +155,7 @@ Object.assign(IC,{
 const boton=(k,t,q,d,c=C3[k])=>`<button class="btn" style="--c:${c}"><svg viewBox="0 0 52 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg><span><b>${t}</b><small><em>${q}</em>, ${d}</small></span></button>`;
 const YO={piel:'#E2AD86',som:'#C68B66',pelo:'#3B271D'};
 const orden=l=>l.sort((a,b)=>b.y*1-a.y*1+(a.x-b.x)*-.5);
+__mj.poses=()=>`<div class="ptd jg" style="background:#1F6B45"><svg viewBox="0 0 844 390" style="position:absolute;inset:0;width:100%;height:100%"><rect width="844" height="390" fill="#1F6B45"/>${Object.keys(PO).flatMap((k,i)=>[[k,i,0],[k,i,1]]).map(([k,i,q])=>`<g transform="translate(${45+i*84} ${175+q*195}) scale(1.35)">${fig(k,q?(k==='ataja'||k==='estira'?AR:BR()):(k==='ataja'?AR:NA),{num:q?9:'',atras:q&&k!=='ataja'&&k!=='estira'?1:0,cor:i%2})}</g>`).join('')}</svg></div>`;
 __mj.jugada=()=>{
   const P=CAM(),B=BR(),yo={x:-22.1,y:.6,po:'lleva',k:B,num:19,atras:1,...YO},ra={x:-19.8,y:11.1,po:'corre',k:B,piel:'#8A5A3C',som:'#6F452C',pelo:'#17120F'};
   const J=[yo,ra,{x:-8.2,y:-10,po:'trota',k:B,pelo:'#8A5227',piel:'#F0C3A0',som:'#DDA47F'},
@@ -186,7 +203,7 @@ __mj.jugadavol=()=>{
 __mj.jugadagol=()=>{
   const P=CAMG(),B=BR(),[a,b]=colores(S.teams[M.bos]);
   const J=[{x:-10.7,y:2,po:'festeja',k:B,al:.35,...YO},{x:-14.2,y:4.6,po:'llega',k:B,piel:'#8A5A3C',som:'#6F452C',pelo:'#17120F'},
-    {x:-4.6,y:4.6,po:'lamenta',k:NA,izq:1,piel:'#C48A62',som:'#A87049',pelo:'#120E0C'},{x:-2.2,y:-1.6,po:'ataja',k:AR,izq:1,gi:-78}];
+    {x:-4.6,y:4.6,po:'lamenta',k:NA,izq:1,piel:'#C48A62',som:'#A87049',pelo:'#120E0C'},{x:-3.6,y:-1.2,po:'estira',k:AR,izq:1,gi:-78}];
   return`<div class="ptd jg"><svg class="jg-c" viewBox="0 0 844 390" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gol: la pelota en la red y tu jugador festejando">${cancha(P)}${red(P)}${pelota(P,1.3,-1.3,.1)}${palos(P)}${orden(J).map(j=>pone(P,j)).join('')}</svg>
 <header class="pt-cab"><span class="pz"><b>Tu jugada</b><i class="num">2 de 4</i></span></header>${mjMarca(M.bos,M.nac,'1 - 1',"63'")}
 <div class="jg-fr" style="--c1:${a};--c2:${b}" role="status"><div class="jg-fo"><i class="jg-f1"></i><i class="jg-f2"></i></div><div class="jg-ca">${mjFig(M.cara,M.bos,0,{vb:'20 34 230 220',fondo:false})}</div><div class="jg-tx"><strong>¡Gol de Silvera!</strong><p><span class="num">Minuto 63</span>, encaraste y definiste</p></div></div>
