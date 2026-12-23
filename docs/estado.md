@@ -2,17 +2,18 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (23/12/2026, versión publicada v49)
+## Empezar acá (23/12/2026, versión publicada v50)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 50 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 51 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
 
-- **Mi jugador**: programado en la v41 (ver "Mi jugador en el juego", al final). Falta: que el usuario lo pruebe en el celular, la selección, la prensa, la tienda y los anuncios (escondidos hasta la app de Android), y pasar Sin anuncios y Editor a "Para todo el juego".
+- **Mi jugador**: programado en la v41 (ver "Mi jugador en el juego", al final). El usuario ya lo juega en su iPhone. La selección está desde la v50 (amistosos). Falta: eliminatorias, copa continental y Mundial (sin dibujar), la prensa (sin dibujar), la tienda y los anuncios (escondidos hasta la app de Android), y pasar Sin anuncios y Editor a "Para todo el juego".
+- **Regla del usuario (23/12)**: toda pantalla que no exista se genera primero con Nano Banana (en su Gemini, con su compu prendida) y después se adapta con la skill `ui-con-autor`. No dibujar pantallas nuevas de cero.
 - **Sonidos** (v47): hinchada, pito, "uuh", pelota, festejo del título y botones, todos grabaciones reales y libres. Al usuario le gustan; el toque de los botones lo eligió él (v49). **Música: descartada el 23/12** (nada hecho con inteligencia artificial, y las canciones de verdad traen líos de permisos). No volver a proponerla.
 - **Preguntado y sin respuesta**: que atacar, defender y los cambios pesen más en el partido (hoy mueven poco).
 - **App de Android**: trabada en horizontal, compras y anuncios, cuenta de Google Play y prueba cerrada con 12 personas durante 14 días.
@@ -370,3 +371,13 @@ El usuario descartó la música y pidió más sonidos, como Soccer Champs: algun
 ## v49 (23/12/2026): el toque de los botones
 
 De los ocho de `elige_toque.py`, el usuario eligió el 7: `click1` del paquete UI Audio de Kenney (CC0). Es `sonidos/abre.mp3`; para volver suena el mismo más grave.
+
+## v50 (23/12/2026): la selección en Mi jugador
+
+- **Cómo es**: cuatro doble fechas por año (`slFechas`). Si estás entre los 23 mejores de tu país, el botón de arriba dice "Te convocaron", se abre la lista (dibujo aprobado el 22/12) y se juegan dos amistosos con el mismo partido, jugadas y pantalla final que en el club. Si se pasa la fecha sin jugarlos, se resuelven solos.
+- **Archivos**: `misel.js`, `misel.css`, `misel_col.js` (camiseta y continente de 172 países, de memoria) y `parche_sel.py`, que va después de `parche_mjug.py`.
+- **El truco**: mientras dura, `S.mc` es la selección y `S.mj.sl.c` guarda lo del club (con tu técnico, hinchada y números del año). `slSale` lo devuelve. Las selecciones existen en `S.teams` y `S.jug` solo ese rato (`sel:URU`). Lo acumulado queda en `S.mj.se`.
+- **Quién va** (`slMeVen`): tu nivel, cómo venís jugando, si sos titular en tu club y lo que piensa el seleccionador. De cada puesto van dos o tres (`SL_Q`). Si en la partida hay menos de 40 jugadores de un país, se completa con inventados al nivel de `SL_NV` (medido con el paquete Mundo con `t_sel_niv.py`), corregido según lo que le falta al paquete (`SL_DE`).
+- **Lo que deja**: cansancio, lesiones y algo de hinchada en tu club. En Mi carrera, la franja de abajo muestra la camiseta de tu país con partidos y goles.
+- **Medido** (`t_mjug_sim.py`): una gran carrera uruguaya debuta a los 20 a 22 y termina con 84 a 110 partidos; una del montón, de 0 a 21; una floja, casi nunca.
+- **Pruebas**: `t_sel.py [ANCHOxALTO] [PAIS] [paquete] [puesto]` (todo con toques, cerrando el juego en el medio) y `t_sel_car.py`.

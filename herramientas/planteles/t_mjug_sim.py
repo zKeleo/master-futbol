@@ -18,7 +18,7 @@ JS=r'''(()=>{window.__carrera=(como,pu,PA)=>{
   const O=M.of||[];if(!O.length){nuevaTemporada();continue;}
   const o=como==='malo'?O.slice().sort((a,b)=>S.teams[b.t].lv-S.teams[a.t].lv)[0]:como==='medio'?O.slice().sort((a,b)=>b.s-a.s)[0]:O.slice().sort((a,b)=>(b.d>=-3)-(a.d>=-3)||S.teams[b.t].lv-S.teams[a.t].lv)[0];mjFirma(o);
  }
- return{R,E,ms:Math.round((performance.now()-t0)/R.length),peso:JSON.stringify(S).length};};})()'''
+ return{R,E,se:S.mj.se&&{y:S.mj.se.y0-S.mj.y0+17,ve:S.mj.se.ve,pj:S.mj.se.an.pj,g:S.mj.se.an.g,no:+(S.mj.se.an.no/Math.max(1,S.mj.se.an.nn)).toFixed(2)},ms:Math.round((performance.now()-t0)/R.length),peso:JSON.stringify(S).length};};})()'''
 async def c(pg,ev,foto):
     await ev("()=>{window.S0=JSON.stringify(S)}");await ev("async()=>{await mjCarga()}");await pg.evaluate('c=>__t(c)',JS);tot={}
     for como in (sys.argv[5].split(',') if len(sys.argv)>5 else ['bueno','medio','malo']):
@@ -27,7 +27,7 @@ async def c(pg,ev,foto):
                 r=await pg.evaluate('a=>__t("(a)=>{S=normalizar(JSON.parse(window.S0));PLANT.clear();CLAS_DE=null;usarPaises(S.paises);return __carrera(a[0],a[1],a[2])}")(a)',[como,pu,PA])
                 if r['E']: print('ERROR',r['E'])
                 tot.setdefault(como,[]).append(r['R'])
-                R=r['R'];print(como,pu,'ms/año',r['ms'],'nv',[x[1] for x in R][::2],'pico',max(x[1] for x in R),'club',max(x[6] for x in R),'| g',sum(x[3] for x in R),'a',sum(x[4] for x in R),'pj',sum(x[2] for x in R),'nota %.2f'%(sum(x[5]*x[2] for x in R)/max(1,sum(x[2] for x in R))),'tít',sum(x[8] for x in R),'|',' > '.join(dict.fromkeys(f'{x[9]} {x[6]}' .rsplit(' ',1)[0] for x in R)))
+                R=r['R'];print(como,pu,'ms/año',r['ms'],'nv',[x[1] for x in R][::2],'pico',max(x[1] for x in R),'club',max(x[6] for x in R),'| sel',r['se'],'| g',sum(x[3] for x in R),'a',sum(x[4] for x in R),'pj',sum(x[2] for x in R),'nota %.2f'%(sum(x[5]*x[2] for x in R)/max(1,sum(x[2] for x in R))),'tít',sum(x[8] for x in R),'|',' > '.join(dict.fromkeys(f'{x[9]} {x[6]}' .rsplit(' ',1)[0] for x in R)))
                 if N*len(PU)==1:
                     for x in R: print('   ',x)
     await ev("()=>{MJ_VA=null;ui.tab='mjCar';ui.rev=null;render()}");await foto('sim-carrera')

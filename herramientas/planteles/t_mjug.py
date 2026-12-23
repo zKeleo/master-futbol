@@ -60,4 +60,4 @@ async def c(pg,ev,foto):
     await pg.click('[data-act=mjFirma]');await foto('14otroanio');print('firmó',antes,'->',await ev("()=>JSON.stringify([S.mc.club,nombre(S.mc.club),S.year,mjEdad(),S.mj.ct,S.jug[S.mc.club].filter(j=>j[13]).length,Object.values(S.jug).flat().filter(j=>j[13]).length])"))
     await pg.click('#tabs [data-v=mjCar]');await foto('15carrera2')
     print('perfil',await ev("()=>[PF.mj,PF.ti]"));await pg.click('[data-act=tab][data-v=inicio]');await foto('16inicio');await pg.click('[data-act=partidas]');await foto('17partidas');await pg.click('[data-act=paAbrir]');await pg.wait_for_timeout(500);print('vuelve a',await ev("()=>ui.tab"))
-corre(c,W,H,PQ)
+if __name__=='__main__': corre(c,W,H,PQ)

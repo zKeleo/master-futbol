@@ -1,0 +1,15 @@
+/* Mi jugador: la convocatoria a la selección */
+.sl{flex-direction:row!important;gap:22px!important;padding:0 24px 0 0!important}
+.sl-y{position:relative;flex:0 0 292px;clip-path:polygon(0 0,100% 0,calc(100% - 46px) 100%,0 100%);background:#16244A}.sl-y svg{position:absolute;inset:0}
+.sl-d{flex:1;min-width:0;display:flex;flex-direction:column;padding:16px 0;margin-left:-18px}
+.sl h1{margin:0;font:800 38px/1 var(--tit);color:#fff}.sl-d>p{margin:4px 0 11px;font-size:14px;color:#C9D8EE;white-space:nowrap}
+.sl-h{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px;padding:12px 18px 8px;background:#F3F1E7;color:#1B2540;border-radius:3px;transform:rotate(-.6deg);box-shadow:0 3px 0 #C9C6B6}
+.sl-h>div{display:flex;flex-direction:column;min-width:0}.sl-h h2{margin:0 0 4px;font:800 17px/1 var(--tit);color:#2C5C93}
+.sl-h ul{flex:1;min-height:0;margin:0;padding:0;list-style:none;display:grid;grid-template-rows:repeat(7,minmax(0,1fr));align-items:center;font-size:13.5px;line-height:1.2;white-space:nowrap}
+.sl-h li.l{font-size:12px;letter-spacing:-.02em}
+.sl-h .yo{position:relative;isolation:isolate;font-weight:700}.sl-h .yo::before{content:"";position:absolute;z-index:-1;inset:-3px -8px;background:#A9D5F5;transform:rotate(-1.2deg) skewX(-10deg);border-radius:3px}
+.sl-f{display:flex;align-items:center;gap:22px;margin-top:14px}.sl-p{white-space:nowrap}.sl-p b{display:block;font:800 19px/1.05 var(--tit)}.sl-p span{font-size:12.5px;color:var(--texto2)}.sl-p.ya b{color:var(--texto2)}.sl-f .btn{margin-left:auto;margin-right:6px;min-height:46px;padding:0 22px;white-space:nowrap}
+.ca-u b.l{font-size:15.5px!important}
+@media(max-width:790px),(max-height:375px){.ca-pm{display:none}.sl{gap:16px!important;padding-right:16px!important}.sl-y{flex-basis:236px}.sl-d{padding:12px 0}.sl h1{font-size:33px}.sl-d>p{font-size:13px;margin-bottom:8px}.sl-h{padding:9px 14px 6px}.sl-h h2{font-size:16px}.sl-h ul{font-size:12.5px}.sl-h li.l{font-size:11.5px}.sl-f{gap:16px;margin-top:10px}.sl-p b{font-size:17px}.sl-f .btn{min-height:44px;padding:0 16px}}
+@media(min-width:1000px) and (min-height:600px){.sl{gap:36px!important;padding-right:48px!important}.sl-y{flex-basis:420px}.sl-d{padding:60px 0;margin-left:-30px;max-height:760px;align-self:center;height:100%;box-sizing:border-box}.sl h1{font-size:60px}.sl-d>p{font-size:19px;margin:8px 0 22px}.sl-h{padding:26px 34px 20px}.sl-h h2{font-size:25px;margin-bottom:10px}.sl-h ul{font-size:19px}.sl-h li.l{font-size:17px}.sl-f{gap:38px;margin-top:28px}.sl-p b{font-size:28px}.sl-p span{font-size:16px}.sl-f .btn{min-height:58px;font-size:23px;padding:0 34px}}
+.dot.lis{background:linear-gradient(var(--c2,#888) 27%,var(--c1,#888) 27%)}
