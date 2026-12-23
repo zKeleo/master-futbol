@@ -2,6 +2,23 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
+## Empezar acá (chat nuevo, 22/12/2026, versión publicada v40)
+
+1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
+2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
+3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
+4. Publicar: anotar acá y `bash pub.sh 41 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
+
+### Qué sigue
+
+- **Mi jugador**: el modo que falta. Primero se dibuja en el lienzo y él da el ok. Todavía no arrancó.
+- **Música y más sonidos** (pito, hinchada, "uuh"): los hechos por código no le gustaron. Usar audios que mande él. Falta que diga qué estilo de música imagina.
+- **Preguntado y sin respuesta**: que atacar, defender y los cambios pesen más en el partido (hoy mueven poco).
+- **App de Android**: trabada en horizontal, compras y anuncios, cuenta de Google Play y prueba cerrada con 12 personas durante 14 días.
+- **Planteles**: repetir la recolección después del mercado de enero.
+- Tercer lugar de partidas guardadas, segundas divisiones que faltan, y clásicos y colores de los clubes nuevos.
+
 ## Dónde está todo
 
 - Juego: https://zkeleo.github.io/master-futbol/ (repo `zKeleo/master-futbol`, rama `main`, GitHub Pages).
@@ -70,7 +87,7 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - Sacar los anuncios con un pago único.
 - Los paquetes con escudos y nombres reales no se venden: no son nuestros y es lo que más riesgo trae en Google Play.
 
-## Lo que sigue
+## Lista vieja de lo que seguía (21/12; manda "Qué sigue", arriba)
 
 1. Segundas divisiones de los países que no la tienen.
 3. Los clásicos de los clubes nuevos y sus colores (varios sin color cargado).
@@ -251,7 +268,7 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 
 ## v39: el grito de gol del usuario
 - `sonidos/gol.mp3` sale de un audio que mandó el usuario: arranca en el segundo 3,1 (donde explota la tribuna), dura 3 segundos y se apaga junto con la pausa del gol. Suena solo con los goles tuyos. `SON_HAY` en `mipart.js` lista los sonidos que hay; los demás esperan archivos. El interruptor de Configuración volvió.
-- **Pendiente antes de Google Play**: el audio es de un video de la Conmebol (Instagram de la Libertadores). Hay que cambiarlo por una grabación propia o una con licencia libre.
+- El audio decía en sus datos que salía del Instagram de la Conmebol. El usuario aclaró (22/12) que esos datos son falsos y que no tiene copyright. Se queda. Antes de Google Play conviene que guarde el original por si hay un reclamo.
 - Prueba: `t_son.py` (y `t_son.py webkit` para Safari).
 
 ## v40: los cambios son un borrador y el segundo toque se nota
