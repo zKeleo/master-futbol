@@ -167,13 +167,14 @@ function pvTic(ms=0){
 }
 /* --- los sonidos: se bajan la primera vez que hacen falta y se apagan en Configuración --- */
 const SON={},SON_V={gol:1,contra:.55,uh:.5,pito:.4,pito2:.4,pito3:.45,tribuna:.2};let sonC=null,sonF=null;
-const SON_SI=false; // en espera de sonidos nuevos
-function sonCtx(){if(!SON_SI||AJ.mudo)return null;try{if(!sonC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;sonC=new C();}if(sonC.state!=='running')sonC.resume();}catch(e){return null;}return sonC;}
+// los que hay. Los demás (contra, uh, pito, tribuna) esperan archivos: se suman acá y en sonidos/
+const SON_HAY=['gol'];
+function sonCtx(){if(AJ.mudo)return null;try{if(!sonC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;sonC=new C();}if(sonC.state!=='running')sonC.resume();}catch(e){return null;}return sonC;}
 function sonTrae(n){return SON[n]=SON[n]||fetch('sonidos/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>sonC.decodeAudioData(b,ok,no))).catch(()=>{delete SON[n];return null;});}
-function son(n,rep){const c=n&&sonCtx();if(!c)return;sonTrae(n).then(b=>{if(!b||AJ.mudo||rep&&!sonF)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=!!rep;g.gain.value=SON_V[n]||.5;s.connect(g).connect(c.destination);s.start();if(rep){if(sonF.s)try{sonF.s.stop();}catch(e){}sonF.s=s;sonF.g=g;}});}
+function son(n,rep){const c=n&&SON_HAY.includes(n)&&sonCtx();if(!c)return;sonTrae(n).then(b=>{if(!b||AJ.mudo||rep&&!sonF)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=!!rep;g.gain.value=SON_V[n]||.5;s.connect(g).connect(c.destination);s.start();if(rep){if(sonF.s)try{sonF.s.stop();}catch(e){}sonF.s=s;sonF.g=g;}});}
 // la tribuna de fondo suena solo mientras corre el partido
 function sonFondo(si){
-  if(si&&!sonF&&sonCtx()){sonF={};son('tribuna',true);for(const n of['gol','contra','uh','pito2','pito3'])sonTrae(n);}
+  if(si&&!sonF&&sonCtx()){sonF={};son('tribuna',true);for(const n of SON_HAY)sonTrae(n);}
   else if(!si&&sonF){const f=sonF;sonF=null;if(f.s){try{f.g.gain.linearRampToValueAtTime(0,sonC.currentTime+.5);f.s.stop(sonC.currentTime+.6);}catch(e){}}}
 }
 function pvFesteja(p,mio){
@@ -237,11 +238,11 @@ function vPvFin(p,t){
 }
 function pvAct(a,v){
   const p=pvA();
-  if(a==='pvSeg'){pvSigue();guardar();return true;}if(!p)return true;
+  sonCtx();if(a==='pvSeg'){pvSigue();guardar();return true;}if(!p)return true;
   switch(a){
     case'pvSale':delete S.mc.pv;ui.tab='mcSem';guardar();return true;
     case'pvEq':delete S.mc.pv;ui.tab='mcEq';ui.estT='once';ui.mcSel=null;guardar();return true;
-    case'pvIr':p.st='viv';p.pa=0;son('pito');guardar();return true;
+    case'pvIr':p.st='viv';p.pa=0;sonCtx();son('pito');guardar();return true;
     case'pvYa':pvSolo(p);pvCierra();pvSigue();guardar();return true;
     case'pvFin':pvSolo(p);son('pito3');ui.pvf=pvCierra();return true;
     case'pvInicio':p.pa=1;ui.tab='inicio';guardar();return true;

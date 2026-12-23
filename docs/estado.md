@@ -248,3 +248,8 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - El estilo salió de una idea de Nano Banana que pidió el usuario: cada equipo en su placa inclinada, la del que pasó en azul claro, la de tu club en blanco y las líneas claras siguiendo al que avanza. Se le sacaron las estrellas y los textos repetidos.
 - `llSiglas`: tres letras por club, sin repetir en la misma copa.
 - Pruebas: `t_llav.py`, `mide_llav.py PAIS PAQUETE` (nada cortado en cinco tamaños) y `t_llnom.py` (los nombres más largos).
+
+## v39: el grito de gol del usuario
+- `sonidos/gol.mp3` sale de un audio que mandó el usuario: arranca en el segundo 3,1 (donde explota la tribuna), dura 3 segundos y se apaga junto con la pausa del gol. Suena solo con los goles tuyos. `SON_HAY` en `mipart.js` lista los sonidos que hay; los demás esperan archivos. El interruptor de Configuración volvió.
+- **Pendiente antes de Google Play**: el audio es de un video de la Conmebol (Instagram de la Libertadores). Hay que cambiarlo por una grabación propia o una con licencia libre.
+- Prueba: `t_son.py` (y `t_son.py webkit` para Safari).

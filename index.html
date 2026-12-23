@@ -2676,13 +2676,14 @@ function pvTic(ms=0){
 }
 /* --- los sonidos: se bajan la primera vez que hacen falta y se apagan en Configuración --- */
 const SON={},SON_V={gol:1,contra:.55,uh:.5,pito:.4,pito2:.4,pito3:.45,tribuna:.2};let sonC=null,sonF=null;
-const SON_SI=false; // en espera de sonidos nuevos
-function sonCtx(){if(!SON_SI||AJ.mudo)return null;try{if(!sonC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;sonC=new C();}if(sonC.state!=='running')sonC.resume();}catch(e){return null;}return sonC;}
+// los que hay. Los demás (contra, uh, pito, tribuna) esperan archivos: se suman acá y en sonidos/
+const SON_HAY=['gol'];
+function sonCtx(){if(AJ.mudo)return null;try{if(!sonC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;sonC=new C();}if(sonC.state!=='running')sonC.resume();}catch(e){return null;}return sonC;}
 function sonTrae(n){return SON[n]=SON[n]||fetch('sonidos/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>sonC.decodeAudioData(b,ok,no))).catch(()=>{delete SON[n];return null;});}
-function son(n,rep){const c=n&&sonCtx();if(!c)return;sonTrae(n).then(b=>{if(!b||AJ.mudo||rep&&!sonF)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=!!rep;g.gain.value=SON_V[n]||.5;s.connect(g).connect(c.destination);s.start();if(rep){if(sonF.s)try{sonF.s.stop();}catch(e){}sonF.s=s;sonF.g=g;}});}
+function son(n,rep){const c=n&&SON_HAY.includes(n)&&sonCtx();if(!c)return;sonTrae(n).then(b=>{if(!b||AJ.mudo||rep&&!sonF)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=!!rep;g.gain.value=SON_V[n]||.5;s.connect(g).connect(c.destination);s.start();if(rep){if(sonF.s)try{sonF.s.stop();}catch(e){}sonF.s=s;sonF.g=g;}});}
 // la tribuna de fondo suena solo mientras corre el partido
 function sonFondo(si){
-  if(si&&!sonF&&sonCtx()){sonF={};son('tribuna',true);for(const n of['gol','contra','uh','pito2','pito3'])sonTrae(n);}
+  if(si&&!sonF&&sonCtx()){sonF={};son('tribuna',true);for(const n of SON_HAY)sonTrae(n);}
   else if(!si&&sonF){const f=sonF;sonF=null;if(f.s){try{f.g.gain.linearRampToValueAtTime(0,sonC.currentTime+.5);f.s.stop(sonC.currentTime+.6);}catch(e){}}}
 }
 function pvFesteja(p,mio){
@@ -2746,11 +2747,11 @@ function vPvFin(p,t){
 }
 function pvAct(a,v){
   const p=pvA();
-  if(a==='pvSeg'){pvSigue();guardar();return true;}if(!p)return true;
+  sonCtx();if(a==='pvSeg'){pvSigue();guardar();return true;}if(!p)return true;
   switch(a){
     case'pvSale':delete S.mc.pv;ui.tab='mcSem';guardar();return true;
     case'pvEq':delete S.mc.pv;ui.tab='mcEq';ui.estT='once';ui.mcSel=null;guardar();return true;
-    case'pvIr':p.st='viv';p.pa=0;son('pito');guardar();return true;
+    case'pvIr':p.st='viv';p.pa=0;sonCtx();son('pito');guardar();return true;
     case'pvYa':pvSolo(p);pvCierra();pvSigue();guardar();return true;
     case'pvFin':pvSolo(p);son('pito3');ui.pvf=pvCierra();return true;
     case'pvInicio':p.pa=1;ui.tab='inicio';guardar();return true;
@@ -4953,7 +4954,7 @@ function vConf(){
   if(ui.pf==='cred')return pfMarco(pfCab('Créditos y privacidad','cfAbre'),`<div class="p2 cfg"><section><h2>Quién hizo qué</h2><p>Master Fútbol es un juego de Keleo. La letra de los títulos es Saira Condensed, de Omnibus-Type, con licencia SIL Open Font. El logo y el ícono se hicieron con inteligencia artificial.</p><p>Los nombres y escudos de los clubes son de sus dueños. El juego no tiene relación con ellos ni con ninguna liga.</p></section><section><h2>Tus datos</h2><p>Tus partidas, tu perfil y tu configuración se guardan solo en este celular. El juego no los manda a ningún lado.</p><p>Se conecta a internet para bajar paquetes de clubes y versiones nuevas del juego.</p></section></div>`);
   if(ui.pf==='packs'){const T=PQ().filter(p=>!p.une&&pqBajado(p));return pfMarco(pfCab('Paquetes bajados','cfAbre'),`<div class="p2"><section><p>Borrar un paquete no toca tus partidas. Si lo volvés a necesitar, se baja de nuevo.</p>${T.length?T.map(p=>`<div class="cr2"><span>${esc(p.nombre)}<small>${p.clubes} clubes, ${mbTxt(p.bytes)} MB</small></span><button class="btn chico" data-act="cfBorra" data-v="${esc(p.id)}">Borrar</button></div>`).join(''):'<div class="cr2"><span>Todavía no bajaste ninguno</span></div>'}</section></div>`);}
   const r=AJ.ritmo||(!S.sinElegir&&S.config.ritmo)||'auto',T=PQ().filter(p=>!p.une&&pqBajado(p)),fila=(t,s,b)=>`<div class="cr2"><span>${t}${s?`<small>${s}</small>`:''}</span>${b||''}</div>`,bot=(a,t)=>`<button class="btn chico" data-act="${a}">${t}</button>`;
-  return pfMarco(pfCab('Configuración'),`<div class="p2 cfg"><section><h2>El juego</h2><div class="cr2 col"><span>Cómo aparecen los resultados</span><div class="seg">${[['auto','De a uno'],['toque','Tocando'],['todos','Todos juntos']].map(([k,t])=>`<button data-act="cfRitmo" data-v="${k}" aria-pressed="${r===k}">${t}</button>`).join('')}</div></div><div class="cr2"><span>Animaciones</span><button class="sw" role="switch" aria-checked="${!AJ.quieto}" data-act="cfAnim" aria-label="Animaciones"><i></i></button></div>${fila('Paquetes bajados',T.length?`${T.map(p=>esc(p.nombre)).join(', ')}, ${mbTxt(T.reduce((a,p)=>a+(p.bytes||0),0))} MB`:'Ninguno por ahora',bot('cfPacks','Ver'))}</section>
+  return pfMarco(pfCab('Configuración'),`<div class="p2 cfg"><section><h2>El juego</h2><div class="cr2 col"><span>Cómo aparecen los resultados</span><div class="seg">${[['auto','De a uno'],['toque','Tocando'],['todos','Todos juntos']].map(([k,t])=>`<button data-act="cfRitmo" data-v="${k}" aria-pressed="${r===k}">${t}</button>`).join('')}</div></div><div class="cr2"><span>Sonido</span><button class="sw" role="switch" aria-checked="${!AJ.mudo}" data-act="cfSon" aria-label="Sonido"><i></i></button></div><div class="cr2"><span>Animaciones</span><button class="sw" role="switch" aria-checked="${!AJ.quieto}" data-act="cfAnim" aria-label="Animaciones"><i></i></button></div>${fila('Paquetes bajados',T.length?`${T.map(p=>esc(p.nombre)).join(', ')}, ${mbTxt(T.reduce((a,p)=>a+(p.bytes||0),0))} MB`:'Ninguno por ahora',bot('cfPacks','Ver'))}</section>
 <section><h2>Tus partidas</h2>${S.sinElegir?'':fila('Guardar una copia','La partida abierta, en un archivo',bot('partidaGuardar','Guardar'))}${fila('Abrir una copia','Desde un archivo que guardaste',bot('partidaArchivo','Abrir'))}${tiApp()&&tiApp().restaurar?fila('Recuperar compras','',bot('cfCompras','Recuperar')):''}${tiApp()?'':fila('Google Play','Vas a poder conectar tu cuenta en la app de Android')}${fila('Créditos y privacidad','',bot('cfCred','Leer'))}<input type="file" accept=".json,application/json" data-ch="fPartida" id="fPartida" hidden>${ui.packMsg?`<p class="${ui.packMsg.err?'aviso':'nota'}" role="status">${esc(ui.packMsg.t)}</p>`:''}</section></div>`);
 }
 const ajAplica=()=>document.documentElement.classList.toggle('quieto',!!AJ.quieto);ajAplica();
@@ -4965,7 +4966,7 @@ function pfAct(a,v,id){
   if(a==='pfC')PF.e[id]=v;else if(a==='pfPat')PF.e.pat=+v;else if(a==='pfFor')PF.e.forma=+v;
   if(/^pf(C|Pat|For)$/.test(a)){pfPone();return true;}
   if(a==='cfAbre'){ui.pf='conf';ui.packMsg=null;setTimeout(bvPreguntar);return true;}
-  if(a==='cfSon'){AJ.mudo=!AJ.mudo;try{localStorage.setItem(AJ_CLAVE,JSON.stringify(AJ));}catch(e){}if(AJ.mudo)sonFondo(false);else son('pito');return true;}
+  if(a==='cfSon'){AJ.mudo=!AJ.mudo;try{localStorage.setItem(AJ_CLAVE,JSON.stringify(AJ));}catch(e){}if(AJ.mudo)sonFondo(false);else son('gol');return true;}
   if(a==='cfPacks'){ui.pf='packs';return true;}
   if(a==='cfCred'){ui.pf='cred';return true;}
   if(a==='cfRitmo'){ajPone('ritmo',v);if(!S.sinElegir){S.config.ritmo=v;guardar();}return true;}
