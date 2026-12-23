@@ -123,7 +123,7 @@ __mj.jugada=()=>{
   return`<div class="ptd jg"><svg class="jg-c" viewBox="0 0 844 390" preserveAspectRatio="xMidYMid slice" role="img" aria-label="La jugada vista desde arriba: tenés la pelota cerca del área, con Ramírez a la izquierda y un defensa adelante">${cancha(P)}${red(P)}${palos(P)}
 ${trazo(P,bez([bal[0]+.15,bal[1]+.75],[-13.4,8.6],[-.1,-2.2]),C3.tiro,'tiro')}${trazo(P,[[-22.9,2.3],[-23.5,4.8],[-22.6,8],[-20.35,10.6]],C3.pase,'pase')}${trazo(P,[[bal[0]+.3,bal[1]-.6],[-18.2,-5],[-14.8,-5.1],[-10.8,-3.3]],C3.encara,'encara')}
 <ellipse cx="${R(yx)}" cy="${R(yy)}" rx="${R(ye*1.15)}" ry="${R(ye*.62)}" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="2.400"/>${orden(J,P).map(j=>pone(P,j)+(j===yo?pelota(P,...bal):'')).join('')}${letrero(rx+3,ry-re*ALTO*1.02-7,'Ramírez')}${letrero(yx,yy+ye*.62+15,'Silvera')}</svg>
-<header class="pt-cab"><span class="pz"><b>Tu jugada</b><i class="num">2 de 4</i></span></header>${mjMarca(M.bos,M.nac,'0 - 1',"63'")}
+<header class="pt-cab"></header>${mjMarca(M.bos,M.nac,'0 - 1',"63'")}
 <div class="jg-op">${boton('tiro','Pegarle al arco','Difícil','tu remate es 62')}${boton('pase','Pase a Ramírez','Fácil','tu pase es 58')}${boton('encara','Encarar','Parejo','tu gambeta es 66')}</div></div>`;
 };
 /* --- según tu puesto: con la pelota el arco queda a la derecha; cuando te toca defender, a la izquierda --- */
@@ -132,7 +132,7 @@ const AQ={a:'#8F7AD6',b:'#6E59B8',sh:'#1C2440',me:'#8F7AD6',mv:'#6E59B8',bo:'#F2
 const anillo=(P,j)=>{const[x,y,e]=P(j.x,j.y);return`<ellipse cx="${R(x)}" cy="${R(y)}" rx="${R(e*1.15)}" ry="${R(e*.62)}" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="2.400"/>`;};
 const abajo=(P,j,t)=>{const[x,y,e]=P(j.x,j.y);return letrero(x,y+e*.62+15,t);},arriba=(P,j,t,dx=0,dy=0)=>{const[x,y,e]=P(j.x,j.y);return letrero(x+dx,y-e*ALTO*1.02-7+dy,t);};
 const escena=({P,desc,tr,J,yo,bal,let:L,nu,res,min,bot})=>`<div class="ptd jg"><svg class="jg-c" viewBox="0 0 844 390" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${desc}">${cancha(P)}${red(P)}${palos(P)}${tr}${anillo(P,yo)}${orden(J,P).map(j=>pone(P,j)+(j.pel?pelota(P,...bal):'')).join('')}${L}</svg>
-<header class="pt-cab"><span class="pz"><b>Tu jugada</b><i class="num">${nu}</i></span></header>${mjMarca(M.bos,M.nac,res,min)}<div class="jg-op an">${bot}</div></div>`;
+<header class="pt-cab"></header>${mjMarca(M.bos,M.nac,res,min)}<div class="jg-op an">${bot}</div></div>`;
 const PC={p1:{piel:'#8A5A3C',som:'#6F452C',pelo:'#17120F'},p2:{piel:'#F0C3A0',som:'#DDA47F',pelo:'#8A5227'},p3:{piel:'#C48A62',som:'#A87049',pelo:'#120E0C'},p4:{piel:'#D9A27C',som:'#B98160',pelo:'#241A15',cor:1},p5:{piel:'#F0C3A0',som:'#DDA47F',pelo:'#6B4425'},p6:{piel:'#E2AD86',som:'#C68B66',pelo:'#2A1C16'}};
 __mj.jugadadef=()=>{
   const P=espejo(CAM()),B=BR(),yo={x:-14.6,y:-3,m:[-22.400,3.900],po:'marca',k:B,num:4,...PC.p4},c={x:-23.5,y:4.4,m:[-12,.5],po:'lleva',k:NA,num:9,pel:1,...PC.p3},s={x:-14.9,y:11.5,m:[-4,4],mi:[-22.500,3.900],po:'corre2',k:NA,...PC.p2};
@@ -164,7 +164,7 @@ __mj.jugadagol=()=>{
   const J=[{x:-10.7,y:2,m:[-22,-16],po:'festeja',k:B,al:.35,...YO},{x:-14.2,y:4.6,m:[-10.700,2],po:'llega',k:B,piel:'#8A5A3C',som:'#6F452C',pelo:'#17120F'},
     {x:-4.6,y:4.6,m:[-9,-6],po:'lamenta',k:NA,piel:'#C48A62',som:'#A87049',pelo:'#120E0C'},{x:-2.700,y:1.100,ya:-118,mi:[1.300,-1.300],po:'estira',k:AR}];
   return`<div class="ptd jg"><svg class="jg-c" viewBox="0 0 844 390" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gol: la pelota en la red y tu jugador festejando">${cancha(P)}${red(P)}${pelota(P,1.3,-1.3,.1)}${palos(P)}${orden(J,P).map(j=>pone(P,j)).join('')}</svg>
-<header class="pt-cab"><span class="pz"><b>Tu jugada</b><i class="num">2 de 4</i></span></header>${mjMarca(M.bos,M.nac,'1 - 1',"63'")}
+<header class="pt-cab"></header>${mjMarca(M.bos,M.nac,'1 - 1',"63'")}
 <div class="jg-fr" style="--c1:${a};--c2:${b}" role="status"><div class="jg-fo"><i class="jg-f1"></i><i class="jg-f2"></i></div><div class="jg-ca">${mjFig(M.cara,M.bos,0,{vb:'20 34 230 220',fondo:false})}</div><div class="jg-tx"><strong>¡Gol de Silvera!</strong><p><span class="num">Minuto 63</span>, encaraste y definiste</p></div></div>
 <div class="jg-ga"><span>La hinchada <b>+6</b></span><span>El técnico <b>+4</b></span></div></div>`;
 };

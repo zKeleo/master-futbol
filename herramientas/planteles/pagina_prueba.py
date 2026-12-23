@@ -5,7 +5,7 @@ j=open(D+'mj_jugada.js').read()
 def trozo(a,b):i=j.index(a);return j[i:j.index(b,i)]
 cam=trozo('const R=n','// la cámara')+trozo('const mira=','const CAM=')+trozo('const pol=','const arco=')+trozo('const G=','function palos')
 K=open('/home/claude/img/kits.json').read()
-js='<script>'+open(D+'mj_fig3d.js').read()+';\n'+open(D+'mj_mueve.js').read()+';\n(()=>{'+cam+'\nwindow.mjV={...'+K+',P:mira([-46,-52,33],[-16,2,0],1320,741,185),red,W:844,H:390};})();\n'+open(D+'mj_prueba_vivo.js').read()+'</script>'
+js='<script>'+open(D+'mj_fig3d.js').read()+';\n'+open(D+'mj_captura.js').read()+';\n'+open(D+'mj_mueve.js').read()+';\n(()=>{'+cam+'\nwindow.mjV={...'+K+',P:mira([-46,-52,33],[-16,2,0],1320,741,185),red,W:844,H:390};})();\n'+open(D+'mj_prueba_vivo.js').read()+'</script>'
 import base64
 h=re.sub(r'url\((fuentes/[^)]+)\)',lambda m:'url(data:font/woff2;base64,'+base64.b64encode(open('/home/claude/master-futbol/'+m.group(1),'rb').read()).decode()+')',h)
 h=h.replace('</body>',js+'</body>');open('/home/claude/img/prueba-adentro.html','w').write(h)
