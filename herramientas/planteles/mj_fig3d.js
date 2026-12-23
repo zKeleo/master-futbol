@@ -23,7 +23,8 @@ const cas=l=>{const p=l.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]),x=(o,a,b)=>(a[
 const pol=l=>l.length<3?'':'M'+l.map(q=>R(q[0])+' '+R(q[1])).join('L')+'Z';
 // el contorno pasa suave por los puntos
 const sua=l=>{if(l.length<4)return pol(l);const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],f=q=>R(q[0])+' '+R(q[1]);let d='M'+f(m(l[l.length-1],l[0]));l.forEach((q,i)=>{d+='Q'+f(q)+' '+f(m(q,l[(i+1)%l.length]));});return d+'Z';};
-const ES=[];for(let i=0;i<=12;i++)for(let k=0;k<20;k++){const t=i/12*Math.PI,f=k/20*2*Math.PI;ES.push([Math.sin(t)*Math.cos(f),Math.sin(t)*Math.sin(f),Math.cos(t)]);}
+// la cabeza: con más puntos de cerca que de lejos
+const esf=(a,b)=>{const l=[];for(let i=0;i<=a;i++)for(let k=0;k<(i%a?b:1);k++){const t=i/a*Math.PI,f=k/b*2*Math.PI;l.push([Math.sin(t)*Math.cos(f),Math.sin(t)*Math.sin(f),Math.cos(t)]);}return l;},ESG=esf(12,20),ESC=esf(8,13);let ES=ESG;
 const BT=[[-1.500,8.600,6],[8,7.900,5.500],[18,9.700,6.200],[25.500,10.800,5.300],[29.500,7,4.300],[31.500,3.900,3.600]]; // el tronco: [alto, medio ancho, medio fondo]
 let id=0;
 /* La pose que se dibuja es una lista de direcciones, una por hueso (así se mezclan bien y se pueden usar movimientos grabados de personas):
@@ -45,7 +46,7 @@ function fig(P,j){
   const W=([f,l,u])=>[j.x+S*(f*cy-l*sy),j.y+S*(f*sy+l*cy),S*u+al];
   const Q=a=>P(...W(a)); // del cuerpo a la pantalla: x, y, y cuántos píxeles mide un metro ahí (más grande, más cerca)
   const c0=p.r,e0=Q(mas(c0,[0,0,15])),gr=uni([[8,0,0],[0,8,0],[0,0,8]].map(v=>Q(mas(mas(c0,[0,0,15]),v))[2]-e0[2])),ve=n=>pun(n,gr); // ve>0: esa cara mira a la cámara
-  const es=q=>q[2]*S;
+  const es=q=>q[2]*S;ES=e0[2]<30?ESC:ESG;const cu=e0[2]<30?10:18;
   const ej=u=>{const t=Math.max(0,Math.min(1,u/25));let L=me(V[0],V[1],t);L=uni(mas(L,V[2],-pun(L,V[2])));return[cru(L,V[2]),L];},T=(f,l,u)=>{const[F,L]=ej(u);return mas(mas(mas(c0,F,f),L,l),V[2],u);};
   const dT=(f,l,u)=>men(T(f*10,l*10,20+u*10),T(0,0,20)).map(v=>v/10);
   const pieza=(d,c,e,o)=>({e,h:`<path d="${d}" fill="${c}"/>${o?`<path d="${d}" fill="#071022" opacity="${o}"/>`:''}`});
@@ -66,7 +67,7 @@ function fig(P,j){
   const pd=pierna(-1,3),pi=pierna(1,6),cos=ve(V[0]),deC=Math.abs(cos)>.2&&aco<.3,[l1,l2]=(deC?cos>0:pd.e<pi.e)?[pd,pi]:[pi,pd];
   /* tronco */
   const an=(u,a)=>{let i=0;while(i<BT.length-2&&u>BT[i+1][0])i++;const[A,B]=[BT[i],BT[i+1]],t=(u-A[0])/(B[0]-A[0]),w=A[1]+(B[1]-A[1])*t,f=A[2]+(B[2]-A[2])*t;return T(f*Math.cos(a),w*Math.sin(a),u);};
-  const con=(us,c=1)=>cas([].concat(...us.map(u=>Array.from({length:18},(_,i)=>Q(an(u,i*Math.PI/9)))))),CO=sua(con([-1.500,8,18,25.500,29.500,31.500])),ci='jg3'+(++id);
+  const con=(us,c=1)=>cas([].concat(...us.map(u=>Array.from({length:cu},(_,i)=>Q(an(u,i*2*Math.PI/cu)))))),CO=sua(con([-1.500,8,18,25.500,29.500,31.500])),ci='jg3'+(++id);
   let tr=`<path d="${sua(con([-1.500]).concat([]).length?cas([].concat(...[-6,2].map(u=>Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return Q(mas(c0,[6*Math.cos(a),8.500*Math.sin(a),u]));})))):[])}" fill="${k.sh}"/><path d="${CO}" fill="${k.a}"/><clipPath id="${ci}"><path d="${CO}"/></clipPath><g clip-path="url(#${ci})">`;
   if(k.fr)for(let i=0;i<10;i++){const a=(i+.5)*Math.PI/5,no=dT(Math.cos(a),Math.sin(a)*.7,0);if(ve(uni(no))<-.12)continue;const us=[-3,8,18,25.500,30],d=.17;tr+=`<path d="${pol(us.map(u=>Q(an(u,a-d))).concat(us.slice().reverse().map(u=>Q(an(u,a+d)))))}" fill="${k.b}"/>`;}
   // la sombra del costado que queda más lejos de la luz (la luz viene de la izquierda de la pantalla)

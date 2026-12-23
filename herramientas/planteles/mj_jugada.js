@@ -158,7 +158,7 @@ __mj.jugadavol=()=>{
     let:abajo(P,yo,'Pereyra')+arriba(P,bo,'Bonfiglio',3),
     bot:boton('filtrar','Filtrarla para Bonfiglio','Difícil','tu pase es 70',C3.pase)+boton('banda','Abrirla a la banda','Fácil','tu pase es 70',C3.encara)+boton('afuera','Pegarle de afuera','Muy difícil','tu remate es 58',C3.tiro)});
 };
-window.mjJ={R,cam,mira,pol,G,red,cancha,palos,trazo,anillo,arriba,abajo,boton,bez,C3,PC,kits:()=>({BR:BR(),NA,AR})};
+window.mjJ={R,cam,mira,pol,G,red,cancha,palos,trazo,anillo,arriba,abajo,boton,bez,C3,PC,kits:()=>({BR:BR(),NA,AR,AQ})};
 __mj.jugadagol=()=>{
   const P=CAMG(),B=BR(),[a,b]=colores(S.teams[M.bos]);
   const J=[{x:-10.7,y:2,m:[-22,-16],po:'festeja',k:B,al:.35,...YO},{x:-14.2,y:4.6,m:[-10.700,2],po:'llega',k:B,piel:'#8A5A3C',som:'#6F452C',pelo:'#17120F'},

@@ -106,9 +106,9 @@ function pose(a,q,t){
 // cuando va muy fuerte, una estela corta y suave para que el ojo la siga
 const estela=(P,J,n,c)=>{const v=J.B[n].v,k=cl((v-11)/10);if(k<=0||n<5)return'';const R=x=>Math.round(x*10)/10,q=[0,1,2,3,4,5].map(i=>{const b=i?J.B[n-i]:c;return P(b.x,b.y,b.z+.170);}),L=[],D=[];q.forEach((p,i)=>{const a=q[Math.max(0,i-1)],b=q[Math.min(5,i+1)],h=Math.hypot(b[0]-a[0],b[1]-a[1])||1,w=p[2]*.190*(1-i/5);L.push([p[0]-(b[1]-a[1])/h*w,p[1]+(b[0]-a[0])/h*w]);D.unshift([p[0]+(b[1]-a[1])/h*w,p[1]-(b[0]-a[0])/h*w]);});return`<path d="M${L.concat(D).map(p=>R(p[0])+' '+R(p[1])).join('L')}Z" fill="#fff" opacity="${Math.round(k*22)/100}"/>`;};
 /* un cuadro: devuelve el svg de los futbolistas y la pelota, de lejos a cerca */
-function cuadro(J,P,t){
+function cuadro(J,P,t,vi){
   const x=cl(t,0,J.dura)*HZ,n=Math.min(J.N-2,Math.floor(x)),u=x-n,m=(a,b,k)=>mz(a[k],b[k],u),b0=J.B[n],b1=J.B[n+1],b={x:m(b0,b1,'x'),y:m(b0,b1,'y'),z:m(b0,b1,'z')};
-  const L=J.A.map(a=>{const q0=a.T[n],q1=a.T[n+1],q={};for(const k of['x','y','v','f','fl','vx','vy'])q[k]=m(q0,q1,k);if(Math.abs(q1.f-q0.f)>.200)q.f=q0.f;q.ya=q0.ya+dan(q1.ya-q0.ya)*u;q.pi=[0,1].map(l=>[0,1].map(k=>mz(q0.pi[l][k],q1.pi[l][k],u)));let{p,al}=pose(a,q,t);p=clava(p,q);return{e:P(q.x,q.y)[2],h:()=>mj3d.pone(P,{...a.base,x:q.x,y:q.y,ya:q.ya/rad,m:null,mi:[b.x,b.y],po:p,al})};});
+  const L=J.A.filter(a=>{if(!vi)return 1;const q=a.T[n],p=P(q.x,q.y);return p[0]>vi[0]&&p[0]<vi[2]&&p[1]>vi[1]&&p[1]<vi[3];}).map(a=>{const q0=a.T[n],q1=a.T[n+1],q={};for(const k of['x','y','v','f','fl','vx','vy'])q[k]=m(q0,q1,k);if(Math.abs(q1.f-q0.f)>.200)q.f=q0.f;q.ya=q0.ya+dan(q1.ya-q0.ya)*u;q.pi=[0,1].map(l=>[0,1].map(k=>mz(q0.pi[l][k],q1.pi[l][k],u)));let{p,al}=pose(a,q,t);p=clava(p,q);return{e:P(q.x,q.y)[2],h:()=>mj3d.pone(P,{...a.base,x:q.x,y:q.y,ya:q.ya/rad,m:null,mi:[b.x,b.y],po:p,al})};});
   const s0=P(b.x,b.y),pe=estela(P,J,n,b)+mj3d.pelota(P,b.x,b.y,b.z,1,(u<.5?b0:b1).M);
   const den=b.x>.12&&b.y>-3.700; // adentro del arco (o detrás, del lado de allá)
  if(!den)L.push({e:s0[2],h:()=>pe});
