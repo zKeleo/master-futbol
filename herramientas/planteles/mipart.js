@@ -204,7 +204,8 @@ const pvNum=p=>{const o=Math.round(p.po/Math.max(1,pvTk(p)))||50,L=p.on.filter(B
 const pvLug=f=>mcSlots(f).map(s=>[s[1],s[2]]);
 const pvCab=(b,t,der='')=>`<header class="pt-cab">${b?`<button class="casa" data-act="${b}" aria-label="Volver">${ICO(b==='pvInicio'?'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/>':'<path d="M15 5l-7 7 7 7"/>',22)}</button>`:''}${t[0]==='<'?t:`<span>${t}</span>`}${der}</header>`;
 const pvRes=p=>p.loc?p.gm+' - '+p.gr:p.gr+' - '+p.gm;
-const pvTit=p=>`<span class="pz"><b>${S.se.ligas[p.c]?'Fecha '+p.f:esc(nomComp(p.c).replace(/^Copa (de la |de |del )?/,''))}</b><i>${p.n?'Neutral':p.loc?'Local':'Visitante'}</i></span>`,pvBt=(a,t,d)=>`<button class="pzb" data-act="${a}">${t}${ICO(d,16)}</button>`;
+// el nombre de la copa entra entre la casita y el marcador: más chico si es largo, en dos renglones si es muy largo
+const pvComN=c=>nomComp(c).replace(/^(CONMEBOL|UEFA|CONCACAF|CAF|AFC|OFC) /,'').replace(/^Copa (de la |de |del )?/,'').replace(/^(Promoción|Playoffs?|Repechaje|Liguilla|Reducido)\b.*/,'$1'),pvTit=p=>{const n=S.se.ligas[p.c]?'Fecha '+p.f:pvComN(p.c);return`<span class="pz"><b class="${n.length>12?'pz2':n.length>8?'pz1':''}">${esc(n)}</b><i>${p.n?'Neutral':p.loc?'Local':'Visitante'}</i></span>`;},pvBt=(a,t,d)=>`<button class="pzb" data-act="${a}">${t}${ICO(d,16)}</button>`;
 function pvMarca(p){
   const t=S.mc.club,pre=p.st==='pre',e=mcEs(),z=pvCruce(e,p.re),pos=q=>{const x=mcPos(q);return x?x[0]+'.º, ':'';},id=(k,c)=>`<small${c?` class="${c>0?'bi':'ma'}"`:''}>${IDEAS[k][0].toLowerCase()}</small>`;
   const lado=(q,k,c,d)=>{const x=`<div><b class="${nombre(q).length>15?'xl':nombre(q).length>10?'l':''}">${esc(nombre(q))}</b>${pre?`<small>${pos(q)}</small>${id(k,c)}<span class="mc-fo">${mcForma(q)}</span>`:''}</div>`;return`<div class="pt-e${d?' d':''}">${d?x+dot(q):dot(q)+x}</div>`;};
