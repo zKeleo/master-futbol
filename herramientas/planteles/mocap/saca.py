@@ -54,7 +54,7 @@ ang=lambda i:(lambda J:(lambda v:np.arctan2(v[1],v[0]))(np.gradient(suave(J['Rig
 def viaje(a,b):return lambda J:(lambda d:np.arctan2(d[1],d[0]))(J['Hips'][int(b*60)]-J['Hips'][int(a*60)])
 def frente(t):return lambda J:(lambda q:np.arctan2(-q[0],q[1]))(J['LeftUpLeg'][int(t*60)]-J['RightUpLeg'][int(t*60)])
 C=dict(pica=ciclo('102_10',0,1.),corre=ciclo('09_01',0,1.2),trota=ciclo('02_03',0,1.4),camina=ciclo('07_01',.3,2.5),lado=ciclo('102_27',.3,1.42,lado=1,nf=20),
-  quieto=toma('77_02',1,5,frente(3),fps=6),pega1=toma('10_05',1.75,3.25,ang(2.47),imp=2.47),pega2=toma('11_01',2.62,4.1,ang(3.37),imp=3.37),pega3=toma('10_03',.35,1.85,ang(1.12),imp=1.12),salto=toma('49_04',.95,1.95,viaje(.9,2.)),cabezazo=toma('13_11',1.42,2.75,viaje(1.0,2.4),imp=2.10),frena=toma('127_05',.2,1.9,viaje(.1,.8)))
+  quieto=toma('77_02',1,5,frente(3),fps=6),pega1=toma('10_05',1.75,3.25,ang(2.47),imp=2.47),pega2=toma('11_01',2.62,4.1,ang(3.37),imp=3.37),pega3=toma('10_03',.35,1.85,ang(1.12),imp=1.12),salto=toma('49_04',.95,1.95,viaje(.9,2.)),cabezazo=toma('13_11',1.42,2.75,viaje(1.0,2.4),imp=2.10),barrida=toma('90_18',.50,1.12,frente(.3)),sienta=toma('113_08',11.35,13.65,frente(13.4),fps=20),cae=toma('128_09',.44,1.20,viaje(.0,.6)),arriba=toma('139_16',1.40,3.75,frente(3.6),fps=20),frena=toma('127_05',.2,1.9,viaje(.1,.8)))
 if __name__=='__main__':
     o={}
     for k,c in C.items():

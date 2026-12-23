@@ -2,17 +2,17 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (chat nuevo, 22/12/2026, versión publicada v40)
+## Empezar acá (23/12/2026, versión publicada v41)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 41 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 42 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
 
-- **Mi jugador**: primera vuelta dibujada (22/12, hoja "Mi jugador" del lienzo), **las nueve pantallas están aprobadas**; las jugadas por puesto también; los futbolistas rehechos, la tienda y los anuncios esperan el ok. Con eso, se programa. Ver "Mi jugador", al final.
+- **Mi jugador**: programado en la v41 (ver "Mi jugador en el juego", al final). Falta: que el usuario lo pruebe en el celular, la selección, la prensa, la tienda y los anuncios (escondidos hasta la app de Android), y pasar Sin anuncios y Editor a "Para todo el juego".
 - **Música y más sonidos** (pito, hinchada, "uuh"): los hechos por código no le gustaron. Usar audios que mande él. Falta que diga qué estilo de música imagina.
 - **Preguntado y sin respuesta**: que atacar, defender y los cambios pesen más en el partido (hoy mueven poco).
 - **App de Android**: trabada en horizontal, compras y anuncios, cuenta de Google Play y prueba cerrada con 12 personas durante 14 días.
@@ -303,3 +303,20 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - **Compras de Mi jugador**: botines y festejos sueltos a US$ 0,99, representante estrella y entrenador personal (este último es nuevo, sin ok) a US$ 1,99. No hay pack de vestuario.
 - **Sin anuncios y Editor son de todo el juego**, no de un modo (decidido por el usuario): la tienda pasa a tener tres partes, "Para todo el juego", "Mi club" y "Mi jugador". Al programar, mover también los de la tienda de Mi club.
 - No se propone vender goles ni jugadas aseguradas.
+
+## Mi jugador en el juego (v41, 23/12/2026)
+
+El usuario dio el ok a las animaciones ("las veo mejores, arrancá a programar"). Son dos partes que se hablan por `CONTRATO-mijugador.md`:
+
+**1. El modo** (`mijug.js`, `mijug.css`, `parche_mjug.py`, el último de `armar_todo.sh`): crear futbolista, primeras ofertas, la semana, la ficha, el equipo, la carrera, las lesiones, el fin de temporada, las ofertas y el retiro. Usa el mundo y el partido de Mi club, con el usuario adentro del plantel.
+
+**2. Las jugadas** (`jugadas.js` y `jugadas.json` en la raíz; no se editan a mano: los arma `arma_jugadas.py`). Se bajan recién al jugar en este modo. Piezas:
+- `mj_decide.js`: de la foto en que se congela una jugada real saca tres opciones con su dificultad y, para cada una, cómo sigue si sale y si no. A los que hacen algo se les marca a dónde van y cuándo; los demás acompañan, marcan o vuelven. `aparta` (y un último control en `mj_mueve.js`) evita que alguien atraviese a otro.
+- Opciones con la pelota: pegarle (de afuera, de primera, cruzado, de cabeza), pase, filtrarla, cambiarla, centro, encarar, irse con la pelota, pararla, aguantarla. Defendiendo: trabar, tapar el pase, tirarse al piso (falta y amarilla si sale mal) o aguantarlo. En el arco: achicar, aguantar en la línea, jugársela a un palo; en los centros, descolgarla, puños o quedarse.
+- **Chances**: `p` depende de tu cualidad menos el nivel de los rivales, la jugada, la diferencia de los equipos y las piernas. Parejo, la mejor opción termina en gol cerca de 0,25 (delantero) y 0,11 (volante); una estrella, 0,33 y 0,15. Defendiendo, gol en contra cerca de 0,13, y en el arco 0,17.
+- `mj_ui.js` y `mj_ui.css`: la pantalla. Los trazos se pintan en el pasto, por debajo de los futbolistas; los nombres van siempre del mismo tamaño; la cámara de decidir entra todo entre el marcador y los botones. Mientras el usuario piensa se preparan las seis continuaciones, así arranca enseguida al tocar.
+- Dos movimientos nuevos, también grabados: la barrida y la caída, con la forma de levantarse (`barre` y `cae` en `mj_mueve.js`).
+
+**Revisar**: `aud_jug.py [suertes] [ids]` mira todas las jugadas, opciones y finales (2.124 con seis suertes: solo quedan los roces de las barridas); `ve_jug.py` saca cuadros (con zoom a un futbolista), `cap_jug.py` la pantalla de decidir y el final, `vivo_jug.py` la corre de verdad con toques. El modo: `t_mjug*.py`.
+- `t_igual.py`: misma suerte, mismo resultado contra la versión publicada (Simulador y Mi club dieron igual en la v41).
+- **Colores de los clubes** (`parche_colores.py`): 128 clubes sudamericanos no tenían colores y salían inventados; ahora llevan los suyos (puestos de memoria: si el usuario ve uno mal, se corrige ahí). Faltan los de otros continentes.
