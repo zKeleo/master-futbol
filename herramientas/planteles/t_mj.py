@@ -5,10 +5,11 @@ W=[a for a in sys.argv[1:] if re.fullmatch(r'\d+x\d+',a)];AN,AL=map(int,(W or ['
 DI='/home/claude/scripts/'
 s=arma("""    await ev("()=>{S.config.ritmo='todos';for(let i=0;i<14;i++)jugarFecha();mcMejores();ui.rev=null;ui.tab='mcSem';render()}")
     await pg.set_viewport_size({'width':AN,'height':AL})
-    for f in [DI+'mj_base.js']+[x for x in sorted(glob.glob(DI+'mj_*.js')) if not x.endswith('mj_base.js')]: 
+    for f in [DI+'mj_base.js']+[x for x in sorted(glob.glob(DI+'mj_*.js')) if not x.endswith(('mj_base.js','_vivo.js'))]: 
         try: await pg.evaluate('c=>__t(c)',open(f).read())
         except Exception as e: print('NO CARGO',f,str(e)[:400])
     await pg.add_style_tag(content=open(DI+'mipart.css').read()+''.join(open(x).read() for x in sorted(glob.glob(DI+'mj_*.css'))))
+    open('/home/claude/img/kits.json','w').write(await pg.evaluate('JSON.stringify({K:mjJ.kits(),PC:mjJ.PC})'))
     B=lambda f:'data:image/webp;base64,'+base64.b64encode(open('/home/claude/master-futbol/'+f,'rb').read()).decode()
     for k in N or await pg.evaluate('Object.keys(__mj)'):
         await pg.evaluate('k=>mjPone(k)',k);await pg.wait_for_timeout(350);suf='' if AN==844 else f'-{AN}'

@@ -39,8 +39,8 @@ function cancha(P){
 }
 /* --- el arco: postes con volumen y la red cuadriculada --- */
 const G={a:3.66,h:2.44,s:.9,f:2.1};
-function red(P){ // lo de atrás: piso, red del fondo y de los costados
-  const{a,h,s,f}=G,l=(p,q)=>{const[A,B]=P(...p),[C,D]=P(...q);return`M${R(A)} ${R(B)}L${R(C)} ${R(D)}`;};let d='';
+function red(P,hu){ // lo de atrás: piso, red del fondo y de los costados
+  const{a,h,s,f}=G,in3=([x,y,z])=>{const k=hu?hu.a*Math.exp(-((y-hu.y)**2+(z-hu.z)**2)/.9)*Math.min(1,x/.9):0;return P(x+k,y,z+k*.15);},l=(p,q)=>{const n=hu?8:1;let d='';for(let i=0;i<=n;i++){const[A,B]=in3(p.map((v,k)=>v+(q[k]-v)*i/n));d+=(i?'L':'M')+R(A)+' '+R(B);}return d;};let d='';
   const nv=18,nh=7,at=t=>s+(f-s)*(1-t); // t: 0 piso, 1 arriba
   for(let i=0;i<=nv;i++){const y=-a+2*a*i/nv;d+=l([at(0),y,0],[at(1),y,h])+l([0,y,h],[s,y,h]);}
   for(let i=0;i<=nh;i++){const t=i/nh;d+=l([at(t),-a,h*t],[at(t),a,h*t]);for(const y of[-a,a])d+=l([0,y,h*t],[at(t),y,h*t]);}
@@ -53,7 +53,7 @@ function palos(P){const{a,h}=G,[x1,y1,e]=P(0,a,0),[x2,y2]=P(0,a,h),[x3,y3]=P(0,-
 const BR=()=>{const[a,b]=colores(S.teams[M.bos]);return{a,b,fr:1,sh:'#14263A',me:b,mv:a,bo:'#F2F4F8'};},NA={a:'#F4F6FA',b:'#2A4FA8',sh:'#2A4FA8',me:'#2A4FA8',mv:'#E2483F',bo:'#1B2230'},AR={a:'#E79A45',b:'#A8641C',sh:'#26324A',me:'#E79A45',mv:'#A8641C',bo:'#F2F4F8',gu:'#F2F4F8'};
 const ALTO=2.5; // un poco más altos que en la realidad, para que se lean en el celular
 const pone=mj3d.pone;
-const pelota=(P,x,y,z=0,s=1)=>{const[a,b,e]=P(x,y,z+.17),r=R(e*.23*s),[c,d]=P(x,y,0);return`<ellipse cx="${R(c+1)}" cy="${R(d)}" rx="${R(r*1.1)}" ry="${R(r*.45)}" fill="#06140E" opacity=".4"/><g transform="translate(${R(a)} ${R(b)}) scale(${R(r*10)/100})"><circle r="10" fill="#fff"/><path d="M0 -4.200L4 -1.300L2.500 3.400H-2.500L-4 -1.300Z M-3 -9.500L0 -7.500L3 -9.500Z M9.700 -2L7.300 .3L8.600 4.500Z M-9.700 -2L-7.300 .3L-8.600 4.500Z M-4.500 8.800L-3.800 6L-7 6.500Z M4.500 8.800L3.800 6L7 6.500Z" fill="#1B2230"/></g>`;};
+const pelota=mj3d.pelota;
 const letrero=(x,y,t)=>`<text x="${R(x)}" y="${R(y)}" text-anchor="middle" font-size="13.500" font-weight="700" fill="#fff" stroke="#0B2A1E" stroke-width="3.200" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
 /* --- los trazos de la pizarra --- */
 const curva=(ps,n=22)=>{const o=[];for(let i=0;i<ps.length-1;i++){const a=ps[Math.max(0,i-1)],b=ps[i],c=ps[i+1],d=ps[Math.min(ps.length-1,i+2)];for(let k=0;k<n;k++){const t=k/n;o.push([0,1].map(q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t*t+(3*b[q]-a[q]-3*c[q]+d[q])*t*t*t)));}}o.push(ps[ps.length-1]);return o;};
@@ -113,7 +113,7 @@ const boton=(k,t,q,d,c=C3[k])=>`<button class="btn" style="--c:${c}"><svg viewBo
 const YO={piel:'#E2AD86',som:'#C68B66',pelo:'#3B271D'};
 const orden=(l,P)=>l.sort((a,b)=>P(a.x,a.y)[2]-P(b.x,b.y)[2]); // de lejos a cerca
 const VE=[['corre',0,-20],['lleva',2,20],['corre2',1,200],['trota',0,150],['marca',1,-55],['marca2',2,250],['ataja',3,-60],['ataja',3,-150],['festeja',2,-80],['lamenta',0,-110],['llega',1,-15],['estira',3,-100]],TO=[{piel:'#E2AD86',som:'#C68B66',pelo:'#3B271D'},{piel:'#8A5A3C',som:'#6F452C',pelo:'#17120F'},{piel:'#F0C3A0',som:'#DDA47F',pelo:'#8A5227'},{piel:'#C48A62',som:'#A87049',pelo:'#120E0C',cor:1}];
-__mj.poses=()=>`<div class="ptd jg"><svg viewBox="0 0 844 390" style="position:absolute;inset:0;width:100%;height:100%" role="img" aria-label="Los futbolistas de cerca, en todas sus poses"><rect width="844" height="390" fill="#1F6B45"/><path d="M0 195H844V390H0Z" fill="#1B5F40"/>${VE.map(([k,e,ya],i)=>{const q=i<6?0:1,x=(i%6)*139+74-(k==='estira'?20:0),P=mira([0,-52,27],[0,0,0],3500,x,q?368:176);return pone(P,{x:0,y:0,ya,po:k,k:e===3?AR:e===1?NA:BR(),num:e===3?1:e===1?9:19,...TO[(i*3+1)%4]});}).join('')}</svg></div>`;
+__mj.poses=()=>`<div class="ptd jg"><svg viewBox="0 0 844 390" style="position:absolute;inset:0;width:100%;height:100%" role="img" aria-label="Los futbolistas de cerca, en todas sus poses"><rect width="844" height="390" fill="#1F6B45"/><path d="M0 195H844V390H0Z" fill="#1B5F40"/>${VE.map(([k,e,ya],i)=>{const q=i<6?0:1,x=(i%6)*139+74-(k==='estira'?20:0),P=mira([0,-52,27],[0,0,0],3500,x,q?368:176);return pone(P,{x:0,y:0,ya,po:k,k:e===3?AR:e===1?NA:BR(),num:e===3?1:e===1?9:19,...TO[(i*3+1)%4]})+(k==='lleva'?pelota(P,1.05,.15):'');}).join('')}</svg></div>`;
 __mj.jugada=()=>{
   const P=CAM(),B=BR(),yo={x:-22.1,y:.6,m:[-10,-.4],po:'lleva',k:B,num:19,...YO},ra={x:-19.8,y:11.1,m:[-9,7],mi:[-22,.6],po:'corre',k:B,piel:'#8A5A3C',som:'#6F452C',pelo:'#17120F'};
   const J=[yo,ra,{x:-8.2,y:-10,m:[-1,-5],mi:[-21,.5],po:'trota',k:B,pelo:'#8A5227',piel:'#F0C3A0',som:'#DDA47F'},
@@ -158,6 +158,7 @@ __mj.jugadavol=()=>{
     let:abajo(P,yo,'Pereyra')+arriba(P,bo,'Bonfiglio',3),
     bot:boton('filtrar','Filtrarla para Bonfiglio','Difícil','tu pase es 70',C3.pase)+boton('banda','Abrirla a la banda','Fácil','tu pase es 70',C3.encara)+boton('afuera','Pegarle de afuera','Muy difícil','tu remate es 58',C3.tiro)});
 };
+window.mjJ={R,cam,mira,pol,G,red,cancha,palos,trazo,anillo,arriba,abajo,boton,bez,C3,PC,kits:()=>({BR:BR(),NA,AR})};
 __mj.jugadagol=()=>{
   const P=CAMG(),B=BR(),[a,b]=colores(S.teams[M.bos]);
   const J=[{x:-10.7,y:2,m:[-22,-16],po:'festeja',k:B,al:.35,...YO},{x:-14.2,y:4.6,m:[-10.700,2],po:'llega',k:B,piel:'#8A5A3C',som:'#6F452C',pelo:'#17120F'},

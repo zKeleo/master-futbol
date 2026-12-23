@@ -6,4 +6,6 @@ if dst not in c['order']:c['order'].append(dst)
 n=c['notes']['mjPn'];v='Los futbolistas están rehechos copiando las posiciones de fotos reales: corriendo con la pelota, un golero parado y un defensor marcando.'
 w='Los futbolistas ahora son cuerpos en 3D parados en la cancha: cada uno mira hacia donde va la jugada y se dibuja con la misma cámara que las líneas.'
 assert v in n['text'] or w in n['text'];n['text']=n['text'].replace(v,w)
+v=w;x=w+' La pierna y el brazo del lado de la cámara van claros y los del otro lado, más oscuros. La pelota también es nueva.'
+if x not in n['text']:n['text']=n['text'].replace(w,x) # Pereyra
 json.dump(c,open(O+'canvas.json','w'),ensure_ascii=False,indent=1)
