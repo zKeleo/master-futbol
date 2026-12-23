@@ -973,7 +973,7 @@ function monta(el,J,c={}){
   // lo que se escucha: cada toque a la pelota según lo fuerte que sale, el "uh" cuando no entra y el pito en la falta
   let tO=t;const oye=()=>{if(!c.suena||c.quieto)return;const a=tO,b=t;tO=t;if(b<=a||b-a>.300)return;const en=q=>q>a&&q<=b;
     for(const s of Jv.pelota)if(s.pie!=null&&s.a&&en(s.t0)){const A=Jv.actores[s.pie],q=Jv.pelota.find(z=>z.t0<s.t0&&Math.abs(z.t1-s.t0)<.060&&z.a),d=q?hy(s.a[0]-q.a[0],s.a[1]-q.a[1]):0,v=s.vel||(d||12)/Math.max(.100,s.t1-s.t0);c.suena(v>13?'patea':'toca',{v:v>13?cl(v/22,.700,1):.900,vel:.940+(s.t0*7%1)*.120});}
-    if(sg&&!sg.cad&&X.fase!=='mira'){const f=sg.g.fin,e=sg.g.ev;if(e!=null&&en(e+.120)){if(f==='falta')c.suena('falta');else if(/^(atajado|afuera|tapado|palo)$/.test(f))c.suena('uh');}}};
+    if(sg&&!sg.cad&&X.fase!=='mira'){const f=sg.g.fin,e=sg.g.ev;if(e!=null&&en(e+.120)){if(f==='falta')c.suena('falta');else if(/^(atajado|afuera|tapado|palo)$/.test(f))c.suena('uh',{riv:!F.ata,ya:1});}}};
   const paso=n=>{if(!X.vivo)return;const re=tE>=0&&X.fase!=='mira'&&luz(n);if(an&&X.fase!=='elige'){const d=Math.min(n-an,60);prom+=(d-prom)*.100;let k=1;if(X.fase==='mira')k=cl(.120+(T-t)/.320,.120,1);else if(X.fase==='va')k=cl(.250+(t-T)/.260,.250,1);t+=d/1000*k;oye();
       if(++cua>25&&prom>22){L.baja();prom=16;cua=0;}
       if(X.fase==='mira'&&t>=T)elige();

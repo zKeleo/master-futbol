@@ -6,7 +6,7 @@ def rms(x):return np.sqrt((x*x).mean())
 def guarda(n,x,pico=.8,kb=64,sr=H):
     x=x/abs(x).max()*pico;subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(H),'-ac','1','-i','-','-ar',str(sr),'-b:a',f'{kb}k','-map_metadata','-1',S+n+'.mp3'],input=x.astype('<f4').tobytes(),check=True);print(n,round(len(x)/H,2),'s')
 def borde(x,a=.004,b=.03):
-    x=x.copy();n,m=int(a*H),int(b*H);x[:n]*=np.linspace(0,1,n);x[-m:]*=np.linspace(1,0,m)**2;return x
+    x=x.copy();n,m=int(a*H),min(len(x),int(b*H));x[:n]*=np.linspace(0,1,n);x[-m:]*=np.linspace(1,0,m)**2;return x
 def nivela(x,s=1.2,f=.75): # las subidas y bajadas grandes se achican, así el fondo queda parejo
     e=np.sqrt(np.convolve(x*x,np.hanning(int(s*H))/np.hanning(int(s*H)).sum(),'same'))+1e-4;return x*(rms(x)/e)**f
 # la tribuna: pedazos de partidos reales encadenados, y el final se funde con el principio
@@ -25,8 +25,7 @@ def pito():
 if __name__=='__main__':
     tribuna();pito()
     guarda('uh',borde(lee(C+'ooh_1.ogg')[int(.25*H):int(3.6*H)],.02,.9),.8)
-    guarda('contra',borde(lee(C+'goal_2.ogg','lowpass=f=1100,lowpass=f=1100')[:int(4.6*H)],.05,1.8),.7) # el gol del rival: la otra hinchada, de lejos
+    guarda('contra',borde(lee(C+'goal_2.ogg','lowpass=f=4800')[:int(4.6*H)],.05,1.8),.7) # el gol del rival en su cancha
     r,k=lee(C+'goal_3.ogg'),lee(C+'chant_4.ogg');n=int(2.5*H);w=np.linspace(0,1,n);r=r[:int(7.5*H)];r=r/rms(r);k=k[int(5*H):int(12*H)];k=k/rms(k)
     guarda('campeon',borde(np.concatenate([r[:-n],r[-n:]*(1-w)+k[:n]*w,k[n:]]),.02,2.2),.8,80)
-    guarda('abre',borde(lee(K+'select_002.wav'),.001,.02),.8)
     guarda('patea',borde(lee(A+'Unmatch/public/sfx/kick-2.mp3')),.8);guarda('toca',borde(lee(A+'Unmatch/public/sfx/touch-1.mp3'),.002,.02),.6)

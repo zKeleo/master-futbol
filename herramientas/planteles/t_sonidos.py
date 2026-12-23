@@ -26,7 +26,7 @@ async def c(pg,ev,foto):
             t=await ev("()=>document.querySelector('#mjj .jg-tx strong').textContent");await ev("q=>0");
             try:await q.click(timeout=2000);await ev("()=>{__l.push(['[fin "+t.replace("'","").replace('"','')+"]'])}")
             except Exception:pass
-    await pg.wait_for_timeout(1500);print('final',await niv(),'resultado',await ev("()=>[ui.pvf.gm,ui.pvf.gr]"));l=await ev("()=>__l.splice(0)");print(' '.join(f"{x[0]}@{x[1]}" if len(x)>1 else x[0] for x in l));print('relato',await ev("()=>ui.pvf.ev.filter(e=>/at|ti|ro|gol/.test(e[1])).map(e=>e[1]+(e[2]?1:0)+'@'+e[0]).join(' ')"));print('sonaron de verdad',await ev("()=>__r"),'cargados',await ev("async()=>{const o={};for(const n of SON_HAY){const b=await SON[n];o[n]=b?+b.duration.toFixed(2):0}return o}"))
+    await pg.wait_for_timeout(1500);print('final',await niv(),'resultado',await ev("()=>[ui.pvf.gm,ui.pvf.gr,ui.pvf.loc]"));l=await ev("()=>__l.splice(0)");print(' '.join(f"{x[0]}@{x[1]}" if len(x)>1 else x[0] for x in l));print('relato',await ev("()=>ui.pvf.ev.filter(e=>/at|ti|ro|gol/.test(e[1])).map(e=>e[1]+(e[2]?1:0)+'@'+e[0]).join(' ')"));print('sonaron de verdad',await ev("()=>__r"),'cargados',await ev("async()=>{const o={};for(const n of SON_HAY){const b=await SON[n];o[n]=b?+b.duration.toFixed(2):0}return o}"))
     await pg.click('[data-act=pvSeg]');await pg.wait_for_timeout(1500);print('afuera',await saca(),await niv())
     await ev("()=>{const h={year:S.year,l:1};S.mj.fs=null;AJ.mudo=true;render()}");await saca();r=await ev("()=>__r");await pg.click('[data-act=tab] >> visible=true');print('mudo: sonaron',await ev("()=>__r")-r)
 corre(c)

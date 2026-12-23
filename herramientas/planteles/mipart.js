@@ -169,16 +169,16 @@ function pvTic(ms=0){
     pvPinta(p,n,r);pvTic(de);},PV_MS+ms);
 }
 /* --- los sonidos: grabaciones reales y libres (arma_sonidos.py). Se apagan todos juntos en Configuración --- */
-const SON={},SON_B={},SON_V={gol:1,contra:.5,uh:.62,pito:.3,pito2:.3,pito3:.32,tribuna:.34,campeon:.8,patea:.85,toca:.5,abre:.3,vuelve:.26,dale:.42};let sonC=null,sonF=null;
+const SON={},SON_B={},SON_V={gol:1,contra:.75,uh:.62,pito:.3,pito2:.3,pito3:.32,tribuna:.34,campeon:.8,patea:.85,toca:.5,abre:.4,vuelve:.36,dale:.42};let sonC=null,sonF=null;
 // algunos salen del mismo archivo, más grave o más bajo
-const SON_HAY=['gol','contra','uh','pito','pito2','pito3','tribuna','campeon','patea','toca','abre'],SON_DE={vuelve:['abre',.8],dale:['patea',1.06]};
+const SON_HAY=['gol','contra','uh','pito','pito2','pito3','tribuna','campeon','patea','toca'],SON_DE={abre:['toca',1.12],vuelve:['toca',.86],dale:['patea',1.06]};
 const SON_VUELTA=31.1; // lo que dura una vuelta exacta de la tribuna; sobra medio segundo de cada lado para que no se note la unión
 function sonCtx(){if(AJ.mudo)return null;try{if(!sonC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;sonC=new C();}if(sonC.state!=='running')sonC.resume();}catch(e){return null;}return sonC;}
 const sonBaja=n=>SON_B[n]=SON_B[n]||fetch('sonidos/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).catch(e=>{delete SON_B[n];throw e;});
 function sonTrae(n){return SON[n]=SON[n]||sonBaja(n).then(b=>new Promise((ok,no)=>sonC.decodeAudioData(b.slice(0),ok,no))).catch(()=>{delete SON[n];return null;});}
 // el iPhone corta el sonido cuando salís del juego o bloqueás: con el toque siguiente se despierta, y si quedó trabado se hace de nuevo
 let sonM=0;
-addEventListener('pointerup',()=>{if(AJ.mudo||sonC&&sonC.state==='running'){sonM=0;return;}if(sonC&&sonM++){const v=sonC;sonC=null;sonM=0;try{v.close();}catch(e){}}if(sonCtx())for(const n of['abre','patea'])sonTrae(n);},true);
+addEventListener('pointerup',()=>{if(AJ.mudo||sonC&&sonC.state==='running'){sonM=0;return;}if(sonC&&sonM++){const v=sonC;sonC=null;sonM=0;try{v.close();}catch(e){}}if(sonCtx())for(const n of['toca','patea'])sonTrae(n);},true);
 document.addEventListener('visibilitychange',()=>{if(!sonC)return;try{if(document.hidden)sonC.suspend();else{sonM=0;if(!AJ.mudo)sonC.resume();}}catch(e){}});
 function son(n,o={}){
   const[f,vel]=SON_DE[n]||[n,1],c0=n&&SON_HAY.includes(f)&&sonCtx();if(!c0)return;const lis=c0.state==='running'?0:Promise.race([c0.resume(),new Promise(ok=>setTimeout(ok,400))]).catch(()=>{});
@@ -186,23 +186,28 @@ function son(n,o={}){
 }
 /* la tribuna de fondo: fuerte mientras se juega, bajita antes, en las pausas y al final. Sube y baja con lo que pasa */
 const sonNivel=()=>{const V=pvA()||ui.pvf?$('.ptd'):null;return!V?0:V.closest('.jg')||$('.jg')?1.25:V.matches('.viv')&&!(pvA()||{}).pa?1:.42;};
-function sonVa(v,t,desde=sonC.currentTime){const g=sonF.g.gain;g.setValueAtTime(g.value,sonC.currentTime);g.setTargetAtTime(v*SON_V.tribuna,desde,t);}
+// lleva la tribuna a donde va. Mientras alguien grita un gol queda callada (cal: hasta cuándo, x: cuánto se oye)
+function sonVa(t=.35){const g=sonF.g.gain,h=sonC.currentTime,v=g.value,n=sonF.n*SON_V.tribuna;g.cancelScheduledValues(h);g.setValueAtTime(v,h);if(h<(sonF.cal||0)){g.setTargetAtTime(sonF.x*SON_V.tribuna,h,.07);g.setTargetAtTime(n,sonF.cal,.8);}else g.setTargetAtTime(n,h,t);}
 function sonFondo(){
   const v=AJ.mudo?0:sonNivel();if(sonF&&sonF.c!==sonC)sonF=null;
   if(!v){if(sonF){const f=sonF;sonF=null;if(f.s)try{f.g.gain.cancelScheduledValues(sonC.currentTime);f.g.gain.setTargetAtTime(0,sonC.currentTime,.18);f.s.stop(sonC.currentTime+1);}catch(e){}}return;}
   if(!sonF){const c=sonCtx();if(!c)return;const f=sonF={c,n:v};for(const n of SON_HAY)sonTrae(n);
-    sonTrae('tribuna').then(b=>{if(!b||sonF!==f||sonC!==c)return;const s=f.s=c.createBufferSource(),g=f.g=c.createGain();s.buffer=b;s.loop=true;s.loopStart=.5;s.loopEnd=.5+SON_VUELTA;g.gain.value=0;s.connect(g).connect(c.destination);s.start(0,.5+Math.random()*SON_VUELTA);sonVa(f.n,.5);});return;}
-  if(sonF.n!==v){sonF.n=v;if(sonF.g){sonF.g.gain.cancelScheduledValues(sonC.currentTime);sonVa(v,.35);}}
+    sonTrae('tribuna').then(b=>{if(!b||sonF!==f||sonC!==c)return;const s=f.s=c.createBufferSource(),g=f.g=c.createGain();s.buffer=b;s.loop=true;s.loopStart=.5;s.loopEnd=.5+SON_VUELTA;g.gain.value=0;s.connect(g).connect(c.destination);s.start(0,.5+Math.random()*SON_VUELTA);sonVa(.5);});return;}
+  if(sonF.n!==v){sonF.n=v;if(sonF.g)sonVa();}
 }
-function sonOla(x,seg){if(!sonF||!sonF.g||sonF.c!==sonC)return;sonF.g.gain.cancelScheduledValues(sonC.currentTime);sonVa(sonF.n*x,.12);sonF.g.gain.setTargetAtTime(sonF.n*SON_V.tribuna,sonC.currentTime+seg,.9);}
-// lo que se escucha en cada cosa que pasa. El gol de ellos suena más lejos si jugás en tu cancha
+const sonHay=()=>sonF&&sonF.g&&sonF.c===sonC;
+function sonOla(x,seg){if(!sonHay()||sonC.currentTime<(sonF.cal||0))return;const g=sonF.g.gain,h=sonC.currentTime,v=g.value;g.cancelScheduledValues(h);g.setValueAtTime(v,h);g.setTargetAtTime(sonF.n*x*SON_V.tribuna,h,.12);g.setTargetAtTime(sonF.n*SON_V.tribuna,h+seg,.9);}
+function sonCalla(seg,x=0){if(!sonHay())return;sonF.cal=sonC.currentTime+seg;sonF.x=x;sonVa();}
+/* el que grita es el estadio: tu gol se grita si jugás en tu cancha, y el de ellos si jugás en la suya; si no, la tribuna se queda muda.
+   En cancha neutral hay gente de los dos. Con el "uh" pasa lo mismo */
 let sonU=-1e5; // el "uh" no se repite enseguida: si hubo uno hace poco, solo sube la tribuna
-function sonPasa(q){const p=pvA()||ui.pvf,loc=!p||mcMio(p.h);
-  if(q==='gol'){son('gol');sonOla(1.7,3.2);}else if(q==='contra'){son('contra',{v:loc?.75:1.5});sonOla(loc?.35:1.4,2.4);}
-  else if(q==='uh'){sonU=performance.now();son('uh',{vel:.95+Math.random()*.1});sonOla(1.3,1.6);}else if(q==='falta'){son('pito');}else son(q);}
+function sonPasa(q,o={}){const p=pvA()||ui.pvf,mia=!p||!!p.n||p.loc,suya=!!p&&(!!p.n||!p.loc);
+  if(q==='gol'){if(mia){son('gol');sonCalla(2.7);}else sonCalla(3.2,.1);}else if(q==='contra'){if(suya){son('contra');sonCalla(3.4);}else sonCalla(3.2,.1);}
+  else if(q==='uh'){if(!(o.riv?suya:mia))return;if(!o.ya&&performance.now()-sonU<8000){sonOla(1.35,1.2);return;}sonU=performance.now();son('uh',{vel:.95+Math.random()*.1});sonOla(1.3,1.6);}
+  else if(q==='falta')son('pito');else son(q);}
 // lo que salió en el relato de este minuto, si no fue gol
-function sonMinuto(p,n){const l=p.ev.slice(n).map(e=>e[1]+(e[2]?1:0));if(l.some(x=>/^ro/.test(x)))sonPasa('falta');else if(l.some(x=>/^(at|ti)0/.test(x))){if(performance.now()-sonU>8000)sonPasa('uh');else sonOla(1.35,1.2);}}
-function sonFinal(){const p=ui.pvf;son('pito3');if(p&&p.c&&/^¡Campeones/.test(pvCopa(p)))setTimeout(()=>{son('campeon');sonOla(1.5,6);},1500);}
+function sonMinuto(p,n){const l=p.ev.slice(n).map(e=>e[1]+(e[2]?1:0));if(l.some(x=>/^ro/.test(x)))sonPasa('falta');else for(const k of[0,1])if(l.some(x=>x==='at'+k||x==='ti'+k))sonPasa('uh',{riv:k});}
+function sonFinal(){const p=ui.pvf;son('pito3');if(p&&p.c&&/^¡Campeones/.test(pvCopa(p)))setTimeout(()=>{son('campeon');sonCalla(10);},1500);}
 // el festejo del título, una vez por temporada: el tuyo, o el del campeón que mirás en el Simulador
 let sonFes='';
 function sonTitulo(){
@@ -215,7 +220,7 @@ const SB_DALE=/^(jugar|varias|hastaFin|mcFirma|mjFirma|mcFundar|crEmpezar|crList
   SB_ABRE=/^(tab|partidas|paNueva|nmModo|bvModo|bvElegir|cfAbre|cfCred|cfPacks|pfAbre|pfEdit|rtLista|rtVer|rtElegir|rtOtro|equipo|jugador|liga|copa|irLiga|irCopa|edLiga|edCopa|nuevaLiga|nuevaCopa|crAbrir|emAbrir|emModelo|crModelos|alPlantel|libro|otros|datos|cierreLiga|palComp|histLiga|ptAbrir|pvCam|pvEq|pvSeg|sigRes|tiAbrir|tiVer|tiEdAbre|tiPlan|mjVer|mjTemp|mjOtra|mjHasta|mjSeg\d|mjLes|mcVerClubes|mcAClub|mcOtra|mcCambiar|mrcVer|mrcOtra|mrcVender|mrcResp|mrcVt|mrcPaso|fuPaso|crearEq|cambiarPack|cambiarPais|ecVer|ecObra|conJug|tiCura|tiLes|tiObra)$/;
 const sonBoton=a=>SB_DALE.test(a)?'dale':SB_VUELVE.test(a)?'vuelve':SB_ABRE.test(a)?'abre':'';
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act]');if(!b||b.disabled||b.matches('[aria-selected=true],[aria-current],[aria-pressed=true]'))return;son(sonBoton(b.dataset.act));},true);
-addEventListener('load',()=>setTimeout(()=>{if(!AJ.mudo)for(const n of['abre','patea'])sonBaja(n).catch(()=>{});},1500));
+addEventListener('load',()=>setTimeout(()=>{if(!AJ.mudo)for(const n of['toca','patea'])sonBaja(n).catch(()=>{});},1500));
 function pvFesteja(p,mio){
   const g=p.go[p.go.length-1],t=mio?S.mc.club:p.r,[a,b]=colores(S.teams[t]),P=mio?null:plantel(p.r,S.se.year),x=mio?mcJ(g[1]):(p.ri.on.find(o=>o.x===g[1])||{}).j,nom=x?x[0]:mio?g[1].split('|')[0]:(P[g[1]]||P[0]).n,V=$('.ptd.viv');if(!V)return;
   V.querySelectorAll('.fg').forEach(e=>e.remove());V.insertAdjacentHTML('beforeend',`<div class="fg${mio?'':' c'}" style="--c1:${a};--c2:${b}" role="status"><div class="fg-b"><i class="fj1"></i><i class="fj2"></i><div class="fg-j">${camiseta(t,x&&x[1]||'',!!x&&x[2]==='P',mio?92:64)}</div><div class="fg-t"><strong>${mio?'¡GOOOL!':'Gol de '+esc(nombre(t))}</strong><p><b>${esc(nom)}</b><span>${mTx(g[3])}</span></p></div><div class="fg-r num">${dot(p.h)}<b>${pvRes(p)}</b>${dot(p.a)}</div></div></div>`);

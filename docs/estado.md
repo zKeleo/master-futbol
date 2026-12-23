@@ -2,18 +2,18 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (23/12/2026, versión publicada v47)
+## Empezar acá (23/12/2026, versión publicada v48)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 48 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 49 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
 
 - **Mi jugador**: programado en la v41 (ver "Mi jugador en el juego", al final). Falta: que el usuario lo pruebe en el celular, la selección, la prensa, la tienda y los anuncios (escondidos hasta la app de Android), y pasar Sin anuncios y Editor a "Para todo el juego".
-- **Sonidos** (v47): hinchada, pito, "uuh", pelota, festejo del título y botones, todos grabaciones reales y libres. Falta que el usuario los escuche. **Música: descartada el 23/12** (nada hecho con inteligencia artificial, y las canciones de verdad traen líos de permisos). No volver a proponerla.
+- **Sonidos** (v47): hinchada, pito, "uuh", pelota, festejo del título y botones, todos grabaciones reales y libres. Al usuario le gustan, salvo el toque de los botones: tiene que elegir uno de `elige_toque.py` (ver v48). **Música: descartada el 23/12** (nada hecho con inteligencia artificial, y las canciones de verdad traen líos de permisos). No volver a proponerla.
 - **Preguntado y sin respuesta**: que atacar, defender y los cambios pesen más en el partido (hoy mueven poco).
 - **App de Android**: trabada en horizontal, compras y anuncios, cuenta de Google Play y prueba cerrada con 12 personas durante 14 días.
 - **Planteles**: repetir la recolección después del mercado de enero.
@@ -360,3 +360,9 @@ El usuario descartó la música y pidió más sonidos, como Soccer Champs: algun
 - **El título** (`sonTitulo`): el festejo suena una vez, en el fin de temporada o al ganar la copa.
 - **Los botones** (`SB_DALE`, `SB_VUELVE`, `SB_ABRE`): suenan los que abren una pantalla, los que vuelven y los que ponen algo en marcha. Los de elegir, sumar, restar o filtrar no suenan. Un botón nuevo hay que sumarlo a su lista.
 - Todo se apaga con "Sonido" en Configuración. Pruebas: `t_sonidos.py` (un partido entero, anota qué suena) y `t_son_titulo.py`. Claude no puede escuchar: los volúmenes (`SON_V`) se pusieron midiendo.
+
+## v48 (23/12/2026): quién grita el gol
+
+- **Grita el estadio, no tu equipo** (pedido del usuario): de local se grita tu gol; de visitante no lo grita nadie y la tribuna se queda casi muda. Por la misma lógica, el gol de ellos se grita solo en su cancha y el "uh" es para las llegadas del dueño de casa. En cancha neutral valen los dos. Vale también en las jugadas (`sonPasa`, usa `p.loc` y `p.n`).
+- **Durante el grito no hay murmullo** (`sonCalla`): se corta enseguida y vuelve de a poco, aunque cambie la pantalla en el medio. Prueba: `t_son_cancha.py`.
+- **El toque de los botones** que abren (el de Configuración) no lo convencía. Quedó un toque suave de pelota (`toca`, más agudo para abrir y más grave para volver) hasta que elija: `elige_toque.py` arma una página con ocho para escuchar.

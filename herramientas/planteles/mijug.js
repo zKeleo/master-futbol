@@ -262,7 +262,7 @@ function mjMonta(){ // pone la jugada en pantalla. Si ya estaba, la deja como es
   if(g.J.gen||g.ch!=null&&!(g.J.h||[]).length&&mjHay())return void setTimeout(solo);
   if(mjHay()&&(g.J.h||[]).length){const r=Jugadas.queda(g.J);if(r)return void setTimeout(()=>cierra(r));}
   if(!mjHay()){if(!V.dataset.e){V.dataset.e=1;mjCarga().then(()=>{if(mjHay())mjMonta();else solo();});}return;}
-  MJ_EL=V;V.x=g.x;try{Jugadas.monta(V,g.J,{cab:marca(0),marca,quieto:reduceMov(),suena:(q,o)=>q==='patea'||q==='toca'?son(q,o):sonPasa(q),suerte:(i,q,n)=>{g.ch=i;return(n?Math.random():g.u)<q;},elige:()=>{guardarYa();},fin:cierra});}catch(e){console.error(e);MJ_EL=null;solo();}
+  MJ_EL=V;V.x=g.x;try{Jugadas.monta(V,g.J,{cab:marca(0),marca,quieto:reduceMov(),suena:(q,o)=>q==='patea'||q==='toca'?son(q,o):sonPasa(q,o),suerte:(i,q,n)=>{g.ch=i;return(n?Math.random():g.u)<q;},elige:()=>{guardarYa();},fin:cierra});}catch(e){console.error(e);MJ_EL=null;solo();}
 }
 // el tratamiento de la lesión
 const mjEsp=d=>Math.max(1,Math.round(d*.5));
