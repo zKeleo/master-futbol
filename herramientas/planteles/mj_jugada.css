@@ -14,6 +14,8 @@
 .jg-op b{display:block;font:800 20px/1.05 var(--tit);color:var(--texto)}
 .jg-op small{display:block;margin-top:4px;font:500 13px/1.1 system-ui,sans-serif;color:#C9D3E6}
 .jg-op small em{font-style:normal;font-weight:700;color:var(--texto)}
+.jg-op.an{display:flex}.jg-op.an .btn{flex:1 1 auto}
+.jg:has(.an) .pz::before{border-color:var(--bd2);background:linear-gradient(#263B6D 50%,#192950 50%)}
 /* el gol */
 .jg-fr{position:absolute;left:0;right:0;bottom:62px;height:98px;isolation:isolate;display:flex;align-items:center;border-block:3px solid var(--texto)}
 .jg-fr>.jg-fo{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#192950}

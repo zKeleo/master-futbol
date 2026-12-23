@@ -12,7 +12,7 @@ Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/
 
 ### Qué sigue
 
-- **Mi jugador**: primera vuelta dibujada (22/12, hoja "Mi jugador" del lienzo), **falta el ok del usuario**. Ver "Mi jugador, primera vuelta", al final. No programar antes.
+- **Mi jugador**: primera vuelta dibujada (22/12, hoja "Mi jugador" del lienzo), **las nueve pantallas están aprobadas**; las jugadas por puesto y la tienda esperan el ok. Ver "Mi jugador", al final.
 - **Música y más sonidos** (pito, hinchada, "uuh"): los hechos por código no le gustaron. Usar audios que mande él. Falta que diga qué estilo de música imagina.
 - **Preguntado y sin respuesta**: que atacar, defender y los cambios pesen más en el partido (hoy mueven poco).
 - **App de Android**: trabada en horizontal, compras y anuncios, cuenta de Google Play y prueba cerrada con 12 personas durante 14 días.
@@ -276,10 +276,17 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - `puNota`: al tocar a uno que juega fuera de su puesto, dice cuál es el suyo y cuánto menos rinde (en Equipo y en los cambios).
 - Los botones que piden "Tocá de nuevo" pasan a amarillo anaranjado (`.otra`, se pone solo en `render`) y esperan 5 segundos. Prueba: `t_otra.py`.
 
-## Mi jugador, primera vuelta (dibujado el 22/12/2026, falta el ok)
+## Mi jugador, primera vuelta (dibujado y aprobado el 22/12/2026)
 - Lienzo, hoja "Mi jugador": crear, la semana, la jugada, el gol, después del partido, la ficha, las ofertas, la selección y la carrera. Los números son de ejemplo.
 - **Cómo se arma**: `bash srv.sh; python3 t_mj.py [ANCHOxALTO] pantallas` saca las capturas (en `ref/`) y `python3 lienzo20.py` arma las hojas. Para el lienzo, antes bajar `project/canvas.json` a `lienzo/project/`. Las piezas comunes están en `mj_base.js` (`mjFig` dibuja al futbolista: ocho caras y la camiseta de cualquier club). `mj_jugada.js` tiene una cámara con medidas reales de cancha: para mover a alguien se cambian sus metros.
 - Las ideas de Nano Banana están en `docs/ideas-mi-jugador/`. Gemini tiene un límite de imágenes por día y solo se puede usar con la compu del usuario prendida.
 - **Propuesto por Claude, sin decidir**: una sola cosa por semana; el partido se mira como en Mi club y se frena unas pocas veces para elegir entre tres opciones; tres medidores (piernas, técnico, hinchada) que deciden la titularidad y las ofertas; seis cualidades.
 - **Faltan dibujar**: el primer club al empezar, la pestaña Equipo, la prensa, la lesión y el retiro.
 - **Al programar**: la semana, la ficha y crear se enciman en 740x360 (en 844x390 entran); la jugada necesita otro encuadre en tablet; la carrera está pensada para tres clubes en nueve años.
+
+## Mi jugador, segunda vuelta (22/12/2026, falta el ok)
+- El usuario aprobó la primera vuelta y que las jugadas se decidan en el partido. **Pedido por él**: que las jugadas cambien según el puesto, y que al defensa le toque cerrar y defender. Lo de entre partidos queda así por ahora; más adelante se suma.
+- Dibujado (`lienzo21.py`): jugadas de defensa, arquero y volante; tienda, vestuario y repetir con anuncio. Al atacar, el arco rival va a la derecha; al defender, el propio a la izquierda. Las cualidades cambian con el puesto (quite, marca, reflejos, salida): la ficha tiene que mostrar las del puesto.
+- **Anuncios propuestos** (siempre optativos, nunca en medio de un partido): repetir la última jugada al terminar (una por partido, cinco por año; solo la última, porque repetir una del medio cambiaría lo que vino después), una cosa más en la semana (cinco por año), una fecha menos de lesión, una oferta más por mercado.
+- **Compras propuestas**: vestuario completo (una vez), representante estrella (una por año), recuperación completa, un año más (desde los 33). Sin anuncios y Editor son los que ya había. Precios de ejemplo.
+- No se propone vender goles ni jugadas aseguradas.
