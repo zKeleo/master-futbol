@@ -217,9 +217,6 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - **Trabado**: en el navegador del celular, el primer toque pone pantalla completa y traba la pantalla en horizontal (`trabar()` en `parche_marco.py`). Instalado, lo hace el manifest (`display: fullscreen`, `orientation: landscape`). El iPhone no permite trabarlo desde el navegador: ahí queda el juego girado por el marco. En la app de Android va a ir fijo en horizontal. Prueba: `t_traba.py`.
 - **Titulares que vuelven** (`mcFalta`, `mcVuelven`): `S.mc.fal` anota quién faltó, en qué lugar y quién lo reemplaza. Vuelve cuando puede jugar y tiene 70 o más de energía, siempre que nadie haya cambiado ese lugar. Prueba: `t_vuel.py`.
 
-## Propuesta: las llaves enteras en la pantalla (dibujado, falta el ok del usuario)
-- `millav.js`, `millav.css` y `parche_llav.py`, apagado. Se arma con `LLAVES=1 bash armar_todo.sh`. Sirve para las copas y para las llaves de adentro de una liga. Prueba: `t_llav.py PAIS PAQUETE ANCHOxALTO copas [rondas]`.
-
 ## v34: arreglos del primer partido del usuario (prueba en iPhone)
 - **Una sola velocidad** en el partido (medio minuto, `PV_MS`); se sacó el selector.
 - **El local va a la izquierda** en el marcador, la previa, los números y los cambios (`p.loc`, `pvRes`, `pvBar`). Lo tuyo siempre en celeste.
@@ -245,3 +242,9 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - La fecha con local o visitante (`.pz`) y los botones de arriba (`pvBt`, `.pzb`) tienen la forma inclinada del resto.
 - **Sonidos apagados** (`SON_SI=false` en `mipart.js`): los que hice no convencieron. El usuario va a ver qué usar. El interruptor de Configuración está comentado en `parche_part.py` y los archivos no se guardan sin internet (`sw.js`).
 - **Llaves**: le gustaron, pero las siente distintas al resto del estilo. Pidió probar con Nano Banana y reacomodarlas.
+
+## v38: las llaves enteras en la pantalla
+- `millav.js`, `millav.css`, `parche_llav.py`. La final en el medio y media copa a cada lado; entra desde octavos sin correr nada. Las rondas anteriores van en lista. Tocando un cruce salen sus partidos. Sirve para las copas y para las llaves de adentro de una liga (`vCuadro`).
+- El estilo salió de una idea de Nano Banana que pidió el usuario: cada equipo en su placa inclinada, la del que pasó en azul claro, la de tu club en blanco y las líneas claras siguiendo al que avanza. Se le sacaron las estrellas y los textos repetidos.
+- `llSiglas`: tres letras por club, sin repetir en la misma copa.
+- Pruebas: `t_llav.py`, `mide_llav.py PAIS PAQUETE` (nada cortado en cinco tamaños) y `t_llnom.py` (los nombres más largos).

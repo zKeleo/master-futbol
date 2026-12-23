@@ -938,6 +938,41 @@ body:not(.en-inicio)::before,.mcw::before{content:"";position:fixed;inset:0;z-in
 .t td.pos,.t td.pos[style*="var("]{position:relative;isolation:isolate;clip-path:none;background:none}.t td.pos::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--z,transparent);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
 .t tr.ult td,.t tr.ult td.pos[style*="var("]{background:var(--marca)}.t tr.ult td.pos{box-shadow:1.5px 0 0 var(--marca)}
 .t tr.link:hover td,.t tr.link:hover td.pos[style*="var("]{background:var(--panel2)}.t tr.link:hover td.pos{box-shadow:1.5px 0 0 var(--panel2)}
+/* las llaves de una copa: cada equipo en su placa inclinada, y las líneas siguen al que fue pasando */
+.cuadro{margin:6px 0 16px}.ll-c{margin-bottom:10px;flex-wrap:wrap}
+.ll{--g:15px;--h:24px;display:grid;gap:var(--g);align-items:stretch}.ll.n4{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(150px,1.7fr) repeat(3,minmax(0,1fr))}.ll.n3{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(180px,1.4fr) repeat(2,minmax(0,1fr))}.ll.n2{grid-template-columns:minmax(0,1fr) minmax(210px,1.3fr) minmax(0,1fr)}
+.ll-r{display:flex;flex-direction:column;min-width:0}.ll-r>div{flex:1;display:flex;flex-direction:column}.ce{flex:1;display:flex;align-items:center;position:relative;padding:4px 0}
+.ll h3{position:relative;isolation:isolate;margin:0 5px 4px;padding:4px 0 3px;font:700 13.5px/1 var(--tit);color:#C9D3E6;text-align:center}.ll h3::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-14deg);border:1px solid var(--bd);border-radius:4px;background:rgba(20,33,68,.85)}
+.lk{display:block;width:100%;margin:0;padding:0 3px;border:0;background:none;color:var(--texto);text-align:left;cursor:pointer;box-sizing:border-box}
+.lk>span{position:relative;isolation:isolate;display:grid;grid-template-columns:17px minmax(0,1fr) auto;gap:4px;align-items:center;height:var(--h);padding:0 0 0 8px;box-sizing:border-box}.lk>span+span{margin-top:3px}
+.lk>span::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-14deg);border:1.5px solid var(--bd);border-radius:4px;background:linear-gradient(var(--alto) 50%,var(--bajo) 50%)}
+.lk .dot,.lk .dot.esc{width:17px;height:18px;margin:0}.lk.an b{overflow:hidden}.lk b{font:700 16px/1 var(--tit);letter-spacing:.01em;white-space:nowrap}
+.lk em{position:relative;isolation:isolate;min-width:24px;height:calc(var(--h) - 5px);margin-right:3px;display:flex;align-items:center;justify-content:center;font:800 17px/1 var(--tit);font-style:normal;font-variant-numeric:tabular-nums}.lk em::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-14deg);border-radius:2px;background:rgba(8,16,38,.62)}.lk sup{margin-left:2px;font-size:10.5px;font-weight:700;color:#C9D3E6;line-height:0;align-self:center;transform:translateY(-4px)}
+.lk .g::before{border-color:#7CCBF7;background:linear-gradient(#3C6DB4 50%,#2F5A9A 50%)}.lk .p{color:#8FA0C2}.lk .p::before{border-color:rgba(60,84,142,.6);background:rgba(20,33,68,.82)}.lk .p .dot{opacity:.5}.lk .p.dir{display:flex;font-size:12px}
+.lk .mio{color:var(--fondo)}.lk .mio::before{border-color:#fff;background:linear-gradient(#fff 50%,#DDE4F0 50%)}.lk .mio em{color:#fff}.lk .mio.p{color:#16213F}.lk .mio.p::before{border-color:#97A5C2;background:linear-gradient(#BAC5DB 50%,#A9B6D0 50%)}.lk .mio.p em{color:#D5DDEC}
+.lk.sel>span::before{border-color:#fff}.lk.sel{filter:drop-shadow(0 0 5px rgba(124,203,247,.75))}.lk:focus-visible{outline:2.5px solid var(--texto);outline-offset:3px;border-radius:5px}
+.lk.vac{cursor:default}.lk.vac i{position:relative;display:block;height:var(--h);box-sizing:border-box;border:1.5px dashed rgba(124,150,210,.4);border-radius:4px;transform:skewX(-14deg);background:rgba(20,33,68,.45)}.lk.vac i+i{margin-top:3px}
+.ll-r.li .ce::after{content:"";position:absolute;left:100%;width:calc(var(--g)/2 + 1px);height:50%;border:solid #3F5FA6;border-width:0 2px 0 0;box-sizing:border-box}.ll-r.li .ce:nth-child(odd)::after{top:calc(50% - 1px);border-top-width:2px;border-radius:0 4px 0 0}.ll-r.li .ce:nth-child(even)::after{bottom:calc(50% - 1px);border-bottom-width:2px;border-radius:0 0 4px 0}
+.ll-r.d.li .ce::after{left:auto;right:100%;border-right-width:0;border-left-width:2px}.ll-r.d.li .ce:nth-child(odd)::after{border-radius:4px 0 0 0}.ll-r.d.li .ce:nth-child(even)::after{border-radius:0 0 0 4px}
+.ll-r.vi .ce::before{content:"";position:absolute;right:100%;top:calc(50% - 1px);width:calc(var(--g)/2);border-top:2px solid #7CCBF7}.ll-r.d.vi .ce::before{right:auto;left:100%}
+.ll-r.lz .ce::after{content:"";position:absolute;left:100%;top:calc(50% - 1px);width:var(--g);border-top:2px solid #3F5FA6}.ll-r.d.lz .ce::after{left:auto;right:100%}.ll-r.li .ce.br::after,.ll-r.lz .ce.br::after{border-color:#7CCBF7}
+.ll-f{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;text-align:center}.ll-co{width:52px;height:49px;margin-bottom:6px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}.ll-f h3{width:70%;margin:0 0 8px;font-size:16px}
+.ll-f strong{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:7px;max-width:100%;margin:0 0 9px;padding:6px 14px;font:800 19px/1 var(--tit);color:var(--fondo)}.ll-f strong::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-14deg);border-radius:5px;background:linear-gradient(#FADB66 50%,#F0C534 50%)}.ll-f strong .dot,.ll-f strong .dot.esc{flex:none;width:21px;height:23px;margin:0}.ll-f strong.l{font-size:15.5px}
+.ll-f .fi{--h:31px}.ll-f .fi>span{grid-template-columns:23px minmax(0,1fr) auto;padding-left:11px}.ll-f .fi .dot,.ll-f .fi .dot.esc{width:22px;height:24px}.ll-f .fi b{font-size:17px}.ll-f .fi b.l{font-size:14.5px;letter-spacing:-.01em}.ll-f .fi b.xl{font-size:13px;letter-spacing:-.01em;white-space:normal;line-height:.95}.ll-f .fi em{min-width:33px;font-size:21px}.ll-f .fi .g::before{border-color:#F7D259;border-width:2px}
+.ll-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:11px 10px}.lk.an b{font:600 14px/1.1 system-ui,sans-serif;letter-spacing:0;text-overflow:ellipsis}
+.ll-d{margin-top:14px}.ll-d>p{display:flex;justify-content:center;margin:0 0 9px;font-size:13.5px;color:#C9D3E6}.ll-d>p>span{position:relative;isolation:isolate;padding:7px 20px}.ll-d>p>span::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-14deg);border:1.5px solid var(--bd2);border-radius:5px;background:linear-gradient(var(--alto) 50%,var(--bajo) 50%)}.ll-d>p b{font:700 17px/1 var(--tit);color:var(--texto)}
+.ll-d>div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.ll-p{flex:1 1 260px;max-width:460px}.ll-p small{display:block;margin:0 0 3px;font-size:12px;color:var(--texto2);text-align:center}.ll-p .partido{margin:0}
+.liga-grid:has(.cuadro){display:block}.liga-grid:has(.cuadro) .fecha-col{margin-top:14px;max-width:620px}
+@media(max-width:790px){.ll{--g:11px;--h:23px}.ll.n4{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(132px,1.7fr) repeat(3,minmax(0,1fr))}.lk{padding:0 2px}.lk>span{gap:4px;padding-left:7px;grid-template-columns:16px minmax(0,1fr) auto}.lk .dot,.lk .dot.esc{width:15px;height:17px}.lk b{font-size:14.5px;letter-spacing:0}.lk em{min-width:23px;font-size:15.5px}.ll h3{margin:0 3px 3px;font-size:12.5px}.ll-f strong{font-size:16px;padding:6px 11px}.ll-f strong.l{font-size:13px}.ll-f .fi b{font-size:15px}.ll-f .fi b.l{font-size:13px}.ll-f .fi b.xl{font-size:11.5px}}
+@media(max-width:700px){.lk .dot,.lk .dot.esc{width:14px;height:15px}.lk>span{grid-template-columns:14px minmax(0,1fr) auto;padding-left:6px;gap:3px}.lk b{font-size:13px}.lk em{min-width:21px;font-size:14.5px;margin-right:2px}.ll{--g:9px}.ll h3{font-size:11.5px}.ll-f .fi .dot,.ll-f .fi .dot.esc{width:17px;height:19px}.ll-f .fi>span{grid-template-columns:18px minmax(0,1fr) auto}}
+@media(min-width:1000px) and (min-height:600px){.ll{--g:24px;--h:36px}.lk>span{grid-template-columns:28px minmax(0,1fr) auto;gap:9px;padding-left:13px}.lk .dot,.lk .dot.esc{width:26px;height:28px}.lk b{font-size:21px}.lk em{min-width:38px;font-size:22px}.lk sup{font-size:14px}.ll h3{font-size:18px;padding:7px 0 6px}.ll-co{width:96px;height:90px}.ll-f strong{font-size:27px;padding:10px 20px}.ll-f strong.l{font-size:21px}.ll-f .fi{--h:48px}.ll-f .fi b{font-size:24px}.ll-f .fi b.l{font-size:21px}.ll-f .fi b.xl{font-size:18px}.ll-f .fi em{min-width:48px;font-size:30px}.ll-f .fi .dot,.ll-f .fi .dot.esc{width:32px;height:35px}.ll-f .fi>span{grid-template-columns:34px minmax(0,1fr) auto}.ce{padding:7px 0}}
+.lk b.w{font-size:14px;letter-spacing:-.02em}
+@media(max-width:790px){.lk b.w{font-size:12.8px}.ll-f .fi b.l{font-size:12.4px}.ll-f .fi b.xl{font-size:11px}}
+@media(max-width:700px){.lk b.w{font-size:11.6px}.lk:not(.an):not(.fi) b{font-size:12.6px}.lk:not(.an):not(.fi) b.w{font-size:11.4px}.ll-f .fi b.l{font-size:11px}.ll-f .fi b.xl{font-size:10.5px}}
+@media(min-width:1000px) and (min-height:600px){.lk b{font-size:19px}.lk b.w{font-size:16.5px}.ll-f .fi b{font-size:23px}.ll-f .fi b.l{font-size:20px}}
+.ll-f .fi b.u{font-size:11.8px;letter-spacing:-.02em}
+@media(max-width:790px){.ll-f .fi b.u{font-size:10.5px}}@media(max-width:700px){.ll-f .fi b.u{font-size:9.500px}}@media(min-width:1000px) and (min-height:600px){.ll-f .fi b.u{font-size:18px}}
+.ll-f .fi b.u{white-space:normal;line-height:.95}
 /* en el marco del celular */
 html.marco{--ox:auto}html.marco,html.marco body{height:100%;overflow:hidden}html.marco body{padding:0}
 #rueda{position:fixed;inset:0;overflow:var(--ox,hidden) auto;overscroll-behavior:none;scrollbar-width:none;padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)}body.fija #rueda{padding:0;overflow:hidden}
@@ -5066,6 +5101,53 @@ function nomFecha(L,r){
   return e.n;
 }
 function resumenEtapas(L){return lista(L.etapas.map(e=>e.n));}
+/* ---------- las llaves de una copa, enteras en la pantalla ----------
+   La final en el medio y cada mitad del cuadro a un costado, como se ve por televisión. Entran las últimas cuatro rondas (desde octavos); las
+   anteriores van aparte, en lista. Tocando un cruce se ven abajo sus partidos. Los cruces se ordenan de atrás para adelante con lo que ya se
+   sabe; cuando la ronda siguiente se sortea, no se dibuja la línea hasta que esté. */
+const LL_NO=/^(club|c\.?a\.?|ca|cd|cf|fc|sc|ac|as|ss|sv|rc|rcd|ud|afc|de|del|la|el|los|las|do|da|dos|y|and|deportivo|deportes|atlético|atletico|sporting|real|unión|union|the)$/i;
+// tres letras por club, sin repetir dentro del mismo cuadro
+function llSiglas(ids){
+  const o={},ya=new Set(),li=x=>(x||'').normalize('NFD').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase(),X=ids.map(id=>{const W=nombre(id).split(/[\s.-]+/).filter(Boolean),V=W.filter(w=>!LL_NO.test(w)),A=V.length?V:W;return{id,W,A,p:li(A[0]).slice(0,3)};}).sort((a,b)=>a.W.length-b.W.length),hay={};
+  for(const x of X)hay[x.p]=(hay[x.p]||0)+1;
+  for(const{id,W,A,p}of X){const q=li(A[1]),z=li(A.join('')),dos=p.slice(0,1)+q.slice(0,2),C=[A.length>2?A.slice(0,3).map(w=>li(w)[0]).join(''):'',hay[p]>1&&q?dos:'',hay[p]>1&&W[0]!==A[0]?li(W[0])[0]+p.slice(0,2):'',p,dos,p.slice(0,2)+q.slice(0,1),...[...z.slice(2)].map(c=>z.slice(0,2)+c)].filter(s=>s&&s.length===3);
+    const s=C.find(s=>!ya.has(s))||z.slice(0,3);ya.add(s);o[id]=s;}
+  return o;
+}
+function llOrden(T){ // T[r]: cruces de cada ronda o null. Devuelve los índices ordenados
+  const O=T.map(t=>t?t.map((_,i)=>i):null),sabe=T.map(()=>false);let k=T.length-1;while(k>=0&&!T[k])k--;
+  for(let r=k-1;r>=0;r--){const L=[],de=t=>T[r].findIndex((x,i)=>x.w===t&&!L.includes(i));for(const i of O[r+1]){const n=T[r+1][i];for(const t of[n.a,n.b]){const j=t?de(t):-1;if(j>=0)L.push(j);}}
+    sabe[r]=L.length===T[r].length;T[r].forEach((_,i)=>{if(!L.includes(i))L.push(i);});O[r]=L;}
+  return{O,sabe};
+}
+const llTot=(t,k)=>t.tot?t.tot[k]:t.legs.length===1?t.legs[0][k]:t.legs.length?t.legs.reduce((s,l)=>s+l[k],0):'';
+function llCruce(t,k,sig,sel,cl=''){
+  if(!t)return`<div class="lk vac ${cl}"><i></i><i></i></div>`;
+  const f=(id,q)=>id?`<span class="${t.w===id?'g':t.w?'p':''}${mcMio(id)?' mio':''}">${dot(id)}<b${sig[id].length===3&&/[MW]/.test(sig[id])?' class="w"':''}>${sig[id]}</b>${t.bye?'':`<em>${llTot(t,q)}${t.pen?`<sup>${t.pen[q]}</sup>`:''}</em>`}</span>`:'<span class="p"><i class="dot"></i><b>-</b></span>';
+  return`<button class="lk ${cl}${sel?' sel':''}" data-act="llVer" data-v="${k}" aria-pressed="${!!sel}" aria-label="${esc(nombre(t.a))}${t.b?` contra ${esc(nombre(t.b))}`:' pasa directo'}">${f(t.a,0)}${t.bye?'<span class="p dir">pasa directo</span>':f(t.b,1)}</button>`;
+}
+// la copa, en los dos tonos de las piezas del juego
+const LL_COPA='<svg class="ll-co" viewBox="0 0 64 60" aria-hidden="true"><path d="M16 9H5c0 13 5 20 14 22M48 9h11c0 13-5 20-14 22" fill="none" stroke="#D9A92B" stroke-width="4.500"/><path d="M14 3h36v14c0 13-7 22-18 22S14 30 14 17z" fill="#F7D259"/><path d="M32 3h18v14c0 13-7 22-18 22z" fill="#E0AE2E"/><path d="M20 7h5v11c0 5 1 9 3 12-5-3-8-8-8-14z" fill="#FFF0B0"/><path d="M28 38h8v8h-8z" fill="#C4922A"/><path d="M19 46h26l3 11H16z" fill="#F7D259"/><path d="M32 46h13l3 11H32z" fill="#E0AE2E"/></svg>';
+/* rondas: [{n, ties:[{a,b,w,bye,legs,tot,pen,nota}]} o {n, ties:null}]; ver(r,i): los partidos de ese cruce */
+function vCuadro(clave,rondas,ver){
+  const N=rondas.length,D=Math.max(0,N-4),ini=rondas.findIndex((r,i)=>!rondas[i+1]||!rondas[i+1].ties),V=ui.ll&&ui.ll.c===clave?ui.ll:{c:clave,v:N<2||ini<D?ini:'c',s:null},T=rondas.map(r=>r.ties),ids=[...new Set(T.flat().filter(Boolean).flatMap(t=>[t.a,t.b]).filter(Boolean))],sig=llSiglas(ids);
+  let s=V.s&&T[+V.s.split('.')[0]]&&T[+V.s.split('.')[0]][+V.s.split('.')[1]]?V.s:null;if(!s){const L=[];T.forEach((t,r)=>t&&(V.v==='c'?r>=D:r===V.v)&&t.forEach((x,i)=>!x.bye&&L.push([r,i,x])));const m=L.filter(x=>mcMio(x[2].a)||mcMio(x[2].b)).pop()||L.pop();s=m?m[0]+'.'+m[1]:null;}
+  const chips=D?`<div class="seg ll-c">${rondas.slice(0,D).map((r,i)=>`<button data-act="llRon" data-v="${i}" aria-pressed="${V.v===i}">${r.n}</button>`).join('')}<button data-act="llRon" data-v="c" aria-pressed="${V.v==='c'}">Desde ${rondas[D].n.toLowerCase()}</button></div>`:'';
+  let h;
+  if(V.v!=='c'){const r=V.v,L=T[r];nm=Object.fromEntries(ids.map(x=>[x,esc(nombre(x))])),D0=L?L.filter(t=>t.bye):[];h=L?`<div class="ll-l">${L.map((t,i)=>t.bye?'':llCruce(t,r+'.'+i,nm,s===r+'.'+i,'an')).join('')}</div>${D0.length?`<p class="nota">${D0.length===1?'Pasa':'Pasan'} directo a la ronda siguiente: ${lista(D0.map(t=>nm[t.a]))}.</p>`:''}`:'<p class="nota">Se define más adelante.</p>';}
+  else{
+    const Q=rondas.slice(D),U=T.slice(D),{O,sabe}=llOrden(U),n=Q.length,cant=r=>1<<(n-1-r),col=(r,lado)=>{const c=cant(r)/2,A=U[r]?O[r].slice(lado?c:0,lado?c*2:c):Array(c).fill(-1);return`<div class="ll-r${lado?' d':''}${sabe[r]?r<n-2?' li':' lz':''}${r&&sabe[r-1]?' vi':''}"><h3>${Q[r].n.replace(' de final','')}</h3><div>${Array.from({length:c},(_,i)=>{const x=A[i];const sig1=r<n-1&&x!=null&&x>=0&&U[r][x]&&U[r][x].w,nx=sig1&&U[r+1]&&U[r+1].find(q=>q.a===sig1||q.b===sig1),br=nx&&nx.w===sig1;return`<div class="ce${br?' br':''}">${llCruce(x==null||x<0?null:U[r][x],(r+D)+'.'+x,sig,s===(r+D)+'.'+x)}</div>`;}).join('')}</div></div>`;};
+    const f=U[n-1]&&U[n-1][0],w=f&&f.w,fila=(id,q)=>id?`<span class="${w===id?'g':w?'p':''}${mcMio(id)?' mio':''}">${dot(id)}<b class="${/\S{12,}/.test(nombre(id))?'u':nombre(id).length>12?'xl':nombre(id).length>8?'l':''}">${esc(nombre(id))}</b><em>${llTot(f,q)}${f.pen?`<sup>${f.pen[q]}</sup>`:''}</em></span>`:'';
+    h=`<div class="ll n${n}">${Array.from({length:n-1},(_,r)=>col(r,0)).join('')}<div class="ll-f">${LL_COPA}${w?`<strong class="${/\S{11,}|.{17,}/.test(nombre(w))?'l':''}">${dot(w)}<span>${esc(nombre(w))}</span></strong>`:'<h3>Final</h3>'}${f?`<button class="lk fi${s===(N-1)+'.0'?' sel':''}" data-act="llVer" data-v="${N-1}.0" aria-pressed="${s===(N-1)+'.0'}">${fila(f.a,0)}${fila(f.b,1)}</button>`:'<div class="lk fi vac"><i></i><i></i></div>'}</div>${Array.from({length:n-1},(_,r)=>col(n-2-r,1)).join('')}</div>`;
+  }
+  const[a,b]=(s||'').split('.').map(Number),t=s&&T[a]&&T[a][b];
+  return`<div class="cuadro" data-c="${esc(clave)}" data-vi="${V.v}">${chips}${h}${t&&!t.bye?`<div class="ll-d"><p><span><b>${rondas[a].n}</b>${t.pen&&t.w?`. Pasó ${esc(nombre(t.w))} por penales, ${Math.max(...t.pen)} a ${Math.min(...t.pen)}`:t.nota?'. '+t.nota:''}</span></p><div>${ver(a,b)||'<p class="nota">Todavía no se jugó.</p>'}</div></div>`:''}</div>`;
+}
+function cuadroCopa(cup,id){
+  const R=cup.plan.R,F=cup.def.finalUnica,rs=Array.from({length:R},(_,r)=>({n:nombreRonda(cup,r),ties:cup.ko[r]?cup.ko[r].ties:null})),leg=(t,r,k)=>{const l=t.legs[k],dos=!(r===R-1&&F)&&cup.def.llavesIV;return dos&&k===0?[t.b,t.a,l[1],l[0]]:[t.a,t.b,l[0],l[1]];};
+  return vCuadro('c'+id,rs,(r,i)=>{const t=cup.ko[r].ties[i],dos=!(r===R-1&&F)&&cup.def.llavesIV;return t.legs.map((l,k)=>{const m=leg(t,r,k),g=goles(id,'k'+r+'.'+k,t.a,t.b,l[0],l[1]);return`<div class="ll-p">${dos?`<small>${k?'Vuelta':'Ida'}</small>`:''}${partido(m,{gl:llGoles(m,m[0]===t.a?g:[g[1],g[0]])})}</div>`;}).join('');});
+}
+const llGoles=(m,g)=>{const x=(tid,A)=>{const P=plantel(tid,S.se.year),o=[];for(const[j,mi]of A){const q=o.find(z=>z[0]===j);if(q)q[1].push(mi);else o.push([j,[mi]]);}return o.map(([j,ms])=>`<i>${esc(P[j].ap)} ${ms.map(mTx).join(', ')}</i>`).join('');};return m[2]+m[3]?`<div class="gl"><span>${x(m[0],g[0])}</span><span></span><span>${x(m[1],g[1])}</span></div>`:'';};
 function llaveEtapa(e,ocultos,L){
   if(e.dir)return e.gana?`<p class="et-nota">No hizo falta jugar: ${esc(nombre(e.gana))} ya había ganado lo que daba el pase.</p>`:'';
   if(!e.cup)return'';const R=e.cup.plan.R,J=rondasJug(e,R);
@@ -5074,6 +5156,11 @@ function llaveEtapa(e,ocultos,L){
     const legs=[];let tapado=false;for(let j=0;j<n;j++){const m=t.ix&&t.ix[j]!=null&&L.rounds[ro.f+j]&&L.rounds[ro.f+j][t.ix[j]];if(!m||m[2]==null)continue;if(ocultos.has(m)){tapado=true;continue;}legs.push(m[0]===t.a?[m[2],m[3]]:[m[3],m[2]]);}
     const fin=t.w&&!tapado,serie=n>2;
     return`<div class="llave">${[t.a,t.b].map((id,q)=>`<div class="lf ${fin&&t.w===id?'gana':''}">${eq(id)}${(serie?legs.slice(-3):legs).map(l=>`<span>${l[q]}</span>`).join('')}${n===2&&legs.length===2?`<span class="tot">${legs[0][q]+legs[1][q]}</span>`:serie&&t.sr&&!tapado?`<span class="tot">${t.sr[q]}</span>`:''}</div>`).join('')}${fin&&t.pen&&!serie?`<div class="pen">Penales ${t.pen[0]}-${t.pen[1]}</div>`:''}${fin&&t.gv?'<div class="pen">Por gol de visitante</div>':''}</div>`;};
+  if(J===R&&R>1){
+    const PT=(t,ro)=>{const o=[];let tap=false;if(t.bye)return{o,tap};for(let j=0;j<ro.n;j++){const m=t.ix&&t.ix[j]!=null&&L.rounds[ro.f+j]&&L.rounds[ro.f+j][t.ix[j]];if(!m||m[2]==null)continue;if(ocultos.has(m)){tap=true;continue;}o.push([m,ro.f+j+1]);}return{o,tap};};
+    const rs=Array.from({length:R},(_,r)=>{const ro=e.cup.ko[r];return{n:nomRondaLl(e,r),ties:ro?ro.ties.map(t=>{const{o,tap}=PT(t,ro),lg=o.map(([m])=>m[0]===t.a?[m[2],m[3]]:[m[3],m[2]]),fin=t.w&&!tap;return{a:t.a,b:t.b,bye:t.bye,w:fin?t.w:null,legs:lg,tot:ro.n>2&&t.sr&&!tap?t.sr:null,pen:fin&&ro.n<3&&t.pen||null,nota:fin&&t.gv?'Pasó por gol de visitante':''};}):null};}),cid=Object.keys({...S.se.ligas}).find(k=>S.se.ligas[k]===L)||Object.keys(S.se.copas).find(k=>S.se.copas[k].L===L)||'';
+    const q=e.cup.ko[R-1];return vCuadro('e'+cid+e.id,rs,(r,i)=>{const ro=e.cup.ko[r],t=ro.ties[i];return PT(t,ro).o.map(([m,fe],k)=>`<div class="ll-p">${ro.n===2?`<small>${k?'Vuelta':'Ida'}</small>`:ro.n>2?`<small>Partido ${k+1}</small>`:''}${partido(m,{gl:llGoles(m,goles(cid,'',m[0],m[1],m[2],m[3],fe))})}</div>`).join('');})+(q&&q.fin&&e.cup.ter?`<div class="ronda"><h3>Tercer puesto</h3>${cruce(e.cup.ter,q,1)}</div>`:'');
+  }
   let h='<div class="llaves">';
   for(let r=0;r<J;r++){const ro=e.cup.ko[r];
     h+=`<div class="ronda"><h3>${J===1&&(R>1||e.parejas)?esc(e.n):nomRondaLl(e,r)}</h3>${ro?ro.ties.map(t=>cruce(t,ro,ro.n)).join(''):'<p class="nota">Se define más adelante.</p>'}${ro&&ro.fin&&e.cup.ter?`<h3 style="margin-top:14px">Tercer puesto</h3>${cruce(e.cup.ter,ro,1)}`:''}</div>`;}
@@ -5209,16 +5296,7 @@ function vCopas(){
     if(gs.length){const md=gs[gs.length-1][0].md;h+=`<h2>Fecha ${md+1} de grupos</h2>${cup.groups.flatMap(g=>g.rounds[md]||[]).map(m=>partido(m,{gl:lineaGoles(ui.copa,'g',m)})).join('')}`;}
   }
   if(cup.plan.R){
-    h+=`<h2>Eliminatorias</h2><div class="llaves">`;
-    for(let r=0;r<cup.plan.R;r++){
-      const ro=cup.ko[r],legs=r===cup.plan.R-1&&cup.def.finalUnica?1:(cup.def.llavesIV?2:1);
-      h+=`<div class="ronda"><h3>${nombreRonda(cup,r)}${legs>1?' <span class="muted" style="font-weight:400">ida, vuelta, global</span>':''}</h3>`;
-      if(!ro)h+=`<p class="nota">Se define más adelante.</p>`;
-      else h+=ro.ties.map(t=>t.bye?`<div class="llave"><div class="lf">${eq(t.a)}<span class="muted" style="grid-column:2/5">pasa directo</span></div></div>`:
-        `<div class="llave">${[t.a,t.b].map((id,k)=>`<div class="lf ${t.w===id?'gana':''}">${eq(id)}${t.legs.map(l=>`<span>${l[k]}</span>`).join('')}${legs>1&&t.legs.length===2?`<span class="tot">${t.legs[0][k]+t.legs[1][k]}</span>`:''}</div>`).join('')}${t.pen?`<div class="pen">Penales ${t.pen[0]}-${t.pen[1]}</div>`:''}</div>`).join('');
-      h+=`</div>`;
-    }
-    h+=`</div>`;
+    h+=`<h2>Eliminatorias</h2>`+cuadroCopa(cup,ui.copa);
   }
   return h+cuadroGoleadores(ui.copa);
 }
@@ -5647,6 +5725,7 @@ document.addEventListener('click',e=>{
   const a=b.dataset.act,v=b.dataset.v,id=b.dataset.id;
   const P=ui.panel,L=ui.cr?crSel():P&&P.t==='liga'?comp(P.id):null,C=P&&P.t==='copa'?comp(P.id):null;
   if(/^ti[A-Z]/.test(a)){if(tiAct(a,v,id))render();return;}
+  if(a==='llVer'||a==='llRon'){const X=b.closest('.cuadro'),q=a==='llRon'?v:X.dataset.vi;ui.ll={c:X.dataset.c,v:q==='c'?'c':+q,s:a==='llVer'?v:null};render();return;}
   if(/^pv[A-Z]/.test(a)){if(pvAct(a,v))render();return;}
   if(/^rt[A-Z]/.test(a)){if(rtAct(a,v))render();return;}
   if(/^(pf|cf)[A-Z]/.test(a)){if(pfAct(a,v,id))render();return;}
