@@ -17,8 +17,13 @@ exec(arma("""    await pg.set_viewport_size({'width':W,'height':H})
     bb=await pg.query_selector('[data-act=pvPau].prim')
     if bb: await bb.click()
     await pg.click('[data-act=pvAct][data-v="1"]')
-    for i in range(120):
+    ya=set()
+    for i in range(200):
         await pg.wait_for_timeout(300)
+        q=await pg.query_selector('.fg')
+        if q:
+            k='contra' if 'c' in (await q.get_attribute('class')).split() else 'gol'
+            if k not in ya: ya.add(k);print('festejo',k);await f(k)
         if await pg.query_selector('[data-act=pvNo]'): await pg.click('[data-act=pvNo] >> nth=0')
         if await ev("()=>pvA()&&pvA().ent&&pvA().pa"): print('entretiempo',await ev("()=>[document.querySelector('.pt-r small').textContent,pvA().ev.slice(-2).map(e=>mTx(e[0])+' '+e[3])]"));await f('ent');await pg.click('[data-act=pvPau]')
         if await ev("()=>!pvA()"): break

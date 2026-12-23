@@ -239,3 +239,9 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - El entretiempo siempre frena (`p.ent`). Los minutos agregados salen de lo que pasó en ese tiempo (`pvAgrega`: goles, cambios, tarjetas, lesiones): de 1 a 5 en el primero y de 3 a 9 en el segundo. El minuto se guarda como 45.02 = 45+2 (`mTx`). Un partido termina cuando `p.st==='fin'`, ya no en el minuto 90. Los goles esperados se achicaron un 9 % por minuto para que el total dé igual (`t_pv_bal.py`).
 - Con un gol tuyo el partido se frena 2,8 segundos, y con uno en contra, 2.
 - **Sonidos** (`sonidos/`, hechos por `sonidos.py`, sin grabaciones de nadie): gol, gol en contra, "uuh", tribuna de fondo y pito. `son(nombre)` y `sonFondo(si)`; se apagan en Configuración (`AJ.mudo`). Falta que el usuario los escuche. Pidió también música: hay que proponerle opciones.
+
+## v37: el festejo del gol y las piezas de arriba (aprobados por el usuario)
+- `pvFesteja(p,mio)`: franja con los colores del club, el que lo hizo, el minuto y el resultado. La tuya dura 2,6 segundos; la del rival es más chica y dura 1,9.
+- La fecha con local o visitante (`.pz`) y los botones de arriba (`pvBt`, `.pzb`) tienen la forma inclinada del resto.
+- **Sonidos apagados** (`SON_SI=false` en `mipart.js`): los que hice no convencieron. El usuario va a ver qué usar. El interruptor de Configuración está comentado en `parche_part.py` y los archivos no se guardan sin internet (`sw.js`).
+- **Llaves**: le gustaron, pero las siente distintas al resto del estilo. Pidió probar con Nano Banana y reacomodarlas.
