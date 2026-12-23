@@ -1,0 +1,26 @@
+/* Mi jugador: las ofertas */
+.mj .of{padding-top:12px;padding-bottom:0}
+.of{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:12px;align-items:stretch}
+.of-c{display:flex;flex-direction:column;overflow:hidden;border:1.5px solid var(--bd);border-radius:12px;background:var(--pan)}
+.of-c.si{border-color:#fff;outline:2px solid #fff;outline-offset:-1.5px;background:#243A6E}
+.of-c>header{position:relative;display:flex;align-items:center;gap:10px;height:48px;padding:0 0 0 14px;background:var(--c1);color:var(--cl)}
+.of-c>header .dot{flex:none;width:32px;height:36px}
+.of-c>header>div{flex:1}
+.of-c h2{margin:0;font:800 21px/1 var(--tit);white-space:nowrap}
+.of-c>header small{display:block;margin-top:2px;font-size:12.5px;line-height:1.1;font-weight:600}
+.of-f{flex:none;align-self:stretch;width:46px;margin-right:-8px;transform:skewX(-14deg);background:linear-gradient(90deg,var(--c2) 0 12px,var(--c1) 12px 22px,var(--c2) 22px 34px,var(--c1) 34px)}
+.of-r{display:flex;align-items:center;gap:11px;padding:10px 14px 9px 13px}
+.of-r .cam{flex:none;width:102px;height:86px}.of-r .cam text{stroke-width:4}
+.of-r>div{flex:1}
+.of-r b{display:flex;align-items:flex-end;min-height:40px;font:700 19px/1.05 var(--tit)}
+.of-r span{display:block;margin-top:4px;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--texto2)}
+.of-r i{display:block;margin-top:7px;height:7px;border-radius:3px;overflow:hidden;background:#33466F;transform:skewX(-14deg)}.of-r u{display:block;height:7px;background:#7CCBF7}
+.of-c.si .of-r i{background:#3F578F}.of-c.si .of-r span,.of-c.si dt,.of-c.si dd small{color:#C9D3E6}
+.of-c dl{margin:0 16px;flex:1;display:flex;flex-direction:column}
+.of-c dl>div{flex:1;display:flex;align-items:center;justify-content:space-between;min-height:27px;border-top:1px solid var(--linea)}.of-c.si dl>div{border-color:#3D5690}
+.of-c dt{padding-top:3px;font-size:13px;color:var(--texto2)}.of-c dd{margin:0;font:700 18px/1 var(--tit);font-variant-numeric:tabular-nums;white-space:nowrap}.of-c dd small{font:400 13px/1 system-ui,sans-serif;color:var(--texto2)}.of-c dd.no{color:var(--texto2)}
+.of-c footer{display:flex;gap:8px;padding:7px 20px 13px}
+.of-c footer .btn{flex:1;min-height:44px;margin:0;padding:0 8px;font:700 18px/1 var(--tit);white-space:nowrap}
+.of-c footer .prim{font-weight:800}
+.of-c footer .of-mas{flex:0 0 82px;font:600 13px/1.15 system-ui,sans-serif;white-space:normal;padding:0 6px}
+@media(max-width:780px),(max-height:375px){.mj .of{padding-top:8px}.of{gap:9px}.of-c>header{height:44px;padding-left:11px;gap:8px}.of-c h2{font-size:19px}.of-r{gap:10px;padding:8px 12px 7px 11px}.of-r .cam{width:80px;height:67px}.of-r b{font-size:17px;min-height:36px}.of-r span{font-size:12.5px;letter-spacing:-.01em}.of-r i{margin-top:6px}.of-c dl{margin:0 12px}.of-c dl>div{min-height:23px}.of-c dd{font-size:17px}.of-c footer{gap:6px;padding:5px 16px 11px}.of-c footer .btn{font-size:17px;padding:0 4px}.of-c footer .of-mas{flex-basis:78px;font-size:12.5px;padding:0 5px}.of-c footer .prim{font-size:16px!important}.of-f{width:38px}}

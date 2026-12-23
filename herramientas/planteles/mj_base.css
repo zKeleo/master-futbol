@@ -1,0 +1,9 @@
+/* Mi jugador: estilos comunes */
+.mj .top{padding-bottom:8px;flex-wrap:nowrap}.mj .top .acciones{margin-left:auto}.mj-tit .mc-tit h1{font:800 26px/1 var(--tit)}
+.mj main{padding-top:14px}
+.mjf{display:block;width:100%;height:100%}
+.mj .mc-p{box-sizing:border-box}
+.mj .nv{font-style:normal}
+.mj-me>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;color:var(--texto2);white-space:nowrap}.mj-me b{font:700 16px/1 var(--tit);color:var(--texto)}
+.mj-me>i{position:relative;display:block;margin-top:6px;height:6px;border-radius:3px;overflow:hidden;background:#33466F;transform:skewX(-14deg)}.mj-me u{display:block;height:6px;background:#7CCBF7}.mj-me s{position:absolute;top:0;height:6px}.mj-me .su{background:#90E6A2}.mj-me .ba{background:#FFB25B}
+.mj-me em{margin-left:7px;font:800 16px/1 var(--tit);font-style:normal;background:none!important}.mj-me em.su{color:#90E6A2}.mj-me em.ba{color:#FFB25B}

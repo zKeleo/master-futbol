@@ -1,0 +1,31 @@
+/* Mi jugador: la jugada */
+.jg::before{display:none}
+.jg{background:#0E1A36;overflow:hidden}
+.jg-c{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block}
+.jg .pt-cab{align-self:stretch;width:100%}
+.jg .pt-cab .pz{margin:0 auto 0 6px;align-content:center;min-height:44px}
+.jg .pt-m{z-index:1}
+.jg text{font-family:system-ui,sans-serif}
+.jg .jg-nu{font-family:var(--tit)}
+.jg-op{margin-top:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 6px}
+.jg-op .btn{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:9px;min-height:58px;margin:0!important;padding:0 12px 0 16px;text-align:left;white-space:nowrap}
+.jg-op .btn::before{border-color:var(--c);background:linear-gradient(#263B6D 50%,#192950 50%)}
+.jg-op svg{display:block;width:46px;height:30px;color:var(--c)}
+.jg-op b{display:block;font:800 20px/1.05 var(--tit);color:var(--texto)}
+.jg-op small{display:block;margin-top:4px;font:500 13px/1.1 system-ui,sans-serif;color:#C9D3E6}
+.jg-op small em{font-style:normal;font-weight:700;color:var(--texto)}
+/* el gol */
+.jg-fr{position:absolute;left:0;right:0;bottom:62px;height:98px;isolation:isolate;display:flex;align-items:center;border-block:3px solid var(--texto)}
+.jg-fr>.jg-fo{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#192950}
+.jg-fr .jg-f1,.jg-fr .jg-f2{position:absolute;top:0;bottom:0;transform:skewX(-14deg)}
+.jg-fr .jg-f1{left:-6%;width:21%;background:repeating-linear-gradient(90deg,var(--c1) 0 26px,var(--c2) 26px 52px);border-right:3px solid var(--texto)}
+.jg-fr .jg-f2{right:-6%;width:24%;background:repeating-linear-gradient(90deg,var(--c1) 0 26px,var(--c2) 26px 52px);border-left:3px solid var(--texto)}
+.jg-fr .jg-ca{position:absolute;left:16%;bottom:0;width:142px;height:136px}
+.jg-fr .jg-tx{margin-left:36%}
+.jg-fr strong{display:block;font:800 50px/.9 var(--tit);letter-spacing:-.01em;color:var(--lima);white-space:nowrap}
+.jg-fr p{margin:7px 0 0;font:700 19px/1 var(--tit);color:var(--texto);white-space:nowrap}
+.jg-ga{position:absolute;left:0;right:0;bottom:15px;display:flex;justify-content:center;gap:14px}
+.jg-ga span{position:relative;isolation:isolate;display:flex;align-items:baseline;gap:9px;padding:8px 16px;font-size:14px;line-height:1.1;color:#C9D3E6}
+.jg-ga span::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-14deg);border:1.5px solid var(--bd);border-radius:6px;background:linear-gradient(#263B6D 50%,#192950 50%)}
+.jg-ga b{font:800 18px/1 var(--tit);font-variant-numeric:tabular-nums;color:#90E6A2}
+@media(max-width:790px){.jg-op{gap:12px;padding:0 6px}.jg-op .btn{grid-template-columns:40px minmax(0,1fr);gap:7px;min-height:54px;padding:0 10px 0 12px;font-size:inherit}.jg-op svg{width:40px;height:26px}.jg-op b{font-size:18px}.jg-op small{font-size:12px;letter-spacing:-.01em}.jg-fr{height:88px;bottom:58px}.jg-fr strong{font-size:44px}.jg-fr .jg-ca{left:15.5%;width:128px;height:122px}}
