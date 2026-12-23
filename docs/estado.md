@@ -227,3 +227,10 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - **Portal de la fecha en el celular**: en Safari la hoja medía más que la pantalla y no se movía (`align-self:start` con `top` y `bottom`). Con la hoja abierta, lo de atrás queda quieto y los resultados de a uno esperan.
 - El motor de Safari se puede usar para probar: `python3 -m playwright install webkit`. Pruebas: `t_iph.py` (el marco con la cámara) y `t_iph2.py` (partido y portal).
 - El usuario prueba en iPhone, pero el juego sale solo en Android.
+
+## v35: el puesto exacto de cada jugador
+- Diez puestos (`PUS` en `mipos.js`): ARQ, LD, DFC, LI, MCD, MC, MCO, ED, EI, DC. Van en `j[12]`, una o dos cifras (principal y segundo). La línea (`j[2]`: P, D, M, A) sigue para los pases, los niveles y los goles.
+- **Datos** (`puestos.py`): ficha de Wikipedia y registro Reep (CC0). Unos 21.600 jugadores tienen el puesto real; al resto se le da el que le falta a su plantel. En el paquete va en el lugar 10 de cada jugador. `puestos.txt` (en el repo del juego) lo completa en las partidas viejas (`puPone`, marca `S.puV`).
+- Cada lugar de la cancha pide un puesto (`puLugar`) y `PU_X` dice cuánto baja el que juega en otro: de 2 (medio centro por medio centro defensivo) a 14 (delantero de defensa). Si baja más de 3, en la cancha aparece qué puesto pide ese lugar.
+- `puArma` arma los mejores once (el tuyo y el del rival) y los mejora de a cambios. El nivel promedio de los equipos bajó 0,3 con respecto a antes. Prueba: `t_pos.py`.
+- El Mercado busca por línea o por puesto exacto.

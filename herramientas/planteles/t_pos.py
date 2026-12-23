@@ -1,0 +1,13 @@
+# cuánto cambia el nivel del equipo con los puestos exactos, y qué tan natural arma el once
+import sys;sys.path.insert(0,'/home/claude/scripts')
+from mkfp import arma
+JS="""(()=>{const o=[],R={};let c0=S.mc.club;const viejo=(L,f)=>{const sl=mcSlots(f);let s=0;const n={};for(const[p]of sl){n[p]=(n[p]||0)+1;}for(const p in n){const x=L.filter(j=>j[2]===p).map(j=>j[5]).sort((a,b)=>b-a).slice(0,n[p]);s+=x.reduce((a,b)=>a+b,0)+(n[p]-x.length)*(S.teams[S.mc.club].lv-16);}return s/11;};
+for(const f of Object.keys(FORMAS)){let a=0,b=0,n=0,fu=0;for(const l of ligas().filter(l=>l.tier===1))for(const t of l.teams){if(!S.jug[t])continue;S.mc.club=t;S.mc.f=f;S.mc.on=[];S.mc.en={};S.mc.les={};S.mc.sus={};mcMejores();const sl=mcSlots(f);let x=0;S.mc.on.forEach((k,i)=>{const j=mcJ(k);x+=mcRinde(j,sl[i][3]);if(puLejos(j,sl[i][3])>2)fu++;});a+=viejo(S.jug[t],f);b+=x/11;n++;}o.push([f,'antes',(a/n).toFixed(2),'ahora',(b/n).toFixed(2),'fuera de su puesto',(fu/n).toFixed(2)].join(' '));}
+S.mc.club=c0;S.mc.f='4-3-3';S.mc.on=[];mcMejores();let t0=performance.now();for(let i=0;i<50;i++)mcMejores();o.push('ms armar '+((performance.now()-t0)/50).toFixed(2));t0=performance.now();for(let i=0;i<50;i++)pvRival(c0,'4-4-2');o.push('ms rival '+((performance.now()-t0)/50).toFixed(2));
+o.push(S.mc.on.map((k,i)=>PUS[mcSlots('4-3-3')[i][3]][0]+': '+mcJ(k)[0]+' '+puDe(mcJ(k)).split('').map(c=>PUS[c][0]).join('/')+' '+mcJ(k)[5]).join('; '));return o})()"""
+exec(arma("""    for x in await pg.evaluate('c=>__t(c)',JS): print(x)
+    async def f(n): await pg.wait_for_timeout(350);await pg.screenshot(path='/home/claude/ref/o-'+n+'.png')
+    await ev("()=>{ui.tab='mcEq';render()}");await f('eq');await pg.click('.ju >> nth=1');await f('sel');await ev("()=>{ui.mcSel=null;[S.mc.on[1],S.mc.on[10]]=[S.mc.on[10],S.mc.on[1]];render()}");await f('mal');await ev("()=>{mcMejores();ui.tab='mcMerc';render()}");await f('merc');await ev("()=>{ui.tab='mcCan';render()}");await f('can')
+    print('partidas viejas',await pg.evaluate('c=>__t(c)','(async()=>{const J=S.jug[S.mc.club],a=J.map(j=>puDe(j)).join();for(const k in S.jug)for(const j of S.jug[k])j.length=12;delete S.puV;await puPone();return[S.puV,a===J.map(j=>j[12]).join(),Object.values(S.jug).flat().filter(j=>!j[12]).length]})()'))
+    print('temporadas',await pg.evaluate('c=>__t(c)','(()=>{S.config.ritmo="todos";for(let y=0;y<3;y++){while(!S.se.fin)jugarFecha();S.mc.fuera=false;S.mc.hasta=S.year+3;S.mc.ofs=[];nuevaTemporada();}mcMejores();const n=Array(10).fill(0);for(const j of mcL())n[+puDe(j)[0]]++;return[n.join(),S.mc.on.filter(Boolean).length]})()'))
+""",sys.argv[1] if len(sys.argv)>1 else 'URU',sys.argv[2] if len(sys.argv)>2 else 'sudamerica'))
