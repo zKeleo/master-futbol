@@ -1,5 +1,5 @@
 # Arma los sonidos del juego con grabaciones reales y libres (CC0). python3 arma_sonidos.py  (los originales van en /home/claude/snd)
-import numpy as np,subprocess
+import numpy as np,subprocess,glob
 A='/home/claude/snd/';C=A+'godot-crowd-sound/addons/crowd_sound/samples/';K=A+'kenney-interface-sounds/addons/kenney_interface_sounds/';S='/home/claude/master-futbol/sonidos/';H=44100
 def lee(f,fil='anull'):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-af',fil,'-ac','1','-ar',str(H),'-f','f32le','-'],capture_output=True,check=True).stdout,'<f4').astype(float)
 def rms(x):return np.sqrt((x*x).mean())
@@ -28,4 +28,5 @@ if __name__=='__main__':
     guarda('contra',borde(lee(C+'goal_2.ogg','lowpass=f=4800')[:int(4.6*H)],.05,1.8),.7) # el gol del rival en su cancha
     r,k=lee(C+'goal_3.ogg'),lee(C+'chant_4.ogg');n=int(2.5*H);w=np.linspace(0,1,n);r=r[:int(7.5*H)];r=r/rms(r);k=k[int(5*H):int(12*H)];k=k/rms(k)
     guarda('campeon',borde(np.concatenate([r[:-n],r[-n:]*(1-w)+k[:n]*w,k[n:]]),.02,2.2),.8,80)
+    guarda('abre',np.concatenate([borde(lee(glob.glob(A+'kenney-ui-audio/addons/*/click1.wav')[0]),.001,.01),np.zeros(2000)]),.95,96) # el 7 de elige_toque.py, lo eligió el usuario
     guarda('patea',borde(lee(A+'Unmatch/public/sfx/kick-2.mp3')),.8);guarda('toca',borde(lee(A+'Unmatch/public/sfx/touch-1.mp3'),.002,.02),.6)

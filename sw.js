@@ -1,8 +1,8 @@
 // Guarda el juego en el celular para que ande sin internet.
 // Con internet, busca la versión nueva en segundo plano; el juego avisa cuando está lista.
 // 'reload' y 'no-cache': si no, el navegador puede dar una copia vieja que guardó hace unos minutos.
-const CACHE = 'master-futbol-v48';
-const ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-maskable-512.png', 'apple-touch-icon.png', 'estadio.webp', 'escudo.webp', 'nombre.webp', 'sonidos/gol.mp3', 'sonidos/contra.mp3', 'sonidos/uh.mp3', 'sonidos/pito.mp3', 'sonidos/pito2.mp3', 'sonidos/pito3.mp3', 'sonidos/tribuna.mp3', 'sonidos/campeon.mp3', 'sonidos/patea.mp3', 'sonidos/toca.mp3', 'jugadas.js', 'jugadas.json', 'fuentes/saira-condensed-latin-600-normal.woff2', 'fuentes/saira-condensed-latin-700-normal.woff2', 'fuentes/saira-condensed-latin-800-normal.woff2'];
+const CACHE = 'master-futbol-v49';
+const ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-maskable-512.png', 'apple-touch-icon.png', 'estadio.webp', 'escudo.webp', 'nombre.webp', 'sonidos/gol.mp3', 'sonidos/contra.mp3', 'sonidos/uh.mp3', 'sonidos/pito.mp3', 'sonidos/pito2.mp3', 'sonidos/pito3.mp3', 'sonidos/tribuna.mp3', 'sonidos/campeon.mp3', 'sonidos/patea.mp3', 'sonidos/toca.mp3', 'sonidos/abre.mp3', 'jugadas.js', 'jugadas.json', 'fuentes/saira-condensed-latin-600-normal.woff2', 'fuentes/saira-condensed-latin-700-normal.woff2', 'fuentes/saira-condensed-latin-800-normal.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting()));

@@ -169,16 +169,16 @@ function pvTic(ms=0){
     pvPinta(p,n,r);pvTic(de);},PV_MS+ms);
 }
 /* --- los sonidos: grabaciones reales y libres (arma_sonidos.py). Se apagan todos juntos en Configuración --- */
-const SON={},SON_B={},SON_V={gol:1,contra:.75,uh:.62,pito:.3,pito2:.3,pito3:.32,tribuna:.34,campeon:.8,patea:.85,toca:.5,abre:.4,vuelve:.36,dale:.42};let sonC=null,sonF=null;
+const SON={},SON_B={},SON_V={gol:1,contra:.75,uh:.62,pito:.3,pito2:.3,pito3:.32,tribuna:.34,campeon:.8,patea:.85,toca:.5,abre:.55,vuelve:.52,dale:.42};let sonC=null,sonF=null;
 // algunos salen del mismo archivo, más grave o más bajo
-const SON_HAY=['gol','contra','uh','pito','pito2','pito3','tribuna','campeon','patea','toca'],SON_DE={abre:['toca',1.12],vuelve:['toca',.86],dale:['patea',1.06]};
+const SON_HAY=['gol','contra','uh','pito','pito2','pito3','tribuna','campeon','patea','toca','abre'],SON_DE={vuelve:['abre',.77],dale:['patea',1.06]};
 const SON_VUELTA=31.1; // lo que dura una vuelta exacta de la tribuna; sobra medio segundo de cada lado para que no se note la unión
 function sonCtx(){if(AJ.mudo)return null;try{if(!sonC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;sonC=new C();}if(sonC.state!=='running')sonC.resume();}catch(e){return null;}return sonC;}
 const sonBaja=n=>SON_B[n]=SON_B[n]||fetch('sonidos/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).catch(e=>{delete SON_B[n];throw e;});
 function sonTrae(n){return SON[n]=SON[n]||sonBaja(n).then(b=>new Promise((ok,no)=>sonC.decodeAudioData(b.slice(0),ok,no))).catch(()=>{delete SON[n];return null;});}
 // el iPhone corta el sonido cuando salís del juego o bloqueás: con el toque siguiente se despierta, y si quedó trabado se hace de nuevo
 let sonM=0;
-addEventListener('pointerup',()=>{if(AJ.mudo||sonC&&sonC.state==='running'){sonM=0;return;}if(sonC&&sonM++){const v=sonC;sonC=null;sonM=0;try{v.close();}catch(e){}}if(sonCtx())for(const n of['toca','patea'])sonTrae(n);},true);
+addEventListener('pointerup',()=>{if(AJ.mudo||sonC&&sonC.state==='running'){sonM=0;return;}if(sonC&&sonM++){const v=sonC;sonC=null;sonM=0;try{v.close();}catch(e){}}if(sonCtx())for(const n of['abre','patea'])sonTrae(n);},true);
 document.addEventListener('visibilitychange',()=>{if(!sonC)return;try{if(document.hidden)sonC.suspend();else{sonM=0;if(!AJ.mudo)sonC.resume();}}catch(e){}});
 function son(n,o={}){
   const[f,vel]=SON_DE[n]||[n,1],c0=n&&SON_HAY.includes(f)&&sonCtx();if(!c0)return;const lis=c0.state==='running'?0:Promise.race([c0.resume(),new Promise(ok=>setTimeout(ok,400))]).catch(()=>{});
@@ -220,7 +220,7 @@ const SB_DALE=/^(jugar|varias|hastaFin|mcFirma|mjFirma|mcFundar|crEmpezar|crList
   SB_ABRE=/^(tab|partidas|paNueva|nmModo|bvModo|bvElegir|cfAbre|cfCred|cfPacks|pfAbre|pfEdit|rtLista|rtVer|rtElegir|rtOtro|equipo|jugador|liga|copa|irLiga|irCopa|edLiga|edCopa|nuevaLiga|nuevaCopa|crAbrir|emAbrir|emModelo|crModelos|alPlantel|libro|otros|datos|cierreLiga|palComp|histLiga|ptAbrir|pvCam|pvEq|pvSeg|sigRes|tiAbrir|tiVer|tiEdAbre|tiPlan|mjVer|mjTemp|mjOtra|mjHasta|mjSeg\d|mjLes|mcVerClubes|mcAClub|mcOtra|mcCambiar|mrcVer|mrcOtra|mrcVender|mrcResp|mrcVt|mrcPaso|fuPaso|crearEq|cambiarPack|cambiarPais|ecVer|ecObra|conJug|tiCura|tiLes|tiObra)$/;
 const sonBoton=a=>SB_DALE.test(a)?'dale':SB_VUELVE.test(a)?'vuelve':SB_ABRE.test(a)?'abre':'';
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act]');if(!b||b.disabled||b.matches('[aria-selected=true],[aria-current],[aria-pressed=true]'))return;son(sonBoton(b.dataset.act));},true);
-addEventListener('load',()=>setTimeout(()=>{if(!AJ.mudo)for(const n of['toca','patea'])sonBaja(n).catch(()=>{});},1500));
+addEventListener('load',()=>setTimeout(()=>{if(!AJ.mudo)for(const n of['abre','patea'])sonBaja(n).catch(()=>{});},1500));
 function pvFesteja(p,mio){
   const g=p.go[p.go.length-1],t=mio?S.mc.club:p.r,[a,b]=colores(S.teams[t]),P=mio?null:plantel(p.r,S.se.year),x=mio?mcJ(g[1]):(p.ri.on.find(o=>o.x===g[1])||{}).j,nom=x?x[0]:mio?g[1].split('|')[0]:(P[g[1]]||P[0]).n,V=$('.ptd.viv');if(!V)return;
   V.querySelectorAll('.fg').forEach(e=>e.remove());V.insertAdjacentHTML('beforeend',`<div class="fg${mio?'':' c'}" style="--c1:${a};--c2:${b}" role="status"><div class="fg-b"><i class="fj1"></i><i class="fj2"></i><div class="fg-j">${camiseta(t,x&&x[1]||'',!!x&&x[2]==='P',mio?92:64)}</div><div class="fg-t"><strong>${mio?'¡GOOOL!':'Gol de '+esc(nombre(t))}</strong><p><b>${esc(nom)}</b><span>${mTx(g[3])}</span></p></div><div class="fg-r num">${dot(p.h)}<b>${pvRes(p)}</b>${dot(p.a)}</div></div></div>`);
