@@ -19,12 +19,11 @@ s=s.replace("(p0?mcRinde(b,p0)-mcRinde(a,p0)","(p0!=null?mcRinde(b,p0)-mcRinde(a
 rep("const ju=sl.map(([p,x,y],i)=>{","const ju=sl.map(([,x,y,p],i)=>{")
 rep("+jugNv(Math.round(mcRinde(j,p)))+(mcAm(k)===4?","+jugNv(Math.round(mcRinde(j,p)))+puFuera(j,p)+(mcAm(k)===4?")
 rep("`¿Quién entra por ${esc(apellidoJ(j0[0],j0[3]))}?`","PUS[p0][1]")
+rep(":'Suplentes'}</h2><div class=\"mc-lista\">",":'Suplentes'}</h2>${j0&&puNota(j0,p0)?`<p class=\"pu-no\">${puNota(j0,p0)}</p>`:''}<div class=\"mc-lista\">")
 # el partido
 rep("j?mcRinde(j,sl[i][0]):null;","j?mcRinde(j,sl[i][3]):null;")
 rep("const b=pvBanco(p,sl[i][0])[0];","const b=pvBanco(p,sl[i][3])[0];")
 rep("pvBanco=(p,pu)=>mcL().filter(j=>p.en[jk(j)]==null&&!mcNo(jk(j))).sort((a,b)=>mcRinde(b,pu||b[2])-mcRinde(a,pu||a[2]));","pvBanco=(p,pu)=>mcL().filter(j=>p.en[jk(j)]==null&&!mcNo(jk(j))).sort((a,b)=>pu==null?b[5]-a[5]:mcRinde(b,pu)-mcRinde(a,pu));")
-rep("pu=X.i==null?null:sl[X.i][0],","pu=X.i==null?null:sl[X.i][3],");rep("nv=j=>Math.round(pu?mcRinde(j,pu):j[5])","nv=j=>Math.round(pu!=null?mcRinde(j,pu):j[5])")
-rep("+jugNv(Math.round(p.r0[i])):'<span>Expulsado</span>'","+jugNv(Math.round(p.r0[i]))+puFuera(j,sl[i][3]):'<span>Expulsado</span>'")
 i=s.index("  for(const p of['P','D','M','A'])J.map((j,i)=>[j,i])");j=s.index("  return{on,b};",i)
 s=s[:i]+"""  const U=J.filter(j=>true).sort((a,b)=>b[5]-a[5]).slice(0,28),pon=j=>{const i=J.indexOf(j),x=P.findIndex(r=>r.j===i);return{j:j.slice(0,6),x,w:x<0?0:P[x].w};},E=puArma(U,mcSlots(f).map(s=>s[3]),(j,c)=>j[5]-puLejos(j,c));
   E.forEach(j=>on.push(pon(j)));for(const p of['D','M','A'])U.filter(j=>j[2]===p&&!E.includes(j)).slice(0,2).forEach(j=>b.push(pon(j)));
@@ -45,7 +44,8 @@ s=s.replace(MP,MP.replace(",q.pu)",".flatMap(o=>[o,...PUS.map((x,c)=>['='+c,'\\u
 js=open('/home/claude/scripts/mipos.js').read()+"// jugando lejos de lo suyo: se avisa qué puesto pide ese lugar\nconst puFuera=(j,c)=>puLejos(j,c)>3?`<i class=\"fp\">${PUS[c][0]}</i>`:'';\n"
 i=s.index("/* ---------- Mi club ----------");s=s[:i]+js+s[i:]
 rep("async function escArregla(){\n","async function escArregla(){\n  puPone();\n")
-css=""".ju .fp{position:absolute;left:auto;right:calc(50% + 16px);top:9px;isolation:isolate;width:auto;min-width:25px;margin:0;padding:3px 0 2px;font-style:normal!important;font:800 11px/1 var(--tit);text-align:center;color:#fff}.ju .fp::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-14deg);border-radius:3px;background:#C2453B}
+css=""".pu-no{margin:0 0 6px;font-size:12.5px;line-height:1.35;color:var(--texto2)}.pu-no b{color:var(--texto)}
+.ju .fp{position:absolute;left:auto;right:calc(50% + 16px);top:9px;isolation:isolate;width:auto;min-width:25px;margin:0;padding:3px 0 2px;font-style:normal!important;font:800 11px/1 var(--tit);text-align:center;color:#fff}.ju .fp::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-14deg);border-radius:3px;background:#C2453B}
 .fj dd small,.jg p small{display:block;font:400 12px/1.2 system-ui,sans-serif;color:var(--texto2)}
 @media(min-width:1000px) and (min-height:600px){.ju .fp{right:calc(50% + 26px);top:17px;font-size:15px;min-width:30px;padding:3px}}
 """

@@ -18,7 +18,7 @@ for(const c in S.se.copas)if(!S.se.copas[c].champ&&S.se.copas[c].teams)o.err.pus
  o.err=o.err.slice(0,8);o.mc=JSON.stringify(S.mc).length;return o})()''');print(r)
     # roja, lesionado y copa con ida
     await ev("()=>{let n=0;S.config.ritmo='auto';while(n++<250&&!(fePen()||pvLlaves(),(pvHoy()||{}).ida))if(S.se.fin){S.mc.fuera=false;S.mc.hasta=S.year+3;S.mc.ofs=[];nuevaTemporada();}else jugarFecha(true);pvAbrir();ui.rev=null;render()}");await f('previa')
-    await ev("()=>{const p=pvA();p.st='viv';p.pa=1;pvCon(()=>{while(p.min<52)pvMin(p);if(p.vac.length<1)pvRoja(p,p.on[2],2,1);if(!p.les.length){p.les.push(p.on[6]);pvDi(p,'le',0,'Se lesionó <b>'+pvAp(p.on[6])+'</b>');}});render()}");await f('roja');await ev("()=>{const p=pvA();ui.pvc={i:p.on.findIndex(k=>k&&p.les.includes(k)),k:null,les:1};render()}");await f('lesion')
+    await ev("()=>{const p=pvA();p.st='viv';p.pa=1;pvCon(()=>{while(p.min<52)pvMin(p);if(p.vac.length<1)pvRoja(p,p.on[2],2,1);if(!p.les.length){p.les.push(p.on[6]);pvDi(p,'le',0,'Se lesionó <b>'+pvAp(p.on[6])+'</b>');}});render()}");await f('roja');await ev("()=>{const p=pvA();pvBorra(p,1);render()}");await f('lesion')
     await ev("()=>{ui.pvc=null;const p=pvA();pvSolo(p);ui.pvf=pvCierra();render()}");await f('fin')
     await ev("()=>{ui.pvf=null;ui.rev=null;ui.tab='copas';render()}");await f('copas');await ev("()=>{ui.tab='mcEq';ui.estT='once';render()}");await f('equipo')
     # repetir con un anuncio

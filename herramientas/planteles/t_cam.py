@@ -1,0 +1,7 @@
+# el borrador de los cambios: cualquier mezcla de toques deja once, no pasa de cinco y nada vale hasta volver
+import sys;sys.path.insert(0,'/home/claude/scripts')
+from mkfp import arma
+exec(arma("""    print(await pg.evaluate('c=>__t(c)','''(()=>{const o={n:0,mal:[],cam:0};S.config.ritmo='todos';for(let v=0;v<60;v++){if(S.se.fin){S.mc.fuera=false;S.mc.hasta=S.year+3;S.mc.ofs=[];nuevaTemporada();}if(!pvAbrir()){jugarFecha();continue;}const p=pvA();p.st='viv';while(p.st!=='fin'){pvCon(()=>pvMin(p));if(p.st==='fin'||Math.random()>.06)continue;const a=JSON.stringify([p.on,p.cam,p.ev.length,p.vac]),c0=p.cam;pvAct('pvCam');for(let k=0;k<14;k++){const x=Math.random();if(x<.6)pvAct('pvS',''+Math.floor(Math.random()*11));else if(x<.95){const B=pvCon(()=>[...pvSalen(p,ui.pvc),...pvBanco(p).map(jk).filter(k=>!ui.pvc.on.includes(k))]);if(B.length)pvAct('pvE',B[Math.floor(Math.random()*B.length)]);}else pvAct('pvDes');}
+ if(JSON.stringify([p.on,p.cam,p.ev.length,p.vac])!==a)o.mal.push('valió antes de volver');const e=pvEntran(p,ui.pvc).length;pvAct('pvNo');o.n++;const z=p.on.filter(Boolean);if(z.length!==11-p.vac.length||new Set(z).size!==z.length)o.mal.push('once '+z.length);if(p.cam!==c0-e||p.cam<0)o.mal.push('cambios');if(p.vac.some(i=>p.on[i]))o.mal.push('hueco');for(const k of z)if(p.sa[k]!=null)o.mal.push('volvió uno que salió');}
+ o.cam+=5-p.cam;pvCierra();}o.mal=o.mal.slice(0,6);return o})()'''))
+""",'URU','sudamerica'))

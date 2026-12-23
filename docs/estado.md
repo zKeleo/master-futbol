@@ -253,3 +253,8 @@ Tener en mente que parte de esto deje plata, sin anuncios en medio de una fecha 
 - `sonidos/gol.mp3` sale de un audio que mandó el usuario: arranca en el segundo 3,1 (donde explota la tribuna), dura 3 segundos y se apaga junto con la pausa del gol. Suena solo con los goles tuyos. `SON_HAY` en `mipart.js` lista los sonidos que hay; los demás esperan archivos. El interruptor de Configuración volvió.
 - **Pendiente antes de Google Play**: el audio es de un video de la Conmebol (Instagram de la Libertadores). Hay que cambiarlo por una grabación propia o una con licencia libre.
 - Prueba: `t_son.py` (y `t_son.py webkit` para Safari).
+
+## v40: los cambios son un borrador y el segundo toque se nota
+- La pantalla de cambios trabaja sobre `ui.pvc.on` (`pvBorra`, `pvPone`, `pvConfirma`). Nada vale hasta "Volver al partido"; "Deshacer" vuelve todo atrás, y el que salía aparece en el banco marcado con "Sale" para poder volver a ponerlo. Prueba: `t_cam.py` (mezcla de toques al azar).
+- `puNota`: al tocar a uno que juega fuera de su puesto, dice cuál es el suyo y cuánto menos rinde (en Equipo y en los cambios).
+- Los botones que piden "Tocá de nuevo" pasan a amarillo anaranjado (`.otra`, se pone solo en `render`) y esperan 5 segundos. Prueba: `t_otra.py`.
