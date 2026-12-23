@@ -43,7 +43,7 @@ async def c(pg,ev,foto):
     await ev("()=>{S.mc.les[mjK()]=S.se.fecha+5;S.mj.le={d:5};S.mj.leV=S.se.fecha+5;ui.tab='mjLes';render()}");await foto('9lesion');await pg.click('[data-act=mjLe][data-v=esp]');await pg.click('[data-act=mjCura]');await pg.click('#tabs [data-v=mcSem]');await foto('9lesionado')
     await pg.click('[data-act=jugar]');await pg.wait_for_timeout(200)
     # el resto del año
-    await ev("()=>{S.mj.ct.h=S.year;while(S.se.total-S.se.fecha>1&&mcProx().length)jugarFecha();ui.rev=null;ui.tab='mcSem';render()}");await foto('11ultima')
+    await ev("()=>{S.mj.ct.h=S.year;while(S.se.total-S.se.fecha>1&&(mcProx().length||mcQueda()))jugarFecha();ui.rev=null;ui.tab='mcSem';render()}");await foto('11ultima')
     for i in range(6):
         if await ev("()=>S.se.fin"): break
         if await pg.query_selector('.mj-le'): await pg.click('[data-act=mjCura]')
