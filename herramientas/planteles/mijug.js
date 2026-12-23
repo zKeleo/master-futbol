@@ -246,11 +246,12 @@ function mjFijo(){const f=!!S.mj&&/^(mcSem|mjYo|mjEq|mjCar)$/.test(ui.tab)&&!doc
 function mjTic(ms=0){
   if(!MJ_OK&&!MJ_NO)mjCarga();
   clearTimeout(tPv);const p=pvA(),va=!!p&&p.st==='viv'&&!p.pa&&!!$('.ptd.viv');sonFondo(va);if(!va)return;
-  tPv=setTimeout(()=>{const p=pvA();if(!p||p.st!=='viv'||p.pa||!$('.ptd.viv'))return;const n=p.ev.length,on=p.on.join(),r=pvCon(()=>mjMin(p)),de=r==='gol'?2800:r==='golr'?2000:r==='agr'?700:0;
+  tPv=setTimeout(()=>{const p=pvA();if(!p||p.st!=='viv'||p.pa||!$('.ptd.viv'))return;const n=p.ev.length,on=p.on.join(),g0=p.gm,g1=p.gr;let r=pvCon(()=>mjMin(p));if(r!=='jug'&&p.gm>g0)r='gol';else if(r!=='jug'&&p.gr>g1)r='golr';const de=r==='gol'?2800:r==='golr'?2000:r==='agr'?700:0;
     if(r==='jug'){guardarYa();render();return;}if(r)son({gol:'gol',golr:'contra'}[r]);
     if(p.st==='fin'){const fin=()=>{son('pito3');ui.pvf=pvCierra();render();};if(de){pvPinta(p,n,r);tPv=setTimeout(fin,de);}else fin();return;}
     if(r==='ent'||p.ent2){const pausa=()=>{p.ent2=0;p.pa=1;p.ent=1;son('pito2');guardar();render();};if(de){pvPinta(p,n,r);tPv=setTimeout(pausa,de);}else pausa();return;}
-    if(p.on.join()!==on){guardar();render();return;}if(r&&r!=='agr')guardar();pvPinta(p,n,r);mjTic(de);},PV_MS+ms);
+    // un cambio redibuja la pantalla: si en ese minuto hubo gol, primero se ve el festejo entero
+    if(p.on.join()!==on){guardar();if(de){pvPinta(p,n,r);tPv=setTimeout(()=>{if(pvA()===p&&$('.ptd.viv'))render();},de);}else render();return;}if(r&&r!=='agr')guardar();pvPinta(p,n,r);mjTic(de);},PV_MS+ms);
 }
 function mjMonta(){ // pone la jugada en pantalla. Si ya estaba, la deja como está
   const p=pvA(),g=p&&p.mj&&p.mj.jg,V=$('#mjj');if(!g||!V){if(MJ_EL&&!g){try{Jugadas.saca();}catch(e){}MJ_EL=null;}return;}

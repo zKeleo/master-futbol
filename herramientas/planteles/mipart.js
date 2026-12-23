@@ -157,8 +157,11 @@ function pvSigue(){ // de la pantalla del final a los otros resultados
 /* --- el reloj --- */
 function pvTic(ms=0){
   clearTimeout(tPv);const p=pvA(),va=!!p&&p.st==='viv'&&!p.pa&&!ui.pvc&&!!$('.ptd.viv');sonFondo(va);if(!va)return;
-  tPv=setTimeout(()=>{const p=pvA();if(!p||p.st!=='viv'||p.pa||ui.pvc||!$('.ptd.viv'))return;const n=p.ev.length,r=pvCon(()=>pvMin(p));
-    const de=r==='gol'?2800:r==='golr'?2000:r==='agr'?700:0;if(r)son({gol:'gol',golr:'contra'}[r]);else if(p.ev.length>n&&['at','ti'].includes(p.ev[p.ev.length-1][1]))son(p.ev[p.ev.length-1][2]?'':'uh');
+  tPv=setTimeout(()=>{const p=pvA();if(!p||p.st!=='viv'||p.pa||ui.pvc||!$('.ptd.viv'))return;const n=p.ev.length,g0=p.gm,g1=p.gr;let r=pvCon(()=>pvMin(p));
+    // si en el minuto del gol pasó otra cosa (una roja, una lesión), primero el festejo entero y después lo otro
+    const gl=p.gm>g0?'gol':p.gr>g1?'golr':'',de=gl==='gol'?2800:gl?2000:r==='agr'?700:0;if(gl)son(gl==='gol'?'gol':'contra');else if(p.ev.length>n&&['at','ti'].includes(p.ev[p.ev.length-1][1]))son(p.ev[p.ev.length-1][2]?'':'uh');
+    if(gl&&(r==='les'||r==='roja')&&p.st!=='fin'&&!p.ent2){guardar();pvPinta(p,n,gl);const q=r;tPv=setTimeout(()=>{if(pvA()!==p||!$('.ptd.viv'))return;if(q==='les'&&p.cam&&p.on.some(k=>p.les.includes(k))){pvBorra(p,1);guardar();}render();},de);return;}
+    if(gl)r=gl;
     if(p.st==='fin'){const fin=()=>{son('pito3');ui.pvf=pvCierra();render();};if(de){pvPinta(p,n,r);tPv=setTimeout(fin,de);}else fin();return;}
     if(r==='ent'||p.ent2){const pausa=()=>{p.ent2=0;p.pa=1;p.ent=1;son('pito2');guardar();render();};if(de){pvPinta(p,n,r);tPv=setTimeout(pausa,de);}else pausa();return;}
     if(r==='les'&&p.cam&&p.on.some(k=>p.les.includes(k))){pvBorra(p,1);guardar();render();return;}

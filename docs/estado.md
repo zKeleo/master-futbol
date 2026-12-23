@@ -2,12 +2,12 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (23/12/2026, versión publicada v43)
+## Empezar acá (23/12/2026, versión publicada v44)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 44 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 45 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
@@ -333,4 +333,8 @@ El usuario probó la v41 en el iPhone ("está muy bien, va bárbaro") y pidió t
 ## v43 (23/12/2026): el año que se cortaba
 
 El usuario jugaba en Danubio y, en la semana de la final del Intermedio, el botón decía "Terminar la temporada": el Clausura no se sortea hasta que esa final termina, así que su club no tenía partidos fijados y el juego lo tomaba como fin de año. Tocarlo simulaba todo lo que faltaba. Ahora `mcQueda()` (`mijug.js`) mira si queda una etapa sin sortear, una llave, una copa o un repechaje; en ese caso el botón dice "Ir al próximo partido". Además el botón se frena solo si a tu club le aparece un partido. Vale también para el texto de la semana en Mi club. `t_mjug_anio.py [paquete] [años]` lo revisa club por club (352 de Sudamérica, dos años; 591 de Europa, uno); `t_mjug_inter.py` repite el caso del usuario.
+
+## v44 (23/12/2026): el festejo que se cortaba
+
+El usuario confirmó que oye el grito, pero si en el minuto del gol había un cambio (entraba él), la pantalla se redibujaba y borraba el festejo. Ahora primero se ve entero y después entra el cambio. Lo mismo si en ese minuto hay una roja o una lesión, también en Mi club, donde además no sonaba. Pruebas: `t_mjug_golcam.py` y `t_pv_golroja.py`.
 
