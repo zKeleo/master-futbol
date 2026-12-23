@@ -245,10 +245,10 @@ let MJ_EL=null;
 function mjFijo(){const f=!!S.mj&&/^(mcSem|mjYo|mjEq|mjCar)$/.test(ui.tab)&&!document.body.classList.contains('en-inicio');document.body.classList.toggle('mj0',f);if(f)scrollTo(0,0);}
 function mjTic(ms=0){
   if(!MJ_OK&&!MJ_NO)mjCarga();
-  clearTimeout(tPv);const p=pvA(),va=!!p&&p.st==='viv'&&!p.pa&&!!$('.ptd.viv');sonFondo(va);if(!va)return;
+  clearTimeout(tPv);const p=pvA(),va=!!p&&p.st==='viv'&&!p.pa&&!!$('.ptd.viv');sonFondo();if(!va)return;
   tPv=setTimeout(()=>{const p=pvA();if(!p||p.st!=='viv'||p.pa||!$('.ptd.viv'))return;const n=p.ev.length,on=p.on.join(),g0=p.gm,g1=p.gr;let r=pvCon(()=>mjMin(p));if(r!=='jug'&&p.gm>g0)r='gol';else if(r!=='jug'&&p.gr>g1)r='golr';const de=r==='gol'?2800:r==='golr'?2000:r==='agr'?700:0;
-    if(r==='jug'){guardarYa();render();return;}if(r)son({gol:'gol',golr:'contra'}[r]);
-    if(p.st==='fin'){const fin=()=>{son('pito3');ui.pvf=pvCierra();render();};if(de){pvPinta(p,n,r);tPv=setTimeout(fin,de);}else fin();return;}
+    if(r==='jug'){guardarYa();render();return;}if(r==='gol'||r==='golr')sonPasa(r==='gol'?'gol':'contra');else sonMinuto(p,n);
+    if(p.st==='fin'){const fin=()=>{ui.pvf=pvCierra();sonFinal();render();};if(de){pvPinta(p,n,r);tPv=setTimeout(fin,de);}else fin();return;}
     if(r==='ent'||p.ent2){const pausa=()=>{p.ent2=0;p.pa=1;p.ent=1;son('pito2');guardar();render();};if(de){pvPinta(p,n,r);tPv=setTimeout(pausa,de);}else pausa();return;}
     // un cambio redibuja la pantalla: si en ese minuto hubo gol, primero se ve el festejo entero
     if(p.on.join()!==on){guardar();if(de){pvPinta(p,n,r);tPv=setTimeout(()=>{if(pvA()===p&&$('.ptd.viv'))render();},de);}else render();return;}if(r&&r!=='agr')guardar();pvPinta(p,n,r);mjTic(de);},PV_MS+ms);
@@ -262,7 +262,7 @@ function mjMonta(){ // pone la jugada en pantalla. Si ya estaba, la deja como es
   if(g.J.gen||g.ch!=null&&!(g.J.h||[]).length&&mjHay())return void setTimeout(solo);
   if(mjHay()&&(g.J.h||[]).length){const r=Jugadas.queda(g.J);if(r)return void setTimeout(()=>cierra(r));}
   if(!mjHay()){if(!V.dataset.e){V.dataset.e=1;mjCarga().then(()=>{if(mjHay())mjMonta();else solo();});}return;}
-  MJ_EL=V;V.x=g.x;try{Jugadas.monta(V,g.J,{cab:marca(0),marca,quieto:reduceMov(),suena:q=>son(q),suerte:(i,q,n)=>{g.ch=i;return(n?Math.random():g.u)<q;},elige:()=>{if(sonCtx())sonTrae('gol');guardarYa();},fin:cierra});}catch(e){console.error(e);MJ_EL=null;solo();}
+  MJ_EL=V;V.x=g.x;try{Jugadas.monta(V,g.J,{cab:marca(0),marca,quieto:reduceMov(),suena:(q,o)=>q==='patea'||q==='toca'?son(q,o):sonPasa(q),suerte:(i,q,n)=>{g.ch=i;return(n?Math.random():g.u)<q;},elige:()=>{guardarYa();},fin:cierra});}catch(e){console.error(e);MJ_EL=null;solo();}
 }
 // el tratamiento de la lesión
 const mjEsp=d=>Math.max(1,Math.round(d*.5));

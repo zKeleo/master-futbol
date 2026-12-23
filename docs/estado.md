@@ -2,18 +2,18 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (23/12/2026, versión publicada v46)
+## Empezar acá (23/12/2026, versión publicada v47)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 47 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 48 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
 
 - **Mi jugador**: programado en la v41 (ver "Mi jugador en el juego", al final). Falta: que el usuario lo pruebe en el celular, la selección, la prensa, la tienda y los anuncios (escondidos hasta la app de Android), y pasar Sin anuncios y Editor a "Para todo el juego".
-- **Música y más sonidos** (pito, hinchada, "uuh"): los hechos por código no le gustaron. Usar audios que mande él. El 23/12 volvió a pedir una canción de fondo que se pueda apagar: el reproductor está hecho (`parche_musica.py`) y falta la canción.
+- **Sonidos** (v47): hinchada, pito, "uuh", pelota, festejo del título y botones, todos grabaciones reales y libres. Falta que el usuario los escuche. **Música: descartada el 23/12** (nada hecho con inteligencia artificial, y las canciones de verdad traen líos de permisos). No volver a proponerla.
 - **Preguntado y sin respuesta**: que atacar, defender y los cambios pesen más en el partido (hoy mueven poco).
 - **App de Android**: trabada en horizontal, compras y anuncios, cuenta de Google Play y prueba cerrada con 12 personas durante 14 días.
 - **Planteles**: repetir la recolección después del mercado de enero.
@@ -350,3 +350,13 @@ Captura del usuario (iPhone, 852x393 con 59 px de cámara a cada lado): "Sudamer
 - El cartel de la copa (v45) está medido también en la previa.
 - Opinión del usuario sobre las cadenas: aparecen bien; en el pase al costado o atrás la jugada termina ahí y le parece bien. Probó solo de enganche.
 
+## v47 (23/12/2026): los sonidos
+
+El usuario descartó la música y pidió más sonidos, como Soccer Champs: algunos botones y el murmullo de la gente en el partido ("el juego se siente muy vacío"). El reproductor de música se sacó del juego (queda en el historial, v46).
+
+- **Los archivos** los arma `arma_sonidos.py` con grabaciones CC0: la hinchada de godot-crowd-sound (joepio, partidos de verdad del estadio Millerntor), el pito de SpliceSound (freesound 218318), la pelota de Unmatch y el toque de botón de Kenney (`select_002`). Están nombrados en Créditos.
+- **La tribuna** (`sonFondo`, `sonNivel`, `sonOla` en `mipart.js`): da vueltas exactas de 31,1 s sin salto (sobra medio segundo de cada lado, porque el mp3 agrega silencio en las puntas). Bajita en la previa, el entretiempo y el final; normal en juego; más fuerte cuando te toca una jugada. Sube con el gol y el "uh", y baja si te hacen un gol de local.
+- **El partido** (`sonPasa`, `sonMinuto`, `sonFinal`): "uh" en tus llegadas, pito al empezar, en el entretiempo, al final, en las rojas y en las faltas de las jugadas, y el grito de la otra hinchada en el gol rival (más lejos si jugás de local). En las jugadas suena cada toque a la pelota (`oye` en `mj_ui.js`).
+- **El título** (`sonTitulo`): el festejo suena una vez, en el fin de temporada o al ganar la copa.
+- **Los botones** (`SB_DALE`, `SB_VUELVE`, `SB_ABRE`): suenan los que abren una pantalla, los que vuelven y los que ponen algo en marcha. Los de elegir, sumar, restar o filtrar no suenan. Un botón nuevo hay que sumarlo a su lista.
+- Todo se apaga con "Sonido" en Configuración. Pruebas: `t_sonidos.py` (un partido entero, anota qué suena) y `t_son_titulo.py`. Claude no puede escuchar: los volúmenes (`SON_V`) se pusieron midiendo.

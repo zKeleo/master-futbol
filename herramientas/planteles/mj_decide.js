@@ -98,7 +98,7 @@ function corre(F,plan){
     A.forEach((a,i)=>{const s=S[i],q=des[i];if(q.fijo){s.v=[(q.fijo[0]-s.p[0])/dt,(q.fijo[1]-s.p[1])/dt];s.p=q.fijo;}else{let dx=q.v[0]-s.v[0],dy=q.v[1]-s.v[1];const m=hy(dx,dy),mx=6.500*dt;if(m>mx){dx*=mx/m;dy*=mx/m;}s.v=[s.v[0]+dx,s.v[1]+dy];const v=hy(...s.v);if(v>7.800)s.v=s.v.map(x=>x*7.800/v);s.p=[s.p[0]+s.v[0]*dt,s.p[1]+s.v[1]*dt];}X[i].push(s.p.slice());});
   }
   aparta(F,plan,X,dt);X.forEach((l,i)=>l.forEach((p,n)=>{if((n+1)%2===0||n===l.length-1)r[i].push([T+(n+1)*dt,...p]);}));
-  const act=g.act.map((a,i)=>({...a,r:r[i]}));return{...g,act,pel,dura:plan.dura,fin:plan.fin,golero:plan.golero||null,toques:plan.toques||[],estira:[...(g.estira||[]).filter(q=>q.t<T),...(plan.estira||[])],extra:[...(g.extra||[]).filter(q=>q.t<T),...(plan.extra||[])],aparta:T};
+  const act=g.act.map((a,i)=>({...a,r:r[i]}));return{...g,act,pel,dura:plan.dura,fin:plan.fin,golero:plan.golero||null,toques:plan.toques||[],estira:[...(g.estira||[]).filter(q=>q.t<T),...(plan.estira||[])],extra:[...(g.extra||[]).filter(q=>q.t<T),...(plan.extra||[])],aparta:T,ev:plan.ev};
 }
 // lo que ya pasó hasta que se congela, más el tramo que está en juego
 function antes(F,i,tk){const P=F.g.pel,o=[];for(const s of P){if(s.t0>=tk-.010)break;const dueñ=s.lleva;if(s.t1<=F.T+.010){o.push({...s});continue;}if(dueñ!=null){o.push({...s,t1:tk});break;}o.push({...s});if(s.pie===i&&s.t0>=F.T-.050){o.pop();break;}const q=P[P.indexOf(s)+1];if(q&&q.lleva!=null&&s.t1<tk-.010){o.push({...q,t1:tk});break;}if(s.t1>=tk-.010)break;}const u=o[o.length-1];if(u)u.t1=tk;return o;}

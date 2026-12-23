@@ -721,7 +721,7 @@ function corre(F,plan){
     A.forEach((a,i)=>{const s=S[i],q=des[i];if(q.fijo){s.v=[(q.fijo[0]-s.p[0])/dt,(q.fijo[1]-s.p[1])/dt];s.p=q.fijo;}else{let dx=q.v[0]-s.v[0],dy=q.v[1]-s.v[1];const m=hy(dx,dy),mx=6.500*dt;if(m>mx){dx*=mx/m;dy*=mx/m;}s.v=[s.v[0]+dx,s.v[1]+dy];const v=hy(...s.v);if(v>7.800)s.v=s.v.map(x=>x*7.800/v);s.p=[s.p[0]+s.v[0]*dt,s.p[1]+s.v[1]*dt];}X[i].push(s.p.slice());});
   }
   aparta(F,plan,X,dt);X.forEach((l,i)=>l.forEach((p,n)=>{if((n+1)%2===0||n===l.length-1)r[i].push([T+(n+1)*dt,...p]);}));
-  const act=g.act.map((a,i)=>({...a,r:r[i]}));return{...g,act,pel,dura:plan.dura,fin:plan.fin,golero:plan.golero||null,toques:plan.toques||[],estira:[...(g.estira||[]).filter(q=>q.t<T),...(plan.estira||[])],extra:[...(g.extra||[]).filter(q=>q.t<T),...(plan.extra||[])],aparta:T};
+  const act=g.act.map((a,i)=>({...a,r:r[i]}));return{...g,act,pel,dura:plan.dura,fin:plan.fin,golero:plan.golero||null,toques:plan.toques||[],estira:[...(g.estira||[]).filter(q=>q.t<T),...(plan.estira||[])],extra:[...(g.extra||[]).filter(q=>q.t<T),...(plan.extra||[])],aparta:T,ev:plan.ev};
 }
 // lo que ya pasó hasta que se congela, más el tramo que está en juego
 function antes(F,i,tk){const P=F.g.pel,o=[];for(const s of P){if(s.t0>=tk-.010)break;const dueñ=s.lleva;if(s.t1<=F.T+.010){o.push({...s});continue;}if(dueñ!=null){o.push({...s,t1:tk});break;}o.push({...s});if(s.pie===i&&s.t0>=F.T-.050){o.pop();break;}const q=P[P.indexOf(s)+1];if(q&&q.lleva!=null&&s.t1<tk-.010){o.push({...q,t1:tk});break;}if(s.t1>=tk-.010)break;}const u=o[o.length-1];if(u)u.t1=tk;return o;}
@@ -970,7 +970,11 @@ function monta(el,J,c={}){
   const luz=n=>{if(X.fase==='elige'){const a=su((n-tE)/220);for(const q of[...AM,...TZ])q.a=a;return n-tE<260;}if(sel>=0){for(const q of AM)q.a=Math.min(q.a,1-su((n-tV)/160));TZ.forEach((q,i)=>q.a=Math.min(q.a,1-su((n-tV-(i===sel?420:0))/(i===sel?300:160))));}return true;};
   const entro=()=>{tel=1;const m=sg.r.gol;if(!m)return;c.suena&&c.suena(m>0?'gol':'contra');if(c.marca){const M=R.querySelector('.pt-m'),d=document.createElement('div');d.innerHTML=c.marca(m);const n=d.querySelector('.pt-m');if(M&&n)M.replaceWith(n);}};
   const fin=()=>{X.fase='fin';if(!tel)entro();dada=1;X.r=junta(sg.r,PAS);const r=X.r,go=r.gol===1,en=r.gol===-1,q=en?q1:q0;const fr=$('.jg-fr');fr.style.setProperty('--c1',q[0]);fr.style.setProperty('--c2',q[1]||q[0]);$('.jg-tx').innerHTML=`<strong class="${r.tit.length>24?'l':''}">${esc(r.tit)}</strong><p>${esc(r.tx)}</p>`;const ch=(n,v)=>v?`<span>${n} <b class="${v<0?'me':''}">${v>0?'+'+v:'−'+-v}</b></span>`:'';$('.jg-ga').innerHTML=ch('El técnico',r.tec)+ch('La hinchada',r.hin)+(r.tarjeta?`<span>${r.tarjeta==='ro'?'Roja':'Amarilla'} <i class="tj ${r.tarjeta}"></i></span>`:'');clase('jv-fin '+(go?'jv-gol':en?'jv-con':'jv-sin'));};
-  const paso=n=>{if(!X.vivo)return;const re=tE>=0&&X.fase!=='mira'&&luz(n);if(an&&X.fase!=='elige'){const d=Math.min(n-an,60);prom+=(d-prom)*.100;let k=1;if(X.fase==='mira')k=cl(.120+(T-t)/.320,.120,1);else if(X.fase==='va')k=cl(.250+(t-T)/.260,.250,1);t+=d/1000*k;
+  // lo que se escucha: cada toque a la pelota según lo fuerte que sale, el "uh" cuando no entra y el pito en la falta
+  let tO=t;const oye=()=>{if(!c.suena||c.quieto)return;const a=tO,b=t;tO=t;if(b<=a||b-a>.300)return;const en=q=>q>a&&q<=b;
+    for(const s of Jv.pelota)if(s.pie!=null&&s.a&&en(s.t0)){const A=Jv.actores[s.pie],q=Jv.pelota.find(z=>z.t0<s.t0&&Math.abs(z.t1-s.t0)<.060&&z.a),d=q?hy(s.a[0]-q.a[0],s.a[1]-q.a[1]):0,v=s.vel||(d||12)/Math.max(.100,s.t1-s.t0);c.suena(v>13?'patea':'toca',{v:v>13?cl(v/22,.700,1):.900,vel:.940+(s.t0*7%1)*.120});}
+    if(sg&&!sg.cad&&X.fase!=='mira'){const f=sg.g.fin,e=sg.g.ev;if(e!=null&&en(e+.120)){if(f==='falta')c.suena('falta');else if(/^(atajado|afuera|tapado|palo)$/.test(f))c.suena('uh');}}};
+  const paso=n=>{if(!X.vivo)return;const re=tE>=0&&X.fase!=='mira'&&luz(n);if(an&&X.fase!=='elige'){const d=Math.min(n-an,60);prom+=(d-prom)*.100;let k=1;if(X.fase==='mira')k=cl(.120+(T-t)/.320,.120,1);else if(X.fase==='va')k=cl(.250+(t-T)/.260,.250,1);t+=d/1000*k;oye();
       if(++cua>25&&prom>22){L.baja();prom=16;cua=0;}
       if(X.fase==='mira'&&t>=T)elige();
       else if(X.fase==='va'&&sg.cad){if(t>=Math.max(T+.800,sg.cad.t-1.050))otra();}
