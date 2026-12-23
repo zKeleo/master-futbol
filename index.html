@@ -1145,6 +1145,8 @@ button.mj-pu,button.mj-fl,.mj-nu button,.mj-op{cursor:pointer}.mj-op:disabled{op
 .mj-te{grid-template-columns:320px 260px minmax(0,1fr);height:min(600px,calc(100vh - 100px))}.mj-ty div b{font-size:40px}.mj-ty div{grid-template-columns:80px 1fr}.mj-ty div span{font-size:17px}.mj-ty p{font-size:20px}.mj-le{grid-template-columns:320px minmax(0,1fr);height:min(520px,calc(100vh - 100px))}
 .mj-f3{grid-template-columns:320px minmax(0,1fr) minmax(0,.92fr);flex:0 1 600px}.mj-j{font-size:17px;grid-template-columns:48px 26px minmax(0,1fr)}.mj-j small{font-size:15px}.mj-j>b{font-size:24px}.mj-f3 .mj-yo footer strong{font-size:54px}
 }
+.inicio>.estadio{will-change:transform}
+#nueva{position:fixed;left:50%;bottom:max(12px,var(--sab,0px));z-index:60;display:flex;align-items:center;gap:14px;transform:translateX(-50%);padding:7px 10px 7px 18px;border:1.5px solid var(--bd2,#4A78C4);border-radius:10px;background:#192950;color:var(--texto);font-weight:600;white-space:nowrap;animation:nuevaEnt .22s var(--salida)}body.en-inicio #nueva{top:max(10px,var(--sat,0px));bottom:auto}#nueva .btn{margin:0!important;min-height:44px;padding:0 20px}@keyframes nuevaEnt{from{opacity:0;transform:translate(-50%,10px)}}
 </style>
 </head>
 <body>
@@ -2856,7 +2858,20 @@ function sonTrae(n){return SON[n]=SON[n]||fetch('sonidos/'+n+'.mp3').then(r=>r.a
 // el iPhone corta el sonido cuando salís del juego o bloqueás: con el toque siguiente se despierta, y si quedó trabado se hace de nuevo
 let sonM=0;
 addEventListener('pointerup',()=>{if(!sonC||AJ.mudo||sonC.state==='running'){sonM=0;return;}if(sonM++){const v=sonC;sonC=null;sonM=0;try{v.close();}catch(e){}}sonCtx();},true);
-function son(n,rep){const c0=n&&SON_HAY.includes(n)&&sonCtx();if(!c0)return;const lis=c0.state==='running'?0:Promise.race([c0.resume(),new Promise(ok=>setTimeout(ok,400))]).catch(()=>{});Promise.all([sonTrae(n),lis]).then(([b])=>{const c=sonC;if(!c||!b||AJ.mudo||rep&&!sonF)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=!!rep;g.gain.value=SON_V[n]||.5;s.connect(g).connect(c.destination);s.start();if(rep){if(sonF.s)try{sonF.s.stop();}catch(e){}sonF.s=s;sonF.g=g;}});}
+function son(n,rep){const c0=n&&SON_HAY.includes(n)&&sonCtx();if(!c0)return;const lis=c0.state==='running'?0:Promise.race([c0.resume(),new Promise(ok=>setTimeout(ok,400))]).catch(()=>{});Promise.all([sonTrae(n),lis]).then(([b])=>{const c=sonC;if(!c||!b||AJ.mudo||rep&&!sonF)return;if(n==='gol'&&mus){musPone(.12,0);setTimeout(()=>musPone(1.2),b.duration*1000);}const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=!!rep;g.gain.value=SON_V[n]||.5;s.connect(g).connect(c.destination);s.start();if(rep){if(sonF.s)try{sonF.s.stop();}catch(e){}sonF.s=s;sonF.g=g;}});}
+/* --- la música: arranca con el primer toque, sigue por todo el juego, baja durante el partido y calla con el grito de gol --- */
+const MUS_HAY=[],MUS_V=.32;let mus=null,musI=Date.now()%9;
+const musNivel=()=>AJ.sinMus||document.hidden?0:pvA()&&$('.ptd.viv,.jg')?MUS_V*.35:MUS_V;
+function musPone(t=.6,v=musNivel()){if(!mus||!sonC)return;const g=mus.g.gain,n=sonC.currentTime;g.cancelScheduledValues(n);g.setValueAtTime(g.value,n);g.linearRampToValueAtTime(v,n+t);if(v>0&&mus.a.paused)mus.a.play().catch(()=>{});}
+function musica(){ // solo desde un toque: el teléfono no deja empezar de otra manera
+  if(!MUS_HAY.length||AJ.sinMus||mus&&mus.c===sonC&&!mus.a.paused)return;
+  const mu=AJ.mudo;AJ.mudo=false;const c=sonCtx();AJ.mudo=mu;if(!c)return;
+  if(!mus||mus.c!==c){const a=mus?mus.a.cloneNode():new Audio();a.src='musica/'+MUS_HAY[musI%MUS_HAY.length]+'.mp3';a.loop=MUS_HAY.length===1;a.onended=()=>{musI++;a.src='musica/'+MUS_HAY[musI%MUS_HAY.length]+'.mp3';a.play().catch(()=>{});};if(mus)mus.a.pause();const g=c.createGain();g.gain.value=0;c.createMediaElementSource(a).connect(g).connect(c.destination);mus={a,g,c};}
+  mus.a.play().then(()=>musPone(1.2)).catch(()=>{});
+}
+addEventListener('pointerup',()=>setTimeout(musica),true);
+document.addEventListener('visibilitychange',()=>{if(!mus)return;if(document.hidden)mus.a.pause();else if(!AJ.sinMus){mus.a.play().catch(()=>{});musPone(.8);}});
+function musFila(){return MUS_HAY.length?`<div class="cr2"><span>Música</span><button class="sw" role="switch" aria-checked="${!AJ.sinMus}" data-act="cfMus" aria-label="Música"><i></i></button></div>`:'';}
 // la tribuna de fondo suena solo mientras corre el partido
 function sonFondo(si){
   if(si&&!sonF&&sonCtx()){sonF={};son('tribuna',true);for(const n of SON_HAY)sonTrae(n);}
@@ -5218,7 +5233,7 @@ const icoCopa=ICO('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5c0 3 1.3 4.
 // Estadio de noche dibujado a mano (viewBox 1600x740). Se arma una vez y se guarda.
 let ESTADIO=null;
 function escenaEstadio(){
-  if(ESTADIO)return ESTADIO;
+  if(ESTADIO)return document.querySelector('#vista>.inicio>svg.estadio')?'<svg class="estadio"></svg>':ESTADIO;
   const W=1600,H=740,mid=800,HZ=300,F=507,CH=43,D0=53;
   const P=(X,z,Y=0)=>{const d=D0+z;return[mid+F*X/d,HZ+F*(CH-Y)/d];};
   const f1=v=>v.toFixed(1);
@@ -5567,7 +5582,7 @@ function pfLogro(k){if(!PF.lg.includes(k))PF.lg.push(k);}
 function pfRevisa(){if(PF.ti)pfLogro('uno');if(pfTemp()>=10)pfLogro('t10');if(pfTemp()>=50)pfLogro('t50');if(PF.g>=100)pfLogro('g100');if(PF.cl.length>=3)pfLogro('c3');const r=typeof rtMed==='function'?rtMed().length:0;if(r)pfLogro('reto');if(r>=5)pfLogro('r5');}
 async function pfIniciar(){
   try{PF=JSON.parse(localStorage.getItem(PF_CLAVE));}catch(e){}
-  if(PF&&PF.lg){pfRevisa();return;}
+  if(PF&&PF.lg){pfRevisa();if(ui.tab==='inicio'&&!document.querySelector('.it'))render();return;}
   PF=pfNuevo();if(!S.sinElegir)pfDe(S);
   for(const x of PT.l)if(x.id!==(S.gid||'p1')||S.sinElegir)try{const t=await dbLeer('partidas',x.id);if(t)pfDe(JSON.parse(t));}catch(e){}
   pfRevisa();pfPone();if(ui.tab==='inicio')render();
@@ -5603,8 +5618,8 @@ function vConf(){
   if(ui.pf==='cred')return pfMarco(pfCab('Créditos y privacidad','cfAbre'),`<div class="p2 cfg"><section><h2>Quién hizo qué</h2><p>Master Fútbol es un juego de Keleo. La letra de los títulos es Saira Condensed, de Omnibus-Type, con licencia SIL Open Font. Los movimientos de los futbolistas salen de la base de captura de la Universidad Carnegie Mellon (mocap.cs.cmu.edu), hecha con fondos de NSF EIA-0196217, y las jugadas, de los datos abiertos de SkillCorner. El logo y el ícono se hicieron con inteligencia artificial.</p><p>Los nombres y escudos de los clubes son de sus dueños. El juego no tiene relación con ellos ni con ninguna liga.</p></section><section><h2>Tus datos</h2><p>Tus partidas, tu perfil y tu configuración se guardan solo en este celular. El juego no los manda a ningún lado.</p><p>Se conecta a internet para bajar paquetes de clubes y versiones nuevas del juego.</p></section></div>`);
   if(ui.pf==='packs'){const T=PQ().filter(p=>!p.une&&pqBajado(p));return pfMarco(pfCab('Paquetes bajados','cfAbre'),`<div class="p2"><section><p>Borrar un paquete no toca tus partidas. Si lo volvés a necesitar, se baja de nuevo.</p>${T.length?T.map(p=>`<div class="cr2"><span>${esc(p.nombre)}<small>${p.clubes} clubes, ${mbTxt(p.bytes)} MB</small></span><button class="btn chico" data-act="cfBorra" data-v="${esc(p.id)}">Borrar</button></div>`).join(''):'<div class="cr2"><span>Todavía no bajaste ninguno</span></div>'}</section></div>`);}
   const r=AJ.ritmo||(!S.sinElegir&&S.config.ritmo)||'auto',T=PQ().filter(p=>!p.une&&pqBajado(p)),fila=(t,s,b)=>`<div class="cr2"><span>${t}${s?`<small>${s}</small>`:''}</span>${b||''}</div>`,bot=(a,t)=>`<button class="btn chico" data-act="${a}">${t}</button>`;
-  return pfMarco(pfCab('Configuración'),`<div class="p2 cfg"><section><h2>El juego</h2><div class="cr2 col"><span>Cómo aparecen los resultados</span><div class="seg">${[['auto','De a uno'],['toque','Tocando'],['todos','Todos juntos']].map(([k,t])=>`<button data-act="cfRitmo" data-v="${k}" aria-pressed="${r===k}">${t}</button>`).join('')}</div></div><div class="cr2"><span>Sonido</span><button class="sw" role="switch" aria-checked="${!AJ.mudo}" data-act="cfSon" aria-label="Sonido"><i></i></button></div><div class="cr2"><span>Animaciones</span><button class="sw" role="switch" aria-checked="${!AJ.quieto}" data-act="cfAnim" aria-label="Animaciones"><i></i></button></div>${fila('Paquetes bajados',T.length?`${T.map(p=>esc(p.nombre)).join(', ')}, ${mbTxt(T.reduce((a,p)=>a+(p.bytes||0),0))} MB`:'Ninguno por ahora',bot('cfPacks','Ver'))}</section>
-<section><h2>Tus partidas</h2>${S.sinElegir?'':fila('Guardar una copia','La partida abierta, en un archivo',bot('partidaGuardar','Guardar'))}${fila('Abrir una copia','Desde un archivo que guardaste',bot('partidaArchivo','Abrir'))}${tiApp()&&tiApp().restaurar?fila('Recuperar compras','',bot('cfCompras','Recuperar')):''}${tiApp()?'':fila('Google Play','Vas a poder conectar tu cuenta en la app de Android')}${fila('Créditos y privacidad','',bot('cfCred','Leer'))}<input type="file" accept=".json,application/json" data-ch="fPartida" id="fPartida" hidden>${ui.packMsg?`<p class="${ui.packMsg.err?'aviso':'nota'}" role="status">${esc(ui.packMsg.t)}</p>`:''}</section></div>`);
+  return pfMarco(pfCab('Configuración'),`<div class="p2 cfg"><section><h2>El juego</h2><div class="cr2 col"><span>Cómo aparecen los resultados</span><div class="seg">${[['auto','De a uno'],['toque','Tocando'],['todos','Todos juntos']].map(([k,t])=>`<button data-act="cfRitmo" data-v="${k}" aria-pressed="${r===k}">${t}</button>`).join('')}</div></div>${musFila()}<div class="cr2"><span>${MUS_HAY.length?'Sonidos':'Sonido'}</span><button class="sw" role="switch" aria-checked="${!AJ.mudo}" data-act="cfSon" aria-label="Sonido"><i></i></button></div><div class="cr2"><span>Animaciones</span><button class="sw" role="switch" aria-checked="${!AJ.quieto}" data-act="cfAnim" aria-label="Animaciones"><i></i></button></div>${fila('Paquetes bajados',T.length?`${T.map(p=>esc(p.nombre)).join(', ')}, ${mbTxt(T.reduce((a,p)=>a+(p.bytes||0),0))} MB`:'Ninguno por ahora',bot('cfPacks','Ver'))}</section>
+<section><h2>Tus partidas</h2>${S.sinElegir?'':fila('Guardar una copia','La partida abierta, en un archivo',bot('partidaGuardar','Guardar'))}${fila('Abrir una copia','Desde un archivo que guardaste',bot('partidaArchivo','Abrir'))}${tiApp()&&tiApp().restaurar?fila('Recuperar compras','',bot('cfCompras','Recuperar')):''}${tiApp()?'':fila('Google Play','Vas a poder conectar tu cuenta en la app de Android')}${fila('Créditos y privacidad',JUEGO_V?'Versión '+JUEGO_V:'',bot('cfCred','Leer'))}<input type="file" accept=".json,application/json" data-ch="fPartida" id="fPartida" hidden>${ui.packMsg?`<p class="${ui.packMsg.err?'aviso':'nota'}" role="status">${esc(ui.packMsg.t)}</p>`:''}</section></div>`);
 }
 const ajAplica=()=>document.documentElement.classList.toggle('quieto',!!AJ.quieto);ajAplica();
 function pfAct(a,v,id){
@@ -5616,6 +5631,7 @@ function pfAct(a,v,id){
   if(/^pf(C|Pat|For)$/.test(a)){pfPone();return true;}
   if(a==='cfAbre'){ui.pf='conf';ui.packMsg=null;setTimeout(bvPreguntar);return true;}
   if(a==='cfSon'){AJ.mudo=!AJ.mudo;try{localStorage.setItem(AJ_CLAVE,JSON.stringify(AJ));}catch(e){}if(AJ.mudo)sonFondo(false);else son('gol');return true;}
+  if(a==='cfMus'){ajPone('sinMus',!AJ.sinMus);if(AJ.sinMus&&mus){musPone(.25,0);setTimeout(()=>{if(AJ.sinMus&&mus)mus.a.pause();},300);}else musica();return true;}
   if(a==='cfPacks'){ui.pf='packs';return true;}
   if(a==='cfCred'){ui.pf='cred';return true;}
   if(a==='cfRitmo'){ajPone('ritmo',v);if(!S.sinElegir){S.config.ritmo=v;guardar();}return true;}
@@ -6314,6 +6330,13 @@ function acomodarFilas(antes){
   for(const f of filasDe()){const a=m[f.k];if(a)f.el.scrollLeft=a.x;
     if(f.p&&(!a||a.v!==f.v)){const c=f.el.getBoundingClientRect(),r=f.p.getBoundingClientRect();if(r.right<c.left+24||r.left>c.right-24||(!a&&r.right>c.right))f.el.scrollLeft+=r.left-c.left-60;}}
 }
+// pone la pantalla; si la de antes y la de ahora tienen el estadio, el estadio no se toca
+function ponVista(h){
+  const v=$('#vista'),i=v.firstElementChild,e=v.children.length===1&&i.matches('.inicio')&&i.firstElementChild;
+  if(e&&e.matches('svg.estadio')&&e.childNodes.length){const t=document.createElement('template');t.innerHTML=h;const n=t.content.firstElementChild,q=n&&n.firstElementChild;
+    if(t.content.children.length===1&&n.matches('.inicio')&&q&&q.matches('svg.estadio')){i.className=n.className;q.remove();while(e.nextSibling)e.nextSibling.remove();i.append(...n.childNodes);return;}}
+  v.innerHTML=h.replace('<svg class="estadio"></svg>',()=>ESTADIO);
+}
 function render(){
   const antes={},filas0=filaTab===ui.tab?filasDe():[];filaTab=ui.tab;
   if(ui.flip)document.querySelectorAll('#vista tr[data-row]').forEach(tr=>antes[tr.dataset.row]=tr.getBoundingClientRect().top);
@@ -6321,7 +6344,7 @@ function render(){
   const fija=ini&&!(ui.cr&&crSel()),dF=document.documentElement;if(fija!==document.body.classList.contains('fija')){document.body.classList.toggle('fija',fija);dF.classList.toggle('fija',fija);scrollTo(0,0);}
   $('#top').innerHTML=ini?'':vTop();$('#tabs').innerHTML=ini?'':vTabs();
   const hj=$('.pt-hoja'),hjS=hj?hj.scrollTop:0;
-  $('#vista').innerHTML=tiPant()?vTi():pv?vPv():mjP?mjP():rtCartel()?vRtFin():mcOtras()+({inicio:vInicio,temporada:vTemporada,ligas:vLigas,copas:vCopas,palmares:vPalmares,equipos:vEquipos,armado:vArmado,mcSem:S.mj?vMjSem:mrcSem,mjYo:vMjYo,mjEq:vMjEq,mjCar:vMjCar,mcMerc:vMercado,mcEq:vMcEst,mcClub:vEcClub,mcOf:vMcOfer,mcCan:vMcCan}[ui.tab])();
+  ponVista(tiPant()?vTi():pv?vPv():mjP?mjP():rtCartel()?vRtFin():mcOtras()+({inicio:vInicio,temporada:vTemporada,ligas:vLigas,copas:vCopas,palmares:vPalmares,equipos:vEquipos,armado:vArmado,mcSem:S.mj?vMjSem:mrcSem,mjYo:vMjYo,mjEq:vMjEq,mjCar:vMjCar,mcMerc:vMercado,mcEq:vMcEst,mcClub:vEcClub,mcOf:vMcOfer,mcCan:vMcCan}[ui.tab])());
   if(ui.flip&&!reduceMov()){
     const filas=[...document.querySelectorAll('#vista tr[data-row]')];
     filas.forEach(tr=>{const a=antes[tr.dataset.row];if(a==null)return;const d=a-tr.getBoundingClientRect().top;if(d){tr.style.transform=`translateY(${d}px)`;tr.style.transition='none';}});
@@ -6333,7 +6356,7 @@ function render(){
   if(ui.conf)document.querySelectorAll('#vista button,#panel button,#top button').forEach(b=>{if(/^\s*Tocá (de nuevo|otra vez)/.test(b.textContent))b.classList.add('otra');});
   if(hjS){const h=$('.pt-hoja');if(h)h.scrollTop=hjS;}
   if(ui.irCopa){const q=[...document.querySelectorAll('#vista h2')].find(h=>/^(Fecha \d+ de grupos|Eliminatorias)/.test(h.textContent));if(q)q.scrollIntoView({block:'start'});}ui.irCopa=false;
-  ui.irFecha=false;ui.recien=false;ui.flip=false;ui.ptAnim=false;renderPanel();tick();mjFijo();mjMonta();pvTic();logPortal();
+  ui.irFecha=false;ui.recien=false;ui.flip=false;ui.ptAnim=false;renderPanel();tick();mjFijo();mjMonta();pvTic();logPortal();if(mus){const v=musNivel();if(mus.v!==v){mus.v=v;musPone(.8,v);}}
 }
 function renderPanel(){
   const p=$('#panel'),v=$('#velo'),P=ui.panel;
@@ -6699,7 +6722,18 @@ else{
 
 </script>
 <script>
-if('serviceWorker' in navigator&&isSecureContext){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+const JUEGO_V=46;
+if('serviceWorker' in navigator&&isSecureContext){
+  const sw=navigator.serviceWorker,habia=!!sw.controller,t0=performance.now();let reg=null,toco=false,lista=false;
+  addEventListener('pointerdown',()=>{toco=true;},{once:true,capture:true});
+  const busca=()=>{if(reg&&navigator.onLine!==false)reg.update().catch(()=>{});};
+  addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;busca();setInterval(busca,6e5);}).catch(()=>{}));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)busca();});
+  const cambia=async()=>{try{if(!S.sinElegir)guardarYa();for(let i=0;i<40&&PG.escribe;i++)await new Promise(ok=>setTimeout(ok,100));}catch(e){}(window.top||window).location.reload();};
+  // recién abierto y sin tocar nada, se cambia solo; si ya estás jugando, avisa y elegís cuándo. Nunca aparece encima de un partido
+  const avisa=()=>{const v=document.querySelector('.ptd,.jg'),a=document.getElementById('nueva');if(v||a){if(v&&a)a.remove();return;}document.body.insertAdjacentHTML('beforeend','<div id="nueva" role="status"><span>Hay una versión nueva</span><button class="btn prim">Actualizar</button></div>');document.querySelector('#nueva button').onclick=e=>{e.stopPropagation();e.target.disabled=true;cambia();};};
+  sw.addEventListener('controllerchange',()=>{if(!habia||lista)return;lista=true;if(!toco&&performance.now()-t0<15e3)return void cambia();avisa();setInterval(avisa,1500);});
+}
 </script>
 </body>
 </html>

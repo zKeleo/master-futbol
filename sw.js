@@ -1,10 +1,11 @@
 // Guarda el juego en el celular para que ande sin internet.
-// Con internet, busca la versión nueva en segundo plano y la usa la próxima vez que se abra.
-const CACHE = 'master-futbol-v45';
+// Con internet, busca la versión nueva en segundo plano; el juego avisa cuando está lista.
+// 'reload' y 'no-cache': si no, el navegador puede dar una copia vieja que guardó hace unos minutos.
+const CACHE = 'master-futbol-v46';
 const ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-maskable-512.png', 'apple-touch-icon.png', 'estadio.webp', 'escudo.webp', 'nombre.webp', 'sonidos/gol.mp3', 'jugadas.js', 'jugadas.json', 'fuentes/saira-condensed-latin-600-normal.woff2', 'fuentes/saira-condensed-latin-700-normal.woff2', 'fuentes/saira-condensed-latin-800-normal.woff2'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -20,7 +21,7 @@ self.addEventListener('fetch', e => {
   if (/\.html$/.test(ruta) && ruta !== 'index.html') return;
   e.respondWith(caches.open(CACHE).then(async c => {
     const guardada = await c.match(e.request, { ignoreSearch: true });
-    const red = fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => guardada);
+    const red = fetch(e.request.url, { cache: 'no-cache' }).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => guardada);
     return guardada || red;
   }));
 });

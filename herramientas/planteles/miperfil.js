@@ -20,7 +20,7 @@ function pfLogro(k){if(!PF.lg.includes(k))PF.lg.push(k);}
 function pfRevisa(){if(PF.ti)pfLogro('uno');if(pfTemp()>=10)pfLogro('t10');if(pfTemp()>=50)pfLogro('t50');if(PF.g>=100)pfLogro('g100');if(PF.cl.length>=3)pfLogro('c3');const r=typeof rtMed==='function'?rtMed().length:0;if(r)pfLogro('reto');if(r>=5)pfLogro('r5');}
 async function pfIniciar(){
   try{PF=JSON.parse(localStorage.getItem(PF_CLAVE));}catch(e){}
-  if(PF&&PF.lg){pfRevisa();return;}
+  if(PF&&PF.lg){pfRevisa();if(ui.tab==='inicio'&&!document.querySelector('.it'))render();return;}
   PF=pfNuevo();if(!S.sinElegir)pfDe(S);
   for(const x of PT.l)if(x.id!==(S.gid||'p1')||S.sinElegir)try{const t=await dbLeer('partidas',x.id);if(t)pfDe(JSON.parse(t));}catch(e){}
   pfRevisa();pfPone();if(ui.tab==='inicio')render();

@@ -2,18 +2,18 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (23/12/2026, versión publicada v45)
+## Empezar acá (23/12/2026, versión publicada v46)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 46 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 47 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
 
 - **Mi jugador**: programado en la v41 (ver "Mi jugador en el juego", al final). Falta: que el usuario lo pruebe en el celular, la selección, la prensa, la tienda y los anuncios (escondidos hasta la app de Android), y pasar Sin anuncios y Editor a "Para todo el juego".
-- **Música y más sonidos** (pito, hinchada, "uuh"): los hechos por código no le gustaron. Usar audios que mande él. Falta que diga qué estilo de música imagina.
+- **Música y más sonidos** (pito, hinchada, "uuh"): los hechos por código no le gustaron. Usar audios que mande él. El 23/12 volvió a pedir una canción de fondo que se pueda apagar: el reproductor está hecho (`parche_musica.py`) y falta la canción.
 - **Preguntado y sin respuesta**: que atacar, defender y los cambios pesen más en el partido (hoy mueven poco).
 - **App de Android**: trabada en horizontal, compras y anuncios, cuenta de Google Play y prueba cerrada con 12 personas durante 14 días.
 - **Planteles**: repetir la recolección después del mercado de enero.
@@ -341,4 +341,12 @@ El usuario confirmó que oye el grito, pero si en el minuto del gol había un ca
 ## v45 (23/12/2026): el cartel de la copa tapado
 
 Captura del usuario (iPhone, 852x393 con 59 px de cámara a cada lado): "Sudamericana, visitante" quedaba debajo del marcador. El cartel (`pvTit` en `mipart.js`) achica la letra si el nombre es largo y usa dos renglones si es muy largo. `t_pv_cartel.py [paquete]` lo mide con todas las copas en seis tamaños. Ojo: la clase `.x` ya la usa el botón de cerrar.
+
+## v46 (23/12/2026): actualizar, el perfil y la música preparada
+
+- **Actualizar** (`parche_version.py`, `sw.js`): el usuario seguía viendo la v44 después de publicada la v45. El navegador podía darle al juego una copia vieja guardada hasta 10 minutos (GitHub Pages). Ahora baja siempre la de verdad, busca versiones al abrir, al volver al juego y cada 10 minutos; recién abierto se cambia solo y, si ya estás jugando, avisa con un botón "Actualizar" (nunca encima de un partido). El número de versión se ve en Configuración y lo pone `pub.sh`. Prueba: `t_version.py`.
+- **El editor del escudo se trancaba**: cada toque volvía a dibujar el estadio de fondo (más de 5.000 piezas). `parche_vista.py` lo deja quieto; pasó de 213 a 49 ms por toque con el procesador seis veces más lento (`t_perfil_vel.py`).
+- **Música**: el reproductor está armado y probado con un tono (`t_musica.py`), pero escondido: `MUS_HAY` está vacío. Arranca con el primer toque, baja en el partido, calla en el grito de gol y tiene su propio botón en Configuración. Falta la canción, que la elige el usuario.
+- El cartel de la copa (v45) está medido también en la previa.
+- Opinión del usuario sobre las cadenas: aparecen bien; en el pase al costado o atrás la jugada termina ahí y le parece bien. Probó solo de enganche.
 
