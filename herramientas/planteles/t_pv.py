@@ -20,6 +20,7 @@ exec(arma("""    await pg.set_viewport_size({'width':W,'height':H})
     for i in range(120):
         await pg.wait_for_timeout(300)
         if await pg.query_selector('[data-act=pvNo]'): await pg.click('[data-act=pvNo] >> nth=0')
+        if await ev("()=>pvA()&&pvA().ent&&pvA().pa"): print('entretiempo',await ev("()=>[document.querySelector('.pt-r small').textContent,pvA().ev.slice(-2).map(e=>mTx(e[0])+' '+e[3])]"));await f('ent');await pg.click('[data-act=pvPau]')
         if await ev("()=>!pvA()"): break
-    await f('fin');print('fin',await ev("()=>ui.pvf&&[ui.pvf.gm,ui.pvf.gr,S.se.fecha]"));await pg.click('[data-act=pvSeg]');await f('tabla');print('tab',await ev("()=>[ui.tab,!!ui.pvf,S.se.fecha]"))
+    await f('fin');print('fin',await ev("()=>ui.pvf&&[ui.pvf.gm,ui.pvf.gr,S.se.fecha,ui.pvf.go.map(g=>mTx(g[3])),ui.pvf.ev.slice(-3).map(e=>mTx(e[0])+' '+e[3]),Object.keys(SON),sonC&&sonC.state]"));await pg.click('[data-act=pvSeg]');await f('tabla');print('tab',await ev("()=>[ui.tab,!!ui.pvf,S.se.fecha]"))
 """,'URU','sudamerica'))

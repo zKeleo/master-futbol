@@ -66,6 +66,9 @@ rep("  if(!R||R.pausa||ui.tab!=='ligas'","  if(!R||R.pausa||ui.pvf||ui.tab!=='li
 rep("}if(b){on[i]=b;usa.add(b);}});\n  const cam=on.filter((k,i)=>k!==m.on[i]&&m.on[i]);m.on=on;return cam;","}if(b){on[i]=b;usa.add(b);}});\n  const cam=on.filter((k,i)=>k!==m.on[i]&&m.on[i]);if(solo)on.forEach((k,i)=>{if(k!==m.on[i]&&m.on[i]&&k)mcFalta(i,m.on[i],k);});else m.fal=[];m.on=on;return cam;")
 rep("if(b){m.on[i]=b;m.nov.push({k:'rota',j:b,s:k});}});}","if(b){mcFalta(i,k,b);m.on[i]=b;m.nov.push({k:'rota',j:b,s:k});}});}")
 rep("m.pg=[];m.al={};m.gl={};","mcVuelven();m.pg=[];m.al={};m.gl={};")
+s=s.replace("ms.map(x=>x+\"'\")","ms.map(mTx)").replace("m.map(x=>x+\"'\")","m.map(mTx)")
+rep("<div class=\"cr2\"><span>Animaciones</span>","<div class=\"cr2\"><span>Sonido</span><button class=\"sw\" role=\"switch\" aria-checked=\"${!AJ.mudo}\" data-act=\"cfSon\" aria-label=\"Sonido\"><i></i></button></div><div class=\"cr2\"><span>Animaciones</span>")
+rep("  if(a==='cfPacks'){","  if(a==='cfSon'){AJ.mudo=!AJ.mudo;try{localStorage.setItem(AJ_CLAVE,JSON.stringify(AJ));}catch(e){}if(AJ.mudo)sonFondo(false);else son('pito');return true;}\n  if(a==='cfPacks'){")
 i=s.index("/* --- lo que se ve --- */\nconst MCE_T");s=s[:i]+open('/home/claude/scripts/mipart.js').read()+s[i:]
 i=s.index("</style>");s=s[:i]+open('/home/claude/scripts/mipart.css').read()+s[i:]
 open(f,'w').write(s);print('partido ok')
