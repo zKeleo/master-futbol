@@ -171,7 +171,10 @@ const SON={},SON_V={gol:1,contra:.55,uh:.5,pito:.4,pito2:.4,pito3:.45,tribuna:.2
 const SON_HAY=['gol'];
 function sonCtx(){if(AJ.mudo)return null;try{if(!sonC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;sonC=new C();}if(sonC.state!=='running')sonC.resume();}catch(e){return null;}return sonC;}
 function sonTrae(n){return SON[n]=SON[n]||fetch('sonidos/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>sonC.decodeAudioData(b,ok,no))).catch(()=>{delete SON[n];return null;});}
-function son(n,rep){const c=n&&SON_HAY.includes(n)&&sonCtx();if(!c)return;sonTrae(n).then(b=>{if(!b||AJ.mudo||rep&&!sonF)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=!!rep;g.gain.value=SON_V[n]||.5;s.connect(g).connect(c.destination);s.start();if(rep){if(sonF.s)try{sonF.s.stop();}catch(e){}sonF.s=s;sonF.g=g;}});}
+// el iPhone corta el sonido cuando salís del juego o bloqueás: con el toque siguiente se despierta, y si quedó trabado se hace de nuevo
+let sonM=0;
+addEventListener('pointerup',()=>{if(!sonC||AJ.mudo||sonC.state==='running'){sonM=0;return;}if(sonM++){const v=sonC;sonC=null;sonM=0;try{v.close();}catch(e){}}sonCtx();},true);
+function son(n,rep){const c0=n&&SON_HAY.includes(n)&&sonCtx();if(!c0)return;const lis=c0.state==='running'?0:Promise.race([c0.resume(),new Promise(ok=>setTimeout(ok,400))]).catch(()=>{});Promise.all([sonTrae(n),lis]).then(([b])=>{const c=sonC;if(!c||!b||AJ.mudo||rep&&!sonF)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=!!rep;g.gain.value=SON_V[n]||.5;s.connect(g).connect(c.destination);s.start();if(rep){if(sonF.s)try{sonF.s.stop();}catch(e){}sonF.s=s;sonF.g=g;}});}
 // la tribuna de fondo suena solo mientras corre el partido
 function sonFondo(si){
   if(si&&!sonF&&sonCtx()){sonF={};son('tribuna',true);for(const n of SON_HAY)sonTrae(n);}

@@ -2,12 +2,12 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (23/12/2026, versión publicada v41)
+## Empezar acá (23/12/2026, versión publicada v42)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 42 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 43 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
@@ -320,3 +320,13 @@ El usuario dio el ok a las animaciones ("las veo mejores, arrancá a programar")
 **Revisar**: `aud_jug.py [suertes] [ids]` mira todas las jugadas, opciones y finales (2.124 con seis suertes: solo quedan los roces de las barridas); `ve_jug.py` saca cuadros (con zoom a un futbolista), `cap_jug.py` la pantalla de decidir y el final, `vivo_jug.py` la corre de verdad con toques. El modo: `t_mjug*.py`.
 - `t_igual.py`: misma suerte, mismo resultado contra la versión publicada (Simulador y Mi club dieron igual en la v41).
 - **Colores de los clubes** (`parche_colores.py`): 128 clubes sudamericanos no tenían colores y salían inventados; ahora llevan los suyos (puestos de memoria: si el usuario ve uno mal, se corrige ahí). Faltan los de otros continentes.
+
+## v42 (23/12/2026): jugadas encadenadas
+
+El usuario probó la v41 en el iPhone ("está muy bien, va bárbaro") y pidió tres cosas:
+- **Encadenar**: si te sale el amague, te tiene que dar otra decisión. Ahora, al pasar a uno, al irte con la pelota o cuando te devuelven la pared, la misma jugada se vuelve a frenar con tres opciones nuevas (hasta tres decisiones). Solo contra el arquero: definir a un palo, picarla, gambetearlo o dársela a uno mejor parado. Defendiendo, si lo frenás sin entrar, volvés a elegir. En `mj_decide.js`, `sigue(F,i,sale,1)` devuelve `cad` (la foto que sigue); en `mj_ui.js`, `J.h` guarda lo elegido, así que si se cierra el juego en el medio vuelve a esa misma decisión, y `Jugadas.queda(J)` dice cómo terminó. `resuelve` (partidos simulados) no encadena.
+- **El grito en tus goles**: ya se disparaba, pero el iPhone deja el sonido dormido al salir del juego. Ahora se despierta con cada toque (`mipart.js`). **Falta que el usuario confirme que lo oye.**
+- **Que no se repitan**: cuando ya habías visto todas las de tu puesto, elegía siempre la misma. Arreglado, y cada jugada real se puede jugar también desde el otro lado (`gira`): el que la lleva ataca, el que marca defiende y el arquero ataja. Quedan 40 de delantero, 19 de volante, 34 de defensa y 42 de arquero; las de un 10 no se repiten hasta unas 24 después.
+- También se corrigió que la jugada se dibujara dos veces por cuadro.
+- Chances con las cadenas (parejo / estrella, eligiendo siempre lo mejor): delantero 0,26 / 0,42; volante 0,15 / 0,25. Pruebas: `t_mjug_cad.py`, `t_mjug_son.py`, y `aud_jug.py 1 orig` y `aud_jug.py 1 giro` siguen todas las cadenas.
+

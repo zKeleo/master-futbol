@@ -11,11 +11,18 @@ async def m():
         I=[]
         async def cap(ms):await g.wait_for_timeout(ms);I.append(Image.open(io.BytesIO(await g.screenshot())))
         await cap(250);await cap(500);await g.wait_for_selector('.jv-elige',timeout=8000);await cap(500)
-        await g.click(f'[data-jug="{OP}"]')
-        for k in range(8):await cap(420)
-        await g.wait_for_selector('.jv-fin',timeout=15000);await cap(900)
+        import time
+        for paso in range(4):
+            await g.click(f'[data-jug="{OP if paso==0 or OP<2 else OP}"]')
+            for k in range(60):
+                await cap(330)
+                if await g.query_selector('.jv-elige'):await cap(450);print('otra decisión',await g.evaluate("()=>[...document.querySelectorAll('.jg-op b')].map(e=>e.textContent)"));break
+                if await g.query_selector('.jv-fin'):break
+            if await g.query_selector('.jv-fin'):break
+            if not await g.query_selector('.jv-elige'):print('TRABADA',g.E,await g.evaluate("()=>[__X.fase,document.querySelector('.jg').className,__X.tf]"));break
+        await cap(900)
         await g.click('[data-jug="sigue"]');print(await g.evaluate("()=>[__ev,__fr.length,__fr.filter(x=>x>40).length,document.querySelector('.pt-m')?.textContent]"));print(g.E)
-        w,h=W//2,H//2;S=Image.new('RGB',(w*4,h*3))
-        for n,i in enumerate(I[:12]):S.paste(i.resize((w,h)),((n%4)*w,n//4*h))
+        w,h=W//2,H//2;S=Image.new('RGB',(w*4,h*((len(I)+3)//4)))
+        for n,i in enumerate(I):S.paste(i.resize((w,h)),((n%4)*w,n//4*h))
         S.save('/tmp/v.png');await br.close()
 asyncio.run(m())

@@ -140,7 +140,7 @@ function mjMin(p,solo){
   const b=p.mj;if(b)mjCambios(p);const r=pvMin(p,true);if(p.st==='fin'||!b||r&&r!=='at'||!b.ra||p.min<2)return r;
   const tk=pvTk(p);if(b.n>=6||p.on.indexOf(b.k)<0||p.les.includes(b.k)||tk-b.u<5||Math.random()>=b.ra)return r;
   if(!solo&&!mjHay()){mjCarga();if(!MJ_NO)return r;} // todavía se están bajando: que toque un poco más tarde
-  b.u=tk;b.n++;const J=mjArma(p),M=S.mj;M.vis=[...(M.vis||[]),J.id].slice(-25);
+  b.u=tk;b.n++;const J=mjArma(p),M=S.mj;M.vis=[...(M.vis||[]),J.id].slice(-60);
   if(solo){const i=MJ_VA?MJ_VA(J):Math.floor(Math.random()*3);mjAplica(p,mjRes(J,i,Math.random()<J.op[i].p,Math.random()));return r;}
   b.jg={J:JSON.parse(JSON.stringify(J)),u:Math.random(),u2:Math.random(),x:tk,ch:null};return'jug';
 }
@@ -258,9 +258,10 @@ function mjMonta(){ // pone la jugada en pantalla. Si ya estaba, la deja como es
   const cierra=r=>{const q=pvA();if(!q||!q.mj||q.mj.jg!==g)return;pvCon(()=>mjAplica(q,r));q.mj.jg=null;try{Jugadas.saca();}catch(e){}MJ_EL=null;guardarYa();render();},solo=()=>{const i=g.ch==null?Math.floor(g.u2*3):g.ch;cierra(mjRes(g.J,i,g.u<g.J.op[i].p,g.u2));},
     marca=x=>`<header class="pt-cab"></header>${pvCon(()=>pvMarca(x===1?{...p,gm:p.gm+1}:x===-1?{...p,gr:p.gr+1}:p))}`;
   // ya habías elegido cuando se cerró el juego: vale esa, sin volver a elegir
-  if(g.J.gen||g.ch!=null&&mjHay())return void setTimeout(solo);
+  if(g.J.gen||g.ch!=null&&!(g.J.h||[]).length&&mjHay())return void setTimeout(solo);
+  if(mjHay()&&(g.J.h||[]).length){const r=Jugadas.queda(g.J);if(r)return void setTimeout(()=>cierra(r));}
   if(!mjHay()){if(!V.dataset.e){V.dataset.e=1;mjCarga().then(()=>{if(mjHay())mjMonta();else solo();});}return;}
-  MJ_EL=V;V.x=g.x;try{Jugadas.monta(V,g.J,{cab:marca(0),marca,quieto:reduceMov(),suena:q=>son(q),suerte:i=>{g.ch=i;guardarYa();return g.u<g.J.op[i].p;},fin:cierra});}catch(e){console.error(e);MJ_EL=null;solo();}
+  MJ_EL=V;V.x=g.x;try{Jugadas.monta(V,g.J,{cab:marca(0),marca,quieto:reduceMov(),suena:q=>son(q),suerte:(i,q,n)=>{g.ch=i;return(n?Math.random():g.u)<q;},elige:()=>{if(sonCtx())sonTrae('gol');guardarYa();},fin:cierra});}catch(e){console.error(e);MJ_EL=null;solo();}
 }
 // el tratamiento de la lesión
 const mjEsp=d=>Math.max(1,Math.round(d*.5));

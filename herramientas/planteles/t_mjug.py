@@ -11,15 +11,11 @@ async def partido(pg,ev,foto,sacar=False):
         if await pg.query_selector('[data-act=pvPau].prim'):
             if sacar and 'ent' not in vio: vio.add('ent');await foto('6entretiempo')
             await pg.click('[data-act=pvPau]');continue
-        x=await ev("()=>pvA()&&pvA().mj&&pvA().mj.jg?[pvA().mj.jg.ch,!!MJ_EL]:null")
-        if x and x[1]:
-            b=await pg.query_selector('#mjj .jg-op .btn' if x[0] is None else '#mjj [data-jug=sigue]')
-            if b and await b.is_visible():
-                if sacar and 'jug' not in vio and x[0] is None: vio.add('jug');await foto('6jugada',False)
-                if x[0] is None: n+=1;b=(await pg.query_selector_all('#mjj .jg-op .btn'))[n%3]
-                elif sacar and 'res' not in vio: vio.add('res');await foto('6jugadafin',False)
-                await b.click()
-                await pg.wait_for_timeout(300)
+        if await pg.query_selector('#mjj .jv-elige'):
+            if sacar and 'jug' not in vio: vio.add('jug');await foto('6jugada',False)
+            B=await pg.query_selector_all('#mjj .jg-op .btn');n+=1
+            if B: await B[(n*7)%len(B)].click();await pg.wait_for_timeout(300)
+        elif await pg.query_selector('#mjj .jv-fin'): await pg.wait_for_timeout(600);await pg.click('#mjj [data-jug=sigue]')
         elif sacar and 'viv' not in vio and await ev("()=>pvA()&&pvA().min>18"): vio.add('viv');await foto('6vivo')
     return n
 async def c(pg,ev,foto):
@@ -36,7 +32,7 @@ async def c(pg,ev,foto):
     for i in range(9):
         if await pg.query_selector('.mj-le'): await foto('9lesion');await pg.click('[data-act=mjLe][data-v=esp]');await pg.click('[data-act=mjCura]')
         await pg.click('#tabs [data-v=mcSem]')
-        if i==4: await pg.click('[data-act=mjSel][data-v=des]')
+        if i==4 and await pg.query_selector('[data-act=mjSel][data-v=des]:not([disabled])'): await pg.click('[data-act=mjSel][data-v=des]')
         await pg.click('[data-act=jugar]')
         if await pg.query_selector('[data-act=pvYa]'): await pg.click('[data-act=pvYa]')
         await pg.wait_for_timeout(120)

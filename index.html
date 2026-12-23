@@ -2847,7 +2847,10 @@ const SON={},SON_V={gol:1,contra:.55,uh:.5,pito:.4,pito2:.4,pito3:.45,tribuna:.2
 const SON_HAY=['gol'];
 function sonCtx(){if(AJ.mudo)return null;try{if(!sonC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;sonC=new C();}if(sonC.state!=='running')sonC.resume();}catch(e){return null;}return sonC;}
 function sonTrae(n){return SON[n]=SON[n]||fetch('sonidos/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>sonC.decodeAudioData(b,ok,no))).catch(()=>{delete SON[n];return null;});}
-function son(n,rep){const c=n&&SON_HAY.includes(n)&&sonCtx();if(!c)return;sonTrae(n).then(b=>{if(!b||AJ.mudo||rep&&!sonF)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=!!rep;g.gain.value=SON_V[n]||.5;s.connect(g).connect(c.destination);s.start();if(rep){if(sonF.s)try{sonF.s.stop();}catch(e){}sonF.s=s;sonF.g=g;}});}
+// el iPhone corta el sonido cuando salís del juego o bloqueás: con el toque siguiente se despierta, y si quedó trabado se hace de nuevo
+let sonM=0;
+addEventListener('pointerup',()=>{if(!sonC||AJ.mudo||sonC.state==='running'){sonM=0;return;}if(sonM++){const v=sonC;sonC=null;sonM=0;try{v.close();}catch(e){}}sonCtx();},true);
+function son(n,rep){const c0=n&&SON_HAY.includes(n)&&sonCtx();if(!c0)return;const lis=c0.state==='running'?0:Promise.race([c0.resume(),new Promise(ok=>setTimeout(ok,400))]).catch(()=>{});Promise.all([sonTrae(n),lis]).then(([b])=>{const c=sonC;if(!c||!b||AJ.mudo||rep&&!sonF)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=!!rep;g.gain.value=SON_V[n]||.5;s.connect(g).connect(c.destination);s.start();if(rep){if(sonF.s)try{sonF.s.stop();}catch(e){}sonF.s=s;sonF.g=g;}});}
 // la tribuna de fondo suena solo mientras corre el partido
 function sonFondo(si){
   if(si&&!sonF&&sonCtx()){sonF={};son('tribuna',true);for(const n of SON_HAY)sonTrae(n);}
@@ -3108,7 +3111,7 @@ function mjMin(p,solo){
   const b=p.mj;if(b)mjCambios(p);const r=pvMin(p,true);if(p.st==='fin'||!b||r&&r!=='at'||!b.ra||p.min<2)return r;
   const tk=pvTk(p);if(b.n>=6||p.on.indexOf(b.k)<0||p.les.includes(b.k)||tk-b.u<5||Math.random()>=b.ra)return r;
   if(!solo&&!mjHay()){mjCarga();if(!MJ_NO)return r;} // todavía se están bajando: que toque un poco más tarde
-  b.u=tk;b.n++;const J=mjArma(p),M=S.mj;M.vis=[...(M.vis||[]),J.id].slice(-25);
+  b.u=tk;b.n++;const J=mjArma(p),M=S.mj;M.vis=[...(M.vis||[]),J.id].slice(-60);
   if(solo){const i=MJ_VA?MJ_VA(J):Math.floor(Math.random()*3);mjAplica(p,mjRes(J,i,Math.random()<J.op[i].p,Math.random()));return r;}
   b.jg={J:JSON.parse(JSON.stringify(J)),u:Math.random(),u2:Math.random(),x:tk,ch:null};return'jug';
 }
@@ -3226,9 +3229,10 @@ function mjMonta(){ // pone la jugada en pantalla. Si ya estaba, la deja como es
   const cierra=r=>{const q=pvA();if(!q||!q.mj||q.mj.jg!==g)return;pvCon(()=>mjAplica(q,r));q.mj.jg=null;try{Jugadas.saca();}catch(e){}MJ_EL=null;guardarYa();render();},solo=()=>{const i=g.ch==null?Math.floor(g.u2*3):g.ch;cierra(mjRes(g.J,i,g.u<g.J.op[i].p,g.u2));},
     marca=x=>`<header class="pt-cab"></header>${pvCon(()=>pvMarca(x===1?{...p,gm:p.gm+1}:x===-1?{...p,gr:p.gr+1}:p))}`;
   // ya habías elegido cuando se cerró el juego: vale esa, sin volver a elegir
-  if(g.J.gen||g.ch!=null&&mjHay())return void setTimeout(solo);
+  if(g.J.gen||g.ch!=null&&!(g.J.h||[]).length&&mjHay())return void setTimeout(solo);
+  if(mjHay()&&(g.J.h||[]).length){const r=Jugadas.queda(g.J);if(r)return void setTimeout(()=>cierra(r));}
   if(!mjHay()){if(!V.dataset.e){V.dataset.e=1;mjCarga().then(()=>{if(mjHay())mjMonta();else solo();});}return;}
-  MJ_EL=V;V.x=g.x;try{Jugadas.monta(V,g.J,{cab:marca(0),marca,quieto:reduceMov(),suena:q=>son(q),suerte:i=>{g.ch=i;guardarYa();return g.u<g.J.op[i].p;},fin:cierra});}catch(e){console.error(e);MJ_EL=null;solo();}
+  MJ_EL=V;V.x=g.x;try{Jugadas.monta(V,g.J,{cab:marca(0),marca,quieto:reduceMov(),suena:q=>son(q),suerte:(i,q,n)=>{g.ch=i;return(n?Math.random():g.u)<q;},elige:()=>{if(sonCtx())sonTrae('gol');guardarYa();},fin:cierra});}catch(e){console.error(e);MJ_EL=null;solo();}
 }
 // el tratamiento de la lesión
 const mjEsp=d=>Math.max(1,Math.round(d*.5));

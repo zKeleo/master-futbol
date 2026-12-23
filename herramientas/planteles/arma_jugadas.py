@@ -8,6 +8,7 @@ campo=t('const R=n','const CAM=')+t('const pol=','/* --- los futbolistas')+t('/*
 def ca(a,b,n=1):
     global campo
     assert campo.count(a)==n,(campo.count(a),a);campo=campo.replace(a,b)
+campo=campo.replace("Object.assign(IC,{","Object.assign(IC,{picar:'<path d=\"M4 29C10 6 26 2 41 17\" stroke-width=\"3.800\" stroke-dasharray=\"6 6.500\"/><path d=\"M31 26V6H49V26\" stroke=\"#F2F4F8\" stroke-width=\"2.600\"/><path d=\"M37 6V24M43 6V24M31 12H49M31 18H49\" stroke=\"#F2F4F8\" stroke-opacity=\".35\" stroke-width=\"1.200\"/>',",1)
 ca('function cancha(P){','function cancha(P,HM=390){');ca('height="520"','height="${HM+130}"');ca('fil=15','fil=21');ca('y>220','y>300')
 # la cancha sigue más allá de la mitad, con la línea y el círculo del medio
 ca('[k,FY+o,z],-55,FX+16)','[k,FY+o,z],-82,FX+16)');ca('[FX+o,k,z],-48,FY)','[FX+o,k,z],-48,FY)');ca('[[-55,-48],[FX,-48],[FX,FY],[-55,FY]]','[[-82,-48],[FX,-48],[FX,FY],[-82,FY]]');ca('i<10;i++)h+=','i<15;i++)h+=')
