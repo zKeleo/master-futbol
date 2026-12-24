@@ -82,7 +82,7 @@ function tanda(el,o){
   const di=k=>{const x=T[X.i],g=[0,0];T.slice(0,X.i+(k==='tiro'?0:1)).forEach(q=>g[q.e]+=q.s);o.cambia&&o.cambia({k,i:X.i,L:T.map(q=>[q.e,q.s]),g,e:x.e,s:x.s,quien:x.quien,arq:x.arq,que:x.que,yo:x.yo});};
   const prox=i=>{ // el próximo tiro en la tanda que se juega
     const q=vi.sig(T.slice(0,i).map(x=>[x.e,x.s]));if(!q)return false;
-    if(!q.yo)pon(i,q.e,...(p=>[p.que==='gol'?1:0,p])(planea(R,vi.plan(i,q.e))));
+    if(!q.yo){const p=planea(R,vi.plan(i,q.e));T[i]=null;pon(i,q.e,p.que==='gol'?1:0,p,q.esp);if(q.esp)T[i].yo=null;}
     else if(q.yo==='pat'){const to=R()<.5?0:2;pon(i,q.e,0,{...planea(R,{que:'gol',lado:1,alto:0,gk:0}),to,yk:to?-.300:-.040},'pat');}
     else{const a=vi.arq(i),p=planea(R,{que:a.que||'gol',lado:a.lado,alto:a.alto,gk:0});if(p.que==='gol'&&a.lado)p.y=a.lado*mz(2,2.650,p.c);pon(i,q.e,p.que==='gol'?1:0,p,'arq');T[i].pista=a.pista;}
     return true;};

@@ -520,6 +520,14 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - Las rayas de la manga nacen arriba del hombro (el usuario marcó dos veces la bola lisa en Wanderers). Revisar siempre con `t_hombros.py`, que recorre todos los estilos de camiseta con clubes reales.
 - Los puntos errados van en rojo liso, sin cruz (pedido del usuario).
 
+## Penal en medio del partido (para la v64, sin publicar)
+
+- `mipenal.js`: al mirar un partido, si hay penal se ve con la misma animación y el partido sigue. No agrega goles: uno de cada diez goles es de penal, y algunos tiros atajados o errados (0,36 penales por partido, entran 76 %). Queda en `p.pe` hasta que se resuelve (`peAnota`), así cerrar el juego no lo pierde. Patea el elegido en "Quién le pega".
+- En Mi jugador se juega si sos el golero, o si te toca patear (según tu remate).
+- **Dos goles en el mismo minuto** (lo vio el usuario: se festejaba uno solo): el del rival pasa al minuto siguiente (`p.pd`). Pasaba en 2 % de los partidos. `t_pegol.py` compara goles por partido: 1,24 y 1,44 antes, 1,23 y 1,42 ahora.
+- `t_igual_mj` da DISTINTO contra la v63 por ese cambio de orden del azar; desde la v64 vuelve a servir.
+- Pruebas: `t_pe.py`, `t_pemj.py pat|arq`.
+
 ## Mundo inventado (a medias)
 
 - `herramientas/planteles/mundo/arma_formatos.py` saca de los paquetes solo los formatos, sin nombres reales (`formatos.json`). Revisar: el control todavía encuentra "MLS" y "MTN". Falta el generador de nombres, colores, camisetas y jugadores.

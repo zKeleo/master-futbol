@@ -31,5 +31,28 @@ a="${partido(m,{gl:llGoles(m,m[0]===t.a?g:[";rep(a,"${partido(m,{pen:t.pen&&k===
 a="${partido(m,{gl:llGoles(m,goles(cid,'',m[0],m[1],m[2]";rep(a,"${partido(m,{pen:t.pen&&t.w&&k===ro.n-1&&ro.n<3?m[0]===t.a?t.pen:[t.pen[1],t.pen[0]]:null,gl:llGoles(m,goles(cid,'',m[0],m[1],m[2]")
 # se baja la animación antes de que haga falta
 rep("m.pv=pvCon(()=>pvNuevo(x.c,x.h,x.a,x.n));}","m.pv=pvCon(()=>pvNuevo(x.c,x.h,x.a,x.n));if(S.se.copas[x.c])mjCarga();}")
+# --- el penal en medio del partido, y nunca dos goles en el mismo minuto ---
+rep("// un minuto de partido. solo:",open(R+'mipenal.js').read()+"// un minuto de partido. solo:")
+rep("{D:1,M:3,A:2.2}[sl[i][0]]):null;p.gm++;","{D:1,M:3,A:2.2}[sl[i][0]]):null;if(peSale(p,0,'gol',x))r='pen';else{p.gm++;")
+rep(".replace('X',`<b>${pvAp(x[0])}</b>`));r='gol';}",".replace('X',`<b>${pvAp(x[0])}</b>`));r='gol';}}")
+rep("{const x=mios(pvW);p.ti[0]++;p.ar[0]++;if(x&&az()<.9){","{const x=mios(pvW);if(peSale(p,0,'at',x))r='pen';else{p.ti[0]++;p.ar[0]++;}if(r!=='pen'&&x&&az()<.9){")
+rep("{const x=mios(pvW);p.ti[0]++;if(x&&az()<.5){","{const x=mios(pvW);if(peSale(p,0,'ti',x))r='pen';else p.ti[0]++;if(r!=='pen'&&x&&az()<.5){")
+rep("if(az()<c*w&&p.gr<9){let x=suyo(o=>o.w);","const rg=(az()<c*w||p.pd)&&p.gr<9;if(rg&&(r==='gol'||r==='pen')){p.pd=1;if(ex&&p.xt>=p.ag)p.ag++;}\n  else if(rg){p.pd=0;let x=suyo(o=>o.w);")
+rep("if(!x)x={x:0,j:[P[0].n,0,'A',S.teams[p.r].p]};p.gr++;","if(!x)x={x:0,j:[P[0].n,0,'A',S.teams[p.r].p]};if(peSale(p,1,'gol',x))r='pen';else{p.gr++;")
+rep("pvDi(p,'gol',1,tx('golr',ap(x)));r='golr';}","pvDi(p,'gol',1,tx('golr',ap(x)));r='golr';}}")
+rep("{const x=suyo(o=>o.w);p.ti[1]++;p.ar[1]++;if(x&&az()<.9){","{const x=suyo(o=>o.w),pe=peSale(p,1,'at',x);if(pe)r='pen';else{p.ti[1]++;p.ar[1]++;}if(!pe&&x&&az()<.9){")
+rep("{const x=suyo(o=>o.w);p.ti[1]++;if(x&&az()<.5){","{const x=suyo(o=>o.w),pe=peSale(p,1,'ti',x);if(pe)r='pen';else p.ti[1]++;if(!pe&&x&&az()<.5){")
+# el reloj: en Mi club
+rep("const n=p.ev.length,g0=p.gm,g1=p.gr;let r=pvCon(()=>pvMin(p));","const n=p.ev.length,g0=p.gm,g1=p.gr;p.mira=1;let r;try{r=pvCon(()=>pvMin(p));}finally{delete p.mira;}\n    const sig=pe=>{if(r==='pen')r='';")
+rep("if(gl)sonPasa(gl==='gol'?'gol':'contra');else sonMinuto(p,n);\n    if(gl&&","if(!pe)gl?sonPasa(gl==='gol'?'gol':'contra'):sonMinuto(p,n);\n    if(gl&&")
+rep("    pvPinta(p,n,r);pvTic(de);},PV_MS+ms);","    pvPinta(p,n,r);pvTic(de);};\n    if(p.pe){guardarYa();peVe(p,()=>{if(pvA()===p&&$('.ptd.viv'))sig(1);});}else sig(0);},PV_MS+ms);")
+rep("!ui.pvc&&!!$('.ptd.viv');sonFondo();if(!va)return;","!ui.pvc&&!!$('.ptd.viv');sonFondo();if(!va||peEn())return;if(p.pe){peVe(p,()=>{render();});return;}")
+# y en Mi jugador
+rep("g0=p.gm,g1=p.gr;let r=pvCon(()=>mjMin(p));if(r!=='jug'","g0=p.gm,g1=p.gr;p.mira=1;let r;try{r=pvCon(()=>mjMin(p));}finally{delete p.mira;}\n    const sig=pe=>{if(r==='pen')r='';if(r!=='jug'")
+rep("if(r==='gol'||r==='golr')sonPasa(r==='gol'?'gol':'contra');else sonMinuto(p,n);\n    if(p.st","if(!pe)r==='gol'||r==='golr'?sonPasa(r==='gol'?'gol':'contra'):sonMinuto(p,n);\n    if(p.st")
+rep("pvPinta(p,n,r);mjTic(de);},PV_MS+ms);","pvPinta(p,n,r);mjTic(de);};\n    if(p.pe){guardarYa();peVe(p,()=>{if(pvA()===p&&$('.ptd.viv'))sig(1);});}else sig(0);},PV_MS+ms);")
+rep("va=!!p&&p.st==='viv'&&!p.pa&&!!$('.ptd.viv');sonFondo();if(!va)return;","va=!!p&&p.st==='viv'&&!p.pa&&!!$('.ptd.viv');sonFondo();if(!va||peEn())return;if(p.pe){peVe(p,()=>{render();});return;}")
+# ir al final con un penal pendiente: se anota lo que iba a pasar
+rep("function pvSolo(p){","function pvSolo(p){if(p.pe){if(PE_X){PE_X.ya=1;try{Jugadas.tandaSaca();PE_X.el.remove();}catch(e){}PE_X=null;}pvCon(()=>peAnota(p));}")
 i=s.index("</style>");s=s[:i]+open(R+'mitanda.css').read()+s[i:]
 open(f,'w').write(s);print('tanda ok')
