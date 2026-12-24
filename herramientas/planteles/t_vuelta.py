@@ -10,7 +10,8 @@ async def c(pg,ev,foto):
         await pg.click('#top .acciones .prim')
         pv=await ev("()=>S.mc.pv&&S.mc.pv.c")
         if pv: await pg.click('[data-act=pvYa]' if i%3 else '[data-act=pvIr]')
-        if pv and not i%3: await pg.click('[data-act=pvFin]');await pg.click('[data-act=pvSeg]')
+        if pv and not i%3: await pg.click('[data-act=pvFin]')
+        if pv: await pg.click('[data-act=pvSeg]')
         await pg.wait_for_timeout(120);r=await ev(VE)
         ok=r['liga']==r['mia'] and r['pais']==r['mp'] and (not r['hoy'] or pv not in r['hoy'] or r['copa']==pv)
         cop+=bool(r['hoy'] and pv in r['hoy']);mal+=not ok

@@ -82,6 +82,18 @@ im=lee('o');mo=ropa(im,[[(135,275),(330,275),(420,330),(545,520),(500,590),(620,
 im=lee('r1');mr=ropa(im,[[(560,255),(720,255),(800,320),(875,520),(875,650),(400,650),(400,520),(440,340)]],3,300,20);guarda(capa(im,np.ones(im.shape[:2]),mr),'prensa',None,76);TR['rPibe']=trazo(mr)
 bb,gg,rr=[im[...,q].astype(int) for q in range(3)];fo=((bb-rr>26)&(gg-rr>6)&(bb>46)).astype(np.uint8)*255;fo[int(560*K):]=0;fo=cv2.morphologyEx(fo,cv2.MORPH_OPEN,np.ones((5,5),np.uint8));cv2.fillPoly(fo,[np.int32(np.array([(958,490),(1022,490),(1022,650),(958,650)])*K)],0)
 n,l,st,_=cv2.connectedComponentsWithStats(fo);fo[~np.isin(l,[q for q in range(1,n) if st[q,4]>1500*K*K])]=0;TR['rFon']=trazo(cv2.erode(fo,np.ones((3,3),np.uint8)),eps=.8)
+# la mesa sola, con micrófonos y botella: para las caras que no tienen su escena, el futbolista va de frente detrás
+g=cv2.imread('r1.jpg');H,W=g.shape[:2];yt=lambda x:632.5-49.5*x/1343;ym=lambda x:725-65*x/1343;yb=lambda x:755-60*x/1343;out=g.copy();x0=345
+for x in range(x0,1000):
+    for y in range(int(yt(x))-1,H):
+        a=[yt(x),ym(x),yb(x),yb(x)+140];b=[yt(x0),ym(x0),yb(x0),yb(x0)+140];q=min(H-1,max(0,int(round(np.interp(y,a,b)))));out[y,x]=g[q,x0]
+b_,g_,r_=[g[...,q].astype(int) for q in range(3)];ne=((np.maximum(np.maximum(b_,g_),r_)<118)&(b_-r_<20)).astype(np.uint8)*255;z=np.zeros((H,W),np.uint8);cv2.fillPoly(z,[np.int32([(826,405),(876,405),(935,560),(996,640),(1000,756),(975,756),(966,665),(862,665),(862,620),(905,610),(905,560)])],255);ne&=z
+ne=cv2.morphologyEx(ne,cv2.MORPH_CLOSE,np.ones((7,7),np.uint8));n,l,st,_=cv2.connectedComponentsWithStats(ne);ne=(l==1+np.argmax(st[1:,4])).astype(np.uint8)*255
+bo=np.zeros((H,W),np.uint8);cv2.fillPoly(bo,[np.int32([(977,497),(1001,497),(1002,515),(1013,535),(1015,630),(1007,641),(973,641),(964,630),(965,535),(976,515)])],255)
+me=np.zeros((H,W),np.uint8);cv2.fillPoly(me,[np.int32([(0,yt(0)),(W-1,yt(W-1)),(W-1,H),(0,H)])],255)
+mi=cv2.warpAffine(ne,np.float32([[-1,0,1345],[0,1,18]]),(W,H));gi=cv2.warpAffine(g,np.float32([[-1,0,1345],[0,1,18]]),(W,H)) # el otro micrófono, espejado
+for m,o in((ne,g),(bo,g),(mi,gi)):out[m>0]=o[m>0]
+a=cv2.GaussianBlur(np.maximum.reduce([me,ne,bo,mi]),(0,0),.7);Image.fromarray(np.dstack([out[...,2],out[...,1],out[...,0],a])).save('out/mesa.webp',quality=86,alpha_quality=92,method=6)
 # --- la prueba: 8 pibes
 im=lee('p');o,a=clave(im);CX=[(50,205),(208,356),(358,517),(520,668),(673,820),(824,980),(985,1138),(1140,1295)]
 for j,(x0,x1) in enumerate(CX):

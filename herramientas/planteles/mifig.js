@@ -80,10 +80,11 @@ const figCampera=(tr,t)=>{const[a,b]=colores(t),es=mjSrc(t.id),k='fo'+(++figN),A
 const figEsc=(d)=>`<svg class="esc-f" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${d}</svg>`;
 // la oficina: el pibe con la campera del club y su representante
 const figOficina=tid=>figEsc(figCampera('oPibe',S.teams[tid])+figI('oficina',1344,756));
-// la conferencia de prensa: atrás, el panel con el escudo del club
-function figPrensa(tid){
-  const es=mjSrc(tid),k='fp'+(++figN),P=[];if(es)for(let f=0;f<4;f++)for(let c=-1;c<8;c++){const x=c*196+(f%2?98:0),y=18+f*122;P.push(`<image href="${es}" x="${x}" y="${y}" width="72" height="80"/>`);}
-  return figEsc(`${figCampera('rPibe',S.teams[tid])}${figI('prensa',1344,756)}${es?`<defs><clipPath id="${k}"><path d="${FIG_T.rFon}" clip-rule="evenodd"/></clipPath></defs><g clip-path="url(#${k})" opacity=".92">${P.join('')}</g>`:''}`);
+// la conferencia de prensa: atrás, el panel con el escudo del club. La escena sentada es la de la cara 0; las otras van de frente, detrás de la misma mesa
+function figPrensa(tid,cara=0){
+  const T=S.teams[tid],es=mjSrc(tid),k='fp'+(++figN),[a,b]=colores(T),P=[];if(es)for(let f=0;f<4;f++)for(let c=-1;c<8;c++)P.push(`<image href="${es}" x="${c*196+(f%2?98:0)}" y="${18+f*122}" width="72" height="80"/>`);
+  if(cara%FIG_N)return figEsc(`<defs><linearGradient id="${k}" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#17294F"/><stop offset="1" stop-color="#22375F"/></linearGradient></defs><rect width="1344" height="700" fill="url(#${k})"/><g opacity=".92">${P.join('')}</g><g transform="translate(441 62) scale(1.54)">${figCuerpo('f'+cara%FIG_N,'ropa','camiseta',a,b,FRANJAS.has(T.n),'',es?`<image href="${es}" x="179" y="216" width="32" height="37"/>`:'')}</g>${figI('mesa',1344,756)}`);
+  return figEsc(`${figCampera('rPibe',T)}${figI('prensa',1344,756)}${es?`<defs><clipPath id="${k}"><path d="${FIG_T.rFon}" clip-rule="evenodd"/></clipPath></defs><g clip-path="url(#${k})" opacity=".92">${P.join('')}</g>`:''}`);
 }
 // un pibe de la prueba, de cuerpo entero
 const figPibe=(j,a)=>{const w=FIG_T['p'+j+'w'];return`<svg viewBox="0 0 ${w} 580" aria-hidden="true"><path d="${FIG_T['p'+j]}" fill="${a}" fill-rule="evenodd"/>${figI('p'+j,w,580)}</svg>`;};

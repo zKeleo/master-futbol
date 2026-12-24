@@ -56,7 +56,8 @@ function mercadoJugadores(antes){
   for(const t of ids){J[t]=J[t].filter(j=>{const lg=dura(j),e0=edadJ(j)-(j[2]==='P'?3:0),e=e0>29?Math.max(29,e0-lg):e0,ul=j[10]&&j[10][j[10].length-1],bien=ul&&ul[0]===S.year-1?ul[2]>=20?1.25:ul[2]<8?.6:1:1;
       // una gran temporada de joven sube el techo
       if(e<23&&ul&&ul[0]===S.year-1&&ul[2]>=20&&j[5]>=S.teams[t].lv&&az()<(j[6]<86?.4:.25))j[6]=Math.min(97,j[6]+1);
-      if(e<27&&j[5]<j[6])j[5]+=Math.min(j[6]-j[5],Math.round((e<=20?1.7:e<=23?1.2:.8)*bien*(j[6]-j[5]>14?2:1)*(j[5]>=88?.8:1)*az()*1.6));
+      if(S.mc&&!S.mj&&typeof mcMio==='function'&&mcMio(t)&&edadJ(j)<=24&&j[5]<j[6]){/* los pibes de tu club ya crecieron durante el año: canPlantel y canJugo */}
+      else if(e<27&&j[5]<j[6])j[5]+=Math.min(j[6]-j[5],Math.round((e<=20?1.7:e<=23?1.2:.8)*bien*(j[6]-j[5]>14?2:1)*(j[5]>=88?.8:1)*az()*1.6));
       else if(e>=30)j[5]-=Math.round((e>=35?3.6:e>=33?2.8:1.6)*az());else if(az()<.3)j[5]+=az()<.5?1:-1;
       j[5]=Math.max(18,Math.min(97,j[5]));if(e>=27||j[6]<j[5])j[6]=j[5];
       const er=edadJ(j)-lg,se=er>=34&&az()<(er-33)*.13+(j[5]<S.teams[t].lv-8?.25:0);if(se)RET.push([j[0],j[2],edadJ(j),t,j[7],j[8],Math.max(j[5],...(j[10]||[]).map(r=>r[4])),j[1]]);return !se;});
@@ -115,7 +116,7 @@ function pJugador(tid,i){
   const act=S.se.fecha&&!S.se.fin?golesDe(tid,i):null;
   const fila=(a,b,p,g,n)=>`<tr><td><span class="cl">${b?dot(b):''}${esc(a)}</span></td><td class="r">${p}</td><td class="r">${g}</td><td class="r">${n}</td></tr>`;
   return`<div class="jg">${camiseta(tid,j[1],j[2]==='P',86)}<div><h1>${esc(j[0])}</h1><p>${PUESTO[j[2]]}, ${e} años<br>${[pais,j[9]?(j[9]/100).toFixed(2).replace('.',',')+' m':''].filter(Boolean).map(esc).join(', ')}</p></div><button class="cerrar" data-act="cerrar" aria-label="Cerrar">×</button></div>
-<div class="jd"><div><b>${j[5]}</b><span>nivel</span></div><div><b>${j[6]}</b><span>puede llegar a</span></div><div><b>${plata(valorJ(j,tid))}</b><span>vale hoy</span></div></div>
+<div class="jd"><div><b>${j[5]}</b><span>nivel</span></div><div><b>${teTx(j,tid)}</b><span>puede llegar a</span></div><div><b>${plata(valorJ(j,tid))}</b><span>vale hoy</span></div></div>
 <table class="tt"><thead><tr><th>${R.length||act?'En tu partida':'Su carrera'}</th><th class="r">PJ</th><th class="r">Goles</th><th class="r">Nivel</th></tr></thead><tbody>${act?fila(S.se.year+' '+T.n,tid,'',act.g,j[5]):''}${R.map(r=>fila(r[0]+' '+nombre(r[1]),r[1],r[2],r[3],r[4])).join('')}${j[7]-sp>0||!R.length?fila(R.length||act?'Antes de tu partida':'Hasta hoy, en liga','',j[7]-sp,j[8]-sg,''):''}</tbody></table>
 <button class="btn jg-v" data-act="alPlantel" data-id="${tid}">${dot(tid)} Plantel de ${esc(T.n)}</button>`;
 }

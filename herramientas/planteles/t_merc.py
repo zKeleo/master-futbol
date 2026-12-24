@@ -15,7 +15,7 @@ exec(src[:i]+r"""await pg.wait_for_timeout(400)
     print('ms',await ev("()=>{const o=[];const t=f=>{const a=performance.now();f();o.push(Math.round(performance.now()-a));};MRC=null;t(mrcBusca);mrcQ().q='rodriguez';t(mrcBusca);t(mrcBusca);mrcQ().q='';mrcQ().or='te';t(mrcBusca);mrcQ().p='BRA';t(mrcBusca);Object.assign(mrcQ(),{or:'nv',p:'',q:''});return[MRC.a.length,...o]}"))
     await pg.select_option('.mrc-f select','A');await pg.click('[data-act=mrcMas]');await foto('2filtros');print('cortado',await corta())
     await pg.fill('.mrc-b input','suarez');await pg.wait_for_timeout(200);print('suarez',await pg.evaluate("[...document.querySelectorAll('#mrcL .mf .no')].slice(0,4).map(x=>x.textContent)"));await pg.fill('.mrc-b input','zzzz');await pg.wait_for_timeout(200);await foto('3nada')
-    await pg.click('[data-act=mrcTodos]');await pg.fill('.mrc-b input','');await pg.click('[data-act=mrcAl]');await pg.click('[data-act=mrcMas]')
+    await pg.click('[data-act=mrcTodos]');await pg.fill('.mrc-b input','');await pg.select_option('.m2-p [data-f=al]','1');await pg.click('[data-act=mrcMas]')
     # oferta: que digan que no, tres veces
     await pg.click('#mrcL button.mf >> nth=3');await pg.click('.fj>.btn');await foto('4oferta');print('cortado',await corta())
     await ev("()=>{const j=mrcJ(ui.mrcO),I=mrcInfo(ui.mrcO.t,j);mrcMonto(I.no*.6)}");await foto('5baja');await pg.click('[data-act=mrcMandar]');await foto('6no')

@@ -19,6 +19,7 @@ async def partido(pg,ev,foto,sacar=False):
         elif sacar and 'viv' not in vio and await ev("()=>pvA()&&pvA().min>18"): vio.add('viv');await foto('6vivo')
     return n
 async def c(pg,ev,foto):
+    await ev("()=>{prMira=()=>false}") # la prensa tiene su prueba en t_mun.py
     await foto('1crear');await pg.fill('.mj-da input','Mateo Silvera');await pg.click('[data-act=mjPu][data-v="7"]');await pg.click('[data-act=mjEs][data-v="1"]');await pg.click('[data-act=mjNu][data-v="1"]')
     await pg.click('[data-act=mjSeg1]');await foto('2primeras');await pg.click('[data-act=mjVer][data-v="2"]');await pg.click('[data-act=mjPlata]');await foto('2primeras2');await pg.click('[data-act=mjFirma]');await foto('3semana')
     await pg.click('[data-act=mjSel] >> nth=2')
@@ -34,7 +35,7 @@ async def c(pg,ev,foto):
         await pg.click('#tabs [data-v=mcSem]')
         if i==4 and await pg.query_selector('[data-act=mjSel][data-v=des]:not([disabled])'): await pg.click('[data-act=mjSel][data-v=des]')
         await pg.click('[data-act=jugar]')
-        if await pg.query_selector('[data-act=pvYa]'): await pg.click('[data-act=pvYa]')
+        if await pg.query_selector('[data-act=pvYa]'): await pg.click('[data-act=pvYa]');await pg.click('[data-act=pvSeg]')
         await pg.wait_for_timeout(120)
     if await pg.query_selector('.mj-le'): await pg.click('[data-act=mjCura]')
     for k,m in [('mcSem',1),('mjYo',1),('mjEq',1),('ligas',0),('copas',0),('mjCar',1)]: await pg.click(f'#tabs [data-v={k}]');await foto('10'+k,bool(m))
@@ -48,7 +49,7 @@ async def c(pg,ev,foto):
         if await ev("()=>S.se.fin"): break
         if await pg.query_selector('.mj-le'): await pg.click('[data-act=mjCura]')
         await pg.click('.top [data-act=jugar], .top [data-act=mjHasta]')
-        if await pg.query_selector('[data-act=pvYa]'): await pg.click('[data-act=pvYa]')
+        if await pg.query_selector('[data-act=pvYa]'): await pg.click('[data-act=pvYa]');await pg.click('[data-act=pvSeg]')
         await pg.wait_for_timeout(150)
     if await pg.query_selector('[data-act=mjTemp]'): await pg.click('[data-act=mjTemp]')
     await foto('12temporada');print('año',await ev("()=>JSON.stringify([S.mj.his,S.mj.of.map(o=>[nombre(o.t),o.rol,o.s,o.an,o.co])])"))

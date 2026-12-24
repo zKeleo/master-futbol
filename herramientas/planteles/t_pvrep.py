@@ -9,7 +9,7 @@ exec(arma("""    async def f(n): await pg.wait_for_timeout(300);await pg.screens
         if await pg.query_selector('[data-act=tiRep]'): break
         await pg.click('[data-act=pvSeg]');
         if not await ev("()=>!!pvA()"): await ev("()=>{ui.rev=null;ui.tab='mcSem';render()}")
-        else: await pg.click('[data-act=pvYa]');await ev("()=>{ui.rev=null;ui.tab='mcSem';render()}")
+        else: await pg.click('[data-act=pvYa]');await pg.click('[data-act=pvSeg]');await ev("()=>{ui.rev=null;ui.tab='mcSem';render()}")
     await f('fin');O="()=>{const l=mcLiga(),F=S.se.fecha;return JSON.stringify(S.se.ligas[l.id].rounds[F-1].filter(m=>!mcMio(m[0])&&!mcMio(m[1])).map(m=>m.slice(0,4)).sort())}"
     a=await ev(O);f0=await ev("()=>S.se.fecha");await pg.click('[data-act=tiRep]');await pg.wait_for_timeout(3600);await f('previa');print('repite: fecha',f0,'->',await ev("()=>[S.se.fecha,!!pvA(),tiQueda()]"))
     await pg.click('[data-act=pvEq]');await pg.click('[data-act=mcFor][data-v="4-4-2"]');await pg.click('[data-act=jugar]');await pg.click('[data-act=pvIr]');await pg.click('[data-act=pvFin]');await pg.wait_for_timeout(200)

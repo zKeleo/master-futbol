@@ -17,14 +17,14 @@ async def cuerpo(pg,ev,foto):
     await ev("()=>{S.config.ritmo='todos'}")
     for _ in range(3):
         await pg.click('[data-act=jugar]')
-        if await pg.query_selector('[data-act=pvYa]'): await pg.click('[data-act=pvYa]')
+        if await pg.query_selector('[data-act=pvYa]'): await pg.click('[data-act=pvYa]');await pg.click('[data-act=pvSeg]')
         await pg.click('[data-act=tab][data-v=mcSem]')
     a=await pg.inner_text('.rt-f');await pg.wait_for_timeout(500);await pg.reload();await pg.wait_for_selector('[data-act=seguir]');await pg.click('[data-act=seguir]');b=await pg.inner_text('.rt-f');print('recarga igual',a==b,b.replace('\n',' / '))
     await ev("()=>{S.config.ritmo='todos';for(const j of S.jug[S.mc.club]){j[5]=5;j[6]=9}PLANT.clear();S.teams[S.mc.club].lv=5}")
     n=0
     while not await pg.query_selector('.rt-fin') and n<30:
         await pg.click('[data-act=jugar]')
-        if await pg.query_selector('[data-act=pvYa]'): await pg.click('[data-act=pvYa]')
+        if await pg.query_selector('[data-act=pvYa]'): await pg.click('[data-act=pvYa]');await pg.click('[data-act=pvSeg]')
         n+=1
         t=await pg.query_selector('[data-act=tab][data-v=mcSem]')
         if t: await t.click()

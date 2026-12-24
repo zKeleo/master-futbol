@@ -2,17 +2,17 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (23/12/2026, versión publicada v51)
+## Empezar acá (23/12/2026, versión publicada v52)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 52 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 53 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
 
-- **Mi jugador**: programado en la v41 (ver "Mi jugador en el juego", al final). El usuario ya lo juega en su iPhone. La selección está desde la v50 (amistosos). Falta: eliminatorias, copa continental y Mundial (sin dibujar), la prensa (sin dibujar), la tienda y los anuncios (escondidos hasta la app de Android), y pasar Sin anuncios y Editor a "Para todo el juego".
+- **Mi jugador**: programado en la v41 (ver "Mi jugador en el juego", al final). El usuario ya lo juega en su iPhone. La selección está desde la v50; eliminatorias, copa del continente, Mundial y prensa desde la v52. Falta: la tienda y los anuncios (escondidos hasta la app de Android), y pasar Sin anuncios y Editor a "Para todo el juego".
 - **Regla del usuario (23/12)**: toda pantalla que no exista se genera primero con Nano Banana (en su Gemini, con su compu prendida) y después se adapta con la skill `ui-con-autor`. No dibujar pantallas nuevas de cero.
 - **Sonidos** (v47): hinchada, pito, "uuh", pelota, festejo del título y botones, todos grabaciones reales y libres. Al usuario le gustan; el toque de los botones lo eligió él (v49). **Música: descartada el 23/12** (nada hecho con inteligencia artificial, y las canciones de verdad traen líos de permisos). No volver a proponerla.
 - **Preguntado y sin respuesta**: que atacar, defender y los cambios pesen más en el partido (hoy mueven poco).
@@ -388,7 +388,7 @@ De los ocho de `elige_toque.py`, el usuario eligió el 7: `click1` del paquete U
 - **Mis partidas** (`parche_partidas.py`): al borrar la partida abierta, la tarjeta de la otra quedaba sin escudos porque se anotaba antes de cargar las imágenes. Los escudos nunca se borraban: cada partida guarda los suyos. Las tarjetas ya rotas se completan solas al abrir (`ptSana`). Una partida nueva nunca pisa el lugar de otra. Prueba: `t_partidas.py`.
 - **Mi club**: Mi plantel, Instalaciones, Las cuentas, Control económico (solo donde existe; en el celular dice Control) y Mi carrera (`vMcCarrera`: la ficha del técnico, el contrato y su historial). Pedido del usuario.
 
-## v52 en preparación (sin publicar hasta que el usuario diga "subilo")
+## v52 (23/12/2026): cantera, convocados, energía, personajes, eliminatorias, Mundial, prensa y mercado
 
 - **Cantera**: los pibes crecen por minutos en Primera (`canJugo`), el techo de los ajenos es una estimación (`teRango`), una vez por año alguno pega el estirón o se estanca (`canSorpresa`) y el ayudante mete pibes cuando no mirás (`canAyuda`). Medición: `t_can3.py`.
 - **La reserva** (`micantera.js`: `canReserva`, `canRival`; `mireserva.css`, `parche_rsv.py`): juega sola una vez por fecha; `S.mc.rsv` guarda el último partido y la racha, `c.nt` las últimas 5 notas. Jugar y la nota influyen en lo que crecen. Prueba: `t_rsv.py ANCHOxALTO`.
@@ -396,9 +396,14 @@ De los ocho de `elige_toque.py`, el usuario eligió el 7: `click1` del paquete U
 - **Letras en perspectiva** (`figLetras`, `figPlano`, `FIG_ESP`): todo número o texto que vaya sobre un objeto dibujado se proyecta punto por punto sobre su superficie. Nunca pegarlo de frente ni solo girado (pedido del usuario, 23/12). Los trazos los saca `arma_letras.py`.
 - **La prueba, el debut y la decisión** (`mipibes.js/.css`, `parche_pib.py`, prueba `t_pib.py`): programadas. `S.mc.prb` la prueba pendiente (se cierra sola en la fecha 6), `S.mc.dec` el pedido de un pibe, `S.mc.ani` su ánimo, `c.pl` prestado desde Primera (vuelve al año). Los ocho de la prueba vienen con el techo corrido para que elegir rinda apenas más que antes.
 - **La espalda del debut y la campera de La decisión** copian las medidas de `docs/ideas-mi-club/idea-debut.jpg` e `idea-decision.jpg` (misma pose que los dibujos limpios): `FIG_EY`, `FIG_MAN`, `FIG_LED`, `figOficina`. Si una escena nueva trae una versión con camiseta y escudo, medir siempre sobre esa y no estimar. Los futbolistas no llevan número adelante, solo en la espalda (pedido del usuario).
-- **Hoja "Prensa, eliminatorias y Mundial"** (`maq_sel2.js/.css`, `t_maqsel2.py`, `lienzo26.py`): sale de las imágenes del usuario (`docs/ideas-mi-club/idea-prensa|eliminatorias|mundial-*.jpg`). Falta el ok, la escena limpia de la prensa y programarlas. Banderas: `per/banderas.webp` + `miban.js` (`bandera('URU')`), las arma `herramientas/personajes/arma_bandera.py` con flag-icons (MIT).
+- **Eliminatorias, copa del continente y Mundial** (`mimundial.js/.css`, `miban.js`, `parche_mun.py`; se juegan con `misel.js`): ciclos de 4 años en `S.mj.ci`. Ventanas: 4 por año (`slFechas`); la copa del continente cae a mitad del año w-2 y el Mundial a mitad del año w. Sudamérica: 18 fechas, 6 al Mundial y el siguiente al repechaje; los anfitriones ya están, pero juegan igual (pedido del usuario). El resto: grupos de 6, el primero va y el segundo al repechaje. Mundial de 48, con dieciseisavos. Desde Copas y Mi carrera se puede mirar. Prueba y cuentas: `t_mun.py ANCHOxALTO [país] [cuentas]`.
+- **La prensa** (`miprensa.js`): 15 preguntas que salen de lo que pasó en el partido; mueven al técnico y a la hinchada. La cara 0 usa la escena sentada (`per/prensa.webp`); las otras 15 van de frente detrás de la mesa (`per/mesa.webp`). Cuando lleguen las escenas de los pedidos en espera, sumarlas en `figPrensa`.
+- Banderas: `per/banderas.webp` + `miban.js` (`bandera('URU')`), las arma `herramientas/personajes/arma_bandera.py` con flag-icons (MIT).
 - **Convocados, banco y energía** (`miconv.js/.css`, `parche_conv.py`; pruebas `t_conv.py`, `mide_energia.py`): banco de 12 en `S.mc.bco`, solo entran ellos; barra de energía en cancha, banco, afuera, previa, en vivo y cambios. 90 minutos gastan unos 30 puntos. Solo Mi club: Mi jugador no cambia. Pantalla aprobada por el usuario el 23/12.
 - Los números y escudos de camisetas van solo en la espalda y en el pecho; las tarjetas amarillas, a la izquierda del cartel de puesto.
 - **Pedidos de imágenes en espera** (se le terminó el límite de Nano Banana el 23/12): prensa y oficina con futbolista negro y rubio, y otros cuatro técnicos.
 
 Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 33; arquero 16); se recupera por fecha 11 → 6 + 45 % de lo que falta; con 40 de energía se pierden 13 de nivel (antes 6). Puntos por partido: apretando siempre "Jugar" 1,42 → 1,42; siempre los mismos once 1,41 → 1,39 (en copas 1,20); rotando 1,43 → 1,43 (en copas 1,41). La barra aparece también en Mi plantel y Roles (`parche_pib.py`).
+- **Mercado, segunda vuelta** (`mimerc2.js/.css`, `parche_merc2.py`; pruebas `t_merc2.py`, `mide_merc2.py`): filtro "Mi división", país y división, "Quieren venir"; ofertas libres hasta toda la plata; los suplentes y los de 31 o más bajan de división con más ganas. "Solo el resultado" muestra la pantalla final antes de la tabla (también en Mi jugador).
+- **Partidas guardadas**: `t_guardadas.py [ref]` guarda con la versión publicada y abre con la nueva. Correrla antes de cada publicación que toque `S`.
+- **Lo que sigue**: acercar el dibujo 3D de las jugadas al estilo de los personajes; sumar las imágenes en espera; probar en teléfono real la regla de la oferta y los desplegables del mercado. `t_pvrep.py` quedó vieja (busca los botones de formación de antes).

@@ -57,7 +57,7 @@ async def c(pg,ev,foto):
         if await pg.query_selector('[data-act=pvYa]'):
             q=await ev("()=>{const p=pvA();return[p.on.filter(Boolean).length,p.bco.length,p.bco.some(k=>p.on.includes(k)),p.bco.some(k=>pvCon(()=>mcNo(k))),p.bco.some(k=>mcJ(k)[2]==='P')||!pvCon(()=>mcL().some(j=>j[2]==='P'&&!p.on.includes(jk(j))&&!mcNo(jk(j))))]}")
             if q[0]!=11 or q[2] or q[3] or not q[4]: mal.append(q)
-            await pg.click('[data-act=pvYa]')
+            await pg.click('[data-act=pvYa]');await pg.click('[data-act=pvSeg]')
         await pg.wait_for_timeout(60);await ev("()=>{ui.rev=null;render()}");await pg.click('#tabs [data-v=mcEq]');h=await ev(EST)
         if h['rep'] or h['fan'] or h['no'] or not h['arq'] or len(h['bco'])>12: mal.append(h)
     ve('siempre 11 y banco sanos',not mal,mal[:2]);print('    van',await ev("()=>[S.se.fecha,S.mc.bal]"),'energía',await ev("()=>S.mc.on.map(k=>mcEn(k))"));await foto('conv7');r=await ev(CAN);ve('nada cortado',not r,r)
