@@ -400,3 +400,5 @@ De los ocho de `elige_toque.py`, el usuario eligió el 7: `click1` del paquete U
 - **Convocados, banco y energía** (`miconv.js/.css`, `parche_conv.py`; pruebas `t_conv.py`, `mide_energia.py`): banco de 12 en `S.mc.bco`, solo entran ellos; barra de energía en cancha, banco, afuera, previa, en vivo y cambios. 90 minutos gastan unos 30 puntos. Solo Mi club: Mi jugador no cambia. Pantalla aprobada por el usuario el 23/12.
 - Los números y escudos de camisetas van solo en la espalda y en el pecho; las tarjetas amarillas, a la izquierda del cartel de puesto.
 - **Pedidos de imágenes en espera** (se le terminó el límite de Nano Banana el 23/12): prensa y oficina con futbolista negro y rubio, y otros cuatro técnicos.
+
+Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 33; arquero 16); se recupera por fecha 11 → 6 + 45 % de lo que falta; con 40 de energía se pierden 13 de nivel (antes 6). Puntos por partido: apretando siempre "Jugar" 1,42 → 1,42; siempre los mismos once 1,41 → 1,39 (en copas 1,20); rotando 1,43 → 1,43 (en copas 1,41). La barra aparece también en Mi plantel y Roles (`parche_pib.py`).

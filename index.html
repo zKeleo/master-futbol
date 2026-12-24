@@ -1223,6 +1223,8 @@ button.mj-pu,button.mj-fl,.mj-nu button,.mj-op{cursor:pointer}.mj-op:disabled{op
 .pr-t .casa{flex:none}.dc-b:disabled{opacity:.5}.prb .btn:disabled{opacity:.55}
 .pr-c button>span{display:flex!important;align-items:center;justify-content:center;gap:2px}.pr-c button>span svg{width:14px!important;height:14px!important;margin:0!important;flex:none}
 .ju .fp~.ta{left:calc(50% - 51px)!important;top:6px!important}@media(min-width:1000px) and (min-height:600px){.ju .fp~.ta{left:calc(50% - 69px)!important;top:17px!important}}
+.jf .no .ener{width:44px;margin-top:3px}
+@media(max-height:480px){.est.rol .ju .ener{margin-top:0;height:2px}}
 .inicio>.estadio{will-change:transform}
 /* ===== los convocados (Equipo, en Mi club) y la barrita de energía ===== */
 .ener{flex:none}.ju .fp{display:block}.mc-p .ener,.cv-a .ener{background:rgba(6,14,34,.75)}.cb .ener{margin-top:4px}
@@ -3176,7 +3178,7 @@ function vMcEst(){
   }
   if(t==='rol'){
     const s=ui.estR==null?10:ui.estR,ty=mcTipo(m.f,s),j=m.on[s]&&mcJ(m.on[s]),r=mcRol(s),b=ROL_IDEA[es];
-    return vEstTabs(t,j?`${esc(j[0])}, ${ROLES[ty][0]}`:'')+`<div class="est rol"><div class="cancha">${CANCHA}${mcSlots(m.f).map(([p,x,y],i)=>{const k=m.on[i],q=k&&mcJ(k);return`<button class="ju${i===s?' sel':''}" style="left:${x}%;top:${y}%" data-act="estR" data-v="${i}" aria-pressed="${i===s}">${q?camiseta(m.club,q[1]||'',q[2]==='P',27)+`<span>${esc(apellidoJ(q[0],q[3]))}</span><em class="ro">${mcRol(i)[1]}</em>`:'<span>Vacío</span>'}</button>`;}).join('')}</div><section class="mc-p">${ROLES[ty][1].map(x=>`<button data-act="estRol" data-v="${x[0]}" aria-pressed="${x===r}"><b>${x[1]}</b><small>${x[2]}${b.includes(x[0])?'. Va con tu idea':''}</small></button>`).join('')}</section></div>`;
+    return vEstTabs(t,j?`${esc(j[0])}, ${ROLES[ty][0]}`:'')+`<div class="est rol"><div class="cancha">${CANCHA}${mcSlots(m.f).map(([p,x,y],i)=>{const k=m.on[i],q=k&&mcJ(k);return`<button class="ju${i===s?' sel':''}" style="left:${x}%;top:${y}%" data-act="estR" data-v="${i}" aria-pressed="${i===s}">${q?camiseta(m.club,q[1]||'',q[2]==='P',27)+`<span>${esc(apellidoJ(q[0],q[3]))}</span><em class="ro">${mcRol(i)[1]}</em>${S.mj?"":enBar(mcEn(k))}`:'<span>Vacío</span>'}</button>`;}).join('')}</div><section class="mc-p">${ROLES[ty][1].map(x=>`<button data-act="estRol" data-v="${x[0]}" aria-pressed="${x===r}"><b>${x[1]}</b><small>${x[2]}${b.includes(x[0])?'. Va con tu idea':''}</small></button>`).join('')}</section></div>`;
   }
   const L=m.on.map(k=>k&&mcJ(k)).filter(Boolean),mejor=(k)=>L.filter(j=>j[2]!=='P').sort((a,b)=>(k==='cap'?edadJ(b)*2+b[5]-edadJ(a)*2-a[5]:({A:3,M:k==='pen'?1:4,D:0}[b[2]]+b[5]-({A:3,M:k==='pen'?1:4,D:0}[a[2]])-a[5])))[0];
   const fila=(k,n)=>{const j=T[k]&&L.find(j=>jk(j)===T[k])||mejor(k);return`<div class="est-q"><span>${n}</span>${j?camiseta(m.club,j[1]||'',j[2]==='P',34):''}<select data-ch="estQ" data-id="${k}" aria-label="${n}">${L.map(x=>`<option value="${esc(jk(x))}"${x===j?' selected':''}>${esc(x[0])}</option>`).join('')}</select></div>`;};
@@ -4786,7 +4788,7 @@ function camiseta(tid,num,arq,w=44){
 function vPlantel(tid){
   const L=S.jug[tid].map((j,i)=>[j,i]).sort((a,b)=>b[0][5]-a[0][5]||edadJ(a[0])-edadJ(b[0]));
   let h=`<div class="jf enc"><span></span><span>${L.length} jugadores valen ${plata(L.reduce((s,[j])=>s+valorJ(j,tid),0))}</span><span class="r">Edad</span><span class="r">Nivel</span><span class="r">Valor</span></div>`;
-  for(const[p,n]of PUESTOS){const l=L.filter(x=>x[0][2]===p);if(l.length)h+=`<h3 class="jf-t">${pue(p)}${n}</h3>`+l.map(([j,i])=>`<button class="jf" data-act="jugador" data-id="${tid}" data-i="${i}"><span class="d">${j[1]||''}</span><span class="no">${esc(j[0])}</span><span class="r e">${edadJ(j)}</span><span class="nv ${nvC(j[5])}">${j[5]}</span><span class="r">${plata(valorJ(j,tid))}</span></button>`).join('');}
+  for(const[p,n]of PUESTOS){const l=L.filter(x=>x[0][2]===p);if(l.length)h+=`<h3 class="jf-t">${pue(p)}${n}</h3>`+l.map(([j,i])=>`<button class="jf" data-act="jugador" data-id="${tid}" data-i="${i}"><span class="d">${j[1]||''}</span><span class="no">${esc(j[0])}${mcMio(tid)&&!S.mj?enBar(mcEn(jk(j))):""}</span><span class="r e">${edadJ(j)}</span><span class="nv ${nvC(j[5])}">${j[5]}</span><span class="r">${plata(valorJ(j,tid))}</span></button>`).join('');}
   return h;
 }
 function pJugador(tid,i){
