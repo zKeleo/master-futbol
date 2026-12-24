@@ -54,3 +54,25 @@ Lautaro Navarro|20|0
 Alan Torterolo|26|0
 t11
 Ariel Lima|12|1
+t6
+Eduardo Agüero|64|4
+Facundo Silvera|113|7
+Fabricio Silveira|5|0
+Pablo Siles|182|3
+Franco Pizzichillo|161|14
+Diogo Guzmán|49|4
+José Tarán|21|0
+Santiago Costa|82|2
+Luka Andrade|27|2
+Lucas Pino|31|4
+t10
+Santiago Marcel|25|2
+Axel Pandiani|13|4
+Diego Daguerre|13|2
+Julián Pou|6|0
+Borys Barone|3|1
+Federico Sellecchia|7|1
+Nicolás Ramos|10|1
+Tiziano Correa|18|5
+Rodrigo Mederos|16|0
+Jairo Amaro|24|0

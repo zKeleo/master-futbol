@@ -34,14 +34,19 @@ function creceAbre(st){
     const h=hash(j[0]+'c'+j[4])%1000/1000,g=hash(j[4]+'m'+j[0])%100/100;let x=h<.35?0:h<.7?1+2*g:h<.92?3+3*g:6+4*g;
     x*=(e<=20?1:e<=23?.85:.45)*(j[6]>=84?.4:j[6]>=76?.7:1);j[6]=Math.min(93,j[6]+Math.round(x));}
 }
-// los datos que faltaban (partidos, goles, puesto y el nivel que sale de eso), para las partidas empezadas con el paquete anterior. datos26.txt lo arma arma_datos26.py
+// los datos que faltaban (partidos, goles, puesto y el nivel que sale de eso), para las partidas empezadas con un paquete anterior. Vienen en entregas, y cada una entra una
+// sola vez: S.d26 = cuántas lleva. Las arman arma_datos26.py y arma_datos27.py
+const DATOS=['datos26.txt','datos26b.txt'];
 async function datosPone(){
-  const st=S;if(!S||!S.jug||S.d26||S.sinElegir)return;
-  try{const r=await fetch('datos26.txt');if(!r.ok)return;const t=await r.text(),M=new Map(),n=x=>parseInt(x,36);for(let i=0;i<t.length;i+=14)M.set(t.slice(i,i+6),t.slice(i+6,i+14));if(S!==st)return;
-    // si la partida ya nació con el paquete nuevo, no se suma dos veces
-    const bus=j=>M.get(hash(j[0]+'|'+j[4]).toString(36).padStart(6,'0'));let si=0,no=0;for(const k in S.jug)for(const j of S.jug[k]){const q=!j[13]&&bus(j),a=q?n(q.slice(2,4)):0;if(a>=40)j[7]<a?si++:no++;}
-    if(si<no*.3||!si){S.d26=1;guardar();return;}
-    const re=S.year<=2028;for(const k in S.jug)for(const j of S.jug[k]){if(j[13])continue;const q=bus(j);if(!q)continue;
-      j[12]=q.slice(0,2).trim();j[7]+=n(q.slice(2,4));j[8]+=n(q.slice(4,6));if(re){j[5]=Math.min(97,j[5]+n(q[6]));j[6]=Math.max(j[5],Math.min(97,j[6]+n(q[7])));}}
-    puCorrige(S.jug);S.d26=1;S.puV=1;PLANT.clear();S.jugN=(S.jugN||0)+1;if(S.mc&&!S.mj)S.teams[S.mc.club].lv=nivelJ(S.mc.club);guardar();if(!pvA())render();}catch(e){}
+  const st=S;if(!S||!S.jug||(S.d26||0)>=DATOS.length||S.sinElegir)return;
+  try{let toca=0;for(let d=S.d26||0;d<DATOS.length;d++){
+      const r=await fetch(DATOS[d]);if(!r.ok)return;const t=await r.text(),M=new Map(),n=x=>parseInt(x,36);for(let i=0;i<t.length;i+=14)M.set(t.slice(i,i+6),t.slice(i+6,i+14));if(S!==st)return;
+      const re=S.year<=2028,bus=j=>M.get(hash(j[0]+'|'+j[4]).toString(36).padStart(6,'0'));
+      // si la partida ya nació con ese dato adentro, no se suma dos veces
+      let si=0,no=0;for(const k in S.jug)for(const j of S.jug[k]){const q=!j[13]&&bus(j),a=q?n(q.slice(2,4)):0;if(a>=40)j[7]<a?si++:no++;}
+      if(si&&si>=no*.3){toca=1;for(const k in S.jug)for(const j of S.jug[k]){if(j[13])continue;const q=bus(j);if(!q)continue;
+        j[12]=q.slice(0,2).trim();j[7]+=n(q.slice(2,4));j[8]+=n(q.slice(4,6));if(re){j[5]=Math.min(97,j[5]+n(q[6]));j[6]=Math.max(j[5],Math.min(97,j[6]+n(q[7])));}}}
+      S.d26=d+1;}
+    if(!toca){guardar();return;}
+    puCorrige(S.jug);S.puV=1;PLANT.clear();S.jugN=(S.jugN||0)+1;if(S.mc&&!S.mj)S.teams[S.mc.club].lv=nivelJ(S.mc.club);guardar();if(!pvA())render();}catch(e){}
 }
