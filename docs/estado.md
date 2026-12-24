@@ -2,12 +2,12 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (23/12/2026, versión publicada v59)
+## Empezar acá (23/12/2026, versión publicada v60)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 60 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 61 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
@@ -17,7 +17,7 @@ Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/
 - **Sonidos** (v47): hinchada, pito, "uuh", pelota, festejo del título y botones, todos grabaciones reales y libres. Al usuario le gustan; el toque de los botones lo eligió él (v49). **Música: descartada el 23/12** (nada hecho con inteligencia artificial, y las canciones de verdad traen líos de permisos). No volver a proponerla.
 - **Meta (24/12, dicho por el usuario)**: con las imágenes que faltan y lo pendiente pronto, el juego pasa a llamarse **versión 1.0** y se sigue con la app de Android.
 - **Imágenes pedidas el 24/12** (diez, las genera él en Gemini): 1 la jugada redibujada, 2 futbolistas en acción de frente, 3 de espaldas, 4 el golero, 5 y 6 prensa con futbolista negro y rubio, 7 y 8 oficina con los mismos dos, 9 cuatro técnicos más, 10 el cartel de Google Play. Para adjuntar: `herramientas/personajes/r1.jpg` (prensa), `o.jpg` (oficina), `t.jpg` (técnicos), `f1.jpg` (futbolistas), `docs/pedidos-imagenes/jugada-hoy.jpg` y `docs/marca/carga.jpg`. **Llegaron las diez** y están todas puestas (ver "v60"). De los técnicos mandó dos versiones: se usó la segunda (`t2.jpg`, barbas más marcadas); la otra quedó en `t2b.jpg`.
-- **Hecho y sin publicar (v60)**: atacar, defender y los cambios pesan. Ver "v60", al final.
+- **Publicada la v60 el 24/12**: partido de Mi club, jugadas con el estilo de los personajes, prensa, oficina y técnicos. Ver "v60", al final. Falta que el usuario diga cuántos cuadros por segundo le da en el iPhone y en la tablet.
 - **App de Android**: trabada en horizontal, compras y anuncios, cuenta de Google Play y prueba cerrada con 12 personas durante 14 días.
 - **Planteles**: repetir la recolección después del mercado de enero.
 - Tercer lugar de partidas guardadas, segundas divisiones que faltan, y clásicos y colores de los clubes nuevos.
@@ -444,14 +444,14 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - Pendiente: `sud_falta.txt`, unos 130 jugadores sudamericanos con partidos y sin puesto.
 - **v59**: 20 sueltos de Sudamérica (`sud_pu.txt`) y el resto de la B uruguaya: 33.573 de 41.527. En Uruguay ya no queda ninguno con partidos sin puesto (faltan 24, todos en cero). En `paquetes.json` los paquetes están en dos listas, `paquetes` y `nuevos`: actualizar las dos.
 
-## v60 (24/12/2026, sin publicar): lo que decidís en el partido pesa
+## v60 (24/12/2026): lo que decidís en el partido pesa
 - `mipeso.js` y `parche_peso.py`, solo Mi club (Mi jugador da igual: `t_igual_mj.py`). Atacar x1,42 a favor y x1,50 en contra; defender x0,60 los dos (antes 1,20/1,25 y 0,74/0,77). Atacar cansa más.
 - **El rival reacciona** desde el 65 (`pvAnimo`): si pierde manda gente arriba y si gana se mete atrás. El relato lo avisa (`pvAvisa`) y también anota tu orden (`pvOrden`).
 - **El que entra fresco empuja un rato** (`pvFresco`): arriba suma goles a favor, atrás baja los goles en contra; si es flojo, casi nada. Los cambios del rival también cuentan.
 - **Medido** (`mide_peso.py`, rival parejo): perdiendo 1 a 0 al 60, atacar con tres cambios arriba gana cerca del 12 al 13 % (antes 9,6 %; sin tocar nada, 6,5 %). Ganando 1 a 0, defender aguanta cerca del 78 al 80 % y atacar baja a 63 a 65 %. Elegir siempre lo mismo no conviene. Temporadas enteras apretando Jugar: 1,40 puntos por partido contra 1,41 de antes; rotando, 1,41 contra 1,44.
 - Vista: `t_peso.py ANCHOxALTO`.
 
-### v60, las jugadas con el estilo de los personajes (24/12/2026, falta el ok)
+### v60, las jugadas con el estilo de los personajes (24/12/2026, aprobado)
 - `mj_2d.js`, función `futbolista`: se cambió solo el dibujo; el esqueleto, los movimientos, la cámara y las decisiones son los mismos. Sigue las imágenes 1 a 4: contorno negro en cada pieza, una sombra del lado derecho, pelo con mechones o rulos, cara, pliegues, manos, medias con vuelta y botines con suela.
 - **Las 16 caras** (`CARAS`) son las de `per/f0..f15`: tu futbolista sale con la cara que elegiste (antes las jugadas usaban las 8 viejas) y en una jugada no se repite ninguna.
 - El número va solo en la espalda y aparece de a poco al girar, para que nunca quede cortado. La cabeza se dibuja un poco levantada hacia la cámara (`INC`), como en las referencias, y va adelante de los brazos estirados.
