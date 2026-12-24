@@ -33,3 +33,12 @@
 .cv-b{--py:12px!important;--px:14px!important}.cv-b>h2:first-child{font-size:20px}.cv-de{top:12px;right:18px;font-size:14px}.cv-j{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(80px,96px);gap:8px 6px}.cv-j .cam{margin-left:-24px}.cv-j .jv{left:calc(50% + 12px);top:14px;min-width:32px;padding:3px 0;font-size:17px}.cv-j .jn{--fs:13.5px;margin-top:2px}.cv-j .ta{left:calc(50% - 46px)}
 .cv-a h2{margin-bottom:8px;font-size:17px}.cv-a>div,.cv-a>div:has(.mas){grid-template-columns:repeat(4,minmax(0,1fr))}.cv-a .jn{--fs:12.5px}.cv-a .ener{width:30px;height:3px}.cv-a small{font-size:12px}}
 @media(max-width:700px){.cv{grid-template-columns:minmax(0,1fr);height:auto;max-height:none}.cv .cancha{height:260px!important}}
+
+/* el puesto de cada uno, siempre a la vista: del color de su línea si está en lo suyo, rojo si juega fuera de su puesto */
+.ju .fp.pP::before,.ju .fp.pD::before,.ju .fp.pM::before,.ju .fp.pA::before{background:var(--pu)}.ju .fp.pP,.ju .fp.pD,.ju .fp.pM,.ju .fp.pA{color:var(--fondo)}
+.cv-t{position:relative;display:flex;align-items:center;justify-content:center}.cv-j .cv-t .pu{z-index:1;min-width:23px;padding:3px 0 2px;font-size:10.5px!important}.cv-j .cv-t .cam{width:24px;margin:0 -6px}.cv-j .cv-t .jv{position:relative;z-index:1;left:auto!important;top:auto!important;min-width:20px;font-size:12px}.cv-j .jn{margin-top:1px}
+.cv-j .cv-t .ta{position:absolute;z-index:2;left:auto!important;right:-3px;top:-4px!important;width:7px;height:9px}
+.cv-a .cv-t{justify-content:flex-start;gap:5px;margin-top:3px}.cv-a .cv-t .pu{flex:none;min-width:25px;padding:2px 0 1px;font-size:10.5px!important}.cv-a .cv-t .ener{flex:0 1 20px;width:auto;min-width:0;margin-top:0}
+.ju .fp~.ta{left:calc(50% + 32px)!important;top:-1px!important;width:7px;height:9px}
+@media(max-width:790px){.cv .ju .fp,.cam2 .ju .fp{right:calc(50% + 9px)!important;min-width:23px;font-size:10.5px}.cv-j .cv-t{gap:3px}.cv-j .cv-t .cam{display:none}.ju .fp~.ta{left:calc(50% + 27px)!important;top:-2px!important}}
+@media(min-width:1000px) and (min-height:600px){.cv-j .cv-t .pu{min-width:32px;font-size:14px!important;padding:4px 0 3px}.cv-j .cv-t .cam{width:42px;margin:0 -5px}.cv-j .cv-t .jv{min-width:29px;font-size:16px}.cv-j .cv-t .ta{right:-4px;top:4px!important;width:9px;height:12px}.cv-a .cv-t .pu{min-width:30px;font-size:12px!important}.ju .fp~.ta{left:calc(50% + 54px)!important;top:7px!important;width:9px;height:12px}}

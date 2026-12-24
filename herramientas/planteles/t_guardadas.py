@@ -18,7 +18,9 @@ async def m():
                 else:
                     await ev("t=>{S=normalizar(JSON.parse(t));PLANT.clear();if(S.jug)S.jugN=1;ui.tab='mcSem';render()}",T[modo]);await pg.wait_for_timeout(500);await pg.screenshot(path=f'/home/claude/ref/mjug-vieja-{modo}.png')
                     for t in(('mcSem','mcEq','mcMerc','mcCan','mcClub','copas','ligas') if modo=='mc' else ('mcSem','mjYo','mjEq','mjCar','copas','ligas')): await ev("t=>{ui.tab=t;render()}",t);await pg.wait_for_timeout(60)
-                    if modo=='mj': await ev("()=>{ui.tab='mcSem';render()}");await pg.click('#top .prim');await pg.wait_for_selector('.sl');await pg.click('[data-act=mjIrS]');await pg.click('[data-act=pvIr]');await pg.click('[data-act=pvFin]');await pg.click('[data-act=pvSeg]');await pg.wait_for_timeout(200)
+                    if modo=='mj': await ev("()=>{ui.tab='mcSem';render()}");await pg.click('#top .prim');await pg.wait_for_selector('.sl');await pg.click('[data-act=mjIrS]');await pg.wait_for_selector('[data-act=pvIr],[data-act=mjIrS]')
+                    if modo=='mj' and not await pg.query_selector('[data-act=pvIr]'): await pg.click('[data-act=mjIrS]')
+                    if modo=='mj': await pg.click('[data-act=pvIr]');await pg.click('[data-act=pvFin]');await pg.click('[data-act=pvSeg]');await pg.wait_for_timeout(200)
                     print(modo,'abre en la nueva;',await ev("()=>{let n=0;const y=S.year;if(pvA()){pvSolo(pvA());pvCierra();pvSigue();}while(S.year<y+2&&n++<200){if(S.mj&&S.mj.sl)slSimula();if(S.mc.dec)decElige('mala');if(S.se.fin){if(S.mj)S.mj.of=[];nuevaTemporada();}else jugarFecha();ui.rev=null;}ui.tab='mcSem';render();return [S.year,S.se.fecha,S.mc.can&&S.mc.can.length,S.mj&&S.mj.ci&&S.mj.ci.w,!!S.mc.prb]}"),'errores',err[:4])
                 await b.close()
 asyncio.run(m())

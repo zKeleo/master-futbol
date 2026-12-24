@@ -18,6 +18,5 @@
 #deb{position:fixed;inset:0;z-index:70;background:#0E1A36;animation:debE .22s ease-out}#deb.sale{opacity:0;transition:opacity .16s}@keyframes debE{from{opacity:0}}@media(prefers-reduced-motion:reduce){#deb{animation:none}}
 .pr-t .casa{flex:none}.dc-b:disabled{opacity:.5}.prb .btn:disabled{opacity:.55}
 .pr-c button>span{display:flex!important;align-items:center;justify-content:center;gap:2px}.pr-c button>span svg{width:14px!important;height:14px!important;margin:0!important;flex:none}
-.ju .fp~.ta{left:calc(50% - 51px)!important;top:6px!important}@media(min-width:1000px) and (min-height:600px){.ju .fp~.ta{left:calc(50% - 69px)!important;top:17px!important}}
 .jf .no .ener{width:44px;margin-top:3px}
 @media(max-height:480px){.est.rol .ju .ener{margin-top:0;height:2px}}

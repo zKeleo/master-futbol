@@ -27,5 +27,5 @@ async function puPone(){
   const st=S;if(!S||!S.jug||S.puV||S.sinElegir)return;
   try{const r=await fetch('puestos.txt');if(!r.ok)return;const t=await r.text(),M=new Map();for(let i=0;i<t.length;i+=8)M.set(t.slice(i,i+6),t.slice(i+6,i+8).trim());if(S!==st)return;
     const pon=j=>{const q=M.get(hash(j[0]+'|'+j[4]).toString(36).padStart(6,'0'));if(q)j[12]=q;};for(const k in S.jug)S.jug[k].forEach(pon);if(S.mc)(S.mc.can||[]).forEach(c=>pon(c.j));
-    for(const k in S.jug)puReparte(S.jug[k]);S.puV=1;guardar();if(!pvA())render();}catch(e){}
+    puCorrige(S.jug);for(const k in S.jug)puReparte(S.jug[k]);S.puV=1;guardar();if(!pvA())render();}catch(e){}
 }

@@ -41,7 +41,7 @@ m=re.search(r"\[\['','[^']*'\],\.\.\.PUESTOS\],q\.pu\)",s) or re.search(r"mrcSel
 MP=m.group(0)
 a=MP[MP.index("[["):] if MP.startswith("mrcSel") else MP
 s=s.replace(MP,MP.replace(",q.pu)",".flatMap(o=>[o,...PUS.map((x,c)=>['='+c,'\\u2003'+x[1]]).filter((x,c)=>o[0]&&PU_L(c)===o[0]&&c)]),q.pu)"))
-js=open('/home/claude/scripts/mipos.js').read()+"// jugando lejos de lo suyo: se avisa qué puesto pide ese lugar\nconst puFuera=(j,c)=>puLejos(j,c)>3?`<i class=\"fp\">${PUS[c][0]}</i>`:'';\n"
+js=open('/home/claude/scripts/mipos.js').read()+"// el puesto del jugador, siempre a la vista: en rojo cuando está lejos de lo suyo\nconst puFuera=(j,c)=>{const q=+puDe(j)[0];return`<i class=\"fp${puLejos(j,c)>3?'':' p'+PU_L(q)}\">${PUS[q][0]}</i>`;};\n// puestos corregidos a mano (los avisó el usuario): nombre|año, lo que traía el paquete y lo que va\nconst PU_COR=[['José Alberti',1997,'7','17','D']],puCorrige=J=>{for(const k in J||{})for(const j of J[k])for(const c of PU_COR)if(j[0]===c[0]&&j[4]===c[1]&&j[12]===c[2]){j[12]=c[3];j[2]=c[4];}};\n"
 i=s.index("/* ---------- Mi club ----------");s=s[:i]+js+s[i:]
 rep("async function escArregla(){\n","async function escArregla(){\n  puPone();\n")
 css=""".pu-no{margin:0 0 6px;font-size:12.5px;line-height:1.35;color:var(--texto2)}.pu-no b{color:var(--texto)}
@@ -51,3 +51,8 @@ css=""".pu-no{margin:0 0 6px;font-size:12.5px;line-height:1.35;color:var(--texto
 """
 i=s.index("</style>");s=s[:i]+css+s[i:]
 open(f,'w').write(s);print('puestos exactos ok')
+
+s=open(f).read()
+rep("for(const k in st.jug)puReparte(st.jug[k]);st.puV=1;","puCorrige(st.jug);for(const k in st.jug)puReparte(st.jug[k]);st.puV=1;")
+rep("function normalizar(s){","function normalizar(s){if(s&&s.jug)puCorrige(s.jug);",1)
+open(f,'w').write(s)

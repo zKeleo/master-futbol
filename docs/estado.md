@@ -2,12 +2,12 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (23/12/2026, versión publicada v52)
+## Empezar acá (23/12/2026, versión publicada v53)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 53 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 54 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
@@ -407,3 +407,7 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - **Mercado, segunda vuelta** (`mimerc2.js/.css`, `parche_merc2.py`; pruebas `t_merc2.py`, `mide_merc2.py`): filtro "Mi división", país y división, "Quieren venir"; ofertas libres hasta toda la plata; los suplentes y los de 31 o más bajan de división con más ganas. "Solo el resultado" muestra la pantalla final antes de la tabla (también en Mi jugador).
 - **Partidas guardadas**: `t_guardadas.py [ref]` guarda con la versión publicada y abre con la nueva. Correrla antes de cada publicación que toque `S`.
 - **Lo que sigue**: acercar el dibujo 3D de las jugadas al estilo de los personajes; sumar las imágenes en espera; probar en teléfono real la regla de la oferta y los desplegables del mercado. `t_pvrep.py` quedó vieja (busca los botones de formación de antes).
+
+## v53 (23/12/2026): el puesto siempre a la vista
+- **Los convocados** (`miconv.js/.css`): cada jugador muestra su puesto en la cancha, el banco y "Se quedan afuera". `puFuera(j,c)` (`parche_pos.py`) ahora dice siempre el puesto **del jugador**, del color de su línea, y en rojo cuando está lejos de lo suyo (antes solo salía en rojo y decía el puesto del lugar). También se ve en los cambios. En pantallas de menos de 790 px de ancho, el banco va sin camiseta porque no entra.
+- **Puestos corregidos a mano**: `PU_COR` en `parche_pos.py` (nombre, año, lo que traía el paquete, puesto nuevo y línea). Se aplica al crear, al abrir y en las partidas ya empezadas. Primero: José Alberti (Wanderers), de extremo a lateral derecho, con extremo de segundo puesto; lo avisó el usuario (las páginas consultadas solo dicen "mediocampista").
