@@ -63,6 +63,7 @@ if __name__=='__main__':
                 r=R.get(k)
                 if not j[7] and r and r['pj']: j[7],j[8]=r['pj'],r['g'];cam['partidos nuevos']+=1
                 elif not j[7] and k in I and I[k][0]: j[7]=I[k][0];j[8]=max(I[k][1],0) if I[k][3]<.5 else round(I[k][1]/I[k][3]);cam['partidos nuevos']+=1
+                if k=='t127|Matías Dufour|1999': j[2]='P';j[8]=0          # es arquero (FotMob)
                 if j[2]=='P': z[1]+=1;pone(h,'0');j[10]='0';continue
                 v,fu=votos(k);t0=tm(k)
                 if t0 not in(None,0):

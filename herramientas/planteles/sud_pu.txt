@@ -1,0 +1,21 @@
+t71|Ramiro Fergonzi|1989|9|Wikipedia es (delantero centro)
+t118|Heron|2000|32|FotMob (LB, CB; Londrina, nac. 17/8/2000)
+t118|Weverton|1999|1|FotMob (RB; nac. 15/6/1999; club actual Noroeste, figura como compañero en Londrina)
+t118|Thalis|1996|65|FotMob (AM, CM; Londrina)
+t99|Túlio Eduardo|2004|9|FotMob plantilla Chapecoense (ST); Folha Desbravador lo llama centroavante
+t92|Chico Kim|1993|54|FotMob (CM, DM, AM; Mirassol); otra edad, dice 1991
+t83|Kadu|2005|1|FotMob plantilla Botafogo (RB, 21 años)
+t91|Tiago|2008|4|FotMob plantilla Grêmio (Tiaguinho, DM, 18 años)
+t105|Nicolas Vichiatto|1997|3|FotMob plantilla Goiás (Nicolas, LB, 29 años)
+t107|Raylan|2000|1|FotMob plantilla Cuiabá (Railan, RWB/RB/RM, 26 años)
+t115|Gustavo Telles|2005|54|FotMob plantilla Ponte Preta (Gustavo Teles, CM/DM, 21 años)
+t234|Ayrton Sánchez|2000|3|FotMob plantilla Tristán Suárez (LB, 26 años)
+t74|Brandon Cortés|2001|57|FotMob (CM, volante derecho, AM; Patronato, nac. 26/6/2001)
+t102|Marlon|1994|3|O Povo y ogol (lateral-esquerdo, ex-Remo, al Ceará)
+t102|Miranda|2000|2|O Povo y ogol (zagueiro Matheus Miranda, al Ceará)
+t116|Derek|1997|97|FotMob (delantero; también interior/extremo derecho y extremo izquierdo; Náutico)
+t250|Emiliano Albín|1989|17|Wikipedia es (lateral derecho o volante por derecha; Santaní)
+t97|Pablo Baianinho|2003|6|Wikipedia en (attacking midfielder; del Vitória, prestado a Paysandu; nac. 3/8/2003)
+t106|Tití Ortiz|1992|6|Web oficial Novorizontino (meia-atacante; nac. 20/8/1992)
+t100|Ítalo Carvalho|1996|9|DOL (centroavante; nac. 7/11/1996)
+t244|Brian Gómez|1994|12|FotMob

@@ -103,3 +103,4 @@ t25|F. Casuriaga|2005|45|BeSoccer
 t21|Agustín García|2001|1|FootballTransfers
 t21|Lautaro Dufur|2007|2|FootballTransfers, mismo club y nombre, otra edad, dice 2006 aprox
 t15|Ezequiel Burdín|2004|2|FotMob
+t11|Iván Rodríguez|2001|1|BeSoccer
