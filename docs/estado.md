@@ -488,3 +488,10 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - Las selecciones: Argentina y Paraguay a rayas, Perú con banda, Croacia a cuadros.
 - Números oscuros con borde blanco en las camisetas claras.
 - El peso del técnico quedó como está (decidiendo todo bien, 4 de cada 10 contra uno muy superior): el usuario dijo "está perfecto". **Lo próximo**: los momentos para decidir en pleno partido; después marca personal y que el equipo aprenda la idea; y luego "Versión 1.0" y Android.
+
+## v62, sin publicar (24/12/2026): el ayudante pregunta sobre el final
+- De los tres momentos propuestos, el usuario descartó el penal (ya se elige quién patea) y el jugador que pide el cambio (ya está resuelto con los cambios). Quedó uno: **empatando sobre el final**, salir a ganarlo o cuidar el punto.
+- Probó un diseño con el ayudante grande y globo de diálogo (`docs/pedidos-imagenes/7-ayudante-descartada.jpg`) y no le convenció: "mucho protagonismo para el ayudante, era un comentario nomás simple, como en la previa". Va la misma franja de la previa en el lugar de los botones de abajo.
+- `miduda.js`, `miduda.css`, `parche_duda.py`. Sale una vez, entre los 78 y los 85, solo mirando el partido, solo si no hay ya una orden de Atacar o Defender: en 1 de cada 4 partidos. La frase cambia según el rival, las piernas y las rojas.
+- Medido (`mide_duda.py`), rival parejo desde el 80: seguir igual gana 18,5 y pierde 16,0 %; a ganarlo 24,5 y 20,9; cuidar 12,4 y 9,3.
+

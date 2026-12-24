@@ -1349,6 +1349,10 @@ button.mj-pu,button.mj-fl,.mj-nu button,.mj-op{cursor:pointer}.mj-op:disabled{op
 @media(min-width:1000px) and (min-height:600px){.ptd.pre{gap:14px}.pt-ay{min-height:52px;gap:14px}.pt-ay>i{width:66px;height:66px;margin-top:-14px}.pt-ay p{font-size:18px}.pt-ay button{height:38px;padding:0 18px;font-size:16px}.en-2{gap:18px}.en-i,.en-d{gap:16px}.en-v{flex:none;aspect-ratio:16/9.6}.en-n{display:block;flex:1;padding:0 18px 10px;overflow:hidden}.en-i .en-n{display:flex;flex-direction:column}.en-n.mc-p>h2{margin:0 0 4px -18px;align-self:flex-start}.en-n .pt-n{flex:1;align-content:space-evenly;display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}.en-n .es+.es{border-top:0}.en-ch{flex:1.6}.en-b b{font-size:26px}.en-b small{font-size:16.5px}.en-ch .en-b b{min-width:120px}.en-b{min-height:62px;padding:0 20px}.en-d .mc-p{padding:0 18px 18px}.en-d .mc-p>h2:first-child{margin-left:-18px;margin-bottom:12px}.en-ch>div,.en-op>div,.en-sa>div{gap:10px}}
 @media(max-width:700px){.pre .pt-e small{display:none}}
 @media(max-width:700px){.pre .pt-e .mc-fo{transform:scale(.68);margin-right:-42px}.pre .pt-e.d .mc-fo{margin:0 0 0 -42px}.pre .pt-r em{padding:7px 10px;font-size:18px}}
+/* el ayudante, sobre el final */
+.pt-ay.du{min-height:46px;box-sizing:border-box;animation:pvEnt .2s var(--salida)}.pt-ay.du>i{width:54px;height:54px;margin-top:-12px}.pt-ay.du p{font-size:15px;text-wrap:balance}.pt-ay.du button{height:32px;font-size:14px;padding:0 14px}
+@media(max-width:790px){.pt-ay.du p{font-size:13px}.pt-ay.du button{font-size:12.5px;padding:0 9px}}
+@media(min-width:1000px) and (min-height:600px){.pt-ay.du{min-height:60px}.pt-ay.du>i{width:74px;height:74px;margin-top:-16px}.pt-ay.du p{font-size:19px}.pt-ay.du button{height:42px;font-size:17px;padding:0 20px}}
 #nueva{position:fixed;left:50%;bottom:max(12px,var(--sab,0px));z-index:60;display:flex;align-items:center;gap:14px;transform:translateX(-50%);padding:7px 10px 7px 18px;border:1.5px solid var(--bd2,#4A78C4);border-radius:10px;background:#192950;color:var(--texto);font-weight:600;white-space:nowrap;animation:nuevaEnt .22s var(--salida)}body.en-inicio #nueva{top:max(10px,var(--sat,0px));bottom:auto}#nueva .btn{margin:0!important;min-height:44px;padding:0 20px}@keyframes nuevaEnt{from{opacity:0;transform:translate(-50%,10px)}}
 </style>
 </head>
@@ -3095,8 +3099,22 @@ function pvArma(p,f){
 }
 function pvIdea(p,e){if(!IDEAS[e]||(p.es||S.mc.dt.es)===e)return;p.es=e;pvDi(p,'tc',0,`Ahora jugamos a otra cosa: ${IDEAS[e][0].toLowerCase()}`);}
 // todo junto: por cuánto se multiplican los goles tuyos y los de ellos
-function pvTecnico(p){const[a,b]=pvForma(p.fo,p.rf),[c,d]=pvChEf(p),l=p.la?Math.max(-6,Math.min(6,pvLado(p)[p.la-1])):0;return[a*c*Math.exp(.028*l),b*d];}
+function pvTecnico(p){const[a,b]=pvForma(p.fo,p.rf),[c0,d0]=pvChEf(p),[c1,d1]=pvDuEf(p),c=c0*c1,d=d0*d1,l=p.la?Math.max(-6,Math.min(6,pvLado(p)[p.la-1])):0;return[a*c*Math.exp(.028*l),b*d];}
 
+/* --- sobre el final, empatando, el ayudante te pregunta qué hacer ---
+   Solo en Mi club, solo mirando el partido, una vez por partido, y solo si no le diste ya una orden al equipo (Atacar o Defender). p.du: 1 preguntando; g, c o i, lo que elegiste */
+const DUDA={g:['A ganarlo',1,1.08,1.02],c:['Cuidar el punto',-1,.98,.92],i:['Seguir igual',0,1,1]};
+function pvHayDuda(p){if(S.mj||p.du||p.ag>0||p.act||p.gm!==p.gr||p.vac.length&&p.cam)return false;const m=78+hash(p.h+p.a+S.se.fecha)%5;return p.min>=m&&p.min<=85;}
+function pvPregunta(p){
+  const d=pvFuerza(p)-S.teams[p.r].lv,q=90-p.min,Q=nombre(p.r),L=p.on.filter(Boolean),pi=pvCon(()=>L.reduce((s,k)=>s+pvPiernas(p,k),0)/Math.max(1,L.length)),f=`${q===1?'Queda':'Quedan'} ${['','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce'][q]||q}`;
+  if(p.vac.length)return`${f} y estamos con uno menos. ¿Aguantamos el empate?`;if(p.rr)return`${f} y ellos tienen uno menos. ¿Vamos por los tres?`;
+  if(d<-6)return`${f} y le estamos empatando a ${Q}. ¿Cuidamos el punto?`;if(d>6)return`${f}. A ${Q} hay que ganarle. ¿Los mandamos arriba?`;
+  if(pi<58)return`${f} y están fundidos. ¿Qué hacemos?`;return`${f} y está para cualquiera. ¿Qué hacemos?`;
+}
+function pvResponde(p,v){const o=DUDA[v];if(!o||p.du!==1)return;p.du=v;if(o[1])pvOrden(p,o[1]);p.pa=0;}
+const pvDuEf=p=>{const o=DUDA[p.du];return o&&p.act===o[1]?[o[2],o[3]]:[1,1];}; // si después cambiás de idea, la charla ya no cuenta
+// la misma franja de la previa, en el lugar de los botones de abajo
+const vPvDuda=p=>`<footer class="pt-ay du"><i>${pvAyud()}</i><p>${esc(pvPregunta(p))}</p><div role="group" aria-label="Qué hacemos">${Object.keys(DUDA).map(k=>`<button data-act="pvDu" data-v="${k}">${DUDA[k][0]}</button>`).join('')}</div></footer>`;
 /* --- lo que se ve --- */
 // el vestuario, pintado con los colores del club (el dibujo es del usuario: per/vestuario.webp y los trazos v*)
 /* Las franjas siguen el cuerpo, no van rectas: cada camiseta tiene, por altura, dónde caen el costado izquierdo, el medio y el derecho (medidos sobre el
@@ -3268,6 +3286,7 @@ function pvTic(ms=0){
     if(r==='ent'||p.ent2){const pausa=()=>{p.ent2=0;p.pa=1;p.ent=1;son('pito2');guardar();render();};if(de){pvPinta(p,n,r);tPv=setTimeout(pausa,de);}else pausa();return;}
     if(r==='les'&&p.cam&&p.on.some(k=>p.les.includes(k))){pvBorra(p,1);guardar();render();return;}
     if(r&&r!=='agr')guardar();if(r==='roja'||r==='les'){render();return;}
+    if(!gl&&pvHayDuda(p)){p.du=1;p.pa=1;guardarYa();render();return;}
     pvPinta(p,n,r);pvTic(de);},PV_MS+ms);
 }
 /* --- los sonidos: grabaciones reales y libres (arma_sonidos.py). Se apagan todos juntos en Configuración --- */
@@ -3365,7 +3384,7 @@ ${vPvAyuda(p)}<footer class="pt-pie"><div class="pt-cs">${[['Arco','P'],['Defens
 function vPvViv(p,t){
   const L=pvLug(p.fo),seg=(a,o,s)=>o.map(([v,n])=>`<button data-act="${a}" data-v="${v}" aria-pressed="${v===s}">${n}</button>`).join('');
   return`<div class="ptd viv">${pvCab('pvInicio',pvTit(p),pvBt('pvFin','Ir al final','<path d="M5 6l7 6-7 6zM13 6l7 6-7 6z"/>'))}${pvMarca(p)}<div class="pt-3"><section class="mc-p"><h2>El partido</h2><div class="rls">${p.ev.slice(-14).reverse().map(e=>pvRel(e)).join('')}</div></section><div class="cancha">${CANCHA}<i class="zona" style="left:${p.x}%;top:${p.y}%"></i>${p.on.map((k,i)=>k&&mcJ(k)?pvJug(t,mcJ(k),L[i][0],L[i][1],30,pvEner(p,k),` data-k="${esc(k)}"`):'').join('')}</div><section class="mc-p"><h2>Los números</h2><div class="pt-n">${pvNum(p)}</div></section></div>
-<footer class="pt-pie vivo"><button class="btn${p.pa?' prim':''}" data-act="pvPau">${p.pa?p.ent?'Segundo tiempo':'Seguir':'Pausa'}</button>${p.mj?mjPie(p):`<button class="btn" data-act="pvCam"${p.cam?'':' disabled'}>${p.cam?`Cambios, ${p.cam===1?'queda 1':'quedan '+p.cam}`:'Sin cambios'}</button><div class="seg der">${seg('pvAct',[[-1,'Defender'],[0,'Normal'],[1,'Atacar']],p.act)}</div>`}</footer></div>`;
+${p.du===1&&p.pa?vPvDuda(p):`<footer class="pt-pie vivo"><button class="btn${p.pa?' prim':''}" data-act="pvPau">${p.pa?p.ent?'Segundo tiempo':'Seguir':'Pausa'}</button>${p.mj?mjPie(p):`<button class="btn" data-act="pvCam"${p.cam?'':' disabled'}>${p.cam?`Cambios, ${p.cam===1?'queda 1':'quedan '+p.cam}`:'Sin cambios'}</button><div class="seg der">${seg('pvAct',[[-1,'Defender'],[0,'Normal'],[1,'Atacar']],p.act)}</div>`}</footer>`}</div>`;
 }
 /* Los cambios son un borrador (ui.pvc.on): se prueba todo lo que quieras y recién valen al volver al partido */
 function pvBorra(p,ls){const i=ls?p.on.findIndex(k=>k&&p.les.includes(k)):-1;ui.pvc={on:p.on.slice(),vac:p.vac.slice(),i:i<0?null:i,les:i>=0};}
@@ -3407,7 +3426,7 @@ function pvAct(a,v){
     case'pvYa':case'pvFin':pvSolo(p);ui.pvf=pvCierra();sonFinal();return true;
     case'pvInicio':p.pa=1;ui.tab='inicio';guardar();return true;
     case'pvPau':p.pa=p.pa?0:1;if(!p.pa&&p.ent){p.ent=0;ui.pve=null;son('pito');}return true;
-    case'pvAct':pvOrden(p,+v);return true;case'pvLa':p.la=p.la===+v?0:+v;guardar();return true;case'pvAb':ui.pve=ui.pve===v?null:v;return true;case'pvEl':if(p.ent){if(ui.pve==='fo')pvArma(p,v);else pvIdea(p,v);}ui.pve=null;guardar();return true;case'pvCh':if(p.ent&&!p.ch&&CHARLA[v])pvCharla(p,v);guardar();return true;
+    case'pvAct':pvOrden(p,+v);return true;case'pvDu':pvResponde(p,v);guardar();return true;case'pvLa':p.la=p.la===+v?0:+v;guardar();return true;case'pvAb':ui.pve=ui.pve===v?null:v;return true;case'pvEl':if(p.ent){if(ui.pve==='fo')pvArma(p,v);else pvIdea(p,v);}ui.pve=null;guardar();return true;case'pvCh':if(p.ent&&!p.ch&&CHARLA[v])pvCharla(p,v);guardar();return true;
     case'pvCam':pvBorra(p);return true;
     case'pvNo':{const a0=p.on.slice();pvCon(()=>pvConfirma(p));pibDebuta(p,a0);return true;}
     case'pvDes':pvBorra(p);return true;
@@ -7954,7 +7973,7 @@ else{
 
 </script>
 <script>
-const JUEGO_V=61;
+const JUEGO_V=0;
 if('serviceWorker' in navigator&&isSecureContext){
   const sw=navigator.serviceWorker,habia=!!sw.controller,t0=performance.now();let reg=null,toco=false,lista=false;
   addEventListener('pointerdown',()=>{toco=true;},{once:true,capture:true});

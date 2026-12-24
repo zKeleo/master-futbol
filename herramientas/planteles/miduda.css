@@ -1,0 +1,4 @@
+/* el ayudante, sobre el final */
+.pt-ay.du{min-height:46px;box-sizing:border-box;animation:pvEnt .2s var(--salida)}.pt-ay.du>i{width:54px;height:54px;margin-top:-12px}.pt-ay.du p{font-size:15px;text-wrap:balance}.pt-ay.du button{height:32px;font-size:14px;padding:0 14px}
+@media(max-width:790px){.pt-ay.du p{font-size:13px}.pt-ay.du button{font-size:12.5px;padding:0 9px}}
+@media(min-width:1000px) and (min-height:600px){.pt-ay.du{min-height:60px}.pt-ay.du>i{width:74px;height:74px;margin-top:-16px}.pt-ay.du p{font-size:19px}.pt-ay.du button{height:42px;font-size:17px;padding:0 20px}}
