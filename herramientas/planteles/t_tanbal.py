@@ -1,0 +1,14 @@
+# Penales jugables: ¿se detecta bien cuándo hay? ¿cuánto pesa lo que hacés?
+import sys;sys.path.insert(0,'/home/claude/scripts')
+from t_mjug_base import corre
+async def c(pg,ev,foto):
+    await ev("()=>{Object.assign(S.mjN,{n:'Mateo Silvera',p:'URU',pu:9,nu:9,c:3});mjPrimeras();mjArranca(S.mjN.of[0]);S.mj.te=95;mjPone();render()}")
+    print(await ev("""()=>{const o={si:0,no:0,mal:[],comp:{},sel:0};let F=0;for(let i=0;i<2600&&S.mj.an.e!==40;i++){if(S.se.fin){ui.rev=null;S.mj.of=[];F++;if(F>22)break;nuevaTemporada();}S.mc.les={};S.mj.le=null;S.mj.ver=null;S.mj.an.e=20;if(S.mj.sl){while(S.mj.sl&&S.mj.sl.i<S.mj.sl.ps.length){if(!S.mj.sl.c||!S.mc.pv)slAbre();const p=S.mc.pv;pvSolo(p);if(Math.random()<.6)p.gr=p.gm;const v=pvVaPen(p),q=slCierra(),t=v&&pvTanda(q);if(!!t!==v)o.mal.push(['sel',v,t]);else o[v?'si':'no']++;if(v)o.sel++;}slSale();continue;}
+      if(!pvAbrir()){jugarFecha();ui.rev=null;continue;}const p=S.mc.pv;pvSolo(p);const x=pvLlave(p);if(x&&Math.random()<.7){if(x.n===2&&x.t.legs[0]){const l=x.t.a===S.mc.club?x.t.legs[0]:[x.t.legs[0][1],x.t.legs[0][0]];p.gm=Math.max(0,l[1]-l[0])+1;p.gr=Math.max(0,l[0]-l[1])+1;}else p.gr=p.gm;}
+      const v=pvVaPen(p),K=v&&pvLlave(p).t,a0=K&&K.a===S.mc.club,q=pvCierra(),t=v&&pvTanda(q);if(v&&!(K.pen||K.pu))o.mal.push(['sin',p.c]);if(!v){for(const y of pvCruces(p.c))if(y.t.pen&&!y.t.vi0&&(y.t.a===S.mc.club&&y.t.b===p.r||y.t.b===S.mc.club&&y.t.a===p.r))o.mal.push(['se escapó',p.c]);}for(const y of pvCruces(p.c))if(y.t.pen)y.t.vi0=1;ui.rev=null;if(!!t!==v)o.mal.push([p.c,v,t,x&&x.n]);else o[v?'si':'no']++;if(v)o.comp[p.c+' '+x.n]=(o.comp[p.c+' '+x.n]||0)+1;}return JSON.stringify(o)}"""))
+    print(await ev("""()=>{const o={};while(!pvAbrir()){if(S.se.fin){S.mj.of=[];nuevaTemporada();}jugarFecha();}const p=pvA(),pu=S.mj.pu;S.teams[p.r].lv=S.teams[S.mc.club].lv;const N=6000;
+      const f=(arq,q,modo)=>{S.mj.pu=arq?0:9;S.mj.q.rem=S.mj.q.ref=q;let w=0,m=0,mt=0;for(let i=0;i<N;i++){const tj=p.tj=tjNuevo(p);let x;for(let z=0;z<60&&(x=tjSig(tj.L,tj.x));z++){let s;const yo=arq?x.e===1:x.e===0&&x.n%10===2;
+        if(!yo)s=tjPlan(p,x.e).que==='gol';else{mt++;if(arq){const a=tjArqTiro(p,tj);s=tjAtaja(p,{lado:modo==='pista'?tj.pi:tjLado(Math.random())},{...a,z:a.alto?1.2:.3}).que==='gol';if(!s)m++;}else{const z=modo==='azar'?{lado:tjLado(Math.random()),alto:Math.random()<.5}:modo==='medio'?{lado:0,alto:false}:{lado:-tj.pre,alto:modo==='alto'};s=tjRes(z,tjGk(tj)).que==='gol';if(s)m++;}}
+        tj.L.push([x.e,s?1:0]);}if(tj.L.filter(x=>x[1]&&!x[0]).length>tj.L.filter(x=>x[1]&&x[0]).length)w++;}return `${Math.round(m/mt*100)}% / gana ${Math.round(w/N*100)}%`;};
+      for(const q of [45,60,75,90]){o['patea '+q]=['azar','medio','bajo','alto'].map(m=>m+' '+f(0,q,m)).join(', ');o['ataja '+q]=['azar','pista'].map(m=>m+' '+f(1,q,m)).join(', ');}S.mj.pu=pu;delete p.tj;return JSON.stringify(o,null,1)}"""))
+corre(c,844,390,'sudamerica')

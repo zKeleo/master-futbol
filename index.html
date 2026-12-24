@@ -1365,6 +1365,13 @@ button.mj-pu,button.mj-fl,.mj-nu button,.mj-op{cursor:pointer}.mj-op:disabled{op
 .fin .pt-r small.pn{white-space:nowrap}.partido .res small{display:block;font-size:11px;font-weight:600;white-space:nowrap;opacity:.85}
 @media(min-width:1000px) and (min-height:600px){.tn-p i{width:18px;height:18px}.tn-p{gap:7px}.tn-q{padding:14px 30px;min-width:230px;bottom:26px}.tn-q b{font-size:40px}.tn-q small{font-size:18px}}
 .tnd .pt-r{min-width:92px}@media(min-width:1000px) and (min-height:600px){.tnd .pt-r{min-width:140px}}
+.tn-z{position:absolute;z-index:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}.tn-z:empty{display:none}.tn-z.pat{grid-template-rows:1fr 1fr}
+.tn-z button{position:relative;margin:0;padding:0;border:1.5px dashed rgba(242,244,248,.42);background:rgba(14,26,54,.10);color:var(--texto);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s ease-out,border-color .12s ease-out,opacity .12s ease-out}
+.tn-z button+button{border-left-width:0}.tn-z.pat button:nth-child(4){border-left-width:1.5px}.tn-z.pat button:nth-child(n+4){border-top-width:0}
+.tn-z span{position:absolute;left:4px;right:4px;top:5px;font:700 14px/1.1 var(--tit);text-shadow:0 1px 3px #0E1A36,0 0 2px #0E1A36}.tn-z.pat button:nth-child(n+4) span{top:auto;bottom:5px}
+.tn-z button:active,.tn-z .eli{background:rgba(198,240,77,.30);border-style:solid;border-color:var(--lima);border-width:2px!important}.tn-z .pis{background:rgba(242,244,248,.26);border-style:solid;border-color:#F2F4F8}
+.tn-z.ya{pointer-events:none}.tn-z.ya button:not(.eli){opacity:0}.tn-z button:focus-visible{outline:2.5px solid var(--texto);outline-offset:-4px}
+@media(min-width:1000px) and (min-height:600px){.tn-z span{font-size:19px;top:9px}.tn-z.pat button:nth-child(n+4) span{bottom:9px}}
 #nueva{position:fixed;left:50%;bottom:max(12px,var(--sab,0px));z-index:60;display:flex;align-items:center;gap:14px;transform:translateX(-50%);padding:7px 10px 7px 18px;border:1.5px solid var(--bd2,#4A78C4);border-radius:10px;background:#192950;color:var(--texto);font-weight:600;white-space:nowrap;animation:nuevaEnt .22s var(--salida)}body.en-inicio #nueva{top:max(10px,var(--sat,0px));bottom:auto}#nueva .btn{margin:0!important;min-height:44px;padding:0 20px}@keyframes nuevaEnt{from{opacity:0;transform:translate(-50%,10px)}}
 </style>
 </head>
@@ -2298,7 +2305,7 @@ function jugarSlot(cid,cup,i){
     if(s.leg===s.legs-1){
       const A=t.legs.reduce((x,l)=>x+l[0],0),B=t.legs.reduce((x,l)=>x+l[1],0);
       if(A!==B)t.w=A>B?t.a:t.b;
-      else{const pa=.5+(S.teams[t.a].lv-S.teams[t.b].lv)/400,ga1=Math.random()<pa;let x=3+Math.floor(Math.random()*3),y=x-1-Math.floor(Math.random()*2);t.w=ga1?t.a:t.b;t.pen=ga1?[x,Math.max(0,y)]:[Math.max(0,y),x];}
+      else Object.assign(t,penales(t.a,t.b));
       if(final){cup.champ=t.w;cup.sub=t.w===t.a?t.b:t.a;cup.finalTxt=t.legs.length>1?`global ${A}-${B}`:`${A}-${B}`;if(t.pen)cup.finalTxt+=` (${t.pen[0]}-${t.pen[1]} pen.)`;if(t.w===t.b)cup.finalTxt=cup.finalTxt.replace(/(\d+)-(\d+)/g,'$2-$1');}
     }
   }
@@ -3299,6 +3306,7 @@ function pvSigue(){ // de la pantalla del final a los otros resultados
 }
 /* --- el reloj --- */
 function pvTic(ms=0){
+  if(tnVa())return;
   if(S&&S.mj)return mjTic(ms);
   clearTimeout(tPv);const p=pvA(),va=!!p&&p.st==='viv'&&!p.pa&&!ui.pvc&&!!$('.ptd.viv');sonFondo();if(!va)return;
   tPv=setTimeout(()=>{const p=pvA();if(!p||p.st!=='viv'||p.pa||ui.pvc||!$('.ptd.viv'))return;const n=p.ev.length,g0=p.gm,g1=p.gr;let r=pvCon(()=>pvMin(p));
@@ -3306,7 +3314,7 @@ function pvTic(ms=0){
     const gl=p.gm>g0?'gol':p.gr>g1?'golr':'',de=gl==='gol'?2800:gl?2000:r==='agr'?700:0;if(gl)sonPasa(gl==='gol'?'gol':'contra');else sonMinuto(p,n);
     if(gl&&(r==='les'||r==='roja')&&p.st!=='fin'&&!p.ent2){guardar();pvPinta(p,n,gl);const q=r;tPv=setTimeout(()=>{if(pvA()!==p||!$('.ptd.viv'))return;if(q==='les'&&p.cam&&p.on.some(k=>p.les.includes(k))){pvBorra(p,1);guardar();}render();},de);return;}
     if(gl)r=gl;
-    if(p.st==='fin'){const fin=()=>{ui.pvf=pvCierra();tnAbre();sonFinal();render();};if(de){pvPinta(p,n,r);tPv=setTimeout(fin,de);}else fin();return;}
+    if(p.st==='fin'){const fin=()=>{pvTermina();render();};if(de){pvPinta(p,n,r);tPv=setTimeout(fin,de);}else fin();return;}
     if(r==='ent'||p.ent2){const pausa=()=>{p.ent2=0;p.pa=1;p.ent=1;son('pito2');guardar();render();};if(de){pvPinta(p,n,r);tPv=setTimeout(pausa,de);}else pausa();return;}
     if(r==='les'&&p.cam&&p.on.some(k=>p.les.includes(k))){pvBorra(p,1);guardar();render();return;}
     if(r&&r!=='agr')guardar();if(r==='roja'||r==='les'){render();return;}
@@ -3429,30 +3437,91 @@ function vPvCam(p,t){
 const slTit=()=>{const s=S.mj&&S.mj.sl,x=s&&(s.ps[s.i]||s.ps[s.ps.length-1]);return!s||!s.k||s.k==='am'?'Amistoso':s.k==='el'?'Eliminatorias':s.k==='rep'?'Repechaje':ui.pvf&&ui.pvf.sx?/grupo/.test(ui.pvf.sx.d)?'Grupos':ui.pvf.sx.d:/grupo/.test(x.d)?'Grupos':x.d;};
 function pvCopa(p){ // cómo quedó la llave
   if(p.c==='sel'){const x=p.sx||{},q=x.pen;return x.camp?`¡Campeones!${q?` ${q[0]} a ${q[1]} en los penales.`:''}`:q?`${q[0]>q[1]?'Pasaron':'Quedaron afuera'}, ${q[0]} a ${q[1]} en los penales.`:'';}
-  const c=S.se.copas[p.c],t=S.mc.club;if(!c)return'';for(const R of(c.ko||[]).slice().reverse())if(R)for(const x of R.ties)if(!x.bye&&(x.a===t&&x.b===p.r||x.b===t&&x.a===p.r)){if(!x.w)return'La llave se define en la vuelta.';const g=x.w===t,q=x.pen&&(x.a===t?x.pen:[x.pen[1],x.pen[0]]);
+  const c=S.se.copas[p.c],t=S.mc.club;if(!c)return p.tn?tnTx(p):'';for(const R of(c.ko||[]).slice().reverse())if(R)for(const x of R.ties)if(!x.bye&&(x.a===t&&x.b===p.r||x.b===t&&x.a===p.r)){if(!x.w)return'La llave se define en la vuelta.';const g=x.w===t,q=x.pen&&(x.a===t?x.pen:[x.pen[1],x.pen[0]]);
     return c.champ===t?`¡Campeones de ${esc(nomComp(p.c))}!${q?` ${q[0]} a ${q[1]} en los penales.`:''}`:g?`Pasaron de ronda${q?`, ${q[0]} a ${q[1]} en los penales`:''}.`:`Quedaron afuera${q?`, ${q[0]} a ${q[1]} en los penales`:''}.`;}
-  return'';
+  return p.tn?tnTx(p):'';
 }
 /* --- la tanda de penales ---
    Si tu partido se definió por penales, antes de la pantalla del final se ve la tanda, tanto si lo jugaste como si lo salteaste.
    El resultado ya lo decidió penales() (o ciPen en la selección): acá no se cambia nada, solo se muestra. La dibuja jugadas.js (mj_penal.js). */
 let TN_EL=null;
-function pvTanda(p){ // [los nuestros, los de ellos], o null si no hubo
-  if(p.c==='sel')return p.sx&&p.sx.pen||null;
-  const c=S.se.copas[p.c],t=S.mc&&S.mc.club;if(!c||p.gm!==p.gr&&!p.ida)return null;
-  for(const R of(c.ko||[]).slice().reverse())if(R)for(const x of R.ties)if(!x.bye&&(x.a===t&&x.b===p.r||x.b===t&&x.a===p.r)){const q=x.pen||p.gm===p.gr&&x.pu;return q?x.a===t?q.slice():[q[1],q[0]]:null;}
-  return null;
+// todos los cruces de una competición, abiertos o cerrados: copas clásicas, copas por etapas y playoffs de liga. n: partidos de cada cruce
+function pvCruces(id){
+  const c=S.se.copas[id],l=S.se.ligas[id],o=[],et=L=>(L&&L.etapas||[]).forEach(e=>{if(e.cup)(e.cup.ko||[]).forEach(R=>R&&R.ties.forEach(t=>o.push({t,n:R.n||1,gv:e.golVis})));if(e.cup&&e.cup.ter)o.push({t:e.cup.ter,n:1});});
+  if(c){et(c.L);(c.ko||[]).forEach((R,r)=>{if(!R)return;const s=((c.plan||{}).slots||[]).find(s=>s.k!=='g'&&s.r===r);R.ties.forEach(t=>o.push({t,n:s?s.legs:1}));});}et(l);return o;
 }
-function tnAbre(){const p=ui.pvf,q=p&&pvTanda(p);if(q)p.tn={pen:q,sem:hash(p.h+p.a+p.f+S.year+q),ok:reduceMov()?1:0};}
-const tnVa=()=>{const p=ui.pvf;return!!(p&&p.tn&&!p.tn.ok);};
+const pvLlave=p=>pvCruces(p.c).filter(({t})=>!t.bye&&(t.a===S.mc.club&&t.b===p.r||t.b===S.mc.club&&t.a===p.r)).pop();
+function pvTanda(p){ // cómo salieron: [los nuestros, los de ellos], o null si no hubo
+  if(p.c==='sel')return p.sx&&p.sx.pen||null;if(!S.mc)return null;
+  const x=pvLlave(p);if(!x)return null;const q=x.n>2?p.gm===p.gr&&x.t.pu:x.t.w&&x.t.pen&&x.t.pen;return q?x.t.a===S.mc.club?q.slice():[q[1],q[0]]:null;
+}
+// terminado el partido y antes de anotarlo: ¿se define por penales?
+function pvVaPen(p){
+  if(p.c==='sel'){const s=S.mj&&S.mj.sl,ci=S.mj&&S.mj.ci;if(!s||!ci||!s.k||s.k==='am'||s.k==='el')return false;if(s.k==='rep'){const q=ci.rp.res[0];return s.i===1&&!!q&&q[0]+p.gm===q[1]+p.gr;}return ci[s.k].st>=3&&p.gm===p.gr;}
+  const x=pvLlave(p);if(!x||x.t.w)return false;if(x.n!==2)return p.gm===p.gr;
+  const t=x.t,l=t.legs[0];if(!l||t.legs[1])return false;const y=t.a===S.mc.club?[p.gm,p.gr]:[p.gr,p.gm];return l[0]+y[0]===l[1]+y[1]&&!(x.gv&&l[0]!==y[1]);
+}
+const pvVp=p=>{if(!pvVaPen(p))return 0;const x=p.c!=='sel'&&pvLlave(p);return x?x.n:1;}; // cuántos partidos tiene la llave, si se va a penales
+const tnTx=p=>{const[a,b]=p.tn.pen,g=a>b;return`${p.tn.se?g?'Se lo llevaron':'Lo perdieron':g?'Pasaron':'Quedaron afuera'}, ${a} a ${b} en los penales.`;};
+/* --- la tanda que se juega (Mi jugador) ---
+   Se juega antes de anotar el partido: el resultado queda en p.tp y penales() (o la selección) usa ese. p.tj guarda lo que va saliendo, así cerrar el juego no la reinicia.
+   Los de los demás entran 74 de cada 100, un poco más o menos según el nivel. Los tuyos dependen de dónde le pegues, de tu remate y de si el golero adivina;
+   si sos golero, de que adivines el lado y de tus reflejos. Medido con t_tanbal.py. */
+const TJ_P=.740,tjDif=p=>Math.max(-25,Math.min(25,S.teams[S.mc.club].lv-S.teams[p.r].lv))*.0013;
+const tjToca=p=>!!(S.mj&&p&&p.mj&&!p.mj.no&&p.st==='fin'&&p.on.includes(p.mj.k)&&!p.vac.includes(p.on.indexOf(p.mj.k))&&!p.les.includes(p.mj.k)&&!p.ro.some(r=>r[0]===p.mj.k)&&pvVaPen(p));
+const tjArq=()=>S.mj.pu===0;
+function tjSig(L,x){ // a quién le toca, o null si ya se definió
+  const g=[0,0],n=[0,0];for(const[e,s]of L){g[e]+=s;n[e]++;}
+  if(n[0]<=5&&n[1]<=5&&!(n[0]===5&&n[1]===5)){for(const e of[0,1])if(g[e]>g[1-e]+5-n[1-e])return null;}else if(n[0]===n[1]&&g[0]!==g[1])return null;
+  return{e:L.length%2?1-x:x,n:n[L.length%2?1-x:x]};
+}
+const tjLado=r=>r<.4?1:r<.8?-1:0,tjQ=k=>mjLim((S.mj.q[k]||50)-(p=>p?Math.max(0,40-pvPiernas(p,p.mj.k))*.15:0)(pvA()),10,99);
+/* patear: [chance de errar el arco, chance de que la ataje si el golero va para ahí] */
+function tjTiro(z,r){return!z.lado?z.alto?[.120-r*.0007,.750]:[.015,.950]:z.alto?[mjLim(.420-r*.0036,.05,.4),.140]:[mjLim(.180-r*.0016,.02,.17),mjLim(.620-r*.0034,.25,.6)];}
+const tjTx=z=>{const m=tjTiro(z,tjQ('rem'))[0];return m<.040?'Fácil':m<.110?'Parejo':m<.250?'Difícil':'Muy difícil';};
+function tjNuevo(p){return{x:Math.random()<.5?0:1,L:[],sem:hash(p.h+p.a+p.f+S.year+Math.random()),pre:Math.random()<.5?1:-1,u:[]};}
+function tjRes(q,gk){ // lo que pasa cuando pateás: q = zona
+  const[m,s]=tjTiro(q,tjQ('rem'));if(Math.random()<m)return{que:Math.random()<.35?'palo':'afuera',gk};if(gk===q.lado&&Math.random()<s)return{que:'ataja',gk};return{que:'gol',gk};
+}
+// el golero rival tiene un lado preferido, y se avisa
+const tjGk=tj=>{const r=Math.random();return r<.500?tj.pre:r<.720?0:-tj.pre;};
+function tjPlan(p,e){ // un tiro de otro
+  const g=Math.random()<TJ_P+(e?-1:1)*tjDif(p),r=Math.random(),l=tjLado(Math.random()),que=g?'gol':r<.620?'ataja':r<.840?'afuera':'palo',x=Math.random();
+  return{que,lado:l,alto:Math.random()<.4,gk:que==='ataja'?l:que==='gol'?!l?(x<.5?1:-1):x<.560?-l:x<.930?l:0:x<.6?-l||1:l||-1};
+}
+/* atajar: el que patea ya eligió; la pista acierta más y llega antes cuanto mejores son tus reflejos */
+function tjArqTiro(p,tj){const r=tjQ('ref'),l=tjLado(Math.random()),ok=Math.random()<mjLim(.400+r*.0025,.4,.66),o=[1,0,-1].filter(x=>x!==l);tj.pi=ok?l:o[Math.random()<.5?0:1];return{lado:l,alto:Math.random()<.35,que:Math.random()<.080?(Math.random()<.3?'palo':'afuera'):'gol',pista:mjLim(.780-r*.0058,.18,.6)};}
+function tjAtaja(p,z,plan){const r=tjQ('ref');if(plan.que!=='gol')return{que:plan.que,gk:z.lado};const s=!plan.lado?.880:mjLim(.200+r*.0045-(plan.alto||plan.z>.9?.10:0)+tjDif(p)*2,.1,.75);return z.lado===plan.lado&&Math.random()<s?{que:'ataja',gk:z.lado,q:Math.random()<.4}:{que:'gol',gk:z.lado};}
+function tjVivo(p){
+  const tj=p.tj;return{L:tj.L,sig:L=>{const q=tjSig(L,tj.x);if(!q)return null;const N=p.tnA[0].pat.length;return{e:q.e,yo:tjArq()?q.e===1?'arq':null:q.e===0&&q.n%N===p.tnA[0].yo?'pat':null};},plan:(i,e)=>tjPlan(p,e),arq:()=>tjArqTiro(p,tj),
+    elige:(k,i,z,plan)=>k==='pat'?tjRes(z,tjGk(tj)):tjAtaja(p,z,plan),
+    hecho:(L,x)=>{tj.L=L;if(x.yo){tj.u.push([x.yo,x.que]);const b=p.mj,bien=x.yo==='pat'?x.s:x.que==='ataja';if(x.yo==='pat'){b.t+=bien?1.5:-2.5;b.h+=bien?3:-6;}else if(bien){b.t+=2.5;b.h+=6;}}guardarYa();}};
+}
+// si la salteás, lo que falta se sortea; los tuyos también, con tus números y una zona cualquiera
+function tjResto(p){const tj=p.tj;for(let i=0;i<80;i++){const q=tjSig(tj.L,tj.x);if(!q)break;const N=p.tnA?p.tnA[0].pat.length:10,yo=tjArq()?q.e===1:q.e===0&&q.n%N===(p.tnA?p.tnA[0].yo:-1);let s;
+  if(!yo)s=tjPlan(p,q.e).que==='gol';else if(tjArq()){const a=tjArqTiro(p,tj);s=tjAtaja(p,{lado:tjLado(Math.random())},{...a,z:a.alto?1.2:.3}).que==='gol';}else s=tjRes({lado:tjLado(Math.random()),alto:Math.random()<.4},tjGk(tj)).que==='gol';
+  tj.L=[...tj.L,[q.e,s?1:0]];}}
+function tjCierra(p){ // terminó: queda el resultado y sigue todo como siempre
+  if(!p.tj||p.tp)return;tjResto(p);p.tp=[0,1].map(e=>p.tj.L.filter(x=>x[0]===e&&x[1]).length);
+  const u=p.tj.u;if(u.length){const pa=u[0][0]==='pat',n=u.filter(x=>x[1]===(pa?'gol':'ataja')).length,tx=pa?n===u.length?'Tu penal, adentro':n?`Metiste ${n} de ${u.length} penales`:{ataja:'Te atajaron el penal',afuera:'Tu penal se fue afuera',palo:'Tu penal dio en el palo'}[u[0][1]]:n?`Atajaste ${n===1?'un penal':n+' penales'}`:'No atajaste ninguno';
+    p.mj.j.push([pvM(p),tx,'En la tanda',n?pa?'bien':'bien':'mal']);if(p.no&&p.no[p.mj.k])p.no[p.mj.k]=+mjLim(p.no[p.mj.k]+(pa?n===u.length?.2:-.4:n*.4-.1),2.5,10).toFixed(1);}
+  p.vp=pvVp(p);ui.pvf=pvCierra();p.tn={pen:p.tp,se:p.vp>2,sem:p.tj.sem,ok:0,vi:1};
+}
+// terminó el partido: si te toca, primero se juega la tanda; si no, se anota y se mira
+function pvTermina(){
+  const p=pvA();if(p.tj||tjToca(p)){if(!p.tj){p.tj=tjNuevo(p);son('pito3');guardarYa();}return;}
+  p.vp=pvVp(p);ui.pvf=pvCierra();tnAbre();sonFinal();
+}
+function tnAbre(){const p=ui.pvf,q=p&&p.vp&&pvTanda(p);if(q)p.tn={pen:q,se:p.vp>2,sem:hash(p.h+p.a+p.f+S.year+q),ok:reduceMov()?1:0};}
+const tnP=()=>{const p=ui.pvf||pvA();return p&&(p.tn&&!p.tn.ok||p.tj&&!p.tp)?p:null;},tnVa=()=>!!tnP();
 // los que patean: primero el elegido, después los de arriba. Solo los que terminaron en la cancha
 function tnPat(p){
   const sl=mcSlots(p.fo),y=S.mj?mjK():null,car=n=>hash(n)%16,no=k=>p.ro.some(r=>r[0]===k)||p.les.includes(k),pt=(S.mc.tac||{}).pen,ps={A:0,M:12,D:24};
   const L=p.on.map((k,i)=>({k,g:sl[i]&&sl[i][3]===0,j:k&&mcJ(k)})).filter(x=>x.j),A=L.filter(x=>!x.g&&!no(x.k)).sort((a,b)=>(b.k===pt)-(a.k===pt)||(ps[a.j[2]]??30)-a.j[5]*.6-(ps[b.j[2]]??30)+b.j[5]*.6);
-  const i=A.findIndex(x=>x.k===y);if(i>3)A.splice(3,0,A.splice(i,1)[0]);
+  const i=A.findIndex(x=>x.k===y);if(i>2)A.splice(2,0,A.splice(i,1)[0]);
   const f=x=>({nom:pvAp(x.k),num:x.j[1],car:x.k===y?S.mj.c%16:car(x.j[0])}),g=L.find(x=>x.g)||L[0];
   const r=j=>({nom:apellidoJ(j[0],j[3]),num:j[1],car:car(j[0])}),B=p.ri.on.map(o=>o.j),h=B.find(j=>j[2]==='P')||B[0];
-  return[{pat:A.length?A.map(f):[f(g)],arq:f(g)},{pat:B.filter(j=>j!==h).sort((a,b)=>(ps[a[2]]??30)-a[5]*.6-(ps[b[2]]??30)+b[5]*.6).map(r),arq:r(h)}];
+  return[{pat:A.length?A.map(f):[f(g)],arq:f(g),yo:A.findIndex(x=>x.k===y)},{pat:B.filter(j=>j!==h).sort((a,b)=>(ps[a[2]]??30)-a[5]*.6-(ps[b[2]]??30)+b[5]*.6).map(r),arq:r(h)}];
 }
 // los puntitos: cinco por lado; en la muerte súbita se ven los últimos cinco
 function tnPts(L,e,n){const v=L.slice(0,n).filter(x=>x[0]===e).map(x=>x[1]),a=Math.max(0,v.length-5,Math.floor((n-1)/2)+1-5);return`<div class="tn-p" role="img" aria-label="${v.map(x=>x?'gol':'errado').join(', ')||'todavía no patearon'}">${[0,1,2,3,4].map(i=>{const q=v[a+i];return`<i class="${q==null?'':q?'pt-si':'pt-no'}"></i>`;}).join('')}</div>`;}
@@ -3460,24 +3529,31 @@ function tnCab(p,L,n,g){ // el de local a la izquierda, como en todo el partido
   const t=S.mc.club,lado=(q,e,d)=>{const N=nombre(q),x=`<div><b class="${N.length>15?'xl':N.length>10?'l':''}">${esc(N)}</b>${tnPts(L,e,n)}</div>`;return`<div class="pt-e${d?' d':''}">${d?x+dot(q):dot(q)+x}</div>`;},r=p.loc?g:[g[1],g[0]];
   return`<div class="pt-m">${p.loc?lado(t,0,0):lado(p.r,1,0)}<div class="pt-r"><b class="num">${r[0]} - ${r[1]}</b><small>Penales</small></div>${p.loc?lado(p.r,1,1):lado(t,0,1)}</div>`;
 }
-const vTanda=p=>`<div class="ptd jg tnd" id="tnj"><canvas class="pr-li" role="img" aria-label="La tanda de penales"></canvas>${pvCab('',`<span class="tn-r">Terminó ${pvRes(p)}</span>`,'<button class="btn" data-act="pvTn">Saltear</button>')}<div class="tn-c">${tnCab(p,[],0,[0,0])}</div><div class="tn-q" aria-live="polite"></div><div class="jg-fr" role="status"><div class="jg-fo"><i class="jg-f1"></i><i class="jg-f2"></i></div><div class="jg-tx"></div></div><button class="btn prim pr-sig" data-act="pvTn">Seguir</button></div>`;
+const vTanda=p=>`<div class="ptd jg tnd" id="tnj"><canvas class="pr-li" role="img" aria-label="La tanda de penales"></canvas>${pvCab('',`<span class="tn-r">Terminó ${pvRes(p)}</span>`,'<button class="btn" data-act="pvTn">Saltear</button>')}<div class="tn-c">${tnCab(p,[],0,[0,0])}</div><div class="tn-z"></div><div class="tn-q" aria-live="polite"></div><div class="jg-fr" role="status"><div class="jg-fo"><i class="jg-f1"></i><i class="jg-f2"></i></div><div class="jg-tx"></div></div><button class="btn prim pr-sig" data-act="pvTn">Seguir</button></div>`;
 const TN_NO={ataja:'La atajó',afuera:'Afuera',palo:'Al palo'};
 function tnMonta(){
-  const V=$('#tnj'),p=ui.pvf;if(!V||!tnVa()){if(TN_EL){try{Jugadas.tandaSaca();}catch(e){}TN_EL=null;}return;}
+  const V=$('#tnj'),p=tnP();if(!V||!p){if(TN_EL){try{Jugadas.tandaSaca();}catch(e){}TN_EL=null;}return;}
   if(TN_EL&&TN_EL.p===p){if(V!==TN_EL)V.replaceWith(TN_EL);return;}
-  const nada=()=>{if(ui.pvf===p&&tnVa()){p.tn.ok=1;render();}};
+  const nada=()=>{if(tnP()===p){tjCierra(p);p.tn.ok=1;render();}};
   if(!mjHay()||!Jugadas.tanda){if(!V.dataset.e){V.dataset.e=1;mjCarga().then(()=>{if(mjHay()&&Jugadas.tanda)tnMonta();else nada();});}return;}
-  TN_EL=V;V.p=p;const[A,B]=tnPat(p),q=p.tn.pen,C=V.querySelector('.tn-c'),Q=V.querySelector('.tn-q');
-  try{const X=Jugadas.tanda(V,{mio:{kit:mjKit(S.mc.club),...A},riv:{kit:mjKit(p.r),...B},pen:q,sem:p.tn.sem,
+  TN_EL=V;V.p=p;const[A,B]=tnPat(p),vi=!!p.tj&&!p.tp,q=vi?null:p.tn.pen,C=V.querySelector('.tn-c'),Q=V.querySelector('.tn-q'),Z=V.querySelector('.tn-z');p.tnA=[A,B];Object.defineProperty(p,'tnA',{enumerable:false});
+  try{const X=Jugadas.tanda(V,{mio:{kit:mjKit(S.mc.club),...A},riv:{kit:mjKit(p.r),...B},...(vi?{vivo:tjVivo(p)}:{pen:q}),sem:vi?p.tj.sem:p.tn.sem,quieto:reduceMov()?1:0,
+    pide:k=>tjZonas(V,Z,p,k),pista:()=>{const b=Z.querySelector(`[data-l="${p.tj.pi}"]`);b&&b.classList.add('pis');const m=Q.querySelector('small');if(m)m.textContent=`Parece que va ${p.tj.pi?p.tj.pi>0?'a la izquierda':'a la derecha':'al medio'}`;},mueve:()=>tjPone(V,Z),
     suena:(k,e)=>k==='patea'?son('patea',{v:.9,vel:1}):k==='gol'?sonPasa(e?'contra':'gol'):e?sonPasa('gol'):sonPasa('uh',{ya:1}),
     cambia:x=>{const fue=x.k==='fue',n=x.i+(fue?1:0);C.innerHTML=tnCab(p,x.L,n,x.g);
-      Q.className='tn-q'+(x.e?' d':'')+(fue?x.s!==x.e?' si':' no2':'');Q.innerHTML=`<b>${fue?x.s?'¡Gol!':TN_NO[x.que]+(x.que==='ataja'?' '+esc(x.arq.nom):''):esc(x.quien.nom)}</b><small>${fue?esc(x.quien.nom):esc(nombre(x.e?p.r:S.mc.club))}</small>`;},
-    fin:()=>{const g=q[0]>q[1],co=/^¡Campeones/.test(pvCopa(p)),[a,b]=colores(S.teams[g?S.mc.club:p.r]),F=V.querySelector('.jg-fr');F.style.setProperty('--c1',a);F.style.setProperty('--c2',b);
-      V.querySelector('.jg-tx').innerHTML=`<strong>${co?'¡Campeones!':g?'¡Pasaron!':'Quedaron afuera'}</strong><p>${q[0]} a ${q[1]} en los penales</p>`;V.className='ptd jg tnd jv-fin '+(g?'jv-gol':'jv-con');Q.className='tn-q no';
+      if(!x.yo||fue)Z.innerHTML='';const tuyo=x.yo&&!fue;Q.className='tn-q'+(x.e?' d':'')+(fue?x.s!==x.e?' si':' no2':'');Q.innerHTML=tuyo?x.yo==='pat'?`<b>Te toca patear</b><small>El golero suele ir a la ${p.tj.pre>0?'izquierda':'derecha'}</small>`:`<b>Te toca atajar</b><small>Patea ${esc(x.quien.nom)}. Elegí antes de que le pegue</small>`:`<b>${fue?x.s?'¡Gol!':x.yo==='arq'&&x.que==='ataja'?'¡La atajaste!':TN_NO[x.que]+(x.que==='ataja'?' '+esc(x.arq.nom):''):esc(x.quien.nom)}</b><small>${fue?esc(x.quien.nom):esc(nombre(x.e?p.r:S.mc.club))}</small>`;},
+    fin:()=>{if(vi)tjCierra(p);const q=p.tn.pen,g=q[0]>q[1],co=/^¡Campeones/.test(pvCopa(p)),[a,b]=colores(S.teams[g?S.mc.club:p.r]),F=V.querySelector('.jg-fr');F.style.setProperty('--c1',a);F.style.setProperty('--c2',b);
+      V.querySelector('.jg-tx').innerHTML=`<strong>${co?'¡Campeones!':p.tn.se?g?'¡Se lo llevaron!':'Lo perdieron':g?'¡Pasaron!':'Quedaron afuera'}</strong><p>${q[0]} a ${q[1]} en los penales</p>`;V.className='ptd jg tnd jv-fin '+(g?'jv-gol':'jv-con');Q.className='tn-q no';
       if(co)setTimeout(()=>{son('campeon');sonCalla(10);},400);p.tn.so=1;}});
-    V.x=X;V.addEventListener('click',e=>{if(!e.target.closest('button'))X.toca();});
+    V.x=X;V.addEventListener('click',e=>{const b=e.target.closest('.tn-z button');if(b){e.stopPropagation();const z={lado:+b.dataset.l,alto:b.dataset.a==='1'};Z.querySelectorAll('button').forEach(q=>q.classList.toggle('eli',q===b));Z.classList.add('ya');son('toca',{v:.8});X.elige(z);return;}if(!e.target.closest('button'))X.toca();});
   }catch(e){console.error(e);nada();}
 }
+// las zonas del arco para tocar: seis para patear, tres para atajar
+function tjZonas(V,Z,p,k){
+  const L=[[1,'izquierda'],[0,'medio'],[-1,'derecha']],b=(l,n,a)=>`<button data-l="${l}" data-a="${a}" aria-label="${k==='pat'?`${a?'Arriba':'Abajo'}, ${n}`:n[0].toUpperCase()+n.slice(1)}"><span>${k==='pat'?tjTx({lado:l,alto:!!a}):n[0].toUpperCase()+n.slice(1)}</span></button>`;
+  Z.className='tn-z '+k;Z.innerHTML=k==='pat'?[1,0].flatMap(a=>L.map(([l,n])=>b(l,n,a))).join(''):L.map(([l,n])=>b(l,n,0)).join('');requestAnimationFrame(()=>tjPone(V,Z));
+}
+function tjPone(V,Z){const X=V.x;if(!X||!Z.firstChild)return;const a=X.arco();Object.assign(Z.style,{left:a.x+'px',top:a.y+'px',width:a.w+'px',height:a.h+'px'});}
 function vPvFin(p,t){
   const d=p.gm-p.gr,dif=S.teams[t].lv-S.teams[p.r].lv,cop=pvCopa(p),N=Object.entries(p.no||{}).filter(([k])=>mcJ(k)).sort((a,b)=>b[1]-a[1]),fa=(p.fa||[]).filter(f=>mcJ(f[0])),P=plantel(p.r,S.se.year);
   const s=(k,i)=>p.ro.some(r=>r[0]===k)?'Expulsado':p.les.includes(k)?'Se lesionó':!i?'La figura':p.en[k]>0&&(p.gx||{})[k]?'Entró y la metió':p.no[k]<5.2?'Le costó':'';
@@ -3487,12 +3563,12 @@ function vPvFin(p,t){
 }
 function pvAct(a,v){
   const p=pvA();
-  sonCtx();if(a==='pvTn'){const q=ui.pvf;if(q&&q.tn){q.tn.ok=1;if(!q.tn.so&&/^¡Campeones/.test(pvCopa(q))){son('campeon');sonCalla(10);}}return true;}if(a==='pvSeg'){pvSigue();mjTrasPartido();guardar();return true;}if(!p)return true;
+  sonCtx();if(a==='pvTn'){if(!ui.pvf&&p&&p.tj)tjCierra(p);const q=ui.pvf;if(q&&q.tn){q.tn.ok=1;if(!q.tn.so&&/^¡Campeones/.test(pvCopa(q))){son('campeon');sonCalla(10);}}return true;}if(a==='pvSeg'){pvSigue();mjTrasPartido();guardar();return true;}if(!p)return true;
   switch(a){
     case'pvSale':delete S.mc.pv;ui.tab='mcSem';guardar();return true;
     case'pvEq':delete S.mc.pv;ui.tab='mcEq';ui.estT='once';ui.mcSel=null;guardar();return true;
     case'pvIr':if(pibDebuta(p,null))return true;p.st='viv';p.pa=0;sonCtx();son('pito');guardar();return true;
-    case'pvYa':case'pvFin':pvSolo(p);ui.pvf=pvCierra();tnAbre();sonFinal();return true;
+    case'pvYa':case'pvFin':pvSolo(p);pvTermina();return true;
     case'pvInicio':p.pa=1;ui.tab='inicio';guardar();return true;
     case'pvPau':p.pa=p.pa?0:1;if(!p.pa&&p.ent){p.ent=0;ui.pve=null;son('pito');}return true;
     case'pvAct':pvOrden(p,+v);return true;case'pvDu':pvResponde(p,v);guardar();return true;case'pvLa':p.la=p.la===+v?0:+v;guardar();return true;case'pvAb':ui.pve=ui.pve===v?null:v;return true;case'pvEl':if(p.ent){if(ui.pve==='fo')pvArma(p,v);else pvIdea(p,v);}ui.pve=null;guardar();return true;case'pvCh':if(p.ent&&!p.ch&&CHARLA[v])pvCharla(p,v);guardar();return true;
@@ -3920,7 +3996,7 @@ function mjTic(ms=0){
   clearTimeout(tPv);const p=pvA(),va=!!p&&p.st==='viv'&&!p.pa&&!!$('.ptd.viv');sonFondo();if(!va)return;
   tPv=setTimeout(()=>{const p=pvA();if(!p||p.st!=='viv'||p.pa||!$('.ptd.viv'))return;const n=p.ev.length,on=p.on.join(),g0=p.gm,g1=p.gr;let r=pvCon(()=>mjMin(p));if(r!=='jug'&&p.gm>g0)r='gol';else if(r!=='jug'&&p.gr>g1)r='golr';const de=r==='gol'?2800:r==='golr'?2000:r==='agr'?700:0;
     if(r==='jug'){guardarYa();render();return;}if(r==='gol'||r==='golr')sonPasa(r==='gol'?'gol':'contra');else sonMinuto(p,n);
-    if(p.st==='fin'){const fin=()=>{ui.pvf=pvCierra();tnAbre();sonFinal();render();};if(de){pvPinta(p,n,r);tPv=setTimeout(fin,de);}else fin();return;}
+    if(p.st==='fin'){const fin=()=>{pvTermina();render();};if(de){pvPinta(p,n,r);tPv=setTimeout(fin,de);}else fin();return;}
     if(r==='ent'||p.ent2){const pausa=()=>{p.ent2=0;p.pa=1;p.ent=1;son('pito2');guardar();render();};if(de){pvPinta(p,n,r);tPv=setTimeout(pausa,de);}else pausa();return;}
     // un cambio redibuja la pantalla: si en ese minuto hubo gol, primero se ve el festejo entero
     if(p.on.join()!==on){guardar();if(de){pvPinta(p,n,r);tPv=setTimeout(()=>{if(pvA()===p&&$('.ptd.viv'))render();},de);}else render();return;}if(r&&r!=='agr')guardar();pvPinta(p,n,r);mjTic(de);},PV_MS+ms);
@@ -4295,8 +4371,8 @@ function ciProx(s){
 function ciAnota(s,x){ // x.res = [los míos, los de ellos]
   const ci=S.mj.ci,p=S.mj.p,[a,b]=x.res;
   if(s.k==='el'){const j=2*ci.V.indexOf(s.w)+s.i,f=ci.fx[j].find(f=>f[0]===p||f[1]===p);[f[2],f[3]]=f[0]===p?[a,b]:[b,a];ciJor(ci,j);if(s.i===1&&s.w===ci.V[ci.V.length-1])ciClasifica(ci);}
-  else if(s.k==='rep'){ci.rp.res[s.i]=[a,b];if(s.i===1){const q=ci.rp.res;if(q[0][0]+a===q[0][1]+b)x.pen=ci.rp.pen=ciPen();ciRepCierra(ci);}}
-  else{const t=ci[s.k],f=torMio(t,p),l=f[0]===p;[f[2],f[3]]=l?[a,b]:[b,a];if(t.st>=3&&a===b){x.pen=ciPen();[f[4],f[5]]=l?x.pen:[x.pen[1],x.pen[0]];}
+  else if(s.k==='rep'){ci.rp.res[s.i]=[a,b];if(s.i===1){const q=ci.rp.res;if(q[0][0]+a===q[0][1]+b)x.pen=ci.rp.pen=x.tp||ciPen();ciRepCierra(ci);}}
+  else{const t=ci[s.k],f=torMio(t,p),l=f[0]===p;[f[2],f[3]]=l?[a,b]:[b,a];if(t.st>=3&&a===b){x.pen=x.tp||ciPen();[f[4],f[5]]=l?x.pen:[x.pen[1],x.pen[0]];}
     torAvanza(t);if(!torMio(t,p)){torTodo(t);if(t.camp===p){const e=S.mj.se;(e.tit=e.tit||[]).push([t.y,t.n.replace(/ \d+$/,'')]);x.camp=1;}}}
 }
 /* --- lo que se ve --- */
@@ -4462,7 +4538,7 @@ function slCierra(){ // terminó uno: lo que te dejó, sin tocar el campeonato
   const M=S.mj,s=M.sl,m=S.mc,p=m.pv,x=s.ps[s.i],k=mjK();delete m.pv;clearTimeout(tPv);
   mjPartido('sel',p,Math.sign(p.gm-p.gr));for(const q in p.en)if(q!==k&&m.en[q]!=null)m.en[q]=Math.max(20,Math.round(m.en[q]-15*pvJugo(p,q)/90));
   if(p.les.includes(k)){s.le=1+Math.floor(Math.pow(Math.random(),2)*9*ecMedico());m.les[k]=S.se.fecha+s.le+1;}
-  x.res=[p.gm,p.gr];x.g=p.go.filter(g=>!g[0]&&g[1]===k).length;x.j=p.en[k]!=null?1:0;x.L=null;p.sx={k:s.k,d:x.d};if(s.k&&s.k!=='am'){ciAnota(s,x);p.sx.pen=x.pen;p.sx.camp=x.camp;s.i++;ui.torL=null;slOtro();}else s.i++;return p;
+  x.res=[p.gm,p.gr];x.tp=p.tp||null;x.g=p.go.filter(g=>!g[0]&&g[1]===k).length;x.j=p.en[k]!=null?1:0;x.L=null;p.sx={k:s.k,d:x.d};if(s.k&&s.k!=='am'){ciAnota(s,x);p.sx.pen=x.pen;p.sx.camp=x.camp;s.i++;ui.torL=null;slOtro();}else s.i++;return p;
 }
 function slSale(){ // de vuelta al club
   const M=S.mj,s=M.sl,c=s.c;
@@ -5227,7 +5303,7 @@ function tiFija(k,mio,fn){ // los partidos de los demás: la primera vez se anot
   const r=fn();(TI_R.m[k]=TI_R.m[k]||[]).push(JSON.parse(JSON.stringify(r)));return r;
 }
 function jugar(h,a,neutral){return tiFija('j'+h+'|'+a,mcMio(h)||mcMio(a),()=>jugar0(h,a,neutral));}
-function penales(a,b){return tiFija('p'+a+'|'+b,mcMio(a)||mcMio(b),()=>penales0(a,b));}
+function penales(a,b){const p=PV_H[0],m=S.mc&&S.mc.club;if(p&&p.tp&&(a===m&&b===p.r||b===m&&a===p.r)){const q=a===m?p.tp:[p.tp[1],p.tp[0]];return{w:q[0]>q[1]?a:b,pen:q.slice()};}return tiFija('p'+a+'|'+b,mcMio(a)||mcMio(b),()=>penales0(a,b));}
 function tiPartido(cid,h,a,gh,ga){
   if(TI_P&&TI_R)TI_P.u=[cid,h,a,gh,ga];const m=S.mc;
   if(m.inf)for(const k in m.inf){const q=m.inf[k];if(q.h<=S.se.fecha){delete m.inf[k];continue;}if(m.on.includes(k)&&!mcLes(k)&&Math.random()<.3){const d=Math.ceil((q.h-S.se.fecha)*.5+q.d*.8);m.les[k]=S.se.fecha+d;m.nov.unshift({k:'les',j:k,d,re:1});delete m.inf[k];}}

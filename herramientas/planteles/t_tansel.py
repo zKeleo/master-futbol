@@ -9,7 +9,7 @@ async def c(pg,ev,foto):
         k=await ev("()=>S.mj.sl&&S.mj.sl.k")
         if not k: await ev("()=>{S.mj.ver=null;jugarFecha();ui.rev=null}");continue
         if k not in('cc','mu'): await ev("()=>{slSimula();render()}");continue
-        r=await ev("""()=>{for(let n=0;n<12;n++){slIr();const p=S.mc&&S.mc.pv;if(!p)continue;const x=S.mj.sl.ps[S.mj.sl.i];if(!/grupo/.test(x.d||'')){p.gm=p.gr=1;const v=pvMin;pvSolo(p);p.gm=p.gr;ui.pvf=pvCierra();tnAbre();render();return[x.d,JSON.stringify(ui.pvf.tn),pvCopa(ui.pvf),S.mj.sl.ps.map(x=>x.r+(x.pen||'')).join()];}pvSolo(p);if(p.gm<=p.gr)p.gm=p.gr+1;slCierra();slSigue();if(!S.mj.sl)return 'x'}return 'nada'}""")
+        r=await ev("""()=>{for(let n=0;n<12;n++){slIr();const p=S.mc&&S.mc.pv;if(!p)continue;const x=S.mj.sl.ps[S.mj.sl.i];if(!/grupo/.test(x.d||'')){p.gm=p.gr=1;const v=pvMin;pvSolo(p);p.gm=p.gr;pvTermina();render();const u=ui.pvf||pvA();return[x.d,JSON.stringify(u.tn||u.tj),ui.pvf?pvCopa(u):"se juega",S.mj.sl.ps.map(x=>x.r+(x.pen||'')).join()];}pvSolo(p);if(p.gm<=p.gr)p.gm=p.gr+1;slCierra();slSigue();if(!S.mj.sl)return 'x'}return 'nada'}""")
         print(k,r)
         if isinstance(r,list): break
     await pg.wait_for_timeout(1500);await foto('tan-1');await pg.click('.pt-cab [data-act=pvTn]');await foto('tan-2');await pg.click('[data-act=pvSeg]');await foto('tan-3')
