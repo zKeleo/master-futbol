@@ -503,3 +503,17 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - **Hoy el juego trae adentro**: `PACK_BASE` y otros nombres (193 clubes reales), la tabla de camisetas `KIT_T` (1.607 clubes), `datos26*.txt`, `puestos.txt` y la lista de paquetes de `zKeleo/master-futbol-paquetes`, repo público con escudos y jugadores reales. Todo eso tiene que salir de la versión de la tienda.
 - Ya existe: importar por archivo o link (`packArchivo`, `packLink`), exportar (`exportarPack`), crear torneos propios y `packInventado()`.
 
+
+## Tanda de penales (para la v63, sin publicar)
+
+- Si tu partido se define por penales (Mi club, Mi jugador y la selección), antes de la pantalla del final se ve la tanda, jugándolo o salteándolo. Tocar la cancha adelanta; "Saltear" va al final.
+- El resultado lo siguen decidiendo `penales()` y `ciPen()`: `mitanda.js` y `mj_penal.js` solo arman un orden de tiros que dé ese tanteo. No cambia el equilibrio.
+- `mj_penal.js` (dentro de `jugadas.js`): cámara detrás del pateador, `orden`, `tiro` (gol, atajada, afuera, palo) y `tanda`. `mitanda.js`: quién patea (el elegido para los penales va primero), puntitos, cartel y final.
+- El marcador del final dice "3 - 2 en penales" y el detalle de las llaves también los muestra. En las series al mejor de varios queda guardado en `t.pu`.
+- Con "reducir movimiento" o sin la animación bajada, se pasa directo al final con el resultado.
+- Pruebas: `t_tanda.py ANCHOxALTO`, `t_tansel.py`.
+
+## Mundo inventado (a medias)
+
+- `herramientas/planteles/mundo/arma_formatos.py` saca de los paquetes solo los formatos, sin nombres reales (`formatos.json`). Revisar: el control todavía encuentra "MLS" y "MTN". Falta el generador de nombres, colores, camisetas y jugadores.
+- Antes de sacar nada del juego base, guardar el paquete Mundo completo en un solo archivo.

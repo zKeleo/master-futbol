@@ -18,7 +18,7 @@ cab='''/* Mi jugador: las jugadas (se baja solo al usar este modo). Lo arma herr
    Movimientos: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
    Jugadas basadas en SkillCorner Open Data (github.com/SkillCorner/opendata). Licencia:
 '''+open('/home/claude/mocap/jugadas/datos/LICENSE').read().replace('*/','')+'*/\n'
-js=cab+campo+';\n'.join(r(f) for f in('mj_fig3d.js','mj_captura.js','mj_mueve.js','mj_2d.js','mj_guion.js','mj_lienzo.js','mj_decide.js'))+';\nconst mjCss='+json.dumps(r('mj_ui.css'))+';\n'+r('mj_ui.js')
+js=cab+campo+';\n'.join(r(f) for f in('mj_fig3d.js','mj_captura.js','mj_mueve.js','mj_2d.js','mj_guion.js','mj_lienzo.js','mj_decide.js'))+';\nconst mjCss='+json.dumps(r('mj_ui.css'))+';\n'+r('mj_ui.js')+'\n'+r('mj_penal.js')
 open(O+'jugadas.js','w').write(js)
 s=open('/home/claude/guion/guiones.json').read().strip();J=json.loads(s) if s[0]=='[' else [json.loads(l) for l in s.split('\n') if l.strip()]
 n=lambda v:[n(x) for x in v] if isinstance(v,list) else {k:n(x) for k,x in v.items()} if isinstance(v,dict) else round(v,2) if isinstance(v,float) else v

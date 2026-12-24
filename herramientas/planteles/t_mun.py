@@ -14,6 +14,7 @@ async def c(pg,ev,foto):
     async def juega():
         await pg.click('[data-act=mjIrS]');await pg.wait_for_timeout(120)
         if await pg.query_selector('[data-act=pvIr]'): await pg.click('[data-act=pvIr]');await pg.click('[data-act=pvFin]');await pg.wait_for_timeout(80)
+        if await pg.query_selector('.pt-cab [data-act=pvTn]'): await pg.click('.pt-cab [data-act=pvTn]');await pg.wait_for_timeout(80)
         if await pg.query_selector('[data-act=pvSeg]'): await pg.click('[data-act=pvSeg]');await pg.wait_for_timeout(80)
     vio=set();tit=None
     for v in range(30):
