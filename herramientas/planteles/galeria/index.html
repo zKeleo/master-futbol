@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jugadas de partidos reales</title>
+<meta name="claude:search" content="Visor de las 59 jugadas de fútbol del modo Mi jugador de Master Fútbol. Se elige una jugada de la lista, numeradas y separadas en delantero, volante, defensa y golero, y los futbolistas dibujados la hacen en la cancha. En cada una se puede ver la jugada real o las tres decisiones posibles, saliendo bien o mal, y en cámara lenta. Fondo azul oscuro, cancha verde y detalles en verde lima.">
+<style>
+@font-face{font-family:Saira;src:url(saira.woff2) format("woff2");font-weight:800}
+:root{color-scheme:dark;--fondo:#0E1A36;--panel:#172548;--sel:#2A3F70;--linea:#26355C;--texto:#F2F4F8;--suave:#A7B2C8;--lima:#C6F04D;--tit:Saira,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--fondo);color:var(--texto);font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:100dvh;display:grid;grid-template:"ver lista" minmax(0,1fr) "con lista" auto / minmax(0,1fr) clamp(214px,27vw,330px)}
+</style></head><body><main id="app">
+<style>
+#ver{grid-area:ver;position:relative;overflow:hidden;background:#164F38}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tit{position:absolute;left:14px;top:12px;isolation:isolate;padding:9px 20px 9px 16px;max-width:calc(100% - 28px);pointer-events:none}
+#tit::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-12deg);border:1.5px solid #4A78C4;border-radius:6px;background:linear-gradient(#263B6D 50%,#192950 50%)}
+h1{margin:0;display:flex;gap:10px;align-items:baseline;font:800 20px/1.05 var(--tit)}
+h1 span{color:var(--lima);font-variant-numeric:tabular-nums}
+#sub{margin:3px 0 0;font-size:13px;color:#C9D3E6}
+#flu{position:absolute;right:12px;bottom:8px;margin:0;font-size:13px;color:#DCE8E0;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #06140E}
+</style>
+<section id="ver" aria-label="La jugada"><canvas role="img" aria-label="Futbolistas haciendo la jugada en la cancha"></canvas><div id="tit" role="status"><h1><span id="num">1</span><b id="nom">Cargando las jugadas</b></h1><p id="sub"></p></div><p id="flu"></p></section>
+<style>
+#con{grid-area:con;display:grid;gap:7px;padding:8px 10px max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--linea)}
+.fila{display:flex;gap:7px}
+.fila button{flex:1 1 0;min-height:44px;padding:4px 8px;border-radius:7px;background:var(--panel);border:1.5px solid var(--linea);font-weight:600;line-height:1.15;transition:transform .12s ease-out}
+.fila button:active{transform:scale(.97)}
+.fila button[aria-pressed=true]{background:var(--texto);border-color:var(--texto);color:#14203F}
+.fila button:disabled{opacity:.4;cursor:default}
+#rep{background:var(--lima);border-color:var(--lima);color:#16240A;font:800 18px/1 var(--tit)}
+.fila .fle{flex:0 0 48px}
+.fila svg{display:block;margin:auto}
+</style>
+<section id="con" aria-label="Controles">
+<div class="fila" id="ops" role="group" aria-label="Qué ver"></div>
+<div class="fila"><button class="fle" id="ant" aria-label="Jugada anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="rep">Repetir</button><button class="fle" id="sig" aria-label="Jugada siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button id="bien" aria-pressed="true">Sale bien</button><button id="mal" aria-pressed="false">Sale mal</button><button id="len" aria-pressed="false">Lento</button><button id="seg" aria-pressed="false">Seguidas</button></div>
+</section>
+<style>
+#lista{grid-area:lista;overflow-y:auto;overscroll-behavior:contain;background:#0B152C;border-left:1px solid var(--linea);padding-bottom:max(10px,env(safe-area-inset-bottom))}
+h2{position:sticky;top:0;z-index:1;margin:0;padding:11px 14px 8px;background:#0B152C;font:800 18px/1 var(--tit)}
+#lista button{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:6px;width:100%;min-height:46px;padding:6px 12px 6px 10px;text-align:left;font-size:14px;line-height:1.2;color:#D5DCEA;border-bottom:1px solid #18254A}
+#lista button b{font:800 20px/1 var(--tit);font-variant-numeric:tabular-nums;color:var(--suave);text-align:right}
+#lista button[aria-current=true]{background:var(--sel);color:var(--texto)}
+#lista button[aria-current=true] b{color:var(--texto)}
+@media (max-width:899px) and (orientation:landscape){#lista button{font-size:13px;grid-template-columns:28px 1fr}h1{font-size:18px}.fila button{font-size:14px;min-height:44px}#con{padding-block:6px;gap:6px}}
+@media (orientation:portrait) and (max-width:899px){#app{grid-template:"ver" 62vw "con" auto "lista" minmax(0,1fr) / minmax(0,1fr)}#lista{border-left:0;border-top:1px solid var(--linea)}#ops{display:grid;grid-template-columns:1fr 1fr}.fila{flex-wrap:wrap}.fila button{font-size:14px}#rep{flex:1 1 60%}#bien,#mal,#len,#seg{flex:1 1 20%}}
+</style>
+<nav id="lista" aria-label="Las 59 jugadas"></nav>
+</main>
+<!-- jugadas.js es el mismo motor que usa el juego -->
+<script src="jugadas.js"></script>
+<script>
+(async()=>{
+const $=q=>document.querySelector(q),W=844,HM=700,{lista,camara,voltea}=mjGuion,{arma}=mjMueve,JC=mjCampo,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),su=v=>{v=cl(v,0,1);return v*v*(3-2*v);};
+// pares de camisetas, para ver el dibujo con distintos colores
+const KITS=[[['#D3262B','#14182B'],'rayas',['#F2F4F8','#1D4FA3'],'lisa'],[['#F7D117','#17181C'],'rayas',['#5B2D90','#F2F4F8'],'lisa'],[['#F2F4F8','#1D4FA3'],'lisa',['#C62828','#1F7A3A'],'lisa'],[['#7FC4EA','#F2F4F8'],'lisa',['#17181C','#F2F4F8'],'lisa']];
+const NOM=['Ramírez','Bonfiglio','Boggio','Pérez','Lema','Ferro'],RIV=['Suárez','Recoba','Lodeiro','Coates','Polenta','Mejía','Cándido'],POS=['DC','EI','MC','MCD','DFC','ARQ','LI'];
+await Jugadas.lista();try{await document.fonts.load('800 17px Saira','0123456789');}catch(e){}
+const G=Jugadas._G(),GR={delantero:'Delantero',volante:'Volante',defensa:'Defensa',golero:'Golero'};
+let i=0,op=-1,bien=true,lento=false,seg=false,vivo=0,L=null,lado=null,cs={};
+try{i=cl(+localStorage.getItem('mf.jugada')||0,0,G.length-1);}catch(e){}
+const J=n=>{const k=KITS[n%4],g=(nom,m)=>nom.map((x,q)=>({nom:x,num:[9,11,8,5,2,1,6][q],pos:POS[q],nv:62}));return{id:G[n].id,sem:1,o:{yo:{nom:'Silvera',num:19,cara:n%16,q:{vel:71,gam:66,rem:62,fis:58,pas:58,def:60,ref:64,sal:60,jue:50}},mio:{col:k[0],pat:k[1]},riv:{col:k[2],pat:k[3]},comp:g(NOM),rivs:g(RIV),dif:0,piernas:.9}};};
+const viste=(j,F,n)=>{j.actores.forEach((a,q)=>{if(F&&F.A[q]&&F.A[q].num)a.base.num=F.A[q].num;if(a.yo){const c=n%16,x=j.actores.find(b=>b!==a&&b.base.car===c);if(x)x.base.car=a.base.car;a.base.car=c;}});return j;};
+const lienzo=iz=>{if(lado===iz&&L)return;lado=iz;const v=$('canvas'),c=v.cloneNode();v.replaceWith(c);const P=Jugadas._P(iz);L=mjLienzo(c,{P,cancha:JC.cancha(P,HM),red:JC.red,palos:JC.palos,W,H:390,HM});L.P=P;L.mide();};
+const cam=j=>camara(j,L.P,{H:HM,asp:L.asp,z0:2.750,z1:3.400});
+// arma lo que se va a ver: la jugada entera, o hasta la decisión y después cómo sigue
+function prepara(){
+  const k=[i,op,bien].join();if(cs.k===k)return cs;const j=J(i),F=Jugadas._foto(j),K=Jugadas._K(j.o);lienzo(!F.ata);
+  if(op<0){const a=arma(viste(lista(F.g,K),F,i));a.C=cam(a);return cs={k,F,a,b:null,t0:0,fin:a.dura};}
+  const x=mjDecide.sigue(F,op,bien,1),T=F.T,g=F.g,a=arma(viste(lista({...g,dura:Math.min(g.dura,T+.9),pel:g.pel.filter(s=>s.t0<T+.9).map(s=>({...s})),golero:null,toques:[],fin:'sigue'},K),F,i)),b=arma(viste(lista(x.g,K),F,i));
+  b.de={J:a,t:T};a.C=cam(a);b.C=cam(b);return cs={k,F,a,b,r:x.r,T,t0:Math.max(0,T-1),fin:b.dura};
+}
+const C=(j,t)=>{const n=cl(t*60,0,j.N-1.001),a=j.C[Math.floor(n)],b=j.C[Math.min(j.N-1,Math.floor(n)+1)];return a.map((v,k)=>v+(b[k]-v)*(n%1));};
+const anillo=(g,j)=>{const[x,y,e]=L.P(j.x,j.y);g.beginPath();g.ellipse(x,y,e*1.050,e*.560,0,0,7);g.fillStyle='rgba(255,255,255,.12)';g.fill();g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.6;g.stroke();};
+function pinta(s,t){const j=s.b&&t>=s.T?s.b:s.a;let v=C(j,t);if(s.b&&t>=s.T){const w=su((t-s.T)/1.1),o=C(s.a,Math.min(t,s.a.dura));v=v.map((q,k)=>o[k]+(q-o[k])*w);}L.pinta(j,t,v,{anillo});}
+let ult=null;
+function corre(){
+  const yo=++vivo,s=prepara();let t=s.t0,an=0,prom=16,cua=0,q=0,tq=0;ult=[s,t];pinta(s,t);$('#sub').textContent=GR[G[i].puesto]+(op<0?', la jugada como fue':', '+s.F.op[op].t.toLowerCase());
+  let dada=false;const paso=n=>{if(yo!==vivo)return;if(an){const d=n-an;prom+=(Math.min(d,100)-prom)*.1;t+=Math.min(d,50)/1000*(lento?.3:1);q++;tq+=d;if(tq>500){$('#flu').textContent=Math.round(q*1000/tq)+' cuadros por segundo'+(mj2d.liviano?', dibujo liviano':'');q=tq=0;}if(++cua>25&&prom>22){L.baja();prom=16;cua=0;}}
+    an=n;ult=[s,Math.min(t,s.fin)];pinta(...ult);if(!dada&&s.r&&t>s.fin-1.2){dada=true;$('#sub').textContent=s.r.tit+'. '+s.r.tx;}
+    if(t<s.fin)requestAnimationFrame(paso);else if(seg)setTimeout(()=>{if(yo===vivo)va(i+1);},700);};
+  requestAnimationFrame(paso);
+}
+function marcas(){
+  const o=Jugadas._foto(J(i)).op,B=$('#ops');B.textContent='';['La jugada real',...o.map(x=>x.t)].forEach((x,k)=>{const b=document.createElement('button');b.textContent=x;b.setAttribute('aria-pressed',k-1===op);b.onclick=()=>{op=k-1;marcas();corre();};B.append(b);});
+  $('#num').textContent=i+1;$('#nom').textContent=voltea(G[i]).tipo;$('#bien').setAttribute('aria-pressed',bien);$('#mal').setAttribute('aria-pressed',!bien);$('#bien').disabled=$('#mal').disabled=op<0;$('#len').setAttribute('aria-pressed',lento);$('#seg').setAttribute('aria-pressed',seg);
+  document.querySelectorAll('#lista button').forEach((b,k)=>{const a=k===i;if(a!==(b.getAttribute('aria-current')==='true')){b.setAttribute('aria-current',a);}});
+}
+function va(n,q){i=(n+G.length)%G.length;op=-1;try{localStorage.setItem('mf.jugada',i);}catch(e){}marcas();if(!q){const b=document.querySelectorAll('#lista button')[i],l=$('#lista'),y=b.offsetTop-l.offsetTop;if(y<l.scrollTop+50||y>l.scrollTop+l.clientHeight-60)l.scrollTop=y-l.clientHeight/2;}corre();}
+// la lista
+let p='';const N=$('#lista');G.forEach((g,k)=>{if(g.puesto!==p){p=g.puesto;const h=document.createElement('h2');h.textContent=GR[p];N.append(h);}const b=document.createElement('button'),n=document.createElement('b'),t=document.createElement('span');n.textContent=k+1;t.textContent=voltea(g).tipo;b.append(n,t);b.onclick=()=>va(k,1);N.append(b);});
+$('#ant').onclick=()=>va(i-1);$('#sig').onclick=()=>va(i+1);$('#rep').onclick=corre;
+$('#bien').onclick=()=>{bien=true;marcas();corre();};$('#mal').onclick=()=>{bien=false;marcas();corre();};
+$('#len').onclick=()=>{lento=!lento;marcas();};$('#seg').onclick=()=>{seg=!seg;marcas();corre();};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')va(i+1);else if(e.key==='ArrowLeft')va(i-1);});
+let tr=0;addEventListener('resize',()=>{clearTimeout(tr);tr=setTimeout(()=>{L.mide();cs={};corre();},150);});
+window.__v={va,ir:t=>{vivo++;const s=prepara();pinta(s,t);return s.fin;},op:(k,b)=>{op=k;bien=b;marcas();corre();},n:G.length};
+va(i);
+})();
+</script></body></html>

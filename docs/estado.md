@@ -464,3 +464,4 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - **Cartel de Google Play**: `docs/marca/google-play-1024x500.png` (el original, `cartel.jpg`).
 - En una jugada espejada (d08m), con la falta ya cobrada la pelota entraba al arco: ahora se frena antes de la línea.
 - Vista: `t_escenas.py`. **Ojo**: `probar.sh` apaga el servidor; antes de `aud_jug.py` y las demás que lo usan suelto, `bash srv.sh`.
+- **Página para ver las 59 jugadas** (pedida por el usuario el 24/12): artefacto "Jugadas de partidos reales" (slug `061ce58c-0964-471d-ac17-2f1191476fe0`), rehecho con el motor del juego. Va en `herramientas/planteles/galeria/index.html`; para actualizarla, subir con `publish_files` ese archivo más `jugadas.js`, `jugadas.json` y `fuentes/saira-condensed-latin-800-normal.woff2` (como `saira.woff2`). Los números de la lista son los que él usa para marcar errores.
