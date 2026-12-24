@@ -8,3 +8,4 @@
 .tn-q.si b{color:#90E6A2}.tn-q.no2 b{color:#FFB0A8}.tn-q:empty,.tn-q.no{visibility:hidden}
 .fin .pt-r small.pn{white-space:nowrap}.partido .res small{display:block;font-size:11px;font-weight:600;white-space:nowrap;opacity:.85}
 @media(min-width:1000px) and (min-height:600px){.tn-p i{width:18px;height:18px}.tn-p{gap:7px}.tn-q{padding:14px 30px;min-width:230px;bottom:26px}.tn-q b{font-size:40px}.tn-q small{font-size:18px}}
+.tnd .pt-r{min-width:92px}@media(min-width:1000px) and (min-height:600px){.tnd .pt-r{min-width:140px}}
