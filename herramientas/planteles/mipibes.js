@@ -44,6 +44,6 @@ function vMcPrb(){
 }
 function vMcDec(){
   const m=S.mc,d=m.dec,j=mcJ(d.k),ap=esc(apellidoJ(j[0],j[3])),t=pibClub(j),op=(o,b,s,no)=>`<button class="dc-b" data-act="decOp" data-v="${o}"${no?' disabled':''}><b>${b}</b><span>${s}</span></button>`;
-  return`<div class="ptd dcs"><section class="dc-e">${figOficina(m.club).replace('0 0 1344 756','96 0 1150 756')}<footer><b>${esc(j[0])}</b><span>${edadJ(j)} años. Jugó ${d.pj?`${d.pj} ${d.pj===1?'partido':'partidos'}`:'cero partidos'} en ${d.f} fechas</span></footer></section>
+  return`<div class="ptd dcs"><section class="dc-e">${figOficina(m.club,pibCara(j)).replace('0 0 1344 756','96 0 1150 756')}<footer><b>${esc(j[0])}</b><span>${edadJ(j)} años. Jugó ${d.pj?`${d.pj} ${d.pj===1?'partido':'partidos'}`:'cero partidos'} en ${d.f} fechas</span></footer></section>
 <section class="dc-d"><h1>${ap} quiere jugar más o salir a préstamo</h1><p>Vino con su representante y esperan una respuesta</p>${op('prom','Le prometo minutos','Si no juega tres de las próximas seis fechas, se enoja')}${op('prest','Que salga a préstamo',t?`${esc(nombre(t))} lo quiere. Vuelve el año que viene`:'Nadie lo pide por ahora',!t)}${op('mala','Que espere su momento','Se queda, pero va a entrenar de mala gana')}</section></div>`;
 }

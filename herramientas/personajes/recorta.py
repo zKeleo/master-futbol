@@ -62,6 +62,17 @@ for j,dx in enumerate(COR):
     if j==3:
         g=capa(o,a,mg);w=mg>0;w=cv2.dilate(mg,np.ones((3,3),np.uint8))>0;q[w]=g[w]
     guarda(q,f't{j}',(CJ[0]+dx,CJ[1],CJ[2]+dx,CJ[3]))
+o2,a2=clave(lee('t2')) # los otros cuatro, misma pose y misma campera
+for j,dx in enumerate(COR):
+    x0=int(dx*K);M=np.zeros(mt.shape,np.uint8);M[:,x0:]=mt[:,:mt.shape[1]-x0];M[:,x0+int(338*K):]=0;M=cv2.dilate(M,np.ones((3,3),np.uint8));f=cv2.GaussianBlur(M,(0,0),.8)/255.
+    guarda(np.dstack([o2[...,2],o2[...,1],o2[...,0],255*a2*(1-f)]).clip(0,255).astype(np.uint8),f't{4+j}',(CJ[0]+dx,CJ[1],CJ[2]+dx,CJ[3]))
+# la misma escena con otro futbolista: solo la cabeza y las manos, con borde difuso y sin la ropa
+def parche(base,otra,mr,zonas,caja,n):
+    A,B=lee(base),lee(otra);d=(cv2.GaussianBlur(np.abs(A.astype(int)-B).max(2).astype(np.float32),(0,0),3)>9).astype(np.uint8)*255;z=np.zeros_like(d)
+    for x0,y0,x1,y1 in zonas:z[y0*K:y1*K,x0*K:x1*K]=255
+    d=cv2.morphologyEx(d&z,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(41,41)));k,l,st,_=cv2.connectedComponentsWithStats(d);d[~np.isin(l,[i for i in range(1,k) if st[i,4]>700*K*K])]=0
+    p=cv2.GaussianBlur(cv2.dilate(d,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(21,21))).astype(np.float32)/255,(0,0),4);p=np.clip(p*1.6,0,1);f=cv2.GaussianBlur(cv2.dilate(mr,np.ones((3,3),np.uint8)),(0,0),.8)/255.
+    guarda(np.dstack([B[...,2],B[...,1],B[...,0],255*p*(1-f)]).clip(0,255).astype(np.uint8),n,caja,82)
 # --- el debut
 CP=(622,216,790,612)
 ZD=[[(690,298),(742,298),(764,316),(778,394),(759,402),(764,497),(768,580),(645,580),(655,497),(668,402),(644,394),(652,332),(666,312)],[(656,590),(706,590),(706,650),(700,716),(664,716),(658,650)],[(724,584),(774,584),(774,640),(768,702),(736,702),(728,650)]]
@@ -77,11 +88,14 @@ f=cv2.GaussianBlur(cv2.dilate(md,np.ones((3,3),np.uint8)),(0,0),.8)/255.
 for i in (1,2):guarda(np.dstack([ds[i][...,2],ds[i][...,1],ds[i][...,0],255*pl*(1-f)]).clip(0,255).astype(np.uint8),f'debut{i}',CP)
 if os.path.exists('out/debut0.webp'):os.remove('out/debut0.webp')
 # --- la oficina
-im=lee('o');mo=ropa(im,[[(135,275),(330,275),(420,330),(545,520),(500,590),(620,600),(618,756),(185,756),(135,560)]],7,600,13);guarda(capa(im,np.ones(im.shape[:2]),mo),'oficina',None,72);TR['oPibe']=trazo(mo)
-# --- la prensa: r1 castaño (r2 negro con rulos y r3 rubio, cuando estén)
+im=lee('o');mo=ropa(im,[[(135,275),(330,275),(420,330),(545,520),(500,590),(620,600),(618,756),(185,756),(135,560)]],7,600,13);cv2.fillPoly(mo,[np.int32(np.array([(208,596),(245,618),(247,632),(255,745),(231,745),(214,640)])*K)],0);guarda(capa(im,np.ones(im.shape[:2]),mo),'oficina',None,72);TR['oPibe']=trazo(mo)
+for i in (1,2):parche('o',f'o{i+1}',mo,[(235,110,430,345),(265,540,400,665),(470,540,595,645)],(230,110,600,670),f'oficina{i}')
+# --- la prensa: r1 castaño, r2 negro con rulos y r3 rubio (de estos, solo el parche)
 im=lee('r1');mr=ropa(im,[[(560,255),(720,255),(800,320),(875,520),(875,650),(400,650),(400,520),(440,340)]],3,300,20);guarda(capa(im,np.ones(im.shape[:2]),mr),'prensa',None,76);TR['rPibe']=trazo(mr)
-bb,gg,rr=[im[...,q].astype(int) for q in range(3)];fo=((bb-rr>26)&(gg-rr>6)&(bb>46)).astype(np.uint8)*255;fo[int(560*K):]=0;fo=cv2.morphologyEx(fo,cv2.MORPH_OPEN,np.ones((5,5),np.uint8));cv2.fillPoly(fo,[np.int32(np.array([(958,490),(1022,490),(1022,650),(958,650)])*K)],0)
-n,l,st,_=cv2.connectedComponentsWithStats(fo);fo[~np.isin(l,[q for q in range(1,n) if st[q,4]>1500*K*K])]=0;TR['rFon']=trazo(cv2.erode(fo,np.ones((3,3),np.uint8)),eps=.8)
+for i in (1,2):parche('r1',f'r{i+1}',mr,[(550,65,780,350),(600,555,810,665)],(545,65,810,670),f'prensa{i}')
+for i in (0,1,2):
+ im=lee(f'r{i+1}');bb,gg,rr=[im[...,q].astype(int) for q in range(3)];fo=((bb-rr>26)&(gg-rr>6)&(bb>46)).astype(np.uint8)*255;fo[int(560*K):]=0;fo=cv2.morphologyEx(fo,cv2.MORPH_OPEN,np.ones((5,5),np.uint8));cv2.fillPoly(fo,[np.int32(np.array([(958,490),(1022,490),(1022,650),(958,650)])*K)],0)
+ n,l,st,_=cv2.connectedComponentsWithStats(fo);fo[~np.isin(l,[q for q in range(1,n) if st[q,4]>1500*K*K])]=0;TR['rFon'+(str(i) if i else '')]=trazo(cv2.erode(fo,np.ones((3,3),np.uint8)),eps=.8)
 # la mesa sola, con micrófonos y botella: para las caras que no tienen su escena, el futbolista va de frente detrás
 g=cv2.imread('r1.jpg');H,W=g.shape[:2];yt=lambda x:632.5-49.5*x/1343;ym=lambda x:725-65*x/1343;yb=lambda x:755-60*x/1343;out=g.copy();x0=345
 for x in range(x0,1000):

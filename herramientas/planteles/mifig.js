@@ -4,7 +4,7 @@
    (per/ropa.webp, la misma para los 16) y encima la cabeza y los brazos (per/f0..f15.webp). Así cualquiera usa la camiseta de cualquier club.
    Las cajas miden 300x480. vb viene en las medidas del dibujo viejo (270x316) y figVb lo pasa a las nuevas. */
 /*TRAZOS*/
-const FIG_N=16,FIG_DT=4,FIG_VIEJA=[0,2,6,4,15,5,3,7],FIG_DTV=[3,0,2,1,3,0,0,3],figI=(n,w=300,h=480)=>`<image href="per/${n}.webp" width="${w}" height="${h}"/>`;
+const FIG_N=16,FIG_DT=8,FIG_VIEJA=[0,2,6,4,15,5,3,7],FIG_DTV=[3,0,2,1,3,0,0,3],figI=(n,w=300,h=480)=>`<image href="per/${n}.webp" width="${w}" height="${h}"/>`;
 let figN=0;
 const figVb=v=>{const[x,y,w,h]=v.split(' ').map(Number),k=1.15;return[(x-135)*k+150,(y-41)*k+14,w*k,h*k].map(n=>+n.toFixed(1));};
 const figLum=c=>{const h=c.replace('#',''),f=h.length===3?[...h].map(x=>x+x).join(''):h,n=i=>parseInt(f.slice(i,i+2),16);return(n(0)*.3+n(2)*.59+n(4)*.11)/255;};
@@ -78,13 +78,15 @@ const FIG_CAMP={oPibe:{pe:'M283 338C262 355 246 380 234 405C237 420 234 434 230 
 const figCampera=(tr,t)=>{const[a,b]=colores(t),es=mjSrc(t.id),k='fo'+(++figN),A=figLum(a)<figLum(b),c=A?a:b,l=A?b:a,C=FIG_CAMP[tr],[x,y,w,h]=C.es;
   return`<defs><clipPath id="${k}"><path d="${FIG_T[tr]}" clip-rule="evenodd"/></clipPath></defs><path d="${FIG_T[tr]}" fill="${figLum(c)<.12?'#2A2B2E':c}" fill-rule="evenodd"/><g clip-path="url(#${k})" fill="${l}"><path d="${C.pe}"/><path d="${C.va.map(([A,B])=>figTira(A,B,0,1)).join('')}"/></g>${es?`<image href="${es}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" transform="matrix(.9 -.07 .06 1 ${x} ${y})"/>`:''}`;};
 const figEsc=(d)=>`<svg class="esc-f" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${d}</svg>`;
+// las escenas con otro futbolista son la misma más un parche con la cabeza y las manos: 0 castaño, 1 negro con rulos, 2 rubio
+const figParche=(n,[x,y,w,h])=>`<image href="per/${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>`,FIG_PREN={0:0,2:1,3:2};
 // la oficina: el pibe con la campera del club y su representante
-const figOficina=tid=>figEsc(figCampera('oPibe',S.teams[tid])+figI('oficina',1344,756));
-// la conferencia de prensa: atrás, el panel con el escudo del club. La escena sentada es la de la cara 0; las otras van de frente, detrás de la misma mesa
+const figOficina=(tid,tipo=0)=>figEsc(figCampera('oPibe',S.teams[tid])+figI('oficina',1344,756)+(tipo?figParche('oficina'+tipo,[230,110,370,560]):''));
+// la conferencia de prensa: atrás, el panel con el escudo del club. Las caras de FIG_PREN tienen su escena sentada; las otras van de frente, detrás de la misma mesa
 function figPrensa(tid,cara=0){
   const T=S.teams[tid],es=mjSrc(tid),k='fp'+(++figN),[a,b]=colores(T),P=[];if(es)for(let f=0;f<4;f++)for(let c=-1;c<8;c++)P.push(`<image href="${es}" x="${c*196+(f%2?98:0)}" y="${18+f*122}" width="72" height="80"/>`);
-  if(cara%FIG_N)return figEsc(`<defs><linearGradient id="${k}" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#17294F"/><stop offset="1" stop-color="#22375F"/></linearGradient></defs><rect width="1344" height="700" fill="url(#${k})"/><g opacity=".92">${P.join('')}</g><g transform="translate(441 62) scale(1.54)">${figCuerpo('f'+cara%FIG_N,'ropa','camiseta',a,b,FRANJAS.has(T.n),'',es?`<image href="${es}" x="179" y="216" width="32" height="37"/>`:'')}</g>${figI('mesa',1344,756)}`);
-  return figEsc(`${figCampera('rPibe',T)}${figI('prensa',1344,756)}${es?`<defs><clipPath id="${k}"><path d="${FIG_T.rFon}" clip-rule="evenodd"/></clipPath></defs><g clip-path="url(#${k})" opacity=".92">${P.join('')}</g>`:''}`);
+  const e=FIG_PREN[cara%FIG_N];if(e==null)return figEsc(`<defs><linearGradient id="${k}" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#17294F"/><stop offset="1" stop-color="#22375F"/></linearGradient></defs><rect width="1344" height="700" fill="url(#${k})"/><g opacity=".92">${P.join('')}</g><g transform="translate(441 62) scale(1.54)">${figCuerpo('f'+cara%FIG_N,'ropa','camiseta',a,b,FRANJAS.has(T.n),'',es?`<image href="${es}" x="179" y="216" width="32" height="37"/>`:'')}</g>${figI('mesa',1344,756)}`);
+  return figEsc(`${figCampera('rPibe',T)}${figI('prensa',1344,756)}${e?figParche('prensa'+e,[545,65,265,605]):''}${es?`<defs><clipPath id="${k}"><path d="${FIG_T['rFon'+(e||'')]}" clip-rule="evenodd"/></clipPath></defs><g clip-path="url(#${k})" opacity=".92">${P.join('')}</g>`:''}`);
 }
 // un pibe de la prueba, de cuerpo entero
 const figPibe=(j,a)=>{const w=FIG_T['p'+j+'w'];return`<svg viewBox="0 0 ${w} 580" aria-hidden="true"><path d="${FIG_T['p'+j]}" fill="${a}" fill-rule="evenodd"/>${figI('p'+j,w,580)}</svg>`;};

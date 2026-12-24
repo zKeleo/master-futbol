@@ -16,7 +16,7 @@ Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/
 - **Regla del usuario (23/12)**: toda pantalla que no exista se genera primero con Nano Banana (en su Gemini, con su compu prendida) y después se adapta con la skill `ui-con-autor`. No dibujar pantallas nuevas de cero.
 - **Sonidos** (v47): hinchada, pito, "uuh", pelota, festejo del título y botones, todos grabaciones reales y libres. Al usuario le gustan; el toque de los botones lo eligió él (v49). **Música: descartada el 23/12** (nada hecho con inteligencia artificial, y las canciones de verdad traen líos de permisos). No volver a proponerla.
 - **Meta (24/12, dicho por el usuario)**: con las imágenes que faltan y lo pendiente pronto, el juego pasa a llamarse **versión 1.0** y se sigue con la app de Android.
-- **Imágenes pedidas el 24/12** (diez, las genera él en Gemini): 1 la jugada redibujada, 2 futbolistas en acción de frente, 3 de espaldas, 4 el golero, 5 y 6 prensa con futbolista negro y rubio, 7 y 8 oficina con los mismos dos, 9 cuatro técnicos más, 10 el cartel de Google Play. Para adjuntar: `herramientas/personajes/r1.jpg` (prensa), `o.jpg` (oficina), `t.jpg` (técnicos), `f1.jpg` (futbolistas), `docs/pedidos-imagenes/jugada-hoy.jpg` y `docs/marca/carga.jpg`. **Llegaron la 1 a la 4** (`docs/pedidos-imagenes/`) y ya están pasadas a las jugadas (ver "v60"). Faltan la 5 a la 10.
+- **Imágenes pedidas el 24/12** (diez, las genera él en Gemini): 1 la jugada redibujada, 2 futbolistas en acción de frente, 3 de espaldas, 4 el golero, 5 y 6 prensa con futbolista negro y rubio, 7 y 8 oficina con los mismos dos, 9 cuatro técnicos más, 10 el cartel de Google Play. Para adjuntar: `herramientas/personajes/r1.jpg` (prensa), `o.jpg` (oficina), `t.jpg` (técnicos), `f1.jpg` (futbolistas), `docs/pedidos-imagenes/jugada-hoy.jpg` y `docs/marca/carga.jpg`. **Llegaron las diez** y están todas puestas (ver "v60"). De los técnicos mandó dos versiones: se usó la segunda (`t2.jpg`, barbas más marcadas); la otra quedó en `t2b.jpg`.
 - **Hecho y sin publicar (v60)**: atacar, defender y los cambios pesan. Ver "v60", al final.
 - **App de Android**: trabada en horizontal, compras y anuncios, cuenta de Google Play y prueba cerrada con 12 personas durante 14 días.
 - **Planteles**: repetir la recolección después del mercado de enero.
@@ -403,7 +403,7 @@ De los ocho de `elige_toque.py`, el usuario eligió el 7: `click1` del paquete U
 - Banderas: `per/banderas.webp` + `miban.js` (`bandera('URU')`), las arma `herramientas/personajes/arma_bandera.py` con flag-icons (MIT).
 - **Convocados, banco y energía** (`miconv.js/.css`, `parche_conv.py`; pruebas `t_conv.py`, `mide_energia.py`): banco de 12 en `S.mc.bco`, solo entran ellos; barra de energía en cancha, banco, afuera, previa, en vivo y cambios. 90 minutos gastan unos 30 puntos. Solo Mi club: Mi jugador no cambia. Pantalla aprobada por el usuario el 23/12.
 - Los números y escudos de camisetas van solo en la espalda y en el pecho; las tarjetas amarillas, a la izquierda del cartel de puesto.
-- **Pedidos de imágenes en espera** (se le terminó el límite de Nano Banana el 23/12): prensa y oficina con futbolista negro y rubio, y otros cuatro técnicos.
+- Las imágenes que estaban en espera llegaron el 24/12 (v60).
 
 Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 33; arquero 16); se recupera por fecha 11 → 6 + 45 % de lo que falta; con 40 de energía se pierden 13 de nivel (antes 6). Puntos por partido: apretando siempre "Jugar" 1,42 → 1,42; siempre los mismos once 1,41 → 1,39 (en copas 1,20); rotando 1,43 → 1,43 (en copas 1,41). La barra aparece también en Mi plantel y Roles (`parche_pib.py`).
 - **Mercado, segunda vuelta** (`mimerc2.js/.css`, `parche_merc2.py`; pruebas `t_merc2.py`, `mide_merc2.py`): filtro "Mi división", país y división, "Quieren venir"; ofertas libres hasta toda la plata; los suplentes y los de 31 o más bajan de división con más ganas. "Solo el resultado" muestra la pantalla final antes de la tabla (también en Mi jugador).
@@ -457,3 +457,10 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - El número va solo en la espalda y aparece de a poco al girar, para que nunca quede cortado. La cabeza se dibuja un poco levantada hacia la cámara (`INC`), como en las referencias, y va adelante de los brazos estirados.
 - **Velocidad**: medido acá sin placa de video, un cuadro tarda cerca de 1,6 veces lo de antes. Si el aparato no llega, `baja()` primero saca los detalles finos (`mj2d.liviano`) y después la nitidez. Falta probarlo en el iPhone y la tablet del usuario.
 - Para mirar: `cerca_jug.py` (cuadros de cerca) y `video_jug.py` (video de varias jugadas).
+
+### v60, prensa, oficina, técnicos y cartel (24/12/2026, falta el ok)
+- **Prensa y oficina** con futbolista negro con rulos y rubio: `prensa1/2.webp` y `oficina1/2.webp` son solo la cabeza y las manos, encima de la escena de siempre (`parche` en `recorta.py`, `figParche`). En la prensa las usan las caras 0, 2 y 3 (`FIG_PREN`); las otras 13 siguen de frente. En la oficina, el pibe sale igual que en su debut (`pibCara`).
+- **Ocho técnicos** (`FIG_DT`, `t4` a `t7`). El caño del apoyabrazos de la oficina ya no se pinta del color del club.
+- **Cartel de Google Play**: `docs/marca/google-play-1024x500.png` (el original, `cartel.jpg`).
+- En una jugada espejada (d08m), con la falta ya cobrada la pelota entraba al arco: ahora se frena antes de la línea.
+- Vista: `t_escenas.py`. **Ojo**: `probar.sh` apaga el servidor; antes de `aud_jug.py` y las demás que lo usan suelto, `bash srv.sh`.
