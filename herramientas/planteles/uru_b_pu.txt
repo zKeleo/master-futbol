@@ -1,0 +1,105 @@
+t16|Franco Muñoz|1999|5|Promiedos
+t16|Fernando Camarda|2003|7|Promiedos
+t16|Facundo Yocco|2001|6|Promiedos
+t16|Mateo Urrutia|2003|2|Promiedos
+t16|Juan Ignacio Dupont|2004|3|Promiedos
+t16|Ignacio Rodríguez|2004|2|Promiedos, mismo club y nombre, otra edad, dice 2003 aprox
+t16|Luciano Fernández|2002|1|Promiedos
+t16|Ernesto Aramburú|1999|2|Promiedos
+t17|Francisco Triver|2006|45|BeSoccer
+t17|Vitinho|2002|98|BeSoccer
+t17|Matías Escobar|2006|8|BeSoccer
+t17|Diego Sánchez|2002|8|BeSoccer (99%)
+t18|Carlos Pachamé|2001|5|Promiedos
+t18|Yacouba Meité|2004|8|Promiedos
+t18|D. Ruiz Díaz|2004|12|BeSoccer
+t18|Lucas Morgan|2006|5|BeSoccer (99%), genérico
+t19|Valentín Luciani|2004|97|BeSoccer
+t19|J. Silveira|2003|98|BeSoccer
+t19|Enzo Suárez|2001|4|BeSoccer (99%)
+t20|Bruno Abbate|2002|9|BeSoccer (99%), genérico
+t20|Lucas Peña|2004|83|BeSoccer
+t20|Lucas Zeballos|2003|31|BeSoccer
+t20|L. Nicolazzi|2006|7|BeSoccer (99%)
+t20|P. Ortiz|2002|7|BeSoccer (99%)
+t20|D. Mercapide|2003|2|BeSoccer (99%), genérico
+t22|Lisandro González|2003|5|BeSoccer (99%), genérico
+t22|Faustino Fernández|2004|2|BeSoccer (99%), genérico
+t22|Kevin Rivero|2004|15|BeSoccer
+t22|Bryan Paz|2004|5|BeSoccer (99%), genérico
+t23|Fernando Chávez|1999|56|BeSoccer
+t23|Valentín Jara|1999|79|FootballTransfers
+t23|Lucas Medina|1995|3|BeSoccer
+t23|Geovani|2000|21|BeSoccer
+t23|Mateo Molinari|2005|57|BeSoccer
+t23|Lucas Bassadone|2003|8|BeSoccer
+t23|Guido Sosa|2003|38|BeSoccer
+t23|Lucas Arzamendia|1999|65|BeSoccer
+t23|Ferreirinha|2002|9|BeSoccer (99%), genérico
+t23|Thiago Rucci|2005|98|BeSoccer
+t24|D. Alfaro|2005|45|BeSoccer
+t24|Agustín Peña|2006|23|BeSoccer
+t24|Luciano Minhondo|2004|5|BeSoccer (99%), genérico
+t25|Jonathan Isasmendi|2002|68|BeSoccer
+t25|Mateo Vista|2001|12|BeSoccer
+t25|Washington Silva|2002|54|BeSoccer
+t25|Simón Meza|2005|9|BeSoccer (99%), genérico
+t26|Julián Pedrosa|2003|31|BeSoccer
+t26|Facundo Greno|2001|45|BeSoccer
+t26|D. Juárez|2007|79|BeSoccer
+t26|L. Osorio|2003|2|BeSoccer (99%), genérico
+t27|Tizian Varela|2005|9|BeSoccer (99%), genérico
+t29|Renato Alexandrino|2003|7|BeSoccer, mismo club y nombre, otra edad, dice 2002
+t29|Lautaro Ultra|2007|45|BeSoccer
+t29|Martín Vallejo|2000|8|BeSoccer (99%)
+t29|Kaüe Marques|2000|2|BeSoccer
+t29|Ezequiel Silva|2005|5|BeSoccer (99%), genérico
+t29|Franco Tejera|2006|6|BeSoccer (99%)
+t29|Julio Caballero|2004|8|BeSoccer (99%)
+t30|Ulises Marquez|2004|1|BeSoccer
+t30|Agustín Vique|2002|23|BeSoccer
+t30|Leonardo Gomez|1994|2|BeSoccer
+t30|Emiliano Arrieta|2004|54|BeSoccer
+t30|Brandon Logiuratto|2000|1|BeSoccer
+t30|Carlos Duarte|2004|9|BeSoccer (99%), genérico
+t27|Esteban de Lima|2009|1|BeSoccer, mismo club y nombre, otra edad, dice 2005
+t27|Lucão|1999|9|BeSoccer (99%), genérico, mismo club y nombre, otra edad, dice 2001
+t27|Enzo Acosta|2003|35|BeSoccer, mismo club y nombre, otra edad, dice 2005
+t30|Nicolás Morales|2007|2|BeSoccer, mismo club y nombre, otra edad, dice 1998 aprox
+t16|Mariano Aguilera|2001|7|Promiedos, mismo club y nombre, otra edad, dice 2003 aprox
+t16|César Nunes|2006|3|Promiedos, mismo club y nombre, otra edad, dice 1999 aprox
+t27|Federico Ferreira|2000|21|BeSoccer, mismo club y nombre, otra edad, dice 2004
+t27|Leonardo Olavarría|2002|45|BeSoccer, mismo club y nombre, otra edad, dice 1998
+t27|Álvaro San Emeterio|2000|23|BeSoccer, mismo club y nombre, otra edad, dice 1997
+t27|Lucas López|2000|21|BeSoccer, mismo club y nombre, otra edad, dice 1994
+t27|Santiago Vargas|2006|37|BeSoccer, mismo club y nombre, otra edad, dice 1998
+t27|Alex Perdomo|2000|79|BeSoccer, mismo club y nombre, otra edad, dice 2002
+t27|Anderson Brum|2009|54|BeSoccer, mismo club y nombre, otra edad, dice 2004
+t27|Ian López|2003|5|BeSoccer (99%), genérico
+t27|Mateo Pereyra|2004|3|BeSoccer (99%), mismo club y nombre, otra edad, dice 2002
+t27|Diego Méndez|2004|7|BeSoccer (99%), mismo club y nombre, otra edad, dice 2002
+t27|José Duarte|2001|5|BeSoccer (99%), genérico, mismo club y nombre, otra edad, dice 2004
+t27|Agustín Coitto|1997|54|BeSoccer, mismo club y nombre, otra edad, dice 1999
+t27|Nicolás Mello|2005|7|BeSoccer (99%), mismo club y nombre, otra edad, dice 2003
+t27|Néstor Álvarez|2006|9|BeSoccer (99%), genérico, mismo club y nombre, otra edad, dice 1998
+t27|Claudio Dafonte|1999|1|BeSoccer (99%), mismo club y nombre, otra edad, dice 2006
+t27|Luciano Piriz|2007|12|BeSoccer, mismo club y nombre, otra edad, dice 2001
+t28|Joaquín Gottesman|1996|54|BeSoccer
+t28|L. Suárez|2005|68|BeSoccer
+t28|N. Cayetano|2005|9|BeSoccer (99%), genérico
+t24|G. López|2005|23|BeSoccer
+t22|Faustino Choca|2004|32|BeSoccer
+t22|Ignacio Charruti|2006|7|BeSoccer (99%)
+t22|Leison Cuero|2003|8|BeSoccer (99%)
+t20|F. Sansone|2005|2|BeSoccer (99%), genérico
+t20|Rodrigo Pons|2007|2|BeSoccer (99%), genérico
+t26|Adriano Bispo|2005|8|BeSoccer (99%)
+t30|Alexis Iturria|2002|7|BeSoccer (99%), mismo club y nombre, otra edad, dice 2001
+t30|Dilan Cardozo|2005|1|BeSoccer (99%)
+t30|Kevin Palivoda|2005|8|BeSoccer (99%)
+t18|J. García|2007|9|BeSoccer (99%), genérico
+t19|Nicholas Negro|2008|4|BeSoccer (99%)
+t25|F. Casuriaga|2005|45|BeSoccer
+t21|Agustín García|2001|1|FootballTransfers
+t21|Lautaro Dufur|2007|2|FootballTransfers, mismo club y nombre, otra edad, dice 2006 aprox
+t15|Ezequiel Burdín|2004|2|FotMob

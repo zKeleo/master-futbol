@@ -33,7 +33,7 @@ const mcSlots=f=>{const k=FORMAS[f]?f:'4-3-3',[d,m]=FORMAS[k];return[['P',8,50],
 # en la canchita, el nivel va al lado de la camiseta y el nombre solo abajo: así un apellido largo no choca con nada
 rep("""`<span class="${mcEn(k)<68?'cans':''}">${esc(apellidoJ(j[0],j[3]))} <em>${Math.round(mcRinde(j,p))}</em></span>`""","""jugNom(j,mcEn(k)<68)+jugNv(Math.round(mcRinde(j,p)))""")
 rep("function vMcEq(){","""// el apellido, más chico cuanto más largo, y el nivel en su chapa
-const jugNom=(j,can)=>{const a=apellidoJ(j[0],j[3]);return`<span class="jn${can?' cans':''}${a.length>12?' xl':a.length>9?' l':''}">${esc(a)}</span>`;},jugNv=n=>`<em class="jv ${nvC(n)}">${n}</em>`;
+const jugNom=(j,can)=>{const a=apellidoJ(j[0],j[3]);return`<span class="jn${can?' cans':''}${a.length>11?' xl':a.length>9?' l':''}">${esc(a)}</span>`;},jugNv=n=>`<em class="jv ${nvC(n)}">${n}</em>`;
 function vMcEq(){""")
 css=r"""
 /* ===== el estilo del logo, en todo el juego =====

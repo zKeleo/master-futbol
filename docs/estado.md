@@ -2,12 +2,12 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (23/12/2026, versión publicada v57)
+## Empezar acá (23/12/2026, versión publicada v58)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 58 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 59 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
@@ -432,3 +432,11 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - **Problema**: cuando la fuente decía solo "delantero" o "volante", el puesto exacto era un relleno (el que le faltaba al plantel). Lo avisó el usuario con Cosentino (estaba de 9 y juega de extremo izquierdo o de 10). De 310 revisados, 131 tenían mal el principal y 86 quedaban lejos de su lugar.
 - **Arreglo** (`arma_datos29.py`): principal de Promiedos/365Scores (`uru_pu.txt`) y alternativos de SoccerWiki (`uru_sw.txt`), en 15 clubes de Primera (falta Central Español). `PU_URU` en `parche_pos.py` lo lleva adentro del juego, así también se corrigen las partidas empezadas. Los dichos por el usuario mandan (`MANO`).
 - **En el resto**: 21.297 de 41.527 jugadores tienen el puesto de Transfermarkt; los demás, de Wikipedia o relleno. Lo más flojo: la B uruguaya, Chile, Perú, Ecuador, Bolivia, Venezuela, Paraguay, África y casi toda Asia. Promiedos y 365Scores tienen una página por plantel con el puesto exacto (`/team/<club>/<código>`, `/football/team/<club>-<id>/squad`), y SoccerWiki (`squad.php?clubid=`), que se consulta de a una.
+
+## v58 (24/12/2026): los puestos de todos los clubes y los años de nacimiento
+- Pedido: "Ponete de club con club hasta terminar con todo". 33.556 de 41.527 jugadores con puesto confirmado (principal y alternativo). Los 7.971 que faltan siguen repartidos por línea: casi todos sin partidos de liga (Nigeria, Irán, Argelia, Túnez, Centroamérica, juveniles). Lista en `falta30.json` (se rehace con el script).
+- `arma_datos30.py` vota entre: Transfermarkt, pases de Transfermarkt, planteles de FotMob (`baja_eq.py`, 2.172 clubes), el lugar de titular desde 2023 (`lugares.py`, `lugar_pu.py`: el orden de los once en API-Football es de derecha a izquierda solo desde 2023), EA FC (`cruza_ea.py`) y Football Manager (`fm_junta.py`). Manda lo dicho por el usuario, después Uruguay a mano (`uru_pu29.txt`, `uru_b_pu.txt`). Sin contar a Transfermarkt acierta el puesto exacto de Transfermarkt en 76% y uno pegado en 91%.
+- `arma_anios.py`: el origen inventaba el año de nacimiento cuando no lo tenía (Roque Santa Cruz 2002, Fábio 2006). 2.469 corregidos; al que cambia de edad se le rehace el techo. Solo en partidas nuevas: en las empezadas la edad no se toca.
+- Partidas empezadas: `puestos.txt` nuevo (nombre y año, viejo y nuevo; sin 135 homónimos que se contradicen), una sola vez, `S.puV=2`. Prueba: `t_pu30.py`. `datosPone` termina antes de que empiece `puPone`.
+- FotMob no tiene planteles de Uruguay, Panamá, Nigeria ni casi nada de África. SoccerWiki, worldfootball y FMInside no permiten robots: no usar.
+- Pendiente: `sud_falta.txt`, unos 130 jugadores sudamericanos con partidos y sin puesto.

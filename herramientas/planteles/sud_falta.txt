@@ -1,0 +1,383 @@
+#t50 Unión (ARG)
+Ricardo Solbes|2006|A|pj 1
+#t60 Estudiantes de Río Cuarto (ARG)
+Lucas Baños|2005|D|pj 1
+#t65 Chacarita Juniors (ARG)
+Saúl Nelle|1991|M|pj 197
+#t68 Almirante Brown (ARG)
+Rodrigo Alonso|2007|D|pj 482
+José Luis García|1985|D|pj 341
+#t71 Deportivo Morón (ARG)
+Ramiro Fergonzi|1989|A|pj 423
+#t74 Patronato (ARG)
+Brandon Cortés|2001|M|pj 66
+#t76 Nueva Chicago (ARG)
+Matías Bergara|2004|M|pj 2
+#t78 Mitre (ARG)
+Juan Alessandroni|1988|M|pj 582
+#t83 Botafogo (BRA)
+Kadu|2005|D|pj 25
+Lucas Emanuel|2009|A|pj 3
+#t91 Grêmio (BRA)
+Tiago|2008|M|pj 6
+#t92 Mirassol (BRA)
+Chico Kim|1993|M|pj 478
+#t94 Vasco da Gama (BRA)
+João Vitor|2005|D|pj 2
+#t95 Santos (BRA)
+Samuel Pierri|2008|M|pj 2
+#t96 Athletico Paranaense (BRA)
+Felipe Chiqueti|2005|A|pj 18
+Riquelme|2005|M|pj 17
+#t97 Vitória (BRA)
+Darlan|2003|D|pj 55
+Pablo Baianinho|2003|M|pj 42
+#t99 Chapecoense (BRA)
+Rosivan|2000|M|pj 134
+Túlio Eduardo|2004|A|pj 66
+#t100 Remo (BRA)
+Ítalo Carvalho|1996|A|pj 204
+#t102 Ceará (BRA)
+Marlon|1994|D|pj 326
+Miranda|2000|D|pj 153
+#t105 Goiás (BRA)
+Nicolas Vichiatto|1997|D|pj 291
+Danilo Cunha|2007|D|pj 2
+Murilo Câmara|2008|D|pj 1
+#t106 Novorizontino (BRA)
+Tití Ortiz|1992|A|pj 343
+#t107 Cuiabá (BRA)
+Raylan|2000|D|pj 190
+#t111 CRB (BRA)
+Breno|2000|M|pj 115
+Caio Matheus|2004|M|pj 13
+#t115 Ponte Preta (BRA)
+Gustavo Telles|2005|M|pj 38
+#t116 Náutico (BRA)
+Derek|1997|A|pj 196
+Paulinho|2002|A|pj 96
+#t118 Londrina (BRA)
+Thalis|1996|M|pj 196
+Heron|2000|D|pj 161
+Weverton|1999|D|pj 138
+#t127 Sportivo Trinidense (PAR)
+Matías Dufour|1999|A|pj 30
+#t130 General Caballero JLM (PAR)
+Richard Cabrera|2001|D|pj 99
+Tomás Lezcano|2005|D|pj 53
+Sebastián Arce|2005|A|pj 34
+Ever Fernández|2003|D|pj 25
+Cristian Baez Martinez|2006|A|pj 16
+Iván Duarte|2002|A|pj 11
+Alan Vargas|2009|D|pj 6
+Jorge Armoa|2007|A|pj 3
+#t136 Coquimbo Unido (CHI)
+Paulo Rojas|2008|M|pj 1
+#t154 Deportes Tolima (COL)
+Michael Martínez|2005|D|pj 4
+Víctor Reyes|2006|M|pj 3
+#t155 Independiente Medellín (COL)
+Julián Angulo|2006|M|pj 28
+#t157 Once Caldas (COL)
+Kevin Villada|2007|M|pj 2
+#t159 Deportivo Pereira (COL)
+Matías López|2004|D|pj 1
+#t160 Águilas Doradas (COL)
+Lucho Vásquez|2003|D|pj 78
+#t164 Alianza FC (COL)
+Jeison Osorio|2006|M|pj 6
+#t165 Deportivo Pasto (COL)
+John Méndez|1999|M|pj 22
+David Guerrero|1996|M|pj 2
+Gian Cabezas|2007|M|pj 1
+#t166 Boyacá Chicó (COL)
+Julián Castillo|2006|A|pj 4
+#t167 Llaneros (COL)
+Julián Beltrán|2006|M|pj 1
+#t168 Unión Magdalena (COL)
+Giancarlo García|2005|A|pj 2
+Valentín Escalante|2007|A|pj 1
+#t172 Emelec (ECU)
+Josué Palma|2000|A|pj 2
+#t173 Universidad Católica (ECU)
+Saenddy Yanez|2002|A|pj 6
+Darwin Nazareno|2004|M|pj 2
+#t175 Deportivo Cuenca (ECU)
+Mathías Solís|2004|M|pj 14
+Félix Angüisaca|2004|D|pj 3
+Paulo Uruchima|2008|M|pj 1
+#t176 Orense (ECU)
+Yandry Mosquera|2006|A|pj 1
+#t179 Delfín (ECU)
+Leao Tenorio|2008|A|pj 7
+#t188 Melgar (PER)
+Michel Estela|2005|A|pj 1
+#t201 Ayacucho FC (PER)
+Marvin Ríos|1987|M|pj 11
+Jiries Salem|2000|A|pj 8
+Jime Tuesta|2005|M|pj 2
+#t204 The Strongest (BOL)
+Gerel Buezo|2004|D|pj 3
+#t208 Wilstermann (BOL)
+Alfredo Aliaga|2007|A|pj 8
+Claudio Ancieta|2003|D|pj 5
+Andy Velásquez|2007|M|pj 3
+#t210 Aurora (BOL)
+Sergio Ferreira|2003|A|pj 5
+#t214 Guabirá (BOL)
+Óscar Saucedo|2005|D|pj 1
+Óscar Ríos|2009|D|pj 1
+#t216 Universitario de Vinto (BOL)
+Samyr Mendoza|2007|A|pj 3
+Sebastián Chávez|2009|M|pj 1
+#t219 Deportivo Táchira (VEN)
+Alexander Rondón|2000|A|pj 1
+#t223 Academia Puerto Cabello (VEN)
+Gabriel Monjes|2004|A|pj 3
+#t226 Metropolitanos (VEN)
+Alexander Nieves|2006|A|pj 1
+#t227 Zamora (VEN)
+Freiver Ruíz|2005|A|pj 7
+#t231 Mineros de Guayana (VEN)
+José Pinto|1997|M|pj 88
+#t234 Tristán Suárez (ARG)
+Ayrton Sánchez|2000|D|pj 103
+#t239 Gimnasia y Tiro (ARG)
+Franco Flores|1987|M|pj 289
+Francisco Vazzoler|1989|A|pj 240
+Pablo Saucedo|2007|M|pj 238
+Vicente Monje|2009|M|pj 229
+Nicolás Gianni|2006|M|pj 222
+Marcos Navarro|2004|A|pj 59
+#t243 Almagro (ARG)
+Martín García|1998|D|pj 170
+Carlo Lattanzio|1997|M|pj 157
+#t244 Defensores de Belgrano (ARG)
+Brian Gómez|1994|A|pj 294
+#t245 Central Norte (ARG)
+Gianluca Mancuso|1998|M|pj 178
+Maximiliano Ribero|1997|M|pj 163
+#t250 Deportivo Santaní (PAR)
+Fidencio Oviedo|1987|M|pj 377
+Christian Ovelar|1985|A|pj 303
+Guillermo Beltrán|1984|A|pj 182
+Emiliano Albín|1989|D|pj 170
+Francisco García|1991|A|pj 132
+Aquilino Giménez|1993|D|pj 115
+Jorge Aguilar|1993|D|pj 66
+#t253 Sol de América (PAR)
+Mudo Valdez|1993|M|pj 161
+Víctor Barrios|2003|D|pj 81
+Ronald Roa|2004|A|pj 35
+Fernando Ruiz Diaz|2006|A|pj 10
+Ángel Aguayo|2006|M|pj 8
+Brian Quintana|1997|M|pj 3
+#t255 Sportivo Carapeguá (PAR)
+Eduardo Echeverría|1989|M|pj 231
+Michael Valenzuela|2003|M|pj 136
+Jorge Florentín|2005|A|pj 102
+Diego Benítez|1991|M|pj 67
+Hugo Báez|1988|D|pj 43
+Israel Rodríguez|2006|A|pj 16
+#t256 Resistencia (PAR)
+Rodrigo Vera|2002|M|pj 12
+#t258 Deportivo Capiatá (PAR)
+Fabio Escobar|2006|A|pj 453
+Eduardo Aranda|1985|M|pj 406
+Diego Menghi|1985|D|pj 362
+Julio Irrazábal|2007|D|pj 360
+Luis Cáceres|1988|M|pj 241
+Sergio Vergara|1988|D|pj 228
+#t259 Atlético Tembetary (PAR)
+Rubén Pérez|2003|D|pj 1
+#t260 Fernando de la Mora (PAR)
+Jorge Brítez|2005|M|pj 272
+Rodrigo Cantero|1985|A|pj 217
+#t270 Magallanes (CHI)
+Bruno Liuzzi|2000|M|pj 50
+#t273 Deportes Copiapó (CHI)
+Rodrigo Orellana|2004|A|pj 2
+Sebastián Espinoza|2004|M|pj 1
+#t278 Deportes Santa Cruz (CHI)
+Albano Becica|1985|M|pj 463
+#t280 Rangers (CHI)
+Lautaro Rigazzi|1998|D|pj 103
+#t286 Independiente Valle del Cauca (COL)
+Tomás Díaz|2005|M|pj 3
+#t287 Tigres (COL)
+Davinson Ibarra|1997|M|pj 3
+#t288 Real Cundinamarca (COL)
+Jhojan Amaya|2006|A|pj 2
+#t290 Bogotá F. C. (COL)
+Freilin Moreno|2005|M|pj 5
+Jeyson Velasco|2004|M|pj 3
+#t292 Patriotas (COL)
+Juan Sarmiento|1999|M|pj 1
+#t301 Independiente Juniors (ECU)
+Charly González|1993|A|pj 406
+#t302 Cuenca Juniors (ECU)
+Henry Mercado|1997|M|pj 6
+#t306 Liga de Portoviejo (ECU)
+Jhojan Riascos|2004|A|pj 4
+Anderson Ozaeta|2004|M|pj 1
+#t310 Universidad San Martín (PER)
+Juan Fernando Caicedo|1989|A|pj 406
+José Romero|2005|M|pj 1
+#t313 Unión Comercio (PER)
+Carlos Small|1995|A|pj 185
+#t317 Universidad César Vallejo (PER)
+Guillermo Grández|2006|A|pj 2
+#t319 Bentín Tacna Heroica (PER)
+Mauricio Malpartida|2005|A|pj 4
+Jeremi Escate|2002|M|pj 1
+Michael Kaufman|2005|D|pj 1
+#t322 Alianza Universidad (PER)
+Raúl Tapia|1999|M|pj 1
+#t324 Academia Cantolao (PER)
+Jiries Salem|2001|A|pj 8
+#t338 FATIC (BOL)
+Ronny Jiménez|1989|D|pj 268
+#t340 Barquisimeto (VEN)
+Daniel Gutiérrez|2003|M|pj 71
+#t341 Deportivo Lara (VEN)
+Bernaldo Manzano|1990|M|pj 216
+Aristóteles Romero|1995|M|pj 111
+#t342 Yaracuyanos (VEN)
+Víctor Navas|2005|A|pj 38
+Luis David Ibargüen|2005|D|pj 22
+Camilo Vargas|2004|M|pj 20
+Manuel Cañón|2007|D|pj 19
+Jader Córdoba|2006|D|pj 15
+Mauricio Labranche|2006|D|pj 14
+Eli Ordóñez|2005|M|pj 11
+Edwuin Rodríguez|2004|A|pj 9
+Manuel Castro|1997|M|pj 7
+Jesus Cuero|2005|M|pj 7
+Ottoniel Medina|2003|D|pj 7
+Samuel Machado|2004|M|pj 5
+Víctor Viez|1999|A|pj 5
+Denny Herrera|2002|M|pj 4
+Keiver Pérez|2006|M|pj 4
+Maike Villero|2005|D|pj 2
+Sty Hernández|1997|M|pj 1
+Franyerbis Franco|2003|D|pj 1
+#t344 Deportivo Miranda (VEN)
+Andrés Maldonado|1994|D|pj 97
+#t349 Zamora B (VEN)
+José Cadenas|2003|D|pj 13
+Freiver Ruiz|2005|A|pj 7
+#t350 Dynamo Puerto (VEN)
+Kuki Martins|1990|M|pj 317
+#t1006 Chelsea (ENG)
+Mahdi Nicoll-Jazuli|2010|M|pj 1
+#t1024 Middlesbrough (ENG)
+Cruz Ibeh|2008|M|pj 1
+#t1029 Norwich City (ENG)
+Errol Mundle-Smith|2006|A|pj 21
+#t1031 Bristol City (ENG)
+Leo Pecover|2008|M|pj 19
+#t1038 Cardiff City (ENG)
+Rob Tankiewicz|2009|M|pj 1
+#t1050 Athletic Club (ESP)
+Christian Imga|2009|A|pj 5
+#t1067 Oviedo (ESP)
+Dieguito|2005|M|pj 89
+#t1070 Sporting de Gijón (ESP)
+Manu Rodríguez|2005|M|pj 63
+#t1072 Granada (ESP)
+Chinaza Okonyia|2005|A|pj 38
+Bourama Dembelé|2008|D|pj 26
+#t1077 Córdoba (ESP)
+Jacobo Martí|2004|D|pj 76
+#t1085 Real Sociedad B (ESP)
+Andrews Adjabeng|2006|A|pj 3
+#t1094 Lazio (ITA)
+Bruno Galassi|2007|M|pj 8
+#t1101 Cagliari (ITA)
+Alessandro Sugamele|2007|A|pj 1
+#t1102 Parma (ITA)
+Simone Lontani|2008|M|pj 14
+#t1103 Frosinone (ITA)
+Luis Hasa|2004|A|pj 68
+#t1105 Monza (ITA)
+Mathis Mout|2007|M|pj 8
+#t1106 Venezia (ITA)
+Ale Gomes|2008|D|pj 21
+#t1108 Cremonese (ITA)
+Adin Ličina|2007|M|pj 56
+#t1109 Hellas Verona (ITA)
+Salvatore Cerbone|2007|A|pj 28
+#t1111 Modena (ITA)
+Tito Fabbri|2009|M|pj 1
+#t1112 Catanzaro (ITA)
+Franck Tchaouna|2005|A|pj 26
+#t1113 Sampdoria (ITA)
+Lorenzo Mezzotero|2008|A|pj 9
+#t1114 Cesena (ITA)
+Xavello Druiventak|2004|A|pj 95
+Filippo Bertaccini|2007|A|pj 1
+#t1115 Empoli (ITA)
+Edoardo Biondini|2009|M|pj 13
+Matteo Egan|2007|M|pj 3
+#t1128 Borussia Dortmund (GER)
+Jan-Luca Riedl|2009|D|pj 4
+#t1133 Eintracht Frankfurt (GER)
+Niko Iličević|2010|M|pj 4
+#t1136 Mainz 05 (GER)
+Alynho Haïdara|2008|A|pj 7
+#t1137 Werder Bremen (GER)
+Paul Erevbenagie|2007|A|pj 23
+#t1138 Colonia (GER)
+Gil Neves|2008|M|pj 1
+#t1140 Borussia Mönchengladbach (GER)
+Iaia Manco Danfa|2007|A|pj 18
+#t1141 Elversberg (GER)
+Raif Adam|2005|M|pj 71
+#t1145 Hertha Berlín (GER)
+Soufian Gouram|2006|M|pj 32
+#t1150 Núremberg (GER)
+Marko Soldić|2010|M|pj 14
+#t1151 Kaiserslautern (GER)
+Dion Hofmeister|2009|M|pj 13
+Erik Müller|2006|M|pj 1
+#t1155 Arminia Bielefeld (GER)
+Eyyüb Yasar|2008|M|pj 2
+#t1156 Holstein Kiel (GER)
+Steven Skrzybski|1992|A|pj 335
+#t1161 Greuther Fürth (GER)
+Loris Giandomenico|2009|D|pj 14
+Raul Marița|2007|D|pj 4
+#t1167 Marsella (FRA)
+Tadjidine Mmadi|2007|M|pj 22
+#t1168 Mónaco (FRA)
+Pape Cabral|2007|M|pj 6
+#t1169 Rennes (FRA)
+Musa Al-Taamari|1997|A|pj 256
+#t1179 Troyes (FRA)
+Christ Batola|2009|A|pj 1
+#t1183 Reims (FRA)
+Maël Debondt|2005|D|pj 1
+#t1184 Metz (FRA)
+Abdourahmane Mbodj|2008|A|pj 41
+Hamza Kadamani|2009|A|pj 6
+#t1192 Dunkerque (FRA)
+Lenny Dziki Loussilaho|2007|D|pj 2
+#t1194 Nancy (FRA)
+Chafik El Hansar|2009|M|pj 2
+#t2010 Santos Laguna (MEX)
+Luis Gamboa|2008|M|pj 13
+#t2013 Atlético San Luis (MEX)
+Luis Navarrete|2006|D|pj 1
+#t2020 Leones Negros (MEX)
+Alejandro Bravo|2001|D|pj 56
+#t2021 Tepatitlán (MEX)
+Víctor Torres|1995|D|pj 127
+Ronaldo Rubio|2004|A|pj 1
+#t2022 Jaiba Brava (MEX)
+Samuel González|2006|A|pj 1
+#t2031 Correcaminos (MEX)
+Javier Ibarra|1998|M|pj 174
+#t2032 Tlaxcala (MEX)
+Daniel Hernández|2001|M|pj 79
+#t2033 Alacranes de Durango (MEX)
+Osmar Múñoz|1998|D|pj 82

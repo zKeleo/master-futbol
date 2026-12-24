@@ -2573,12 +2573,12 @@ function puArma(L,C,vale,fijos=[]){
     for(const q of lib)if(q!==i)for(const j of L)if(!usa.has(j)&&v(on[q],i)+v(j,q)>v(on[i],i)+v(on[q],q)+.01){usa.delete(on[i]);on[i]=on[q];on[q]=j;usa.add(j);si=true;}}}
   return on;
 }
-// las partidas empezadas antes no traían el puesto: se busca una vez por nombre y año
+// a las partidas empezadas se les pone una vez el puesto revisado (arma_datos30.py), por nombre y año. S.puV: 1 el del paquete, 2 el revisado
 async function puPone(){
-  const st=S;if(!S||!S.jug||S.puV||S.sinElegir)return;
+  const st=S;if(!S||!S.jug||(S.puV||0)>1||S.sinElegir)return;
   try{const r=await fetch('puestos.txt');if(!r.ok)return;const t=await r.text(),M=new Map();for(let i=0;i<t.length;i+=8)M.set(t.slice(i,i+6),t.slice(i+6,i+8).trim());if(S!==st)return;
-    const pon=j=>{const q=M.get(hash(j[0]+'|'+j[4]).toString(36).padStart(6,'0'));if(q)j[12]=q;};for(const k in S.jug)S.jug[k].forEach(pon);if(S.mc)(S.mc.can||[]).forEach(c=>pon(c.j));
-    puCorrige(S.jug);for(const k in S.jug)puReparte(S.jug[k]);S.puV=1;guardar();if(!pvA())render();}catch(e){}
+    const pon=j=>{if(j[13])return;const q=M.get(hash(j[0]+'|'+j[4]).toString(36).padStart(6,'0'));if(!q||(q==='0')!==(j[2]==='P'))return;j[12]=q;const l=PU_L(+q[0]);if((l==='D')!==(j[2]==='D'))j[2]=l;};for(const k in S.jug)S.jug[k].forEach(pon);if(S.mc)(S.mc.can||[]).forEach(c=>pon(c.j));
+    puCorrige(S.jug);for(const k in S.jug)puReparte(S.jug[k]);S.puV=2;guardar();if(!pvA())render();}catch(e){}
 }
 // el puesto del jugador, siempre a la vista: en rojo cuando está lejos de lo suyo
 const puFuera=(j,c)=>{const q=+puDe(j)[0];return`<i class="fp${puLejos(j,c)>3?'':' p'+PU_L(q)}">${PUS[q][0]}</i>`;};
@@ -2697,7 +2697,7 @@ function vMcSem(){
 }
 const CANCHA='<svg class="f" viewBox="0 0 520 260" preserveAspectRatio="none" aria-hidden="true">'+[0,2,4,6].map(i=>`<rect x="${i*65}" width="65" height="260" fill="#23754C"/>`).join('')+'<g fill="none" stroke="#F2F4F8" stroke-opacity=".38" stroke-width="1.6"><path d="M8 8H512V252H8z M8 70H76V190H8 M8 102H32V158H8 M260 8V252"/><path d="M512 70H444V190H512 M512 102H488V158H512"/></g></svg><i class="circ"></i>';
 // el apellido, más chico cuanto más largo, y el nivel en su chapa
-const jugNom=j=>{const a=apellidoJ(j[0],j[3]);return`<span class="jn${a.length>12?' xl':a.length>9?' l':''}">${esc(a)}</span>`;},jugNv=n=>`<em class="jv ${nvC(n)}">${n}</em>`;
+const jugNom=j=>{const a=apellidoJ(j[0],j[3]);return`<span class="jn${a.length>11?' xl':a.length>9?' l':''}">${esc(a)}</span>`;},jugNv=n=>`<em class="jv ${nvC(n)}">${n}</em>`;
 const vMcClub=()=>vPlantel(S.mc.club);
 function vMcCarrera(){ // tu ficha de técnico y lo que hiciste cada año
   const m=S.mc,D=m.dt,H=m.his.slice().reverse(),[a,b]=colores(S.teams[m.club]);
@@ -2848,7 +2848,7 @@ async function datosPone(){
         j[12]=q.slice(0,2).trim();j[7]+=n(q.slice(2,4));j[8]+=n(q.slice(4,6));if(re){j[5]=Math.min(97,j[5]+n(q[6]));j[6]=Math.max(j[5],Math.min(97,j[6]+n(q[7])));}}}
       S.d26=d+1;}
     if(!toca){guardar();return;}
-    puCorrige(S.jug);S.puV=1;PLANT.clear();S.jugN=(S.jugN||0)+1;if(S.mc&&!S.mj)S.teams[S.mc.club].lv=nivelJ(S.mc.club);guardar();if(!pvA())render();}catch(e){}
+    puCorrige(S.jug);PLANT.clear();S.jugN=(S.jugN||0)+1;if(S.mc&&!S.mj)S.teams[S.mc.club].lv=nivelJ(S.mc.club);guardar();if(!pvA())render();}catch(e){}
 }
 // el ayudante, cuando no mirás el partido: refresca a los cansados y, si el partido lo permite, le da un rato a un pibe
 function canAyuda(p){
@@ -6561,7 +6561,7 @@ function pfAct(a,v,id){
 /* --- escudos corregidos: las partidas empezadas antes guardan su propia copia de cada escudo --- */
 const ESC_PACK={'Sudamérica':['sudamerica'],Europa:['europa'],'Norteamérica':['norteamerica'],'Asia y Oceanía':['asia'],'África':['africa'],Mundo:['sudamerica','europa','norteamerica','asia','africa']};
 async function escArregla(){
-  datosPone();
+  await datosPone();
   puPone();
   const st=S,g=S.gid||'p1',L=ESC_PACK[S.pack&&S.pack.nombre];if(S.sinElegir||S.escV===1)return;if(!L){S.escV=1;return;}
   try{const N={};for(const k of L){const r=await fetch(PAQUETES+'escudos-'+k+'.json');if(!r.ok)return;Object.assign(N,await r.json());}
@@ -7653,7 +7653,7 @@ else{
 
 </script>
 <script>
-const JUEGO_V=57;
+const JUEGO_V=58;
 if('serviceWorker' in navigator&&isSecureContext){
   const sw=navigator.serviceWorker,habia=!!sw.controller,t0=performance.now();let reg=null,toco=false,lista=false;
   addEventListener('pointerdown',()=>{toco=true;},{once:true,capture:true});

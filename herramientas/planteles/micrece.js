@@ -48,5 +48,5 @@ async function datosPone(){
         j[12]=q.slice(0,2).trim();j[7]+=n(q.slice(2,4));j[8]+=n(q.slice(4,6));if(re){j[5]=Math.min(97,j[5]+n(q[6]));j[6]=Math.max(j[5],Math.min(97,j[6]+n(q[7])));}}}
       S.d26=d+1;}
     if(!toca){guardar();return;}
-    puCorrige(S.jug);S.puV=1;PLANT.clear();S.jugN=(S.jugN||0)+1;if(S.mc&&!S.mj)S.teams[S.mc.club].lv=nivelJ(S.mc.club);guardar();if(!pvA())render();}catch(e){}
+    puCorrige(S.jug);PLANT.clear();S.jugN=(S.jugN||0)+1;if(S.mc&&!S.mj)S.teams[S.mc.club].lv=nivelJ(S.mc.club);guardar();if(!pvA())render();}catch(e){}
 }

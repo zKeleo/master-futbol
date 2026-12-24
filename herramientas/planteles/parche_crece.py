@@ -16,7 +16,7 @@ rep("j[6]=Math.min(97,j[6]+1);\n","j[6]=Math.min(97,j[6]+1);\n      if(!(S.mc&&!
 rep("if(so&&Math.abs(so[1])>=4)m.nov.push({k:'can',t:so[1]>0?`${so[0][0]} pegó el estirón: puede llegar más alto de lo que se pensaba`:`${so[0][0]} se estancó: ya no promete tanto`});","if(so&&Math.abs(so[1])>=(edadJ(so[0])>21?2:4))m.nov.push({k:'can',t:creceTx(so[0],so[1])});m.nt={};m.tc={};")
 rep("function armarPlanteles(st){st.jug=st.jug||{};","function armarPlanteles(st){st.jug=st.jug||{};creceAbre(st);")
 i=s.index("function normalizar(s){");k=s.index("puCorrige(s.jug);",i);assert k-i<900;s=s[:k]+"{puCorrige(s.jug);creceAbre(s);}"+s[k+len("puCorrige(s.jug);"):]
-rep("async function escArregla(){\n","async function escArregla(){\n  datosPone();\n")
+rep("async function escArregla(){\n","async function escArregla(){\n  await datosPone();\n")
 # los promedios arrancan con las temporadas de verdad anteriores a la partida
 rep("function promedios(id){\n","const PREVIAS="+open('/home/claude/scripts/previas.json').read()+";\nfunction promedios(id){\n")
 rep("return{id:r.id,pts:p,pj:j,prom:j?p/j:0};}).sort((a,b)=>b.prom-a.prom);","const v=PREVIAS[id]&&/Sudam|Mundo/.test(S.pack.nombre)&&PREVIAS[id];if(v)for(let y=S.se.year-k+1;y<S.se.year;y++)if(v[y]&&v[y][r.id]&&!S.hist.some(h=>h.year===y)){p+=v[y][r.id][0];j+=v[y][r.id][1];}return{id:r.id,pts:p,pj:j,prom:j?p/j:0};}).sort((a,b)=>b.prom-a.prom);")

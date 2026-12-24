@@ -22,10 +22,10 @@ function puArma(L,C,vale,fijos=[]){
     for(const q of lib)if(q!==i)for(const j of L)if(!usa.has(j)&&v(on[q],i)+v(j,q)>v(on[i],i)+v(on[q],q)+.01){usa.delete(on[i]);on[i]=on[q];on[q]=j;usa.add(j);si=true;}}}
   return on;
 }
-// las partidas empezadas antes no traían el puesto: se busca una vez por nombre y año
+// a las partidas empezadas se les pone una vez el puesto revisado (arma_datos30.py), por nombre y año. S.puV: 1 el del paquete, 2 el revisado
 async function puPone(){
-  const st=S;if(!S||!S.jug||S.puV||S.sinElegir)return;
+  const st=S;if(!S||!S.jug||(S.puV||0)>1||S.sinElegir)return;
   try{const r=await fetch('puestos.txt');if(!r.ok)return;const t=await r.text(),M=new Map();for(let i=0;i<t.length;i+=8)M.set(t.slice(i,i+6),t.slice(i+6,i+8).trim());if(S!==st)return;
-    const pon=j=>{const q=M.get(hash(j[0]+'|'+j[4]).toString(36).padStart(6,'0'));if(q)j[12]=q;};for(const k in S.jug)S.jug[k].forEach(pon);if(S.mc)(S.mc.can||[]).forEach(c=>pon(c.j));
-    puCorrige(S.jug);for(const k in S.jug)puReparte(S.jug[k]);S.puV=1;guardar();if(!pvA())render();}catch(e){}
+    const pon=j=>{if(j[13])return;const q=M.get(hash(j[0]+'|'+j[4]).toString(36).padStart(6,'0'));if(!q||(q==='0')!==(j[2]==='P'))return;j[12]=q;const l=PU_L(+q[0]);if((l==='D')!==(j[2]==='D'))j[2]=l;};for(const k in S.jug)S.jug[k].forEach(pon);if(S.mc)(S.mc.can||[]).forEach(c=>pon(c.j));
+    puCorrige(S.jug);for(const k in S.jug)puReparte(S.jug[k]);S.puV=2;guardar();if(!pvA())render();}catch(e){}
 }
