@@ -1,7 +1,7 @@
 /* Mi jugador: la jugada en pantalla. window.Jugadas (ver CONTRATO-mijugador.md): baja la lista, arma la decisión, la muestra, la anima y dice qué pasó */
 (()=>{
 const{mira,sigue,gira}=mjDecide,{lista,camara,voltea}=mjGuion,{arma}=mjMueve,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),su=v=>{v=cl(v);return v*v*(3-2*v);},mz=(a,b,t)=>a+(b-a)*t,hy=Math.hypot,esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-const W=844,HM=700,JC=mjCampo,CARAS=[['#E2AD86','#C68B66','#3B271D',0],['#8A5A3C','#6F452C','#17120F',0],['#F0C3A0','#DDA47F','#8A5227',0],['#C48A62','#A87049','#241A15',1],['#D9A27C','#C08863','#2A1C16',0],['#6E4530','#553322','#120E0C',0],['#F0C3A0','#DDA47F','#C98B3A',0],['#D9A27C','#C08863','#1F1612',1]];
+const W=844,HM=700,JC=mjCampo;
 let G=null,E=null;const PD=JC.mira([-50,-54,37],[-18,1,0],828,694,216),PI=(x,y,z=0)=>{const[a,b,e]=PD(x,y,z);return[W-a,b,e];};
 const dibujos={};const campoDe=iz=>dibujos[iz?1:0]??={P:iz?PI:PD,cancha:JC.cancha(iz?PI:PD,HM)};
 /* --- las camisetas --- */
@@ -60,7 +60,7 @@ function monta(el,J,c={}){
   saca();J.h=J.h||[];let F=foto(J),T=F.T,O=ops(F);const iz=!F.ata,D=campoDe(iz),P=D.P,K=camisetas(J.o),q0=J.o.mio?.col?.map(hex)||['#C6F04D','#172548'],q1=J.o.riv?.col?.map(hex)||['#F2F4F8','#26324A'];
   el.innerHTML=`<div class="ptd jg jgviva jv-mira"><canvas class="pr-li" role="img" aria-label="Tu jugada en la cancha"></canvas><svg class="pr-ge" aria-hidden="true"></svg>${c.cab||''}<div class="jg-op an">${botones(O)}</div><div class="jg-fr" role="status"><div class="jg-fo"><i class="jg-f1"></i><i class="jg-f2"></i></div><div class="jg-tx"></div></div><div class="jg-ga"></div><button class="btn prim pr-sig" data-jug="sigue">Seguir</button></div>`;
   const R=el.firstChild,$=s=>R.querySelector(s),cv=$('.pr-li'),sv=$('.pr-ge'),L=mjLienzo(cv,{P,cancha:D.cancha,red:JC.red,palos:JC.palos,W,H:390,HM});L.mide();
-  const viste=j=>{j.actores.forEach((a,i)=>{const q=F.A[i];if(q.num)a.base.num=q.num;if(a.yo){const k=CARAS[(J.o.yo?.cara||0)%CARAS.length];Object.assign(a.base,{piel:k[0],som:k[1],pelo:k[2],cor:k[3]});}});return j;};
+  const viste=j=>{j.actores.forEach((a,i)=>{const q=F.A[i];if(q.num)a.base.num=q.num;if(a.yo){const c=(J.o.yo?.cara||0)%16,x=j.actores.find(b=>b!==a&&b.base.car===c);if(x)x.base.car=a.base.car;a.base.car=c;}});return j;};
   const CAM=()=>({H:HM,asp:L.asp,z0:2.750,z1:3.400});
   // la primera parte: lo que pasó de verdad hasta que te toca
   const g=F.g,g0={...g,dura:Math.min(g.dura,T+.900),pel:g.pel.filter(s=>s.t0<T+.900).map(s=>({...s})),golero:null,toques:[],fin:'sigue'};let base=arma(viste(lista(g0,K)));base.C=camara(base,P,CAM());

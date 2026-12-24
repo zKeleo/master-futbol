@@ -3,7 +3,7 @@
 window.mjLienzo=(cv,{P,cancha,red,palos,W=844,H=390,HM=H})=>{
   const g=cv.getContext('2d',{alpha:false}),{futbolista,sombra,sombraP,pelota,campo,lee,pin}=mj2d,cl=mjMueve.cl;
   let asp=H/W;const fondo=campo(cancha,W,HM,HM!==H?2.900:2.400),r0=lee(red(P)),po=lee(palos(P));let esc=1,cal=1,ms=0,ult=null;
-  // nitidez: la de la pantalla, con tope; si el aparato no llega, baja un escalón solo
+  // nitidez: la de la pantalla, con tope; si el aparato no llega, primero saca los pliegues y otros detalles finos y después baja un escalón
   const mide=(k=1)=>{if(HM!==H){const b=cv.getBoundingClientRect();if(b.width){asp=b.height/b.width;k=b.width/W;}}esc=Math.min(2.200,(window.devicePixelRatio||1)*k)*cal;const w=Math.round(W*esc),h=Math.round(W*asp*esc);mide.k=k;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;if(ult)pinta(...ult);}};
   function pinta(J,t,[cx,cy,z],{antes,anillo}={}){
     ult=[J,t,[cx,cy,z],{antes,anillo}];const t0=performance.now(),w=W/z,h=W*asp/z,x=cl(cx-w/2,0,Math.max(0,W-w)),y=cl(cy-h/2,0,Math.max(0,HM-h)),k=cv.width/W*z;
@@ -17,5 +17,5 @@ window.mjLienzo=(cv,{P,cancha,red,palos,W=844,H=390,HM=H})=>{
     let hecho=E.den;for(const j of E.L){if(!hecho&&E.eb<=j.e){bo();hecho=1;}futbolista(g,P,j);}if(!hecho)bo();
     ms+=(performance.now()-t0-ms)*.100;return E;
   }
-  mide();return{pinta,mide,g,get asp(){return asp;},get ms(){return ms;},baja(){if(cal>.500){cal-=.200;mide(mide.k);}},get cal(){return cal;}};
+  mide();return{pinta,mide,g,get asp(){return asp;},get ms(){return ms;},baja(){if(!mj2d.liviano){mj2d.liviano=true;return;}if(cal>.500){cal-=.200;mide(mide.k);}},get cal(){return cal;}};
 };

@@ -5,7 +5,7 @@ const PELOS=['#17120F','#2A1C16','#3B271D','#241A15','#6B4425','#120E0C','#8A522
 function lista(g,K){
   const at=g.puesto==='defensa'||g.puesto==='golero'?'r':'n',cu={n:0,r:0},NU=[9,10,7,11,8,5,6,3,2,4,14,16],sem=[...g.id].reduce((s,c)=>s*31+c.charCodeAt(0),7);
   const vel=(r,t)=>{let i=0;while(i<r.length-2&&t>r[i+1][0])i++;const a=r[i],b=r[i+1]||a,h=(b[0]-a[0])||1;return[(b[1]-a[1])/h,(b[2]-a[2])/h];},pos=(r,t)=>{let i=0;while(i<r.length-2&&t>r[i+1][0])i++;const a=r[i],b=r[i+1]||a,u=cl((t-a[0])/((b[0]-a[0])||1));return[a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u];};
-  const A=g.act.map((a,i)=>{const n=(sem+i*7)%6,arq=a.arq?1:0;return{base:{k:arq?(a.eq==='n'?K.AQ:K.AR):a.eq==='n'?K.BR:K.NA,num:arq?1:NU[cu[a.eq]++%12],piel:PIEL[n][0],som:PIEL[n][1],pelo:PELOS[(sem+i*5)%7],cor:(sem+i)%5===0?1:0},f0:(i*.370+.1)%1,r:a.r.map(q=>q.slice()),gestos:[],arq,yo:a.yo?1:0,eq:a.eq,...(a.eq!==at&&!arq?{marca:[[0,99]]}:{})};});
+  const A=g.act.map((a,i)=>{const n=(sem+i*7)%6,arq=a.arq?1:0;return{base:{car:(sem+i*7)%16,k:arq?(a.eq==='n'?K.AQ:K.AR):a.eq==='n'?K.BR:K.NA,num:arq?1:NU[cu[a.eq]++%12],piel:PIEL[n][0],som:PIEL[n][1],pelo:PELOS[(sem+i*5)%7],cor:(sem+i)%5===0?1:0},f0:(i*.370+.1)%1,r:a.r.map(q=>q.slice()),gestos:[],arq,yo:a.yo?1:0,eq:a.eq,...(a.eq!==at&&!arq?{marca:[[0,99]]}:{})};});
   const pel=[];let gol=null;const fin=g.fin;
   g.pel.forEach((s,i)=>{const b=g.pel[i-1],o={t0:s.t0,t1:Math.max(s.t0+.050,s.t1)};
     if(s.lleva!=null){pel.push({...o,lleva:s.lleva});return;}
