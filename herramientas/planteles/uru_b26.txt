@@ -1,0 +1,60 @@
+#t22
+P 1|Agustín Olavarría|22|URU|187|36|0;12|Martín Coirolo|23|URU|185|0|0
+D 21|Martín González|36|URU|180|22|0;20|Agustín Chopitea|27|URU|175|27|0;44|Jairo Guerra|27|URU|178|29|1;25|Andrés Olivera|27|URU|182|22|1;2|Faustino Fernández|22|URU|184|35|2;11|Anthony Sosa|30|URU|177|14|0;4|P. López|24|URU|180|7|0;19|Maximiliano Ohaco|34|URU|174|17|1;3|Faustino Choca|22|URU|180|5|0;29|Kevin Rivero|22|URU|170|9|0;6|A. De Armas|21|URU||1|0
+M 8|Leandro Méndez|23|URU|175|31|5;18|Ronald Álvarez|29|URU|171|29|3;15|Jim Varela|32|URU|183|17|1;24|Tomás Lerman|31|ARG|185|29|2;23|Diego Núñez|24|URU|182|11|0;17|Lisandro González|23|URU|174|21|0;28|Bryan Paz|22|URU|173|9|0;32|Ignacio Milans|23|URU|172|0|0
+A 9|Ramiro Quintana|32|URU|174|31|17;10|Lucas Espinosa|26|URU|178|34|2;16|Bruno Airaldi|22|URU|185|31|7;14|J. Rivero|27|URU|177|17|0;33|J. Palacio|23|COL|176|8|0;7|Lucas Suárez|31|URU|179|23|2;22|Leison Cuero|23|COL|175|1|0;31|Ignacio Charruti|20|URU|171|5|0
+#t24
+P 1|Andrés Samurio|30|URU|185|18|0;25|Gabriel Araújo|33|URU|187|10|0;12|L. Rodríguez Ramos|27|URU|184|4|0
+D 15|Luis Maldonado|41|URU|184|28|3;16|Mathías Abero|36|URU|184|20|0;13|Mathías Goyeni|31|URU|173|22|1;6|Santiago de Ávila|33|URU|178|8|0;28|J. Madrid|24|COL|185|8|0;4|Kevin Sotto|20|URU|190|16|0;27|Theo Casavalle|21|URU|185|20|0;18|Agustín Peña|20|URU||9|0;3|G. López|21|URU|185|5|0;2|Benjamín Ilama|21|URU|180|7|0
+M 10|Maximiliano Lombardi|39|URU|172|14|3;5|R. Núñez|29|URU|168|24|0;14|Guzmán Pereira|35|URU|181|26|1;26|Tobías Correa|21|URU|180|25|0;21|Cristian Lima|26|URU|181|15|1;8|F. Silvestre|26|URU|184|10|0;32|D. Alfaro|21|URU|175|13|0;33|V. Silva|22|URU|180|8|0;35|Luciano Minhondo|22|ARG|176|11|0
+A 11|Lucas Rodríguez|23|URU|180|24|11;20|Maximiliano Viera|35|URU|178|22|2;9|Bruno Barja|24|URU|186|11|0;7|Gonzalo Barreto|34|URU|175|11|1;36|R. Marín|25|URU|178|8|0;22|Lucas Ortíz|27|URU|184|22|4;30|Emiliano García|26|URU|173|15|0;29|Sebastián Camacho|22|URU|180|19|2;19|Facundo Techera|20|URU|180|12|0
+#t29
+P 1|L. Álvarez|41|URU|187|10|0;12|A. Da Silva|22|BRA||25|0;25|E. Bermúdez|29|URU|183|0|0
+D 2|N. Rodríguez|28|URU|183|34|3;4|Ángelo Gabrielli|34|URU|177|31|0;15|Nicolás Kozlovsky|23|ARG|183|32|1;3|Gabriel Chocobar|27|ARG|184|13|2;23|Kaüe Marques|26|BRA|189|19|0;22|E. Fernández|29|URU|177|13|0;14|Nahuel Gómez|26|URU|188|17|0
+M 11|Renato Alexandrino|23|BRA||33|5;20|Claudio Innella|36|URU|185|28|0;10|Facundo Briñón|27|URU|180|32|1;19|Lautaro Ultra|19|URU||20|0;8|C. Paiva|31|URU|175|18|3;5|Enzo Vlaeminch|23|ARG|172|20|1;18|Ezequiel Silva|21|URU||14|1;27|Franco Tejera|20|URU|170|13|0
+A 9|Matías Rigoleto|31|URU|175|33|10;17|Christian Franco|27|URU|182|32|5;29|B. Galván|26|ARG|163|15|2;13|N. Soria|24|URU|186|14|1;31|Bruno Motta|28|URU|181|24|2;30|Martín Vallejo|26|URU||26|1;7|Julio Caballero|22|URU|175|11|0
+#t26
+P 25|Nicolás Gentilio|39|URU|181|31|0;1|A. Marichal|27|URU|190|2|0;12|Maximiliano Barrios|27|URU||0|0
+D 80|Franco Mederos|25|URU|172|30|5;3|E. García|37|URU|186|26|0;17|Federico Alonso|35|URU|186|23|0;13|Axel Müller|30|URU|170|24|0;21|Joaquín Robatto|23|URU|178|28|0;4|Joaquín Machado|26|URU|184|20|1;6|Julián Pedrosa|23|URU|164|22|0;15|L. Osorio|23|URU|187|12|0;2|Felipe Celli|24|URU|182|5|0
+M 5|Iván Salazar|28|ARG|177|30|0;11|Maximiliano Rodríguez|27|URU|174|25|2;8|Jairo Coronel|30|URU|189|17|1;26|Facundo Greno|25|URU||16|0;10|Keiner Pérez|24|COL|178|9|1;28|Santiago Syzard|19|URU|174|0|0
+A 9|Sergio Cortelezzi|32|URU|185|28|14;24|Facundo Silvera|25|URU|172|26|0;27|D. Juárez|19|ARG|173|15|3;20|Anthony Cutti|26|URU|174|26|0;18|Rodrigo Rey|22|URU|183|25|5;19|Mateo Aramburu|28|URU|187|22|2;30|Adriano Bispo|21|BRA|176|5|0;7|Joaquín Rodríguez|27|URU|185|10|1;23|Federico Mautone|29|URU|167|6|0
+#t23
+P 12|Marcos Donato|27|URU||30|0;1|Francisco Coirolo|25|URU|192|6|0
+D 6|Lucas Medina|31|URU||32|4;3|Geovani|26|BRA|190|35|3;4|Maicol Borba|25|URU||27|1;2|Pablo Fagúndez|41|URU||16|0;8|Guido Sosa|23|URU||33|1;14|E. Crespo|30|URU||8|0;24|Agustín Acosta|25|URU|178|27|1;23|Santiago Cappi|23|URU||8|0;21|Vittorio Magno|23|URU|174|15|1;22|Matías González|33|URU||10|0
+M 20|Fernando Chávez|27|URU||30|3;10|Lucas Arzamendia|27|URU||29|3;15|J. Villalpando|26|URU||9|0;5|Agustín Da Rocha|24|URU|175|10|3;26|Guillermo Oroño|21|URU||23|1;11|Facundo Vigo|27|URU||14|3;18|Mateo Molinari|21|URU||26|0;16|Lucas Cascallares|27|URU||18|1
+A 9|Nicolás Suárez|27|URU||27|8;19|Matías Núñez|24|URU||15|6;7|Valentín Jara|27|URU||24|1;17|Thiago Rucci|21|URU||11|0;27|Lucas Bassadone|23|URU||16|0;29|Brian González|27|URU||11|0;30|Ferreirinha|24|BRA||12|0
+#t25
+P 12|Francisco Casanova|29|URU|193|18|0;36|E. Giraldo|34|COL|199|10|0;1|Luis Barbat|25|URU|184|6|0
+D 2|Roberto Hernández|32|URU|187|25|1;4|Emanuel Dall'Aglio|21|ARG|181|29|1;30|Mateo Vista|25|URU|175|24|1;32|Cristian González|27|URU|184|19|0;3|J. Ferrari|39|ARG|187|7|0;14|Ezequiel Silveira|26|URU|194|19|1;23|Matías Soto|35|URU|184|6|0;6|Santiago Pereira|24|URU|180|23|1;17|T. Simoni|22|ARG|184|15|0;13|S. Ruiz|28|URU|189|7|0
+M 5|Andrés Schetino|32|URU|186|24|2;8|Rodrigo Viera|30|URU|179|19|0;21|M. Ayres|24|URU|188|25|1;27|Rodrigo Viega|35|URU|180|22|0;10|Jonathan Isasmendi|24|URU|189|32|12;15|Washington Silva|24|URU|177|15|0;18|F. Casuriaga|21|URU|174|2|0
+A 7|I. Yepez|28|COL|185|26|7;9|Luciano Batista|25|URU|177|27|4;29|Luis Machado|35|URU|187|23|5;11|Owen Falconis|26|URU|170|15|1;38|Simón Meza|21|ARG|172|12|0;90|Joaquín Avilés|25|URU|188|9|0;19|Diego Rolan|33|URU|177|6|0
+#t28
+P 30|Juan Moreno|27|COL|194|10|0;12|Nicolás Forastiero|28|ARG|181|17|0;1|Lusiel Gómez|23|MEX|190|5|0
+D 2|G. De León|33|URU|181|28|1;13|Germán Gabriel|32|URU|183|23|2;4|Francisco Martirena|27|URU|183|21|2;22|Alejandro Prieto|35|URU|187|21|1;15|Tadeo Aguiar|22|URU|196|21|0;25|Germán Peralta|22|URU|185|17|0;6|R. Izquierdo|34|URU|175|7|0;3|M. Pintos|26|URU|174|5|0
+M 7|Joaquín Gottesman|30|ARG|175|26|8;14|Pablo Porcile|30|URU|170|27|1;24|Jonathan Baeza|24|URU|174|17|0;23|Jonathan Barboza|36|URU|179|24|0;8|Diego Vicente|28|URU|186|6|0;19|L. Suárez|21|URU|170|15|2;16|L. Barreto|23|URU|172|20|1;5|J. Pérez|24|ARG|170|9|1;27|Matías Silva|22|URU|176|9|0
+A 21|F. Rodríguez|35|URU|185|16|2;11|Federico Millacet|35|URU|175|22|0;28|Maximiliano Brito|35|URU|186|16|0;10|Gonzalo Vega|34|URU|172|20|2;17|Facundo Sosa|31|URU|190|19|3;20|Jhonathan Ramis|37|URU|178|10|0;9|Delis Vargas|32|URU|185|11|0;18|Manuel Núñez|25|URU|182|8|0;26|N. Cayetano|21|URU||11|1;29|Juan Crisafi|22|ARG|188|9|0
+#t21
+P 1|Ramiro Méndez|25|URU|||;12|Facundo Pastorino|18|URU|||;13|Carlos Techera|34|URU|||
+D 17|Joel Poiso|22|URU|||;18|Facundo Vega|28|URU|||;3|Sebastián Diana|36|URU|||;20|Lautaro Dufur|20|URU|||;25|Agustín García|25|URU|||;30|Pablo Pírez|36|URU|184|21|0;16|Simón Bentancur|23|URU|||;21|Franco Cabrera|22|URU|||;23|Kevin Rolón|25|URU|||
+M 5|Nicolás Pintado|26|URU|||;6|Facundo Carámbula|18|URU|||;14|Nicolás Mallet|25|URU||20|3;26|Ignacio Pintos|22|URU|||;29|Franco Martínez|27|URU|||;22|Juan Plada|28|URU|||;8|Carlos Sánchez|41|URU||16|8;10|Jean Martínez|22|URU|||;11|Thomás Chacón|26|URU|||
+A 9|Luciano Inverso|21|URU|||;19|Douglas Jardel|30|BRA||13|3;15|Michel Silveira|24|URU||21|9;27|Horacio Sequeira|30|URU||17|3;28|Luis Meneses|19|URU|||;7|Juan Moreira|28|URU|||;24|Fabricio Roldán|21|URU|||
+#t19
+P 33|Nahuel Suárez|26|URU|183|34|0;12|Ernesto Hernández|41|URU|184|2|0;77|S. Rodríguez|25|URU|188|0|0
+D 2|Lautaro Centurión|26|ARG|185|24|1;15|Andrés Barboza|32|URU|179|14|3;13|Guillermo Pereira|24|URU|180|23|3;20|Jorge González|34|URU|179|19|1;17|Diego Rosa|28|URU|179|26|1;28|Alan Acevedo|24|URU|184|27|0;44|Esteban González|35|URU|179|19|0;22|Alex Silva|33|URU|174|10|0;14|Fabián Píriz|28|URU|170|24|0
+M 30|Gonzalo Andrada|29|URU|174|31|1;27|Ángel Rodríguez|34|URU|174|25|0;40|F. Fernández|33|URU|172|18|4;32|Lucas Goberville|26|ARG|175|20|1;8|Matías Cabrera|24|URU|172|13|1;5|Nicolás Prieto|34|URU|176|11|0;29|L. Babino|21|ARG|166|9|0;10|B. Olivera|32|URU|169|11|1;31|Enzo Suárez|25|URU||9|1;26|Nicholas Negro|18|URU||4|0
+A 11|Gastón Colmán|37|URU|183|33|9;9|Sebastián De Marco|24|URU|175|32|4;19|S. Guerrero|26|URU|172|12|3;18|S. Ribas|38|URU|189|8|1;16|Axel Pérez|24|URU|178|24|1;21|N. De Armas|23|URU|170|28|0;23|Valentín Luciani|22|ARG|179|13|2;24|J. Silveira|23|URU|188|11|1;7|D. Fernández|20|URU||9|1
+#t20
+P 12|J. Da Silva|35|URU|182|31|0;1|M. Ferreira|21|URU|183|2|0
+D 33|Á. De Freitas|27|URU|178|29|7;3|B. Serrón|26|URU|186|29|0;2|Enzo Siri|24|URU|182|15|1;28|M. Argüello|24|URU|178|10|0;4|Santiago Corbo|24|URU|173|19|0;25|D. Mercapide|23|URU|192|9|0;6|Lucas Zeballos|23|URU|169|12|1;23|J. Bado|21|URU|194|9|0;13|F. Sansone|21|URU|182|5|0;21|Rodrigo Pons|19|URU|187|3|0
+M 26|I. Panzariello|36|URU|176|5|1;16|N. Latorre|26|URU|168|31|2;20|M. Caetano|29|URU|177|22|3;5|Óscar Díaz|23|URU|171|25|0;14|L. Berrueta|21|URU|187|28|0;15|F. Acosta|21|URU|181|20|0
+A 9|A. González Pérez|24|URU|180|11|3;27|Denis Olivera|27|URU|186|11|1;29|Bruno Abbate|24|URU|203|28|8;18|Lucas Peña|22|URU|167|30|0;8|G. Plada|25|URU|170|12|1;22|Lucas Viana|22|URU|182|14|2;10|Emiliano Saliadarre|24|ARG|178|19|0;11|P. Ortiz|24|URU|165|7|0;32|L. Nicolazzi|20|URU|169|15|0
+#t17
+P 1|Damián Frascarelli|41|URU|182|14|0;25|José Arbio|23|URU|191|19|0;12|I. Colina|19|URU|187|0|0
+D 16|Mauricio Gómez|34|URU|178|27|0;2|Facundo Pérez|23|URU|183|28|2;21|Maximiliano Perg|35|URU|185|15|0;27|Rodrigo Cabrera|22|URU|178|19|1;17|Mathías Rodríguez|29|URU|180|5|0;5|Iván Rodríguez|25|URU|174|9|1;4|Brian Ferrares|26|URU|180|7|0;28|Lorenzo González|21|URU|185|27|0;3|C. Rodríguez|36|URU|186|10|0;6|Lucas Camejo|20|URU|178|17|1
+M 19|S. Romero|36|URU|174|31|2;10|A. García|26|URU|170|14|4;8|Matías De Los Santos|28|URU|176|17|0;33|Felipe Chiappini|23|URU|176|28|1;14|Tomás López|22|URU|178|21|0;20|Francisco Triver|20|URU|188|21|1
+A 18|Diego Vera|41|URU|181|16|2;11|Cristian Techera|34|URU|157|27|7;22|M. Burruzo|23|URU|180|32|7;9|Inti López|21|URU|189|30|10;24|Vitinho|24|BRA|172|22|2;13|Gabriel Costa|36|PER|170|7|0;7|Matías Escobar|20|URU|183|16|0;32|R. Hernández|21|URU|190|8|0;30|Diego Sánchez|24|URU|173|7|0
+#t18
+P 22|Joaquín Silva|29|URU|196|30|0;1|Kevin Morgan|22|URU|186|3|0
+D 3|Pablo Adorno|30|PAR|184|30|1;17|Santiago Otegui|23|URU|179|30|0;2|Máximo Lorenzi|25|URU|182|27|0;6|Miqueas Redín|23|URU|174|29|1;20|Ezequías Redín|31|URU|182|13|1;16|Haibrany Ruiz Díaz|34|URU|179|11|0;4|M. Velázquez|34|URU|182|5|0;24|D. Ruiz Díaz|22|URU|178|18|0;15|Yacouba Meité|22|CIV|191|1|0
+M 23|Facundo Píriz|36|URU|187|29|0;5|Carlos Pachamé|25|ARG|175|19|0;8|Diego Villalba|27|URU|178|22|0;38|L. Escalante|27|ARG|171|11|2;18|Lucas Morgan|20|URU||10|0;14|Jacinto Andrada|19|URU||0|0
+A 10|Lucas Carrizo|23|URU|172|30|7;11|Pablo García|27|URU|178|31|5;19|Valentín Amoroso|26|URU|177|31|6;30|Nicolás González|29|URU|183|31|7;7|Hebert Vergara|24|URU|180|31|3;9|Michael López|29|ARG|181|24|3;29|I. Pereira|28|URU|178|22|3;13|J. García|19|URU||4|0

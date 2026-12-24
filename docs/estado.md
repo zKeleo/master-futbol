@@ -2,12 +2,12 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (23/12/2026, versión publicada v55)
+## Empezar acá (23/12/2026, versión publicada v56)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 56 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 57 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
@@ -422,3 +422,8 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - **Tercera base** (`cruza3.py`, `arma_datos27.py`): eatpizzanot/soccer-dataset en Hugging Face (API-Football, CC-BY 4.0), 271 ligas hasta febrero de 2026; se baja a `/home/claude/fd/af`. No trae nacimiento: se empareja por club y nombre. Sumó 3.541 jugadores que estaban en cero, sobre todo Colombia, Perú, Bolivia, Paraguay, Ecuador, Venezuela, Uruguay, Egipto y Sudáfrica. En las ligas donde no trae los goles (Uruguay, Venezuela, Paraguay, Honduras, Costa Rica, Argelia, Túnez, Irán y otras) los goles de los nuevos son **estimados por puesto** (1.241 jugadores).
 - **Entregas** (`DATOS` en `micrece.js`): `datos26.txt` y `datos26b.txt`; `S.d26` cuenta cuántas lleva la partida. Para una nueva, agregar el archivo a `DATOS` y a `ARCHIVOS` de `sw.js`; no tocar los anteriores.
 - **Falta**: quedan 13.101 en cero (casi la mitad, menores de 22 años). Sobre todo segundas divisiones, Nigeria, El Salvador, Panamá, Jamaica, Nicaragua y Guatemala. De Primera de Uruguay, unos 100 de 435.
+
+## v56 (24/12/2026): Uruguay, la B con planteles de verdad
+- **Segunda División** (`arma_datos28.py`, `uru_b26.txt`): doce clubes con su plantel de 2026 (edad, país, altura, partidos y goles), sacado de BeSoccer (`es.besoccer.com/equipo/plantilla/<club>/2026`) y Rentistas de zerozero. Colón, Uruguay Montevideo, Huracán y Oriental no tenían plantel (los inventaba el juego); los otros ocho estaban viejos. Tacuarembó y Paysandú ya estaban bien: se les sumaron los partidos (`cruza4.py`). Los puestos exactos de los nuevos los reparte `puReparte`; varios nombres vienen con inicial.
+- **Partidas empezadas**: reciben `datos26c.txt` (71 jugadores), pero no cambian de plantel: los planteles nuevos salen en las partidas nuevas.
+- Uruguay queda con 136 en cero de 810. BeSoccer no abrió para Cerro, Albion, Progreso y Central Español. Transfermarkt, FBref (algunos clubes) y Tribuna rechazan el acceso.
