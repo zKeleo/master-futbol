@@ -3010,10 +3010,42 @@ function pvFuerza(p){
   if(!S.mj)return s/Math.max(1,n)+Math.max(-1,(mcQuimica()-6)*.35)+enNorma(pvTk(p));
   let q=0;for(const k of p.ini)q+=pvDes(p.pi[k]*pvTk(p));return s/Math.max(1,n)+Math.max(-1,(mcQuimica()-6)*.35)+q/11;
 }
+/* ---------- lo que decidís pesa ----------
+   Solo en Mi club (Mi jugador queda como estaba). Tres cosas arriba de los goles esperados de pvTasas:
+   1. Atacar y defender mueven bastante más que antes, y cansan distinto. Cuánto arriesgás depende de cómo juega el rival.
+   2. Desde el 65, el rival también reacciona: si pierde manda gente arriba y si gana se mete atrás (pvAnimo). Se avisa en el relato.
+   3. El que entra fresco por uno cansado empuja un rato: arriba se nota en los goles a favor y atrás en los goles en contra (pvFresco). Si es flojo, casi nada.
+      Los cambios del rival también lo refrescan a él.
+   Medido con mide_peso.py. */
+const PESO_AC=[[.60,.60,.85],[1,1,1],[1.42,1.50,1.25]],PESO_PU={P:[0,0],D:[.1,1],M:[.55,.5],A:[1,.1]};
+const pvAnimo=p=>{const d=p.gm-p.gr;return S.mj||p.min<65||!d||Math.abs(d)>3?0:d>0?1:-1;};
+function pvFresco(p){
+  const sl=mcSlots(p.fo),lv=S.teams[S.mc.club].lv;let f=0,c=0;
+  p.on.forEach((k,i)=>{const e=k&&p.en[k];if(!e||p.r0[i]==null||p.les.includes(k))return;const v=7*Math.min(1,e/55)*Math.max(.25,1-(p.min-e)/45)*Math.max(.15,Math.min(1.5,1+(p.r0[i]-lv)/12)),w=PESO_PU[sl[i][0]];f+=v*w[0];c+=v*w[1];});
+  return[Math.exp(.018*f),Math.exp(-.018*c)];
+}
+function pvPeso(p){
+  if(S.mj)return PV_AC[p.act+1];
+  const a=p.act,n=pvAnimo(p),e=p.re;let[f,c]=PESO_AC[a+1];const[x,y]=pvFresco(p);
+  if(a>0){if(n<0||e==='cerrojo')c*=.88;else if(e==='contra')c*=1.1;if(n>0)f*=1.06;}
+  if(a<0){if(e==='toque'||e==='presion')c*=.94;else if(e==='directo')c*=1.1;if(n<0)f*=.9;}
+  if(n>0){f*=1.15;c*=1.25;}else if(n<0){f*=.86;c*=.78;}
+  const r=p.rc||0; // sus cambios también los refrescan
+  return[f*x*(1-.01*r),c*y*(1+.018*r)];
+}
+// el relato avisa cuando el rival cambia, así se puede contestar
+function pvAvisa(p){
+  if(S.mj)return;const n=pvAnimo(p);if(n===(p.an||0))return;p.an=n;if(!n||p.min>88)return;const Q=esc(nombre(p.r));
+  pvDi(p,'tc',1,n>0?pvUno([`${Q} manda gente arriba y deja espacios atrás`,`${Q} se juega todo: más peligro, y más lugar para la contra`]):pvUno([`${Q} se metió atrás a cuidar el resultado`,`${Q} ya no ataca: cuesta más entrarle`]));
+}
+function pvOrden(p,v){
+  if(p.act===v)return;p.act=v;const u=p.ev[p.ev.length-1],h=v>0?'Todos arriba. Más llegada, menos gente atrás':v<0?'A cuidarla. Llegan menos los dos':'El equipo vuelve a lo de siempre';
+  if(u&&u[1]==='tc'&&!u[2]&&u[0]===pvM(p))u[3]=h;else pvDi(p,'tc',0,h);
+}
 // goles esperados en los 90 si todo siguiera como está ahora: [míos, del rival]
 function pvTasas(p){
   const D=S.mc.dt,es=D.es,T=mcTac(),x=p.gm-p.gr,pl=p.min>75?x>0?T.pg:x<0?T.pp:'':'';if(pl)D.es=pl;
-  const k=K[S.config.sorpresas]||2,adv=S.config.localia&&!p.n?LOC_BASE*factorLocal(p.h):0,dif=pvFuerza(p)-S.teams[p.r].lv,e=mcEs(),d=(dif+(p.loc?adv:-adv))/100*(e==='directo'?.82:1),[f,c]=mcIdea(dif),[f2,c2]=mcAjustes(dif),z=.05*pvCruce(e,p.re),A=PV_AC[p.act+1];
+  const k=K[S.config.sorpresas]||2,adv=S.config.localia&&!p.n?LOC_BASE*factorLocal(p.h):0,dif=pvFuerza(p)-S.teams[p.r].lv,e=mcEs(),d=(dif+(p.loc?adv:-adv))/100*(e==='directo'?.82:1),[f,c]=mcIdea(dif),[f2,c2]=mcAjustes(dif),z=.05*pvCruce(e,p.re),A=pvPeso(p);
   D.es=es;const no=p.vac.length,ot=p.rr;
   return[1.25*Math.exp(k*d)*f*f2*(1+z)*A[0]*Math.pow(.7,no)*Math.pow(1.3,ot),1.25*Math.exp(-k*d)*c*c2*(1-z)*A[1]*Math.pow(1.3,no)*Math.pow(.7,ot),dif,e];
 }
@@ -3032,8 +3064,8 @@ const PV_T={
 function pvMin(p,solo){
   const m=S.mc,sl=mcSlots(p.fo),T=mcTac(),[g,c,dif,e]=(S.mj?mjTasas:pvTasas)(p),ex=p.ag>0,mk=p.mj?p.mj.k:null;if(p.tk==null){p.tk=p.min;if(p.min>45)p.seg=1;}p.tk++;if(ex)p.xt=(p.xt||0)+1;else p.min++;const q=ex?0:p.min,w=(.82+.36*p.min/91)/90*.91,az=Math.random,Q=esc(nombre(p.r));let r='';
   if(q===1){const z=pvCruce(e,p.re),n=IDEAS[p.re][0].toLowerCase();pvDi(p,'pi',0,p.re==='parejo'?`Arrancó. ${Q} juega parejo, sin sorpresas`:`Arrancó. ${Q} sale con ${n}${z>0?'. A lo de ustedes le viene bien':z<0?'. Es lo que más les cuesta':''}`);}
-  for(const k of p.on)if(k)p.km[k]+=p.pi[k]*PV_AC[p.act+1][2];
-  p.po+=Math.max(24,Math.min(76,50+(PV_PO[e]-PV_PO[p.re])*.8+dif*.5+[-5,0,3][p.act+1]-6*p.vac.length+6*p.rr+(az()-.5)*24));
+  for(const k of p.on)if(k)p.km[k]+=p.pi[k]*(S.mj?PV_AC:PESO_AC)[p.act+1][2];pvAvisa(p);
+  p.po+=Math.max(24,Math.min(76,50+(PV_PO[e]-PV_PO[p.re])*.8+dif*.5+(S.mj?[-5,0,3]:[-9,0,7])[p.act+1]-pvAnimo(p)*5-6*p.vac.length+6*p.rr+(az()-.5)*24));
   p.x=Math.max(14,Math.min(86,p.x+(az()-.5)*44+(50-p.x)*.2));p.y=Math.max(16,Math.min(84,50+(az()-.5)*68));
   const mios=(f)=>pvSorteo(p.on.map((k,i)=>[[k,i],k&&k!==mk?f(k,i):0]).filter(x=>x[0][0]&&x[1]>0)),arq=p.on[0],suyo=f=>pvSorteo(p.ri.on.map(o=>[o,f(o)]).filter(x=>x[1]>0)),ap=o=>esc(apellidoJ(o.j[0],o.j[3])),tx=(k,x,K1,Z)=>pvUno(PV_T[k]).replace('X',`<b>${x}</b>`).replace('Q',Q).replace('K',K1||'el arquero').replace('Z',Z||'');
   // vos
@@ -3212,7 +3244,7 @@ function pvPinta(p,n,r){ // solo lo que cambió, para no redibujar todo cada min
   if(r==='gol'||r==='golr'){const M=q('.pt-m');M.classList.remove('gol','golr');void M.offsetWidth;M.classList.add(r);pvFesteja(p,r==='gol');}
 }
 /* --- lo que se ve --- */
-const PV_I={gol:'<circle cx="12" cy="12" r="8.500"/><path d="M12 8l3.500 2.600-1.300 4.100H9.800L8.500 10.600z"/>',am:'<rect x="7" y="4" width="10" height="15" rx="1.500" fill="#F7D259" stroke="none"/>',ro:'<rect x="7" y="4" width="10" height="15" rx="1.500" fill="#FF6B5E" stroke="none"/>',at:'<path d="M7 12V7.500a1.500 1.500 0 0 1 3 0V6a1.500 1.500 0 0 1 3 0v1a1.500 1.500 0 0 1 3 0v2a1.500 1.500 0 0 1 3 0v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2.500-4"/>',ca:'<path d="M7 8h11l-3-3M17 16H6l3 3"/>',ti:'<path d="M4 20V6h16v14M4 11h16"/>',le:'<path d="M12 5v14M5 12h14"/>',re:'<circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M10 3h4"/>',pi:'<circle cx="10" cy="14" r="5"/><path d="M14 10.500l6-1.500V6h-8.500"/>'};
+const PV_I={tc:'<path d="M8 19V5M4.500 8.500L8 5l3.500 3.500M16 5v14M12.500 15.500L16 19l3.500-3.500"/>',gol:'<circle cx="12" cy="12" r="8.500"/><path d="M12 8l3.500 2.600-1.300 4.100H9.800L8.500 10.600z"/>',am:'<rect x="7" y="4" width="10" height="15" rx="1.500" fill="#F7D259" stroke="none"/>',ro:'<rect x="7" y="4" width="10" height="15" rx="1.500" fill="#FF6B5E" stroke="none"/>',at:'<path d="M7 12V7.500a1.500 1.500 0 0 1 3 0V6a1.500 1.500 0 0 1 3 0v1a1.500 1.500 0 0 1 3 0v2a1.500 1.500 0 0 1 3 0v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2.500-4"/>',ca:'<path d="M7 8h11l-3-3M17 16H6l3 3"/>',ti:'<path d="M4 20V6h16v14M4 11h16"/>',le:'<path d="M12 5v14M5 12h14"/>',re:'<circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M10 3h4"/>',pi:'<circle cx="10" cy="14" r="5"/><path d="M14 10.500l6-1.500V6h-8.500"/>'};
 const pvRel=([m,t,l,h],nu)=>`<div class="rl${t==='gol'?' g':''}${l?' r':''}${nu?' nu':''}"><b class="num">${mTx(m)}</b>${ICO(PV_I[t],19)}<span>${h}</span></div>`;
 // lo tuyo siempre en celeste; el local a la izquierda
 const pvBar=(p,n,a,b,s='',w=a+b?Math.round(a/(a+b)*100):50,c='es')=>{const L=p.loc;return`<div class="${c}${L?'':' vi'}"><div><b class="num">${L?a:b}${s}</b><span>${n}</span><b class="num">${L?b:a}${s}</b></div><i><u style="width:${L?w:100-w}%"></u></i></div>`;};
@@ -3283,7 +3315,7 @@ function pvAct(a,v){
     case'pvYa':case'pvFin':pvSolo(p);ui.pvf=pvCierra();sonFinal();return true;
     case'pvInicio':p.pa=1;ui.tab='inicio';guardar();return true;
     case'pvPau':p.pa=p.pa?0:1;if(!p.pa&&p.ent){p.ent=0;son('pito');}return true;
-    case'pvAct':p.act=+v;return true;
+    case'pvAct':pvOrden(p,+v);return true;
     case'pvCam':pvBorra(p);return true;
     case'pvNo':{const a0=p.on.slice();pvCon(()=>pvConfirma(p));pibDebuta(p,a0);return true;}
     case'pvDes':pvBorra(p);return true;
@@ -7653,7 +7685,7 @@ else{
 
 </script>
 <script>
-const JUEGO_V=59;
+const JUEGO_V=0;
 if('serviceWorker' in navigator&&isSecureContext){
   const sw=navigator.serviceWorker,habia=!!sw.controller,t0=performance.now();let reg=null,toco=false,lista=false;
   addEventListener('pointerdown',()=>{toco=true;},{once:true,capture:true});

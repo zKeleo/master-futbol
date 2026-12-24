@@ -15,7 +15,9 @@ Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/
 - **Mi jugador**: programado en la v41 (ver "Mi jugador en el juego", al final). El usuario ya lo juega en su iPhone. La selección está desde la v50; eliminatorias, copa del continente, Mundial y prensa desde la v52. Falta: la tienda y los anuncios (escondidos hasta la app de Android), y pasar Sin anuncios y Editor a "Para todo el juego".
 - **Regla del usuario (23/12)**: toda pantalla que no exista se genera primero con Nano Banana (en su Gemini, con su compu prendida) y después se adapta con la skill `ui-con-autor`. No dibujar pantallas nuevas de cero.
 - **Sonidos** (v47): hinchada, pito, "uuh", pelota, festejo del título y botones, todos grabaciones reales y libres. Al usuario le gustan; el toque de los botones lo eligió él (v49). **Música: descartada el 23/12** (nada hecho con inteligencia artificial, y las canciones de verdad traen líos de permisos). No volver a proponerla.
-- **Preguntado y sin respuesta**: que atacar, defender y los cambios pesen más en el partido (hoy mueven poco).
+- **Meta (24/12, dicho por el usuario)**: con las imágenes que faltan y lo pendiente pronto, el juego pasa a llamarse **versión 1.0** y se sigue con la app de Android.
+- **Imágenes pedidas el 24/12** (diez, las genera él en Gemini): 1 la jugada redibujada, 2 futbolistas en acción de frente, 3 de espaldas, 4 el golero, 5 y 6 prensa con futbolista negro y rubio, 7 y 8 oficina con los mismos dos, 9 cuatro técnicos más, 10 el cartel de Google Play. Para adjuntar: `herramientas/personajes/r1.jpg` (prensa), `o.jpg` (oficina), `t.jpg` (técnicos), `f1.jpg` (futbolistas), `docs/pedidos-imagenes/jugada-hoy.jpg` y `docs/marca/carga.jpg`. Con la 1 a la 4 se rehace el dibujo de `mj_2d.js` (contorno, pelo, cara, pliegues, manos, botines): mostrar una jugada antes de cambiar todas.
+- **Hecho y sin publicar (v60)**: atacar, defender y los cambios pesan. Ver "v60", al final.
 - **App de Android**: trabada en horizontal, compras y anuncios, cuenta de Google Play y prueba cerrada con 12 personas durante 14 días.
 - **Planteles**: repetir la recolección después del mercado de enero.
 - Tercer lugar de partidas guardadas, segundas divisiones que faltan, y clásicos y colores de los clubes nuevos.
@@ -441,3 +443,10 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - FotMob no tiene planteles de Uruguay, Panamá, Nigeria ni casi nada de África. SoccerWiki, worldfootball y FMInside no permiten robots: no usar.
 - Pendiente: `sud_falta.txt`, unos 130 jugadores sudamericanos con partidos y sin puesto.
 - **v59**: 20 sueltos de Sudamérica (`sud_pu.txt`) y el resto de la B uruguaya: 33.573 de 41.527. En Uruguay ya no queda ninguno con partidos sin puesto (faltan 24, todos en cero). En `paquetes.json` los paquetes están en dos listas, `paquetes` y `nuevos`: actualizar las dos.
+
+## v60 (24/12/2026, sin publicar): lo que decidís en el partido pesa
+- `mipeso.js` y `parche_peso.py`, solo Mi club (Mi jugador da igual: `t_igual_mj.py`). Atacar x1,42 a favor y x1,50 en contra; defender x0,60 los dos (antes 1,20/1,25 y 0,74/0,77). Atacar cansa más.
+- **El rival reacciona** desde el 65 (`pvAnimo`): si pierde manda gente arriba y si gana se mete atrás. El relato lo avisa (`pvAvisa`) y también anota tu orden (`pvOrden`).
+- **El que entra fresco empuja un rato** (`pvFresco`): arriba suma goles a favor, atrás baja los goles en contra; si es flojo, casi nada. Los cambios del rival también cuentan.
+- **Medido** (`mide_peso.py`, rival parejo): perdiendo 1 a 0 al 60, atacar con tres cambios arriba gana cerca del 12 al 13 % (antes 9,6 %; sin tocar nada, 6 a 7 %). Ganando 1 a 0, defender aguanta cerca del 78 al 80 % y atacar baja a 63 a 65 %. Elegir siempre lo mismo no conviene. Temporadas enteras apretando Jugar: 1,40 puntos por partido contra 1,41 de antes; rotando, 1,41 contra 1,44.
+- Vista: `t_peso.py ANCHOxALTO`.
