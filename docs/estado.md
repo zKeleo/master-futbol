@@ -478,3 +478,13 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - Medido con `mide_tecnico.py ideas|lados|formas|charla|partes|todo`: rival parejo, 1,41 puntos sin tocar nada y 1,75 haciendo todo bien; contra uno +12, 0,98 y 1,46. Temporadas enteras sin tocar nada: 1,37 (antes 1,40), o sea que no elegir no castiga.
 - Pedido del usuario: el retrato del ayudante no se corta por la línea de abajo (busto entero, asoma por arriba de la franja). Anatomía del vestuario revisada persona por persona: las manos entrelazadas del rubio tenían dedos de más y se rehicieron con `arregla_v1.py` (`v1-original.jpg` -> `v1.jpg`). Con cada imagen nueva hay que ampliar manos y caras **antes** de mostrarla.
 - Camisetas a rayas: en el vestuario las franjas siguen el cuerpo y cada manga (`figVFran`, medidas en `FIG_VT`), como en el debut. **Nunca pintar franjas rectas sobre un dibujo**: con cada escena nueva hay que medir costados, medio y mangas, y probarla con Peñarol (`t_vest.py`).
+
+### v61, las camisetas de verdad (24/12/2026, falta el ok)
+- Pedido: buscar la camiseta actual de todos los clubes que se pueda y dibujarlas por estilos (rayas, banda cruzada, franja horizontal...) con los colores de cada uno.
+- **Fuente**: el dibujo de la camiseta titular en la ficha de Wikipedia. Lo bajó el usuario con una página que ya se sacó (desde acá el sitio frena); quedó en `herramientas/planteles/kits/camisetas.json`. No quiere tener que bajar cosas él: antes de pedírselo, buscar otra forma.
+- **1.607 de 1.634 clubes**: 1.392 por el dibujo (`clasifica.py` lo compara con 10.000 plantillas; 119 corregidos a ojo en `corrige.txt` o cruzados con la tabla), 39 por la tabla `conocidas.txt` y 176 solo con sus colores, lisos. 27 no tienen datos (casi todos de Bolivia, Ghana, Congo y Senegal) y siguen con el color inventado.
+- **23 estilos** en `mikit.js` (`KIT_N`), definidos una sola vez sobre la tela (ángulo y altura). Cada pantalla solo dice dónde cae la tela: camiseta chica (`kitCam`), personajes de frente (`kitFrente`), debut de espaldas, vestuario (`figVKit`) y jugadas (`mj_2d.js`). Para un estilo nuevo alcanza con agregarlo en `KIT_P`.
+- Para cambiar un club: `corrige.txt`, `python3 arma_kits.py` (en /home/claude/kits) y `armar_todo.sh`. Si el usuario le cambia los colores a un club en el juego (`ck`), mandan los suyos y queda el estilo.
+- Las selecciones: Argentina y Paraguay a rayas, Perú con banda, Croacia a cuadros.
+- Números oscuros con borde blanco en las camisetas claras.
+

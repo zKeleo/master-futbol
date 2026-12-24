@@ -1,0 +1,47 @@
+# lo que se corrigió a ojo mirando cada dibujo: estilo + colores (- = los que encontró la computadora)
+URU Central Español f RW|Tacuarembó u RW|Atenas l NR|Cerro Largo r BE
+ARG Talleres r NW|Gimnasia de Jujuy r SW|Unión r RW
+BRA Atlético Mineiro r KW|Bahia n WBR|Juventude r DW|Grêmio t WEK|Operário Ferroviário l WK|Athletico Paranaense l KR|Atlético Goianiense l RK
+PAR Libertad r KW|Nacional j WRB|General Caballero JLM f RW|Deportivo Santaní r KW|Paraguarí AC v RW
+CHI Coquimbo Unido d KY|Huachipato r KB|Everton h NY|Rangers r RK
+COL Atlético Nacional r GW|Deportivo Pereira r RY|Alianza FC f BW|Unión Magdalena r BR|Cúcuta Deportivo r RK|Real Santander r SW
+ECU Técnico Universitario r RW
+PER Alianza Lima r NW|Alianza Atlético z WB|FC Cajamarca r YB|Deportivo Llacuabamba z WH
+BOL The Strongest r YK|GV San José y WB
+VEN Zamora r KW|Zamora B r KW|Yaracuyanos y WR
+MEX Necaxa f WR|Atlante r NM|Querétaro g BK|Atlético Morelia x YR|Pachuca r BW
+USA FC Cincinnati z BO|Orange County SC l OK|Columbus Crew l YK
+CAN Vancouver FC o KR|HFX Wanderers l EN|Forge FC l OA
+CRC Sporting l KW
+SLV Cacahuatique a BR
+PAN Alianza y WG
+NCA Real Estelí r RW
+ENG Crystal Palace n WBR|Newcastle United r KW|Leeds United l WB|Millwall f NW
+ESP Atlético de Madrid r RW|Castellón r KW|Málaga r WS|Betis r GW|Eibar r BM
+ITA Udinese r KW|Hellas Verona l NY
+GER Bayer Leverkusen r RK
+FRA Toulouse f VW|Lyon v WR|Montpellier h NO|Lens l YR|Lille j RNW
+POR Moreirense c WG|Nacional r KW
+NED ADO Den Haag r YG
+BEL La Louvière c WG|Cercle Brugge r GK
+TUR Samsunspor r RW|Kocaelispor r GK|Çorum r KR|Beşiktaş l WK|Bandırmaspor r MW
+SCO Rangers f BW|St Mirren f WK
+GRE OFI y KW|Levadiakos f TW|Aris l YK
+SUI Zürich l WB|Neuchâtel Xamax r KR
+AUT LASK r KW|Kapfenberger SV r RW
+DEN Sønderjyske l SN|OB Odense r BW
+NOR KFUM Oslo v RW
+SWE Hammarby f WG
+CZE Viktoria Plzeň r RB
+ROU Farul Constanța r BW|CFR Cluj v MW
+JPN Kashiwa Reysol v YK|Kawasaki Frontale r SK|FC Tokyo r BR|Hokkaido Consadole Sapporo r RK|Blaublitz Akita l BL|Nagoya Grampus l RY
+KOR Suwon FC r RB|Ulsan HD r BY
+QAT Al-Wakrah r SW
+UAE Al-Jazira r WK
+IND Mohun Bagan r DM|Mumbai City o SW
+BAN Fortis l BW
+MAR AS FAR t KRG
+EGY Zamalek j WRR
+TUN Olympique Béja c WR
+COD TP Mazembe r KW
+ANG Primeiro de Agosto r RK

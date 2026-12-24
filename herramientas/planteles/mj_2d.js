@@ -119,12 +119,15 @@ function futbolista(g,P,j){
     pz([luz(m,nu,1.900*r,2.200*r,.74),luz(nu,pu,1.900*r,1.500*r,.74)],c,0);
     const D=[-1.150,0,1.150].map(t=>[q2(mas(mas(nu,de,t),u,.2)),q2(mas(mas(pu,de,t*.95),u,.8))]);ray(D,cs,.38);};
   const braz=X=>{
-    const{l,h,c,m,u}=X,o=osl(l),mg=of(k.a,o),en=T(0,l*4.800,23.500);
+    const{l,h,c,m,u}=X,o=osl(l),KM=k.ma&&k.ma[l>0?1:0],mc=KM?KM.c:k.a,pu=mc===k.b?k.a:k.b,mg=of(mc,o),en=T(0,l*4.800,23.500);
     const hom=()=>pz([mus(en,me(h,c,.14),3.800,3.750)],mg,0);
     if(k.gu){const G=mas(m,u,1.500);pz([mus(h,c,4.400,4),mus(c,m,4.200,3.200)],osc(mg));pz([luz(h,c,4.400,4,.74),luz(c,m,4.200,3.200,.74)],mg,0);hom();ray([[q2(mas(c,V[0],1.500)),q2(c),q2(mas(c,u,-2.500))]],tenue(mg),.42);
       pz([tubo(me(c,m,.86),G,2.900,3)],mez(k.gu,'#0A1230',.4));mano({...X,m:G},k.gu,mez(k.gu,'#33405F',.38),1.420);return;}
     const br=()=>mano({...X,br:[mus(me(h,c,.6),c,3.300,2.900),mus(c,m,2.900,1.850)],luz:()=>pz([luz(me(h,c,.6),c,3.300,2.900,.74),luz(c,m,2.900,1.850,.74)],Ls(o),0)},Ls(o),som),
-      ma=()=>{const f=me(h,c,.74);const d=uni(mas(c,h,-1)),h0=mas(me(h,T(0,0,24),.1),[0,0,-1],.4);pz([mus(h0,me(h,c,.25),3.900,4.450),tubo(h,f,4.150,5)],osc(mg));pz([luz(h0,me(h,c,.25),3.900,4.450,.78),luz(h,f,4.150,5,.78,1)],mg,0);banda(me(h,c,.68),f,4.900,5,of(k.b,o));hom();
+      ma=()=>{const f=me(h,c,.74);const d=uni(mas(c,h,-1)),h0=mas(me(h,T(0,0,24),.1),[0,0,-1],.4);pz([mus(h0,me(h,c,.25),3.900,4.450),tubo(h,f,4.150,5)],osc(mg));pz([luz(h0,me(h,c,.25),3.900,4.450,.78),luz(h,f,4.150,5,.78,1)],mg,0);
+        if(KM&&KM.h)for(const[q,w]of KM.n?[[.12,.27],[.42,.56]]:[[.12,.18],[.28,.34],[.44,.5],[.6,.66]])banda(me(h,c,q),me(h,c,w),4.150+q,4.200+w,of(KM.h,o));
+        if(KM&&KM.r){const e=uni(cru(d,uni(gr)));g.strokeStyle=of(KM.r,o);g.lineCap='butt';g.lineWidth=U*(KM.n===1?3:KM.n?1.800:.700);g.beginPath();for(const x of KM.n===1?[0]:[-3.200,0,3.200]){g.moveTo(...q2(mas(me(h,c,.02),e,x*.86)));g.lineTo(...q2(mas(f,e,x)));}g.stroke();g.lineCap='round';}
+        else banda(me(h,c,.68),f,4.900,5,of(pu,o));hom();
         const L0=uni(cru(d,uni(gr))),z=(t,a)=>q2(mas(me(h,c,t),L0,a));ray([[z(.62,2.500),z(.45,1.800),z(.3,.4)],[z(.64,-2.800),z(.5,-2.600),z(.4,-1.600)]],tenue(mg),.42);};
     const ade=E(c,m)>E(h,c)+.02*e0[2]/20&&ve(uni(mas(m,c,-1)))>.35;if(ade){ma();br();}else{br();ma();}};
   const cs=[];for(const u of[-5.500,4]){const O=Q([c0[0],c0[1],c0[2]+u]);for(const c of COS)cs.push([O[0]+G3[0][0]*6.200*c[0]+G3[1][0]*8.600*c[1],O[1]+G3[0][1]*6.200*c[0]+G3[1][1]*8.600*c[1]]);}const hc0=cas(cs);
@@ -137,7 +140,14 @@ function futbolista(g,P,j){
   const tronco=()=>{
     const t=[];for(const b of BT2){const f=ani(b[0]);for(const c of COS)t.push(f(c[0],c[1]));}const ht=cas(t),cu=()=>sua(g,ht);pz([cu],k.a);g.save();g.beginPath();cu();g.clip();
     const cara_=a=>ve(uni(mas(mas([0,0,0],C.ejs[2][0],Math.cos(a)),C.ejs[2][1],Math.sin(a)*.7)));
-    if(k.fr){const FA=[-2.500,3,9,18,25.500,29.500].map(ani);g.fillStyle=k.b;g.beginPath();for(let i=0;i<7;i++){const a=(i+.5)*TAU/7;if(cara_(a)<-.12)continue;const d=.235,q=[],z=[];for(const f of FA){q.push(f(Math.cos(a-d),Math.sin(a-d)));z.unshift(f(Math.cos(a+d),Math.sin(a+d)));}pol(g,q.concat(z));}g.fill();}
+    // el dibujo de la camiseta: cada paño va en ángulo alrededor del cuerpo y en altura, y se apoya sobre el tronco. Sin paños (la página de prueba), rayas
+    if(k.fr){const FA=[-2.500,3,9,18,25.500,29.500].map(ani),en=f=>{f=cl(f,-2.500,29.500);let q=0;const F=[-2.500,3,9,18,25.500,29.500];while(q<4&&f>F[q+1])q++;const t=(f-F[q])/(F[q+1]-F[q]),A=FA[q],B=FA[q+1];return(a,b)=>{const x=A(a,b),y=B(a,b);return[x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t];};};
+      const PA=k.pa||Array.from({length:7},(_,i)=>{const u=i*360/7-180+180/7;return[1,u-13.500,u+13.500,0,0,1,1];});
+      for(const col of[2,1]){g.fillStyle=col===2?k.c||k.b:k.b;g.beginPath();let hay=0;
+        for(const[z,u0,u1,t,T,y,Y]of PA){if(z!==col)continue;const n=Math.max(1,Math.ceil((u1-u0)/18));let L=[];const p=([u,v0,v1],m)=>en(29.500-32*(v0+(v1-v0)*m))(Math.cos(u),Math.sin(u)),cie=()=>{if(L.length>1){const I=L[0],D=L[L.length-1],M=[.25,.5,.75];pol(g,[...L.map(q=>p(q,0)),...M.map(m=>p(D,m)),...L.map(q=>p(q,1)).reverse(),...M.map(m=>p(I,1-m))]);hay=1;}L=[];};
+          for(let i=0;i<=n;i++){const h=i/n,u=(u0+(u1-u0)*h)*PI/180;if(cara_(u)<-.2){cie();continue;}L.push([u,t+(T-t)*h,y+(Y-y)*h]);}
+          cie();}
+        if(hay)g.fill();}}
     // el costado en sombra, con el borde quebrado de la tela
     {let x0=1e9,x1=-1e9;for(const q of ht){if(q[0]<x0)x0=q[0];if(q[0]>x1)x1=q[0];}const A=Q(T(0,0,31)),B=Q(T(0,0,-3)),w=x1-x0,L=[[.30,0],[.23,.22],[.29,.38],[.17,.6],[.25,.78],[.13,1]].map(([a,t])=>[A[0]+(B[0]-A[0])*t+w*a,A[1]+(B[1]-A[1])*t]);g.fillStyle=lumi(k.a)>.7?'rgba(70,88,135,.260)':'rgba(8,14,40,.250)';g.beginPath();g.moveTo(L[0][0],L[0][1]-w);for(const q of L)g.lineTo(q[0],q[1]);g.lineTo(L[5][0],L[5][1]+w);g.lineTo(x1+w,L[5][1]+w);g.lineTo(x1+w,L[0][1]-w);g.closePath();g.fill();}
     // pliegues
