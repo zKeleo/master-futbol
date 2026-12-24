@@ -16,3 +16,4 @@
 .tn-z button:active,.tn-z .eli{background:rgba(198,240,77,.30);border-style:solid;border-color:var(--lima);border-width:2px!important}.tn-z .pis{background:rgba(242,244,248,.26);border-style:solid;border-color:#F2F4F8}
 .tn-z.ya{pointer-events:none}.tn-z.ya button:not(.eli){opacity:0}.tn-z button:focus-visible{outline:2.5px solid var(--texto);outline-offset:-4px}
 @media(min-width:1000px) and (min-height:600px){.tn-z span{font-size:19px;top:9px}.tn-z.pat button:nth-child(n+4) span{bottom:9px}}
+.tn-z .eli.pis{background:rgba(198,240,77,.30);border-color:var(--lima)}
