@@ -504,7 +504,7 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - Ya existe: importar por archivo o link (`packArchivo`, `packLink`), exportar (`exportarPack`), crear torneos propios y `packInventado()`.
 
 
-## Tanda de penales (para la v63, sin publicar)
+## Tanda de penales (v63, publicada el 24/12)
 
 - Si tu partido se define por penales (Mi club, Mi jugador y la selección), antes de la pantalla del final se ve la tanda, jugándolo o salteándolo. Tocar la cancha adelanta; "Saltear" va al final.
 - El resultado lo siguen decidiendo `penales()` y `ciPen()`: `mitanda.js` y `mj_penal.js` solo arman un orden de tiros que dé ese tanteo. No cambia el equilibrio.
