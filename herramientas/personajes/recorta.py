@@ -1,0 +1,92 @@
+# Personajes de Nano Banana -> capas para el juego. La ropa blanca pasa a ser sombra (negro transparente) y abajo va el color del club, recortado con un trazo.
+# Salen: out/*.webp y trazos.json. Entradas: f1..f4 (futbolistas), t (técnicos), d1..d3 (debut), p (la prueba), o (la oficina)
+import cv2,numpy as np,json
+from PIL import Image
+K=2;TR={}
+def lee(f):
+    im=cv2.imread(f+'.jpg');return cv2.resize(im,None,fx=K,fy=K,interpolation=cv2.INTER_LANCZOS4)
+def ropa(im,zona,cierra=7,minimo=900,gris=30):
+    z=np.zeros(im.shape[:2],np.uint8)
+    for p in zona:cv2.fillPoly(z,[np.int32(np.array(p)*K)],255)
+    b,g,r=[im[...,i].astype(int) for i in range(3)];mx=np.maximum(np.maximum(b,g),r);mn=np.minimum(np.minimum(b,g),r)
+    m=((mx-mn<gris)&(mx>105)).astype(np.uint8)*255&z
+    m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(cierra*K)+1,)*2))
+    n,l,s,_=cv2.connectedComponentsWithStats(m);o=np.zeros_like(m)
+    for i in range(1,n):
+        if s[i,4]>minimo*K*K:o[l==i]=255
+    # tapa agujeros chicos
+    inv=cv2.bitwise_not(o);n,l,s,_=cv2.connectedComponentsWithStats(inv)
+    for i in range(1,n):
+        if s[i,4]<120*K*K:o[l==i]=255
+    return o
+def trazo(m,x0=0,y0=0,eps=.55,minimo=150):
+    m=cv2.dilate(m,np.ones((3,3),np.uint8));cs,_=cv2.findContours(m,cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE);d=''
+    for c in cs:
+        if cv2.contourArea(c)<minimo*K*K:continue
+        a=cv2.approxPolyDP(c,eps*K,True)[:,0]/K-[x0,y0];d+='M'+'L'.join(f'{x:.1f} {y:.1f}' for x,y in a)+'Z'
+    return d
+def clave(im): # el verde afuera, sin borde verde
+    b,g,r=[im[...,i].astype(float) for i in range(3)];e=g-np.maximum(r,b);a=1-np.clip((e-28)/62,0,1);a=cv2.GaussianBlur(a.astype(np.float32),(0,0),.7);a=np.clip((a-.25)/.62,0,1)
+    o=im.astype(float).copy();t=np.maximum(r,b)+6;o[...,1]=np.minimum(g,t);return o,a
+def capa(im,a,m): # donde hay ropa, solo queda la sombra
+    m=cv2.dilate(m,np.ones((3,3),np.uint8))
+    lum=im.astype(float).mean(2);f=cv2.GaussianBlur(m,(0,0),.8).astype(float)/255
+    som=np.clip(1-(lum-12)/(243-12),0,1);som[som<.025]=0
+    o=np.dstack([im[...,2]*(1-f),im[...,1]*(1-f),im[...,0]*(1-f),255*(a*(1-f)+som*a*f)]);return np.clip(o,0,255).astype(np.uint8)
+def guarda(o,n,caja=None,q=84):
+    if caja:x0,y0,x1,y1=[int(v*K) for v in caja];o=o[y0:y1,x0:x1]
+    Image.fromarray(o,'RGBA').save(f'out/{n}.webp',quality=q,alpha_quality=90,method=6)
+import os
+# --- futbolistas: caja de 300x480, igual para todos
+COR=[0,325,649,974];CJ=(35,140,335,620)
+base=lee('f1');m1=ropa(base,[[(38,295),(332,295),(332,756),(38,756)]])
+hem=665
+cam=m1.copy();cam[int(664*K):]=0;TR['camiseta']=trazo(cam,CJ[0],CJ[1])
+o,a=clave(base);kit=capa(o,a,m1);md1=cv2.dilate(m1,np.ones((3,3),np.uint8));kit=capa(o,a,md1);s=kit.copy();s[...,3]=(s[...,3]*(cv2.GaussianBlur(md1,(0,0),.8)/255.)).astype(np.uint8);s[...,:3]=0;guarda(s,'ropa',CJ,80)
+nf=0
+for i in range(1,5):
+    im=lee(f'f{i}');o,a=clave(im)
+    for dx in COR:
+        x0=int(dx*K);H=im.shape[0];M=np.zeros((H,im.shape[1]),np.uint8);w=im.shape[1]-x0;M[:,x0:]=m1[:,:w]
+        M[:,x0+int(338*K):]=0
+        M=cv2.dilate(M,np.ones((3,3),np.uint8))
+        f=cv2.GaussianBlur(M,(0,0),.8)/255.;q=np.dstack([o[...,2],o[...,1],o[...,0],255*a*(1-f)]);q=np.clip(q,0,255).astype(np.uint8)
+        guarda(q,f'f{nf}',(CJ[0]+dx,CJ[1],CJ[2]+dx,CJ[3]));nf+=1
+# --- técnicos
+im=lee('t');o,a=clave(im);mt=ropa(im,[[(30,285),(340,285),(340,756),(30,756)]]);c=mt.copy();c[int(664*K):]=0;TR['campera']=trazo(c,CJ[0],CJ[1])
+mtd=cv2.dilate(mt,np.ones((3,3),np.uint8));kit=capa(o,a,mtd);s=kit.copy();s[...,3]=(s[...,3]*(cv2.GaussianBlur(mtd,(0,0),.8)/255.)).astype(np.uint8);s[...,:3]=0;guarda(s,'ropat',CJ,80)
+mg=ropa(im,[[(1105,150),(1212,150),(1212,234),(1160,222),(1105,234)]],5,300);TR['gorra']=trazo(mg,CJ[0]+974,CJ[1])
+for j,dx in enumerate(COR):
+    x0=int(dx*K);M=np.zeros(mt.shape,np.uint8);M[:,x0:]=mt[:,:mt.shape[1]-x0];M[:,x0+int(338*K):]=0;M=cv2.dilate(M,np.ones((3,3),np.uint8));f=cv2.GaussianBlur(M,(0,0),.8)/255.
+    q=np.dstack([o[...,2],o[...,1],o[...,0],255*a*(1-f)]).clip(0,255).astype(np.uint8)
+    if j==3:
+        g=capa(o,a,mg);w=mg>0;w=cv2.dilate(mg,np.ones((3,3),np.uint8))>0;q[w]=g[w]
+    guarda(q,f't{j}',(CJ[0]+dx,CJ[1],CJ[2]+dx,CJ[3]))
+# --- el debut
+CP=(622,216,790,612)
+ZD=[[(690,298),(742,298),(764,316),(778,394),(759,402),(764,497),(768,580),(645,580),(655,497),(668,402),(644,394),(652,332),(666,312)],[(656,590),(706,590),(706,650),(700,716),(664,716),(658,650)],[(724,584),(774,584),(774,640),(768,702),(736,702),(728,650)]]
+ds=[lee(f'd{i}') for i in (1,2,3)];md=ropa(ds[0],ZD,.5,260) # sin cerrar huecos: el contorno negro separa la ropa del fondo claro
+mb=np.zeros_like(md);cv2.fillPoly(mb,[np.int32(np.array([(946.5,305.3),(1090,295.6),(1228,285.6),(1229,315.8),(1090,325),(1010,331),(946.5,332.3)])*K)],255)
+# la escena entera es la del primero; los otros dos son un parche de borde difuso, sin la ropa
+guarda(capa(ds[0],np.ones(ds[0].shape[:2]),cv2.bitwise_or(md,mb)),'debut',None,76)
+n,l,st,ce=cv2.connectedComponentsWithStats(md) # cada pieza suelta va a la prenda que le toca por altura
+for k,(p,q) in {'dCam':(0,508),'dSho':(508,585),'dMed':(585,756)}.items():TR[k]=trazo(np.isin(l,[i for i in range(1,n) if p*K<=ce[i][1]<q*K]).astype(np.uint8)*255,minimo=20)
+print('ropa',[(round(ce[i][1]/K),st[i,4]//4) for i in range(1,n)]);TR['dBan']=trazo(mb)
+x0,y0,x1,y1=[v*K for v in CP];pl=np.zeros(md.shape,np.float32);pl[y0+16:y1-16,x0+16:x1-16]=1;pl=cv2.GaussianBlur(pl,(0,0),6)
+f=cv2.GaussianBlur(cv2.dilate(md,np.ones((3,3),np.uint8)),(0,0),.8)/255.
+for i in (1,2):guarda(np.dstack([ds[i][...,2],ds[i][...,1],ds[i][...,0],255*pl*(1-f)]).clip(0,255).astype(np.uint8),f'debut{i}',CP)
+if os.path.exists('out/debut0.webp'):os.remove('out/debut0.webp')
+# --- la oficina
+im=lee('o');mo=ropa(im,[[(135,275),(330,275),(420,330),(545,520),(500,590),(620,600),(618,756),(185,756),(135,560)]],7,600,13);guarda(capa(im,np.ones(im.shape[:2]),mo),'oficina',None,72);TR['oPibe']=trazo(mo)
+# --- la prensa: r1 castaño (r2 negro con rulos y r3 rubio, cuando estén)
+im=lee('r1');mr=ropa(im,[[(560,255),(720,255),(800,320),(875,520),(875,650),(400,650),(400,520),(440,340)]],3,300,20);guarda(capa(im,np.ones(im.shape[:2]),mr),'prensa',None,76);TR['rPibe']=trazo(mr)
+bb,gg,rr=[im[...,q].astype(int) for q in range(3)];fo=((bb-rr>26)&(gg-rr>6)&(bb>46)).astype(np.uint8)*255;fo[int(560*K):]=0;fo=cv2.morphologyEx(fo,cv2.MORPH_OPEN,np.ones((5,5),np.uint8));cv2.fillPoly(fo,[np.int32(np.array([(958,490),(1022,490),(1022,650),(958,650)])*K)],0)
+n,l,st,_=cv2.connectedComponentsWithStats(fo);fo[~np.isin(l,[q for q in range(1,n) if st[q,4]>1500*K*K])]=0;TR['rFon']=trazo(cv2.erode(fo,np.ones((3,3),np.uint8)),eps=.8)
+# --- la prueba: 8 pibes
+im=lee('p');o,a=clave(im);CX=[(50,205),(208,356),(358,517),(520,668),(673,820),(824,980),(985,1138),(1140,1295)]
+for j,(x0,x1) in enumerate(CX):
+    m=ropa(im,[[(x0,205),(x1,205),(x1,660),(x0,660)]],5,150);cj=(x0,110,x1,690);guarda(capa(o,a,m),f'p{j}',cj,80)
+    # camiseta arriba, short en el medio, medias abajo: se separan por alto
+    TR[f'p{j}']=trazo(m,x0,110,.5,60);TR[f'p{j}w']=x1-x0;TR[f'p{j}y']=round(min(float(v) for v in __import__('re').findall(r'[\d.]+ ([\d.]+)',TR[f'p{j}'])))
+json.dump(TR,open('trazos.json','w'))
+print({k:len(v) if isinstance(v,str) else v for k,v in TR.items()});print(sum(os.path.getsize('out/'+f) for f in os.listdir('out'))//1024,'KB',{f:os.path.getsize('out/'+f)//1024 for f in sorted(os.listdir('out'))})

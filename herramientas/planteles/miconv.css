@@ -1,0 +1,35 @@
+/* ===== los convocados (Equipo, en Mi club) y la barrita de energía ===== */
+.ener{flex:none}.ju .fp{display:block}.mc-p .ener,.cv-a .ener{background:rgba(6,14,34,.75)}.cb .ener{margin-top:4px}
+.cv-cab .btn,.cv-cab .seg button{white-space:nowrap;overflow:visible}.cv-cab .btn::after,.cv-cab .seg button::after{content:"";position:absolute;inset:-6px 0}
+.cv-cab .btn+.btn{margin-left:4px}.cv-f{margin-left:auto!important}.cv-f svg{margin-left:6px;vertical-align:-3px}.cv-cab .seg .num{font:700 16px/1 var(--tit)}
+.cv{--cvm:39px;--cam:34px;--ban:27px;display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:12px;height:calc(100vh - 176px);min-height:180px;max-height:640px}
+.cv .cancha{height:100%!important;min-height:0}.cv-d{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0}
+/* la cancha */
+.cam2{--cvm:40px}
+.cv .ju{width:max-content;min-width:62px}.cv .ju .cam{width:var(--cam);height:auto;flex:none}.cv .ju .jn{margin-top:0;line-height:1.1}.cv .ju.sel span{margin-top:0}.cv .ju .jv{left:calc(50% + 14px);top:6px}.cv .ju.sel{z-index:2}.cv .ju.sel .cam{outline:0}.cv .ju.sel::before{content:"";position:absolute;z-index:-1;inset:-3px min(-3px,calc(50% - 38px));border:1.5px solid var(--texto);border-radius:8px;background:#2A3F70}.cv .ju .ener{margin-top:2px}.cv .ju .fp{right:calc(50% + 13px);top:6px}
+/* el banco */
+.cv-b{--py:6px!important;--px:7px!important;position:relative;flex:1;min-height:0;display:flex;flex-direction:column}.cv-b>h2:first-child{margin-bottom:3px!important;padding-top:7px;padding-bottom:7px;font-size:16px}
+.cv-de{position:absolute;top:8px;right:12px;display:flex;align-items:center;gap:7px;margin:0;font-size:12.5px;line-height:1.3;color:var(--texto)}.cv-de.ca{gap:4px;color:#A9D5F5}.cv-de.av{color:var(--baja)}.cv-de .pu{margin:0}
+.cv-de.ca::before,.cv .pibe .jn::before{content:"";display:inline-block;flex:none;width:6px;height:6px;margin-right:4px;border-radius:50%;background:#A9D5F5;vertical-align:1px}.cv .pibe .jn{color:#A9D5F5}
+.cv-j{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(44px,54px);align-content:space-evenly;gap:3px 2px}
+.cv-j button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:0;border:1.5px solid transparent;border-radius:8px;background:none;color:var(--texto);cursor:pointer;transition:transform 120ms ease-out}.cv-j button:active,.cv-a button:active{transform:scale(.97)}
+.cv-j button.sel,.cv-a button.sel{border-color:var(--texto);background:#2A3F70}.cv button:focus-visible{outline:2px solid var(--texto);outline-offset:1px}
+.cv-j .cam{width:var(--ban);height:auto;flex:none;margin-left:-16px}.cv-j .ta{left:calc(50% - 30px);top:6px}
+.cv-j .jv{position:absolute;top:7px;left:calc(50% + 7px);isolation:isolate;min-width:24px;padding:2px 0;text-align:center;font:800 13px/1.1 var(--tit);color:var(--fondo)}.cv-j .jv::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:3px;transform:skewX(-14deg);background:linear-gradient(var(--na) 50%,var(--nb) 50%)}
+/* --w es el ancho del apellido (medido en miconv.js): si no entra en su lugar, se achica lo justo */
+.cv-j button,.cv-a button>span{container-type:inline-size}.cv-j .jn,.cv-a .jn{--fs:11.5px;--pt:0px;font-size:10px;font-size:min(var(--fs),calc((100cqw - var(--pt))/var(--w)));line-height:1.15;white-space:nowrap}.cv .pibe .jn{--pt:11px}
+/* los que se quedan afuera */
+.cv-a h2{margin:0 0 3px;font:700 14px/1 var(--tit);color:var(--texto2)}.cv-a h2 .num{margin-left:4px;color:var(--texto)}
+.cv-a>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.cv-a>div:has(.mas){grid-template-columns:repeat(4,minmax(0,1fr)) 44px}
+.cv-a button{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;height:44px;padding:0 7px 0 8px;border:1.5px solid var(--bd);border-radius:8px;background:rgba(20,33,68,.85);color:var(--texto2);text-align:left;cursor:pointer;transition:transform 120ms ease-out}
+.cv-a button>span{flex:1;min-width:0}.cv-a .jn{display:block}.cv-a .ener{margin-top:5px}.cv-a b{flex:none;font:800 16px/1 var(--tit);color:var(--texto)}.cv-a small{display:block;margin-top:2px;font-size:11.5px;line-height:1.1;color:var(--baja)}.cv-a .no{cursor:default}.cv-a .mas{justify-content:center;padding:0;color:var(--texto)}
+@media(max-width:790px){.cv .ju.sel::before{inset:-1px min(-2px,calc(50% - 33px))}.cv{--cam:28px;--cvm:35px;--ban:24px;grid-template-columns:minmax(0,1fr) 326px;gap:10px}.cv-l{display:none}.cv .ju{min-width:56px}.cv .ju .jn{font-size:10.5px}.cv .ju .jn.l{font-size:9.5px}.cv .ju .jn.xl{font-size:8.5px}.cv .ju .jv{left:calc(50% + 11px);top:4px;font-size:12px;min-width:19px}.cv-b{--px:6px!important}.cv-j .jn,.cv-a .jn{--fs:10.5px}.cv-j .jv{min-width:21px;font-size:12px;left:calc(50% + 5px)}.cv-j .cam{margin-left:-14px}
+.cv-a>div{grid-template-columns:repeat(3,minmax(0,1fr))}.cv-a>div:has(.mas){grid-template-columns:repeat(3,minmax(0,1fr)) 44px}}
+/* en los cambios, el que sale no queda con el apellido tapado por su marco */
+.cam2 .ju.sal .jn{margin-top:5px}@media(max-width:790px){.cam2{--cvm:34px}.cam2 .ju .cam{width:28px;height:auto}.cam2 .ju .jn{font-size:10.5px}.cam2 .ju .jn.l{font-size:9.5px}.cam2 .ju .jn.xl{font-size:8.5px}.cam2 .ju .jv{left:calc(50% + 11px);font-size:12px;min-width:19px}.cam2 .ju .fp{right:calc(50% + 11px)}}
+@media(max-height:375px){.cv{height:calc(100vh - 170px)}.cv-cab{margin-bottom:6px}.cv-d{gap:4px}.cv-b{--py:3px!important}.cv-b>h2:first-child{margin-bottom:1px!important;padding-top:4px;padding-bottom:4px;font-size:15px}.cv-de{top:4px}.cv-j{gap:1px 2px}.cv-j .jv{top:4px}.cv-a h2{margin-bottom:2px;font-size:13px}}
+@media(max-height:480px){#vista:has(.cv){padding-bottom:0!important}}
+@media(min-width:1000px) and (min-height:600px){.cv{--cvm:62px;--cam:60px;--ban:44px;grid-template-columns:minmax(0,1fr) 440px;gap:18px;height:min(640px,calc(100vh - 220px))}.cv .ju{min-width:104px}.cv .ju .jv{left:calc(50% + 26px);top:14px}.cv .ju .fp{right:calc(50% + 24px)}.cv-d{gap:14px}.cam2{--cvm:62px}
+.cv-b{--py:12px!important;--px:14px!important}.cv-b>h2:first-child{font-size:20px}.cv-de{top:12px;right:18px;font-size:14px}.cv-j{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(80px,96px);gap:8px 6px}.cv-j .cam{margin-left:-24px}.cv-j .jv{left:calc(50% + 12px);top:14px;min-width:32px;padding:3px 0;font-size:17px}.cv-j .jn{--fs:13.5px;margin-top:2px}.cv-j .ta{left:calc(50% - 46px)}
+.cv-a h2{margin-bottom:8px;font-size:17px}.cv-a>div,.cv-a>div:has(.mas){grid-template-columns:repeat(4,minmax(0,1fr))}.cv-a .jn{--fs:12.5px}.cv-a .ener{width:30px;height:3px}.cv-a small{font-size:12px}}
+@media(max-width:700px){.cv{grid-template-columns:minmax(0,1fr);height:auto;max-height:none}.cv .cancha{height:260px!important}}

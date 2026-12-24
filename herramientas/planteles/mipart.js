@@ -81,6 +81,7 @@ function pvMin(p,solo){
   else if(az()<.06/90){const o=suyo(o=>o.j[2]==='P'?0:pt[o.j[2]]);if(o){p.rr++;p.ri.on.splice(p.ri.on.indexOf(o),1);pvDi(p,'ro',1,`Roja para <b>${ap(o)}</b>. ${Q} queda con ${11-p.rr}`);}}
   // lesiones
   p.on.forEach((k,i)=>{if(!k||p.les.includes(k)||az()>=.011/90*ecMedico()*(mcEn(k)<60?2:1))return;p.les.push(k);pvDi(p,'le',0,`Se lesionó <b>${pvAp(k)}</b>`);if(solo){const b=pvBanco(p,sl[i][0])[0];if(b&&p.cam)pvCambia(p,i,jk(b));}else r='les';});
+  if(solo&&!p.mj&&!ex&&(q===62||q===71||q===79)&&p.cam>2)canAyuda(p);
   // los cambios de ellos
   if(q>54&&q<84&&p.ri.b.length&&(p.rc||0)<4&&az()<.13){const n=p.ri.b.splice(Math.floor(az()*p.ri.b.length),1)[0],i=p.ri.on.findIndex(o=>o.j[2]===n.j[2]&&o.j[2]!=='P');if(i>=0){pvDi(p,'ca',1,`En ${Q} entra ${ap(n)} por ${ap(p.ri.on[i])}`);p.ri.on[i]=n;p.rc=(p.rc||0)+1;}}
   if(q===45||q===90){p.ag=pvAgrega(p,q===90);pvDi(p,'re',0,`Se ${p.ag===1?'agrega 1 minuto':`agregan ${p.ag} minutos`}`);if(!r)r='agr';}
@@ -111,7 +112,7 @@ function mcPartido(cid,h,a,gh,ga){
   p.on.forEach((k,i)=>{if(k)slot[k]=i;});for(const g of p.go)if(!g[0]&&slot[g[1]]==null)slot[g[1]]=g[2];
   m.sus=m.sus||{};m.am=m.am||{};const cc=cid+'~';for(const k in m.sus)if((k.startsWith(cc)||!k.includes('~'))&&--m.sus[k]<1)delete m.sus[k];p.fa=[];
   for(const k in p.en){const j=mcJ(k),mi=pvJugo(p,k);if(!j||mi<1&&!p.go.some(g=>g[1]===k))continue;const i=slot[k]==null?p.ini.includes(k)?Math.max(0,m.on.indexOf(k)):0:slot[k];quien.push(fila(k,i));
-    m.pj[k]=(m.pj[k]||0)+1;m.en[k]=Math.max(20,Math.round(mcEn(k)-(10+mcPiernas()+mcPiernasT()+Math.random()*4+Math.max(0,edadJ(j)-31)*.5)*Math.max(.15,mi/90)));
+    canJugo(j,mi,p.no&&p.no[k]);m.pj[k]=(m.pj[k]||0)+1;m.en[k]=Math.max(20,Math.round(mcEn(k)-(10+mcPiernas()+mcPiernasT()+Math.random()*4+Math.max(0,edadJ(j)-31)*.5)*Math.max(.15,mi/90)));
     if(p.les.includes(k)){const d=1+Math.floor(Math.pow(Math.random(),2)*9*ecMedico());m.les[k]=S.se.fecha+d;m.nov.unshift({k:'les',j:k,d});}
     const ro=p.ro.find(r=>r[0]===k);if(ro){m.sus[cc+k]=!ro[1]&&Math.random()<.3?2:1;p.fa.push([k,m.sus[cc+k],'roja']);}
     else if(p.am[k]&&(m.am[cc+k]=(m.am[cc+k]||0)+1)>=5){m.am[cc+k]=0;m.sus[cc+k]=1;p.fa.push([k,1,'cinco amarillas']);}}

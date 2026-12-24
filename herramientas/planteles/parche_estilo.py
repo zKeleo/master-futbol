@@ -10,7 +10,7 @@ rep("function mrcLista(){","""const nvC=n=>n>=80?'n5':n>=70?'n4':n>=60?'n3':n>=5
 const mrcDos=()=>innerWidth>=740;
 function mrcFicha(l){
   const q=ui.mrcS,x=q&&l.find(([j,t])=>t===q.t&&jk(j)===q.k)||l[0],[j,t,v]=x,V=mrcVentana(),[a,b]=colores(S.teams[t]);
-  return`<section class="mc-p fj" style="--c1:${a};--c2:${b}"><header>${camiseta(t,j[1]||'',j[2]==='P',82)}<div><b>${esc(j[0])}</b><button class="mrc-c" data-act="equipo" data-id="${t}">${dot(t)}<span>${esc(nombre(t))}</span></button></div><em class="nv ${nvC(j[5])}">${j[5]}</em></header><dl><div class="g"><dt>Puesto</dt><dd>${PUESTO[j[2]]}</dd></div><div class="g"><dt>Edad</dt><dd>${edadJ(j)} años</dd></div><div><dt>Puede llegar</dt><dd>hasta ${j[6]}</dd></div><div><dt>Vale</dt><dd>${plata(v)}</dd></div></dl><button class="btn${V.ab?' prim':''}" data-act="mrcVer" data-id="${t}" data-v="${esc(jk(j))}">${V.ab?'Hacer una oferta':'Ver si querría venir'}</button></section>`;
+  return`<section class="mc-p fj" style="--c1:${a};--c2:${b}"><header>${camiseta(t,j[1]||'',j[2]==='P',82)}<div><b>${esc(j[0])}</b><button class="mrc-c" data-act="equipo" data-id="${t}">${dot(t)}<span>${esc(nombre(t))}</span></button></div><em class="nv ${nvC(j[5])}">${j[5]}</em></header><dl><div class="g"><dt>Puesto</dt><dd>${PUESTO[j[2]]}</dd></div><div class="g"><dt>Edad</dt><dd>${edadJ(j)} años</dd></div><div><dt>Puede llegar</dt><dd>${teTx(j,t,'hasta ')}</dd></div><div><dt>Vale</dt><dd>${plata(v)}</dd></div></dl><button class="btn${V.ab?' prim':''}" data-act="mrcVer" data-id="${t}" data-v="${esc(jk(j))}">${V.ab?'Hacer una oferta':'Ver si querría venir'}</button></section>`;
 }
 function mrcLista(){""")
 i=s.index("  return`<div class=\"mf enc\"><span></span><span>${V.ab?V.tx:'Jugador'}");

@@ -31,7 +31,7 @@ s=s[:i]+"""  const U=J.filter(j=>true).sort((a,b)=>b[5]-a[5]).slice(0,28),pon=j=
 rep("lin=q=>{const a=[],b=p.ri.on.filter(o=>o.j[2]===q).map(o=>o.j[5]);","sr=mcSlots(p.rf),lin=q=>{const a=[],b=p.ri.on.filter((o,i)=>sr[i]&&sr[i][0]===q).map(o=>o.j[5]);")
 # lo que se lee
 s=s.replace("${pue(j[2])}","${puj(j)}")
-rep("<p>${PUESTO[J.j[2]]}, ","<p>${puTx(J.j)}, ");rep("<p>${PUESTO[j[2]]}, ${ed} años","<p>${puTx(j)}, ${ed} años");rep("<dt>Puesto</dt><dd>${PUESTO[j[2]]}</dd>","<dt>Puesto</dt><dd>${puTx2(j)}</dd>")
+rep("<p>${PUESTO[j[2]]}, ${ed} años","<p>${puTx(j)}, ${ed} años");rep("<dt>Puesto</dt><dd>${PUESTO[j[2]]}</dd>","<dt>Puesto</dt><dd>${puTx2(j)}</dd>")
 s=s.replace("`<p>${PUESTO[j[2]]}${NACION","`<p>${puTx(j)}${NACION").replace("<span>${PUESTO[j[2]]}, ${edadJ(j)} años, nivel","<span>${puTx(j)}, ${edadJ(j)} años, nivel").replace("<small>${PUESTO[x[2]]}, ${edadJ(x)}","<small>${puTx(x)}, ${edadJ(x)}")
 rep("<p>${PUESTO[j[2]]}, ${e} años<br>","<p>${puTx2(j)}<br>${e} años<br>")
 s=s.replace('${PUESTO[c.j[2]]}','${puTx(c.j)}')
