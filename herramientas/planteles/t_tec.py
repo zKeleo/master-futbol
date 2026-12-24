@@ -1,0 +1,18 @@
+import sys;sys.path.insert(0,'/home/claude/scripts')
+from mkfp import arma
+W,H=(int(x) for x in (sys.argv[1] if len(sys.argv)>1 else '844x390').split('x'));P=f'/home/claude/ref/k{W}-';C=sys.argv[2] if len(sys.argv)>2 else ''
+exec(arma("""    await pg.set_viewport_size({'width':W,'height':H})
+    async def f(n): await pg.wait_for_timeout(400);await pg.screenshot(path=P+n+'.png')
+    await ev("()=>{localStorage.setItem('master-futbol.prueba','1');for(let i=0;i<13;i++)jugarFecha();mcMejores();ui.rev=null;ui.tab='mcSem';render()}")
+    if C: await ev("n=>{const t=Object.values(S.teams).find(x=>x.n===n);if(t){const o=S.teams[S.mc.club];o.n=t.n;t.n='x';}}",C)
+    await pg.click('.mc-top [data-act=jugar], #top [data-act=jugar]');await f('previa')
+    await pg.click('[data-act=pvLa][data-v="1"]');await f('previa2');print('lado',await ev("()=>[pvA().la,pvConsejo(pvA()),pvA().zr,pvLado(pvA()).map(x=>+x.toFixed(1))]"))
+    await pg.click('[data-act=pvIr]');await ev("()=>{const p=pvA();let r;do r=pvMin(p);while(r!=='ent'&&!p.ent2&&p.st!=='fin');p.ent2=0;p.ent=1;p.pa=1;ui.fg=null;render()}");await f('ent')
+    print('corte',await ev("()=>[...document.querySelectorAll('.ent *,.pre *')].filter(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflow!=='visible'&&e.clientWidth).map(e=>e.className+':'+e.textContent.slice(0,30))"))
+    await pg.click('[data-act=pvAb][data-v=es]');await f('ent-es');await pg.click('[data-act=pvEl][data-v=presion]')
+    await pg.click('[data-act=pvAb][data-v=fo]');await f('ent-fo');await pg.click('[data-act=pvEl][data-v="3-5-2"]')
+    await pg.click('[data-act=pvCh][data-v=apreta]');await f('ent-ch');print('tras',await ev("()=>{const p=pvA();return[p.fo,p.es,p.ch,p.on.length,new Set(p.on).size,p.ev.slice(-3).map(e=>e[3])]}"))
+    await pg.click('[data-act=pvCam]');await f('ent-cam');await pg.click('.cam2 [data-act=pvNo]')
+    await pg.click('[data-act=pvPau]');await pg.wait_for_timeout(1500);await f('sigue');print('sigue',await ev("()=>[pvA().min,pvA().ent,pvA().pa]"))
+    await pg.click('[data-act=pvFin]');await f('fin');await pg.click('[data-act=pvSeg]');print('dt es',await ev("()=>[S.mc.dt.es,S.mc.f,S.se.fecha]"))
+""",'URU','sudamerica'))

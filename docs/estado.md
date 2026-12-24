@@ -2,7 +2,7 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (23/12/2026, versión publicada v60)
+## Empezar acá (24/12/2026, versión publicada v60; la v61 está en `planteles` esperando el ok)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
@@ -468,3 +468,12 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - **Brazos y piernas que saltaban** (lo marcó el usuario el 24/12: "a veces queda por debajo del cuerpo, a veces por delante"): `medir`, `camino` y `acomoda` en `mj_2d.js`. El orden se decide para la jugada entera, no cuadro por cuadro, y el brazo del lado de la cámara va adelante. `audita_brazos.py`: de 26.480 saltos a 1.510 en 540 pruebas (los que quedan son futbolistas que se dan vuelta). Los brazos de atrás se pintan antes que las piernas; la cabeza, siempre arriba de los brazos.
 - **Número de la camiseta** (también marcado por él: "a veces desaparecen"): va pintado en tiras sobre la espalda curva. No usar transparencia ni umbrales para mostrarlo.
 - **Giros raros** (lo marcó el usuario el 24/12: "en la 20, el 5 la pasa y se gira sobre sí mismo... sobre todo cuando le das a encarar"): `rumbo` en `mj_mueve.js` decide hacia dónde mira cada uno con toda la jugada a la vista. Reglas: los pasitos cortos no mandan, siempre por el lado corto, tope de unos 500 grados por segundo, para ver la pelota el cuerpo gira lo justo (`vista`) y si le pasa pegada no la sigue. Después de una patada vuelve a su recorrido sin tironear. En `mj_decide.js`, el que encara sale por el costado por el que gira menos (`vuel`). `audita_giros.py`: de 304 a 66 en 413 pruebas; encarando, de 0,82 a 0,12 por jugada.
+
+## v61, sin publicar (24/12/2026): el técnico pesa más (falta el ok del usuario)
+- Pedido: que la mano del técnico se note. Eligió arrancar por **leer al rival** ("que no sea muy pesada, porque puede ser molesto a la hora de jugar") y **el entretiempo**. Quedan para después: momentos para decidir, marca personal y que el equipo aprenda la idea.
+- Todo en `mitecnico.js`, `mitecnico.css` y `parche_tecnico.py` (después de `parche_peso.py`). Solo Mi club; `t_igual_mj.py` da igual.
+- **La previa**: una franja con una frase del ayudante (el lado flojo del rival si se nota, si no qué idea juega y qué le molesta) y tres botones: por izquierda, por el medio, por derecha (`p.la`). No elegir nada es jugar como siempre.
+- **El entretiempo** (`vPvEnt`, sale con `p.ent&&p.pa`): el vestuario pintado con los colores del club (`figVest`, `per/vestuario.webp`, original `herramientas/personajes/v1.jpg`), la charla (`pvCharla`: cae bien, igual o mal según el resultado y quién era favorito; repetir siempre la misma gasta), y cambiar idea (`p.es`) o formación (`pvArma`) solo para ese partido.
+- El cruce de ideas pesa .09 (.07 contra uno muy superior; antes .05) y la formación cuenta contra la del rival (`pvForma`), con todas parejas entre sí.
+- Medido con `mide_tecnico.py ideas|lados|formas|charla|partes|todo`: rival parejo, 1,41 puntos sin tocar nada y 1,75 haciendo todo bien; contra uno +12, 0,98 y 1,46. Temporadas enteras sin tocar nada: 1,37 (antes 1,40), o sea que no elegir no castiga.
+
