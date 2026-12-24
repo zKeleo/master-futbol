@@ -38,8 +38,8 @@ const punta=(p,l)=>{const v=p.v,i=l<0?3:6,L=v[0];return[0,1,2].map(q=>p.r[q]+L[q
 
 const HZ=60,DP=.2;
 /* de una patada: en qué cuadro va, su peso, y su pose. z: {k:'pega',t,a:[x,y],toma:1..3,zur:1} */
-const pat=z=>{const k=z.cab?'cabezazo':'pega'+(z.toma||1),c=CAP[k],vel=z.vel||(z.cab?1.050:1.150);return{c,vel,t0:z.t-c.imp/vel,t1:z.t+(c.T-c.imp)/vel,k};};
-const pPat=(z,t)=>{const q=pat(z),p=cua(q.k,(t-q.t0)*q.vel*q.c.fps);return z.zur?esp(p):p;},wPat=(z,t)=>{const q=pat(z);return su((t-q.t0)/DP)*(1-su((t-q.t1+.400)/.400));};
+const pat=z=>{const k=z.pen?'pen'+z.pen:z.cab?'cabezazo':'pega'+(z.toma||1),c=CAP[k],vel=z.vel||(z.cab?1.050:1.150);return{c,vel,t0:z.t-c.imp/vel,t1:z.t+(c.T-c.imp)/vel,k};};
+const pPat=(z,t)=>{const q=pat(z),p=cua(q.k,(t-q.t0)*q.vel*q.c.fps);return z.zur?esp(p):p;},wPat=(z,t)=>{const q=pat(z);return(z.pen?1:su((t-q.t0)/DP))*(1-su((t-q.t1+.400)/.400));};
 const lejos=(A,B)=>{let s=0;for(let i=2;i<13;i++)for(let q=0;q<3;q++)s+=(A.v[i][q]-B.v[i][q])**2*(i<9?2:1);return s;};
 const fase=(v,p)=>{let m=1e9,f=0;for(let i=0;i<48;i++){const d=lejos(paso(v,i/48),p);if(d<m){m=d;f=i/48;}}return f;};
 /* prepara una jugada: recorre el tiempo una vez y guarda dónde está cada uno, hacia dónde mira y en qué parte del paso va */
@@ -67,13 +67,15 @@ function arma(j){
   const N=Math.ceil(j.dura*HZ)+1;
   const pos=(r,t)=>{if(t<=r[0][0])return r[0].slice(1,3);for(let i=0;i<r.length-1;i++)if(t<=r[i+1][0]){const a=r[Math.max(0,i-1)],b=r[i],c=r[i+1],d=r[Math.min(r.length-1,i+2)],h=c[0]-b[0],u=(t-b[0])/h,u2=u*u,u3=u2*u;return[1,2].map(k=>{const va=i===0?(c[k]-b[k])/h:(c[k]-a[k])/(c[0]-a[0]),vb=i+2>=r.length?0:(d[k]-b[k])/(d[0]-b[0]);return(2*u3-3*u2+1)*b[k]+(u3-2*u2+u)*h*va+(-2*u3+3*u2)*c[k]+(u3-u2)*h*vb;});}return r[r.length-1].slice(1,3);};
   const A=j.actores.map(a=>{
-    const T=[],G=a.gestos||[],PG=G.filter(z=>z.k==='pega'),VG=G.find(z=>z.k==='vuela');let[x,y]=pos(a.r,0),e=[0,0];
+    const T=[],G=a.gestos||[],PG=G.filter(z=>z.k==='pega'),VG=G.find(z=>z.k==='vuela'),TG=G.find(z=>z.k==='tira');let[x,y]=pos(a.r,0),e=[0,0];
     for(let n=0;n<N;n++){const t=n/HZ,p0=pos(a.r,t),p1=pos(a.r,t+1/HZ);let vx=(p1[0]-p0[0])*HZ,vy=(p1[1]-p0[1])*HZ;
       T.push({x,y});
       for(const z of PG){const q=pat(z),w=wPat(z,t);if(z.yk==null&&t>=q.t0-.250)z.yk=Math.atan2(z.a[1]-y,z.a[0]-x);if(w>0){const i=(t-q.t0)*q.vel*q.c.fps,g=k=>{const r=cua(q.k,k).r;return[r[0],r[1]*(z.zur?-1:1)];},b0=g(i),b1=g(i+.500),k=S*q.vel*q.c.fps*2,f=(b1[0]-b0[0])*k,l=(b1[1]-b0[1])*k,c=Math.cos(z.yk),s=Math.sin(z.yk);vx=mz(vx,f*c-l*s,w);vy=mz(vy,f*s+l*c,w);}}
       const SG=G.find(z=>(z.k==='barre'||z.k==='cae')&&t>z.t-(z.k==='barre'?.420:0)&&t<z.t+(z.k==='barre'?BAR:CAE));
-      if(SG){const d=t-SG.t;if(SG.yk==null){const v=Math.hypot(vx,vy);SG.yk=SG.a?Math.atan2(SG.a[1]-y,SG.a[0]-x):v>.500?Math.atan2(vy,vx):0;SG.v0=SG.k==='barre'?Math.max(4.500,Math.min(6.800,v)):Math.min(6,v);}const w=SG.k==='barre'?SG.v0*(1-su((d+.150)/.950)):SG.v0*(1-su(d/.850));vx=Math.cos(SG.yk)*w;vy=Math.sin(SG.yk)*w;}
+      if(TG&&t>TG.t+TG.v.de-.02){const d=t-TG.t,k=(TG.v.X(d+1/HZ)-TG.v.X(d))*HZ;vx=0;vy=-TG.s*k;}
+      else if(SG){const d=t-SG.t;if(SG.yk==null){const v=Math.hypot(vx,vy);SG.yk=SG.a?Math.atan2(SG.a[1]-y,SG.a[0]-x):v>.500?Math.atan2(vy,vx):0;SG.v0=SG.k==='barre'?Math.max(4.500,Math.min(6.800,v)):Math.min(6,v);}const w=SG.k==='barre'?SG.v0*(1-su((d+.150)/.950)):SG.v0*(1-su(d/.850));vx=Math.cos(SG.yk)*w;vy=Math.sin(SG.yk)*w;}
       else if(VG&&t>VG.t-.300&&t<VG.t+1.600){const d=t-VG.t,w=su((d+.300)/.200),v=vlat(d)*(VG.fz||1),h=(VG.ya??Math.PI)+VG.s*Math.PI/2;vx=mz(vx,Math.cos(h)*v,w);vy=mz(vy,Math.sin(h)*v,w);}
+      else if(PG.some(z=>z.pen)){if(t>PG[0].t){const w=wPat(PG[0],t);vx*=w;vy*=w;}}
       else{const en=PG.some(z=>wPat(z,t)>.500);if(!en){const u=PG.reduce((m,z)=>t>z.t?Math.min(m,mz(.500,1.600,su((t-z.t-.600)/1.200))):m,1.600),ex=(p0[0]-x)*2.200,ey=(p0[1]-y)*2.200,e=Math.hypot(ex,ey),k=e>u?u/e:1;vx+=ex*k;vy+=ey*k;}}
       T[n].vx=vx;T[n].vy=vy;x+=vx/HZ;y+=vy/HZ;}
     T[N-1].vx=T[N-2].vx;T[N-1].vy=T[N-2].vy;let v=Math.hypot(T[0].vx,T[0].vy);for(const q of T){const w=Math.hypot(q.vx,q.vy);v+=(w-v)*.160;q.v=v;}
@@ -88,7 +90,7 @@ function arma(j){
     a.T.forEach((q,n)=>{const t=n/HZ;for(const z of PG)if(!z.ok&&wPat(z,t)>.980&&t>z.t){z.ok=1;const p=pat(z),m=cl(Math.round((p.t1-.200)*HZ),0,N-1);z.sal=[n,fase(Math.max(1.500,a.T[m].v),pPat(z,p.t1-.200))-D[m]];}const z=PG.filter(z=>z.sal&&n>=z.sal[0]).pop();q.f=D[n]+(z?z.sal[1]:c);});let l=0;for(const q of a.T){q.fl=l;l+=q.v/HZ/DL;}}
   const Z=s=>s.pie==null?null:A[s.pie].gestos.find(z=>z.k==='pega'&&Math.abs(z.t-s.t0)<.020);
   // el que le pega de primera se acomoda para estar justo donde llega la pelota
-  j.pelota.forEach((s,i)=>{const b=j.pelota[i-1];if(s.pie==null)return;const z=Z(s);if(b&&b.lleva==null&&b.a){const m=pie(s.pie,z);let ex=b.a[0]-m[0],ey=b.a[1]-m[1];const d=Math.hypot(ex,ey),k=Math.min(1,1.800/(d||1));ex*=k;ey*=k;A[s.pie].T.forEach((q,n)=>{const t=n/HZ-s.t0,w=t<0?su(1+t/1.100):su(1-t/1.300);q.x+=ex*w;q.y+=ey*w;});}s.de=pie(s.pie,z);});
+  j.pelota.forEach((s,i)=>{const b=j.pelota[i-1];if(s.pie==null)return;const z=Z(s);if(b&&b.lleva==null&&b.a){const m=pie(s.pie,z);let ex=b.a[0]-m[0],ey=b.a[1]-m[1];const d=Math.hypot(ex,ey),k=z.pen?1:Math.min(1,1.800/(d||1));ex*=k;ey*=k;A[s.pie].T.forEach((q,n)=>{const t=n/HZ-s.t0,w=z.pen?1:t<0?su(1+t/1.100):su(1-t/1.300);q.x+=ex*w;q.y+=ey*w;});}s.de=pie(s.pie,z);});
   // último control: nadie atraviesa a nadie; se corre el que no está con la pelota (lo de antes de congelarse no se toca)
   if(j.aparta!=null){const n0=Math.round(j.aparta*HZ),cal=(i,t)=>{if(A[i].arq)return 3;for(const s of j.pelota){if(s.lleva===i&&t>s.t0-.200&&t<s.t1+.100)return 2;if(s.pie===i&&t>s.t0-1&&t<s.t0+.250)return 2;}for(const z of A[i].gestos||[])if((z.k==='barre'||z.k==='cae')&&t>z.t-.400&&t<z.t+2.500)return 2;return 0;},ju=(a,b,t)=>[a,b].every(i=>A[i].gestos?.some(z=>z.k==='barre'||z.k==='cae')||j.pelota.some(s=>s.lleva===i&&Math.abs(t-s.t1)<1));
     for(let vu=0;vu<14;vu++){let m=null;for(let n=n0+14;n<N;n+=5)for(let a=0;a<A.length;a++)for(let b=a+1;b<A.length;b++){const p=A[a].T[n],q=A[b].T[n],dx=q.x-p.x,dy=q.y-p.y;if(Math.abs(dx)>.900||Math.abs(dy)>.900)continue;const t=n/HZ,mi=ju(a,b,t)?.600:.850,d=Math.hypot(dx,dy);if(d<mi-.060&&(!m||mi-d>m.f)){const ca=cal(a,t),cb=cal(b,t);if(ca===cb&&ca)continue;m={f:mi-d,a,b,n,d,dx,dy,ca,cb};}}
@@ -116,7 +118,7 @@ function arma(j){
     rumbo(N,(n,y)=>{const q=a.T[n],b=B[n],t=n/HZ,v=Math.hypot(q.vx,q.vy)*.5+q.v*.5,al=Math.atan2(b.y-q.y,b.x-q.x),cb=.010+.300*su((Math.hypot(b.y-q.y,b.x-q.x)-1.500)/4.500), // si le pasa pegada no la sigue con todo el cuerpo
       vd=Math.atan2(q.vy,q.vx);
       // los gestos mandan sobre todo lo demás
-      for(const z of a.gestos||[]){if(z.k==='pega'){const p=pat(z);if(t>p.t0-.100&&t<p.t1-.250)return[z.yk,25];}if(z.k==='vuela'&&t>z.t-.350&&t<z.t+1.900)return[z.ya??Math.PI,25];if((z.k==='barre'||z.k==='cae')&&z.yk!=null&&t>z.t-.350&&t<z.t+(z.k==='barre'?BAR:CAE))return[z.yk,25];}
+      for(const z of a.gestos||[]){if(z.k==='pega'){const p=pat(z);if(t>p.t0-.100&&t<p.t1-.250)return[z.yk,25];}if(z.k==='vuela'&&t>z.t-.350&&t<z.t+1.900)return[z.ya??Math.PI,25];if(z.k==='tira'&&t>z.t+z.v.de-.300)return[Math.PI,25];if((z.k==='barre'||z.k==='cae')&&z.yk!=null&&t>z.t-.350&&t<z.t+(z.k==='barre'?BAR:CAE))return[z.yk,25];}
       if((a.gestos||[]).some(z=>(z.k==='festeja'||z.k==='lamenta')&&t>z.t)&&v<2.200)return[y,0];
       for(const m of a.mira||[])if(t>=m[0]&&t<m[1])return[Math.atan2(m[3]-q.y,m[2]-q.x),1.500];
       if(a.arq){const k=PZ.find(s=>s.lleva!=null&&A[s.lleva]===a);return k&&t>=k.t0-.050?[y,0]:[al,1];}
@@ -160,6 +162,7 @@ function pose(a,q,t){
   for(const z of a.gestos||[]){const d=t-z.t;
     if(z.k==='pega'){const w=wPat(z,t);if(w>0){const g=pPat(z,t);p=mzV(p,{...g,r:[0,0,g.r[2]],cab:z.cab?-6:14},w*(z.su??1));}}
     if(z.k==='vuela'&&d>-.360)p=mzV(p,(k=>({...k,r:[0,0,k.r[2]+(d>.060&&d<.480?Math.sin((d-.060)/.420*Math.PI)*11*(z.alto??1):0)]}))(vuela(d,z.s)),su((d+.360)/.120)*(1-su((d-1.350)/.750)));
+    if(z.k==='tira'&&d>z.v.de){const g=z.v.P(d),m=z.s>0?g:esp(g);p=mzV(p,m,su((d-z.v.de)/.220));if(d>z.v.de+.220)p={...p,sue:1};}
     if(z.k==='barre'&&d>-.420&&d<BAR+.200)p=mzV(p,barre(d),su((d+.420)/.160)*(1-su((d-BAR+.200)/.400)));
     if(z.k==='cae'&&d>0&&d<CAE+.200)p=mzV(p,caePo(d),su(d/.160)*(1-su((d-CAE+.200)/.400)));
     if(z.k==='salta'&&d>-.500&&d<.500){const c=CAP.salto,g=cua('salto',(d+.500)*30);p=mzV(p,{...g,r:[0,0,g.r[2]]},su((d+.500)/.150)*(1-su((d-.300)/.200)));}

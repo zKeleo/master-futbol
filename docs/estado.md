@@ -512,6 +512,9 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - El marcador del final dice "3 - 2 en penales" y el detalle de las llaves también los muestra. En las series al mejor de varios queda guardado en `t.pu`.
 - Con "reducir movimiento" o sin la animación bajada, se pasa directo al final con el resultado.
 - Pruebas: `t_tanda.py ANCHOxALTO`, `t_tansel.py`.
+- **Los movimientos** (pedido del usuario: "la animación es muy mejorable, buscá gente pateando penales y goleros tirándose"): el pateador usa cuatro grabaciones completas de Carnegie Mellon, de la carrera a después del golpe (`pen1` a `pen4` en `mocap/saca.py`; en el guion, `pen` en el tramo de la pelota). La volada (`mj_volada.js`, gesto `tira`) se arma con las fases y los tiempos medidos en goleros: paso, carga, empuje de la pierna de atrás, después la de adelante, despegue en diagonal, contacto, caída con las piernas arriba y resbalada. Fuentes nombradas en el archivo. Por ahora solo la usan los penales; las jugadas de Mi jugador siguen con la volada vieja (`vuela`).
+- Para mirarlos: `t_vol.py semilla tiro` (cuadro por cuadro) y `t_volz.py` (de cerca), con `/home/claude/jug` servido en el 8766.
+- Los puntos errados van en rojo liso, sin cruz (pedido del usuario).
 
 ## Mundo inventado (a medias)
 

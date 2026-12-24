@@ -1,10 +1,10 @@
 .tnd .tn-c{display:contents}.tnd .pt-e>div{display:grid;gap:5px}.tnd .pt-e.d .tn-p{justify-content:flex-end}
 .tn-p{display:flex;gap:5px}.tn-p i{box-sizing:border-box;width:12px;height:12px;border-radius:50%;border:1.5px solid #7F93BF;display:grid;place-items:center}
-.tn-p i.g{background:#7BE08F;border-color:#7BE08F}.tn-p i.x{background:#7A2730;border-color:#FF8A80}.tn-p svg{width:9px;height:9px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round}
+.tn-p i.g{background:#7BE08F;border-color:#7BE08F}.tn-p i.x{background:#FF6B5E;border-color:#FF6B5E}
 .tnd.jv-fin .pt-cab .btn{visibility:hidden}.tnd .pt-cab .btn{color:var(--texto)}.tnd .pt-cab .tn-r{color:#DCE5F2}.tn-r{white-space:nowrap;text-shadow:0 1px 3px #0E1A36}.tnd .pt-cab .btn{margin-left:auto!important;position:relative;z-index:2}
 .tn-q{position:absolute;right:calc(18px + var(--sar,0px));bottom:calc(14px + var(--sab,0px));isolation:isolate;min-width:150px;max-width:46%;box-sizing:border-box;padding:9px 22px 10px;text-align:right;pointer-events:none}
 .tn-q::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-14deg);border:1.5px solid var(--bd);border-radius:6px;background:linear-gradient(#263B6D 50%,#192950 50%)}
 .tn-q b{display:block;padding-top:1px;font:800 26px/1 var(--tit);color:var(--texto);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tn-q small{display:block;margin-top:3px;font-size:13px;line-height:1.1;color:#C9D3E6}
 .tn-q.si b{color:#90E6A2}.tn-q.no2 b{color:#FFB0A8}.tn-q:empty,.tn-q.no{visibility:hidden}
 .fin .pt-r small.pn{white-space:nowrap}.partido .res small{display:block;font-size:11px;font-weight:600;white-space:nowrap;opacity:.85}
-@media(min-width:1000px) and (min-height:600px){.tn-p i{width:18px;height:18px}.tn-p svg{width:13px;height:13px}.tn-p{gap:7px}.tn-q{padding:14px 30px;min-width:230px;bottom:26px}.tn-q b{font-size:40px}.tn-q small{font-size:18px}}
+@media(min-width:1000px) and (min-height:600px){.tn-p i{width:18px;height:18px}.tn-p{gap:7px}.tn-q{padding:14px 30px;min-width:230px;bottom:26px}.tn-q b{font-size:40px}.tn-q small{font-size:18px}}

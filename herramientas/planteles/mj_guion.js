@@ -14,12 +14,13 @@ function lista(g,K){
     if(s.pie==null){if(o.a[2]<.100&&b&&b.a&&b.a[2]>.350&&!o.alto)o.cae=1;pel.push(o);return;}
     const p=pos(A[s.pie].r,s.t0),v=vel(A[s.pie].r,Math.max(0,s.t0-.150)),d=hy(o.a[0]-p[0],o.a[1]-p[1]),w=d/(o.t1-o.t0),gi=hy(...v)>.800?dan(Math.atan2(o.a[1]-p[1],o.a[0]-p[0])-Math.atan2(v[1],v[0])):0;
     const largo=b&&b.lleva===s.pie?s.t0-b.t0:.45;
-    A[s.pie].gestos.push({k:'pega',t:s.t0,a:[o.a[0],o.a[1]],cab:s.cab,toma:w>18?2:d<10?3:1,zur:gi<-.600?1:0,su:s.cab?1:w<10&&d<9?.72:1,vel:largo<.55?1.450:w>18?1.250:1.150});pel.push({...o,pie:s.pie});});
+    A[s.pie].gestos.push({k:'pega',t:s.t0,a:[o.a[0],o.a[1]],cab:s.cab,...(s.pen?{pen:s.pen,yk:s.yk}:{}),toma:w>18?2:d<10?3:1,zur:gi<-.600?1:0,su:s.cab?1:w<10&&d<9?.72:1,vel:s.pen?1:largo<.55?1.450:w>18?1.250:1.150});pel.push({...o,pie:s.pie});});
   // el golero
   const G=g.golero;if(G&&G.i!=null&&A[G.i]){const a=A[G.i],p=pos(a.r,G.t),s=pel.find(q=>G.t>=q.t0-.020&&G.t<=q.t1+.020&&q.a)||{},y=s.a?s.a[1]:p[1],dy=y-p[1],iz=G.lado==='izq'?1:G.lado==='der'?-1:dy<0?1:-1,z=s.a?s.a[2]:0;
-    if(G.hace==='vuela'){a.gestos.push({k:'vuela',t:G.t-(G.saca?.300:.180),s:iz,alto:.300+1.300*(G.alto??.3),fz:cl((Math.abs(dy)-1.100)/1.500,.150,1.100)});if(G.saca&&s.a)a.toca=[{t:G.t,que:'manos',p:[s.a[0],s.a[1],z],an:.240,de:.300}];}
-    else if(G.saca&&s.a&&G.hace!=='nada'){const ox=g.pel[0]&&s.pie!=null?pos(A[s.pie].r,s.t0):[p[0]-9,p[1]],h=hy(ox[0]-p[0],ox[1]-p[1])||1;s.a[0]=p[0]+(ox[0]-p[0])/h*.850;s.a[1]=cl(s.a[1],p[1]-.700,p[1]+.700);s.a[2]=cl(s.a[2],.150,2.300);}
-    if(G.saca&&s.a&&G.hace!=='nada'&&G.hace!=='vuela')a.toca=[{t:G.t,que:'manos',p:s.a.slice(),an:.300,de:.300}];}
+    if(G.hace==='tira'){a.gestos.push({k:'tira',t:G.t,s:iz,v:mjVolada({D:G.D,Z:G.Z,queda:G.saca?G.queda?1:2:0})});if(G.saca&&s.a)a.toca=[{t:G.t,que:'manos',p:[s.a[0],s.a[1],z],an:.200,de:G.queda?.250:.160}];}
+    else if(G.hace==='vuela'){a.gestos.push({k:'vuela',t:G.t-(G.saca?.300:.180),s:iz,alto:.300+1.300*(G.alto??.3),fz:cl((Math.abs(dy)-1.100)/1.500,.150,1.100)});if(G.saca&&s.a)a.toca=[{t:G.t,que:'manos',p:[s.a[0],s.a[1],z],an:.240,de:.300}];}
+    else if(G.saca&&s.a&&G.hace!=='nada'&&G.hace!=='tira'){const ox=g.pel[0]&&s.pie!=null?pos(A[s.pie].r,s.t0):[p[0]-9,p[1]],h=hy(ox[0]-p[0],ox[1]-p[1])||1;s.a[0]=p[0]+(ox[0]-p[0])/h*.850;s.a[1]=cl(s.a[1],p[1]-.700,p[1]+.700);s.a[2]=cl(s.a[2],.150,2.300);}
+    if(G.saca&&s.a&&G.hace!=='nada'&&G.hace!=='vuela'&&G.hace!=='tira')a.toca=[{t:G.t,que:'manos',p:s.a.slice(),an:.300,de:.300}];}
   // un rebote nunca se mete en el arco si no fue gol: sale para el costado
   if(fin!=='gol')pel.forEach((q,n)=>{const b=pel[n-1];if(n&&q.a&&q.pie==null&&q.lleva==null&&b.a&&b.a[0]<0&&q.a[0]>0){const u=-b.a[0]/(q.a[0]-b.a[0]),y=b.a[1]+(q.a[1]-b.a[1])*u;if(Math.abs(y)<4.300)for(let k=n;k<pel.length;k++)if(pel[k].a)pel[k].a=[-4.500,q.a[1],pel[k].a[2]];}});
   // si la atajó y no dio rebote, se la queda en las manos
