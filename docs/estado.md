@@ -487,11 +487,19 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - Para cambiar un club: `corrige.txt`, `python3 arma_kits.py` (en /home/claude/kits) y `armar_todo.sh`. Si el usuario le cambia los colores a un club en el juego (`ck`), mandan los suyos y queda el estilo.
 - Las selecciones: Argentina y Paraguay a rayas, Perú con banda, Croacia a cuadros.
 - Números oscuros con borde blanco en las camisetas claras.
-- El peso del técnico quedó como está (decidiendo todo bien, 4 de cada 10 contra uno muy superior): el usuario dijo "está perfecto". **Lo próximo**: los momentos para decidir en pleno partido; después marca personal y que el equipo aprenda la idea; y luego "Versión 1.0" y Android.
+- El peso del técnico quedó como está (decidiendo todo bien, 4 de cada 10 contra uno muy superior): el usuario dijo "está perfecto". Marca personal: descartada por el usuario.
 
 ## v62, sin publicar (24/12/2026): el ayudante pregunta sobre el final
 - De los tres momentos propuestos, el usuario descartó el penal (ya se elige quién patea) y el jugador que pide el cambio (ya está resuelto con los cambios). Quedó uno: **empatando sobre el final**, salir a ganarlo o cuidar el punto.
 - Probó un diseño con el ayudante grande y globo de diálogo (`docs/pedidos-imagenes/7-ayudante-descartada.jpg`) y no le convenció: "mucho protagonismo para el ayudante, era un comentario nomás simple, como en la previa". Va la misma franja de la previa en el lugar de los botones de abajo.
 - `miduda.js`, `miduda.css`, `parche_duda.py`. Sale una vez, entre los 78 y los 85, solo mirando el partido, solo si no hay ya una orden de Atacar o Defender: en 1 de cada 4 partidos. La frase cambia según el rival, las piernas y las rojas.
 - Medido (`mide_duda.py`), rival parejo desde el 80: seguir igual gana 18,5 y pierde 16,0 %; a ganarlo 24,5 y 20,9; cuidar 12,4 y 9,3.
+- **El equipo aprende la idea** (`miaprende.js`, `parche_aprende.py`, pedido del usuario): `S.mc.ap`, de 35 a 100; con 82 rinde lo normal. Se ve como una barrita en Equipo > Cómo jugamos, en la lista de ideas y al cambiarla en el entretiempo. Medido con `mide_ap.py` y temporadas enteras.
+
+## Google Play y los nombres reales (24/12/2026, para decidir con el usuario)
+- El usuario quiere hacerlo como World Soccer Champs: el juego sin nada registrado y paquetes hechos por terceros. **Un paquete hecho por él no es de un tercero**, y no hay que presentarlo así (ni a Google ni a un club).
+- Google Play: prohíbe infringir y también inducir a infringir marcas; pone los escudos de equipos como ejemplo. Si la app da acceso a contenido de usuarios (aunque esté alojado en otro lado), pide términos aceptados, reportar, bloquear y moderar.
+- World Soccer Champs: botón Importar con un link directo, página con las instrucciones y plantillas para crear paquetes, y una lista de los más bajados con un aviso de que son de la comunidad.
+- **Hoy el juego trae adentro**: `PACK_BASE` y otros nombres (193 clubes reales), la tabla de camisetas `KIT_T` (1.607 clubes), `datos26*.txt`, `puestos.txt` y la lista de paquetes de `zKeleo/master-futbol-paquetes`, repo público con escudos y jugadores reales. Todo eso tiene que salir de la versión de la tienda.
+- Ya existe: importar por archivo o link (`packArchivo`, `packLink`), exportar (`exportarPack`), crear torneos propios y `packInventado()`.
 

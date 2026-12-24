@@ -1353,6 +1353,7 @@ button.mj-pu,button.mj-fl,.mj-nu button,.mj-op{cursor:pointer}.mj-op:disabled{op
 .pt-ay.du{min-height:46px;box-sizing:border-box;animation:pvEnt .2s var(--salida)}.pt-ay.du>i{width:54px;height:54px;margin-top:-12px}.pt-ay.du p{font-size:15px;text-wrap:balance}.pt-ay.du button{height:32px;font-size:14px;padding:0 14px}
 @media(max-width:790px){.pt-ay.du p{font-size:13px}.pt-ay.du button{font-size:12.5px;padding:0 9px}}
 @media(min-width:1000px) and (min-height:600px){.pt-ay.du{min-height:60px}.pt-ay.du>i{width:74px;height:74px;margin-top:-16px}.pt-ay.du p{font-size:19px}.pt-ay.du button{height:42px;font-size:17px;padding:0 20px}}
+.ap{display:block;height:4px;border-radius:2px;overflow:hidden;background:rgba(167,178,200,.28)}.ap u{display:block;height:4px;border-radius:2px;background:#7CCBF7}.mos button .ap{grid-column:2;align-self:end;margin-top:6px}.est-i .ap-t{display:flex;align-items:center;gap:8px}.est-i .ap{width:64px;flex:none}.en-op .en-b{position:relative;padding-bottom:5px}.en-op .ap{position:absolute;left:14px;right:14px;bottom:5px;height:3px}.en-op .en-b[aria-pressed=true] .ap{background:rgba(22,36,74,.2)}.en-op .en-b[aria-pressed=true] .ap u{background:#2F62B4}
 #nueva{position:fixed;left:50%;bottom:max(12px,var(--sab,0px));z-index:60;display:flex;align-items:center;gap:14px;transform:translateX(-50%);padding:7px 10px 7px 18px;border:1.5px solid var(--bd2,#4A78C4);border-radius:10px;background:#192950;color:var(--texto);font-weight:600;white-space:nowrap;animation:nuevaEnt .22s var(--salida)}body.en-inicio #nueva{top:max(10px,var(--sat,0px));bottom:auto}#nueva .btn{margin:0!important;min-height:44px;padding:0 20px}@keyframes nuevaEnt{from{opacity:0;transform:translate(-50%,10px)}}
 </style>
 </head>
@@ -2959,7 +2960,7 @@ function pizarra(k,w,h){
 // lo que muestran las barras: goles a favor, goles en contra y cansancio, de 1 a 5
 const IDEA_B={toque:[4,3,2],presion:[5,4,5],contra:[3,2,3],directo:[3,3,3],cerrojo:[1,1,2],parejo:[3,3,3]};
 const IDEA_PC={toque:['El rival corre atrás de la pelota.','Contra uno mejor, la perdés seguido.'],presion:['Más chances cerca del arco rival.','Dejás espacio atrás y cansa.'],contra:['Ideal contra los grandes.','Le cuesta si el otro se encierra.'],directo:['Achica la diferencia con los mejores.','También con los peores.'],cerrojo:['Te hacen pocos goles.','Vos también hacés pocos.'],parejo:['Sin puntos flojos.','Sin sorpresas para nadie.']};
-const vIdeas=(sel,act)=>`<div class="mos">${Object.keys(IDEAS).map(k=>`<button data-act="${act}" data-v="${k}" aria-pressed="${k===sel}">${pizarra(k,98,98)}<b>${IDEAS[k][0]}</b><small>${IDEAS[k][1]}</small></button>`).join('')}</div><p class="mo-ex"><b>${IDEAS[sel][0]}.</b> ${IDEAS[sel][2]}</p>`;
+const vIdeas=(sel,act)=>`<div class="mos">${Object.keys(IDEAS).map(k=>`<button data-act="${act}" data-v="${k}" aria-pressed="${k===sel}">${pizarra(k,98,98)}<b>${IDEAS[k][0]}</b><small>${IDEAS[k][1]}</small>${act==='estIdea'?apBar(k):''}</button>`).join('')}</div><p class="mo-ex"><b>${IDEAS[sel][0]}.</b> ${IDEAS[sel][2]}${act==='estIdea'?` ${apTx(apDe(sel))}: se aprende jugando con ella, y se olvida de a poco si la dejás.`:''}</p>`;
 const vMcIdea=()=>{const D=ui.mcn.dt;return`<div class="mcw"><header class="mc-top">${CASA_BTN('mcAtras','dt','Volver')}<div class="mc-tit"><h1>Tu idea de juego</h1><p>Cómo juegan los equipos de ${esc(D.n)}. Después la podés cambiar</p></div><button class="btn prim" data-act="mcVerClubes">Elegir club</button></header>${vIdeas(D.es,'mcIdeaN')}</div>`;};
 /* --- roles: [clave, nombre, qué hace, goles que hace ese puesto, goles a favor, goles en contra] --- */
 const ROLES={
@@ -3099,8 +3100,20 @@ function pvArma(p,f){
 }
 function pvIdea(p,e){if(!IDEAS[e]||(p.es||S.mc.dt.es)===e)return;p.es=e;pvDi(p,'tc',0,`Ahora jugamos a otra cosa: ${IDEAS[e][0].toLowerCase()}`);}
 // todo junto: por cuánto se multiplican los goles tuyos y los de ellos
-function pvTecnico(p){const[a,b]=pvForma(p.fo,p.rf),[c0,d0]=pvChEf(p),[c1,d1]=pvDuEf(p),c=c0*c1,d=d0*d1,l=p.la?Math.max(-6,Math.min(6,pvLado(p)[p.la-1])):0;return[a*c*Math.exp(.028*l),b*d];}
+function pvTecnico(p){const[a,b]=pvForma(p.fo,p.rf),[c0,d0]=pvChEf(p),[c1,d1]=pvDuEf(p),[c2,d2]=apEf(apDe(mcEs())),c=c0*c1*c2,d=d0*d1*d2,l=p.la?Math.max(-6,Math.min(6,pvLado(p)[p.la-1])):0;return[a*c*Math.exp(.028*l),b*d];}
 
+/* --- el equipo aprende tu idea ---
+   Solo Mi club. S.mc.ap = {idea: 0 a 100}, cuánto la conoce el equipo. Se aprende jugando con ella y se olvida de a poco si no la usás. Con 82 rinde lo normal:
+   por debajo les cuesta, por arriba la juegan de memoria. Cambiarla en el entretiempo usa lo que saben de la otra */
+const AP_0=35,AP_1=66;
+function apDe(e){const m=S.mc;if(!m.ap)m.ap={[mcEs()]:AP_1};return m.ap[e]==null?AP_0:m.ap[e];}
+const apTx=a=>a<50?'Recién la conocen':a<70?'La van entendiendo':a<88?'La conocen bien':'La juegan de memoria';
+const apEf=a=>{const w=Math.max(-1,(a-82)/25);return[Math.exp(.065*w),Math.exp(-.055*w)];};
+function apJuega(p){ // al terminar el partido
+  if(S.mj||!S.mc||p.apd)return;p.apd=1;const e=mcEs(),x=p.es&&p.es!==e?p.es:null,m=S.mc;apDe(e);
+  for(const k of Object.keys(IDEAS)){const a=apDe(k),u=k===e?(x?.5:1):k===x?.5:0;if(u)m.ap[k]=+Math.min(100,a+3.4*u*(1-a/106)).toFixed(1);else if(m.ap[k]>AP_0)m.ap[k]=+Math.max(AP_0,a-.5).toFixed(1);}
+}
+const apBar=k=>{const a=Math.round(apDe(k));return`<i class="ap" title="${apTx(a)}"><u style="width:${a}%"></u></i>`;};
 /* --- sobre el final, empatando, el ayudante te pregunta qué hacer ---
    Solo en Mi club, solo mirando el partido, una vez por partido, y solo si no le diste ya una orden al equipo (Atacar o Defender). p.du: 1 preguntando; g, c o i, lo que elegiste */
 const DUDA={g:['A ganarlo',1,1.08,1.02],c:['Cuidar el punto',-1,.98,.92],i:['Seguir igual',0,1,1]};
@@ -3147,7 +3160,7 @@ function vPvEnt(p,t){
   const c=p.ch,e=p.es||S.mc.dt.es,q=ui.pve,id=IDEAS[e]?e:mcEs(),ch='<svg class="fl" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5.500L11 1z" fill="currentColor"/></svg>';
   const res=()=>({1:'Les llegó',0:'Ni fu ni fa','-1':'Les cayó mal'})[c.r]+(c.m&&c.r>0?', aunque ya te lo escucharon':'');
   const op=q==='es'?Object.keys(IDEAS).map(k=>[k,IDEAS[k][0],k===id]):q==='fo'?Object.keys(FORMAS).map(k=>[k,k,k===p.fo]):[];
-  const der=q?`<section class="mc-p en-op"><h2>${q==='es'?'A qué jugamos':'Cómo nos paramos'}</h2><div>${op.map(([k,n,s])=>`<button class="en-b" data-act="pvEl" data-v="${k}" aria-pressed="${s}"><b>${n}</b></button>`).join('')}</div></section>`
+  const der=q?`<section class="mc-p en-op"><h2>${q==='es'?'A qué jugamos':'Cómo nos paramos'}</h2><div>${op.map(([k,n,s])=>`<button class="en-b" data-act="pvEl" data-v="${k}" aria-pressed="${s}"><b>${n}</b>${q==='es'?apBar(k):''}</button>`).join('')}</div></section>`
    :`<section class="mc-p en-ch"><h2>La charla</h2><div>${Object.keys(CHARLA).map(k=>{const y=c&&c.k===k;return`<button class="en-b" data-act="pvCh" data-v="${k}" aria-pressed="${!!y}"${c&&!y?' disabled':''}><b>${CHARLA[k][0]}</b><small>${y?res():CHARLA[k][1]}</small></button>`;}).join('')}</div></section>`;
   return`<div class="ptd viv ent">${pvCab('pvInicio',pvTit(p),pvBt('pvFin','Ir al final','<path d="M5 6l7 6-7 6zM13 6l7 6-7 6z"/>'))}${pvMarca(p)}<div class="en-2"><div class="en-i"><div class="en-v">${figVest(t)}</div><section class="mc-p en-n"><h2>Los números</h2><div class="pt-n">${pvNum(p)}</div></section></div><div class="en-d">${der}<section class="mc-p en-sa"><h2>Cómo salimos</h2><div><button class="en-b" data-act="pvAb" data-v="es" aria-expanded="${q==='es'}"><b>${IDEAS[id][0]}</b>${ch}</button><button class="en-b" data-act="pvAb" data-v="fo" aria-expanded="${q==='fo'}"><b>${p.fo}</b>${ch}</button></div></section></div></div>
 <footer class="pt-pie vivo"><button class="btn" data-act="pvCam"${p.cam?'':' disabled'}>${p.cam?`Cambios, ${p.cam===1?'queda 1':'quedan '+p.cam}`:'Sin cambios'}</button><button class="btn prim" data-act="pvPau">Segundo tiempo</button></footer></div>`;
@@ -3200,7 +3213,7 @@ function pvMin(p,solo){
   // los cambios de ellos
   if(q>54&&q<84&&p.ri.b.length&&(p.rc||0)<4&&az()<.13){const n=p.ri.b.splice(Math.floor(az()*p.ri.b.length),1)[0],i=p.ri.on.findIndex(o=>o.j[2]===n.j[2]&&o.j[2]!=='P');if(i>=0){pvDi(p,'ca',1,`En ${Q} entra ${ap(n)} por ${ap(p.ri.on[i])}`);p.ri.on[i]=n;p.rc=(p.rc||0)+1;}}
   if(q===45||q===90){p.ag=pvAgrega(p,q===90);pvDi(p,'re',0,`Se ${p.ag===1?'agrega 1 minuto':`agregan ${p.ag} minutos`}`);if(!r)r='agr';}
-  else if(ex&&p.xt>=p.ag){p.ag=0;if(p.min===45){pvDi(p,'pi',0,'Terminó el primer tiempo');p.xt=0;p.seg=1;if(!r||r==='at')r='ent';else p.ent2=1;}else{p.st='fin';pvNotas(p);}}
+  else if(ex&&p.xt>=p.ag){p.ag=0;if(p.min===45){pvDi(p,'pi',0,'Terminó el primer tiempo');p.xt=0;p.seg=1;if(!r||r==='at')r='ent';else p.ent2=1;}else{p.st='fin';pvNotas(p);apJuega(p);}}
   return r;
 }
 function pvRoja(p,k,i,dos){p.ro.push([k,dos]);p.vac.push(i);p.on[i]=null;p.sa[k]=p.min;p.r0[i]=null;pvDi(p,'ro',0,`${dos?'Segunda amarilla y roja':'Roja directa'} para <b>${pvAp(k)}</b>. Quedan ${11-p.vac.length}`);}
@@ -3444,7 +3457,7 @@ function vMcEst(){
   if(t==='como'){
     if(ui.estI)return`<div class="mc-sub"><button class="btn chico" data-act="estI">Volver</button><span>Tocá una para elegirla</span></div>`+vIdeas(es,'estIdea');
     const q=mcQuimica(),B=IDEA_B[es],bar=(n,v)=>`<div class="est-b"><span>${n}</span><i role="img" aria-label="${v} de 5">${[1,2,3,4,5].map(i=>`<u class="${i<=v?'si':''}"></u>`).join('')}</i></div>`,aj=(k,n,o,e)=>`<div class="est-a"><div><b>${n}</b><small>${e[T[k]]}</small></div><div class="seg mc-pasos lleno">${o.map((x,i)=>`<button data-act="estAj" data-id="${k}" data-v="${i}" aria-pressed="${T[k]===i}">${x}</button>`).join('')}</div></div>`;
-    return vEstTabs(t,q>=8?'Tus roles van perfecto con la idea':q>=5?'Tus roles acompañan bien':'Hay roles que no van con la idea')+`<div class="est"><section class="mc-p"><button class="est-i" data-act="estI" data-v="1"><span><small>Idea de juego</small><b>${IDEAS[es][0]}</b></span>${MCI('<path d="M6 9l6 6 6-6"/>')}</button><div class="est-m">${pizarra(es,136,84)}<div>${bar('Goles a favor',B[0])}${bar('Goles en contra',B[1])}${bar('Cansancio',Math.max(1,Math.min(5,B[2]+T.int-1)))}</div></div><p><b class="sb">A favor</b> ${IDEA_PC[es][0]}</p><p><b class="bj">En contra</b> ${IDEA_PC[es][1]}</p></section>
+    return vEstTabs(t,q>=8?'Tus roles van perfecto con la idea':q>=5?'Tus roles acompañan bien':'Hay roles que no van con la idea')+`<div class="est"><section class="mc-p"><button class="est-i" data-act="estI" data-v="1"><span><small class="ap-t">Idea de juego ${apBar(es)} ${apTx(apDe(es)).toLowerCase()}</small><b>${IDEAS[es][0]}</b></span>${MCI('<path d="M6 9l6 6 6-6"/>')}</button><div class="est-m">${pizarra(es,136,84)}<div>${bar('Goles a favor',B[0])}${bar('Goles en contra',B[1])}${bar('Cansancio',Math.max(1,Math.min(5,B[2]+T.int-1)))}</div></div><p><b class="sb">A favor</b> ${IDEA_PC[es][0]}</p><p><b class="bj">En contra</b> ${IDEA_PC[es][1]}</p></section>
 <section class="mc-p">${aj('alt','Dónde te parás',['Atrás','Medio','Arriba'],['Cerca de tu área','En la mitad de la cancha','Dejás la espalda libre'])}${aj('sal','La salida',['Jugando','Mixta','Larga'],['Limpia, pero con riesgo','Según cómo venga','Sin riesgo, pero la dividís'])}${aj('por','Por dónde',['Medio','Parejo','Bandas'],['Mejor con un enganche','Atacás por todos lados','Mejor con centros y un nueve'])}${aj('int','Intensidad',['Cuidar','Normal','A morir'],['Llegan más enteros','Nadie termina fundido','Más empuje, más cansancio'])}</section></div>`;
   }
   if(t==='rol'){
