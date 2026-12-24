@@ -109,7 +109,7 @@ function futbolista(g,P,j){
       else if(su<.1)ray([0,1.300,2.600].map(a=>[q2(pt(2.200+a,-1.900+a*.4,1.100)),q2(pt(2.600+a,-1.700+a*.4,-1.100))]),TIN,.42);};
     if(corto){media();boti();piel_();}else{piel_();media();boti();}
   };
-  const shA=k.sh,muslo=(X,o)=>{const{c,r}=X,h=me(c,r,.7),s1=of(shA,o);pz([tubo(c,h,7.300,7.500),mus(c,me(c,r,.2),7.300,7.300)],osc(s1));pz([luz(c,h,7.300,7.500,.76,1),luz(c,me(c,r,.2),7.300,7.300,.76)],s1,0);
+  const shA=k.sh,muslo=(X,o)=>{const{c,r}=X,h=me(c,r,.7),s1=of(shA,o);pz([tubo(c,h,6.200,7.200),mus(c,me(c,r,.2),5.700,6.500)],osc(s1));pz([luz(c,h,6.200,7.200,.76,1),luz(c,me(c,r,.2),5.700,6.500,.76)],s1,0);
     const d=uni(mas(r,c,-1)),L0=uni(cru(d,uni(gr))),z=(t,l,a=0)=>{const w=mas(me(c,r,t),L0,l);return q2(mas(w,d,a));};ray([[z(.3,2),z(.4,.4),z(.55,-.6)],[z(.62,-4.600),z(.5,-3.800),z(.42,-2.400)],[z(.64,4.500),z(.55,3.600),z(.5,2.200)]],tenue(s1),.42);return s1;};
   const co=ve(V[0]),[l1,l2]=or.p?[C.pi,C.pd]:[C.pd,C.pi],osl=l=>Math.round(cl((-l*co-.05)*2.200)*4)/4; // el costado de atrás va más oscuro, de a poco
   /* brazos */
@@ -119,8 +119,8 @@ function futbolista(g,P,j){
     pz([luz(m,nu,1.900*r,2.200*r,.74),luz(nu,pu,1.900*r,1.500*r,.74)],c,0);
     const D=[-1.150,0,1.150].map(t=>[q2(mas(mas(nu,de,t),u,.2)),q2(mas(mas(pu,de,t*.95),u,.8))]);ray(D,cs,.38);};
   const braz=X=>{
-    const{l,h,c,m,u}=X,o=osl(l),KM=k.ma&&k.ma[l>0?1:0],mc=KM?KM.c:k.a,pu=mc===k.b?k.a:k.b,mg=of(mc,o),en=T(0,l*4.800,23.500);
-    const hom=()=>pz([mus(en,me(h,c,.14),3.800,3.750)],mg,0);
+    const{l,h,c,m,u}=X,o=osl(l),KM=k.ma&&k.ma[l>0?1:0],mc=KM?KM.c:k.a,pu=mc===k.b?k.a:k.b,mg=of(mc,o),en=T(0,l*8.300,24);
+    const hom=()=>pz([mus(en,me(h,c,.14),2.300,3.650)],mg,0);
     if(k.gu){const G=mas(m,u,1.500);pz([mus(h,c,4.400,4),mus(c,m,4.200,3.200)],osc(mg));pz([luz(h,c,4.400,4,.74),luz(c,m,4.200,3.200,.74)],mg,0);hom();ray([[q2(mas(c,V[0],1.500)),q2(c),q2(mas(c,u,-2.500))]],tenue(mg),.42);
       pz([tubo(me(c,m,.86),G,2.900,3)],mez(k.gu,'#0A1230',.4));mano({...X,m:G},k.gu,mez(k.gu,'#33405F',.38),1.420);return;}
     const br=()=>mano({...X,br:[mus(me(h,c,.6),c,3.300,2.900),mus(c,m,2.900,1.850)],luz:()=>pz([luz(me(h,c,.6),c,3.300,2.900,.74),luz(c,m,2.900,1.850,.74)],Ls(o),0)},Ls(o),som),
@@ -130,21 +130,21 @@ function futbolista(g,P,j){
         else banda(me(h,c,.68),f,4.900,5,of(pu,o));hom();
         const L0=uni(cru(d,uni(gr))),z=(t,a)=>q2(mas(me(h,c,t),L0,a));ray([[z(.62,2.500),z(.45,1.800),z(.3,.4)],[z(.64,-2.800),z(.5,-2.600),z(.4,-1.600)]],tenue(mg),.42);};
     const ade=E(c,m)>E(h,c)+.02*e0[2]/20&&ve(uni(mas(m,c,-1)))>.35;if(ade){ma();br();}else{br();ma();}};
-  const cs=[];for(const u of[-5.500,4]){const O=Q([c0[0],c0[1],c0[2]+u]);for(const c of COS)cs.push([O[0]+G3[0][0]*6.200*c[0]+G3[1][0]*8.600*c[1],O[1]+G3[0][1]*6.200*c[0]+G3[1][1]*8.600*c[1]]);}const hc0=cas(cs);
+  const cs=[];for(const u of[-5.500,4]){const O=Q([c0[0],c0[1],c0[2]+u]);for(const c of COS)cs.push([O[0]+G3[0][0]*6*c[0]+G3[1][0]*8.200*c[1],O[1]+G3[0][1]*6*c[0]+G3[1][1]*8.200*c[1]]);}const hc0=cas(cs);
   for(const[X,k]of[[C.bd,'bd'],[C.bi,'bi']])if(!or[k])braz(X); // los brazos de atrás van primero: los tapan el tronco y las piernas
   pata(l1,osl(l1.l));muslo(l1,osl(l1.l));pz([()=>sua(g,hc0)],shA);pata(l2,osl(l2.l));muslo(l2,osl(l2.l));
-  {const m=me(l1.c,l2.c,.62),a=mas(m,[0,0,1],1);pz([mus(a,mas(l2.c,[0,0,1],2.500),6.300,6.600)],shA,0);} // sin línea entre la cadera y el muslo de adelante
+  {const m=me(l1.c,l2.c,.62),a=mas(m,[0,0,1],1);pz([mus(a,mas(l2.c,[0,0,1],2.500),5.500,5.800)],shA,0);} // sin línea entre la cadera y el muslo de adelante
   /* tronco */
-  const BT2=[[-2.500,9.300,6.700],[3,8.800,6.200],[9,8.500,5.900],[18,9.900,6.300],[25.500,10.700,5.300],[29.300,6.800,4.300],[31.300,3.900,3.600]];
+  const BT2=[[-5.200,9.700,7],[3,8.700,6.200],[9,8.500,5.900],[18,9.900,6.300],[25.500,10.700,5.300],[29.300,6.800,4.300],[31.300,3.900,3.600]];
   const ani=u=>{let i=0;while(i<5&&u>BT2[i+1][0])i++;const A=BT2[i],B=BT2[i+1],t=(u-A[0])/(B[0]-A[0]),k=Math.round(cl(u/25)*4),O=Q(T(0,0,u)),f=gl(C.ejs[k][0],A[2]+(B[2]-A[2])*t),l=gl(C.ejs[k][1],A[1]+(B[1]-A[1])*t);return(a,b)=>[O[0]+f[0]*a+l[0]*b,O[1]+f[1]*a+l[1]*b];};
   const tronco=()=>{
     const t=[];for(const b of BT2){const f=ani(b[0]);for(const c of COS)t.push(f(c[0],c[1]));}const ht=cas(t),cu=()=>sua(g,ht);pz([cu],k.a);g.save();g.beginPath();cu();g.clip();
     const cara_=a=>ve(uni(mas(mas([0,0,0],C.ejs[2][0],Math.cos(a)),C.ejs[2][1],Math.sin(a)*.7)));
     // el dibujo de la camiseta: cada paño va en ángulo alrededor del cuerpo y en altura, y se apoya sobre el tronco. Sin paños (la página de prueba), rayas
-    if(k.fr){const FA=[-2.500,3,9,18,25.500,29.500].map(ani),en=f=>{f=cl(f,-2.500,29.500);let q=0;const F=[-2.500,3,9,18,25.500,29.500];while(q<4&&f>F[q+1])q++;const t=(f-F[q])/(F[q+1]-F[q]),A=FA[q],B=FA[q+1];return(a,b)=>{const x=A(a,b),y=B(a,b);return[x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t];};};
+    if(k.fr){const FA=[-5.200,3,9,18,25.500,29.500].map(ani),en=f=>{f=cl(f,-5.200,29.500);let q=0;const F=[-5.200,3,9,18,25.500,29.500];while(q<4&&f>F[q+1])q++;const t=(f-F[q])/(F[q+1]-F[q]),A=FA[q],B=FA[q+1];return(a,b)=>{const x=A(a,b),y=B(a,b);return[x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t];};};
       const PA=k.pa||Array.from({length:7},(_,i)=>{const u=i*360/7-180+180/7;return[1,u-13.500,u+13.500,0,0,1,1];});
       for(const col of[2,1]){g.fillStyle=col===2?k.c||k.b:k.b;g.beginPath();let hay=0;
-        for(const[z,u0,u1,t,T,y,Y]of PA){if(z!==col)continue;const n=Math.max(1,Math.ceil((u1-u0)/18));let L=[];const p=([u,v0,v1],m)=>en(29.500-32*(v0+(v1-v0)*m))(Math.cos(u),Math.sin(u)),cie=()=>{if(L.length>1){const I=L[0],D=L[L.length-1],M=[.25,.5,.75];pol(g,[...L.map(q=>p(q,0)),...M.map(m=>p(D,m)),...L.map(q=>p(q,1)).reverse(),...M.map(m=>p(I,1-m))]);hay=1;}L=[];};
+        for(const[z,u0,u1,t,T,y,Y]of PA){if(z!==col)continue;const n=Math.max(1,Math.ceil((u1-u0)/18));let L=[];const p=([u,v0,v1],m)=>en(29.500-34.700*(v0+(v1-v0)*m))(Math.cos(u),Math.sin(u)),cie=()=>{if(L.length>1){const I=L[0],D=L[L.length-1],M=[.25,.5,.75];pol(g,[...L.map(q=>p(q,0)),...M.map(m=>p(D,m)),...L.map(q=>p(q,1)).reverse(),...M.map(m=>p(I,1-m))]);hay=1;}L=[];};
           for(let i=0;i<=n;i++){const h=i/n,u=(u0+(u1-u0)*h)*PI/180;if(cara_(u)<-.2){cie();continue;}L.push([u,t+(T-t)*h,y+(Y-y)*h]);}
           cie();}
         if(hay)g.fill();}}
@@ -171,7 +171,7 @@ function futbolista(g,P,j){
     const nuca=largo?-.6:corte==='p'?9:rap?-.28:-.36,gros=largo?1.150:corte==='a'?1.030:corte==='r'?1.060:corte==='t'?1.050:1.090;
     // el casco de pelo; después la cara se pinta encima y el flequillo encima de la cara
     if(corte!=='p'){
-      const casco=si([zona(n=>n[0]>.35?n[2]>.36:n[2]>(n[0]<-.15?nuca:.0),gros,0,n=>n)]);
+      const casco=si([zona(n=>n[0]>.35?n[2]>.36:n[2]>(n[0]<-.15?nuca-(corte==='l'||corte==='v'||corte==='a'?.06:.34)*Math.pow(Math.max(0,1-Math.abs(n[1])*1.250),.6):.0),gros,0,n=>n[2]<-.3&&n[0]<0?[n[0],n[1]*(1+.55*(n[2]+.3)),n[2]]:n)]);
       if(rap&&corte!=='t'){pz(casco,mez(pelo,som,.38));}
       if(corte==='r')pz([zona(n=>n[2]>.3,1.080,0,n=>n),...RUL.filter(n=>n[2]>.35).map(n=>bol(n,1.750,1.100))].filter(Boolean),pelo);
       else if(corte!=='a')pt_([...casco,...(MECH[corte]||[]).map(mecha),...(corte==='t'?[1,-1].flatMap(l=>[[-.3,l*.95,-.2],[-.6,l*.8,-.2],[-.85,l*.45,-.25]]).map(n=>{const A=H(pc(...n),1.020),z=mas(mas(hc,D([n[0]*M[0]*1.050,n[1]*M[1]*1.050,n[2]*M[2]]),1),[0,0,-1],7),B=Q(z);return()=>cap(g,A,B,U*1.050,U*.7);}):[])],pelo);
@@ -184,6 +184,9 @@ function futbolista(g,P,j){
       pz([...ros,...na],som,corte==='p'?0:.85);if(corte==='p'&&na.length&&Math.abs(vl)>.55*Math.hypot(vf,vl,vu))pz(na,som,.85);
       // la luz de la cara, corrida hacia la izquierda de la pantalla
       g.save();g.translate(-U*.75,-U*.35);const k1=.93,cx=HC[0],cy=HC[1];g.translate(cx,cy);g.scale(k1,k1);g.translate(-cx,-cy);pz([...ros,...na],piel,0);g.restore();}
+    if(vf<-.500&&!largo&&corte!=='t'&&corte!=='p')pz([mus(mas(hc,Hu,-5),T(-.2,0,31.600),3.300,3.100)],som,0);
+    // visto de atrás, el pelo de la nuca va por encima de la mandíbula y baja en curva hasta el cuello
+    if(corte!=='p'&&!largo&&vf<-.12){const f=n=>-.36-.34*Math.pow(Math.max(0,1-Math.abs(n[1])*1.250),.6),cN=rap&&corte!=='t'?mez(pelo,som,.38):pelo,w=n=>n[2]<-.3?[n[0],n[1]*(1+.55*(n[2]+.3)),n[2]]:n,N=zona(n=>n[0]<-.18&&n[2]<.250&&n[2]>f(n),gros,1,w),M2=zona(n=>n[0]<-.1&&n[2]<.5&&n[2]>-.150,gros*.985,1,w);if(N&&M2){pz([N],cN,.7);pz([M2],cN,0);}}
     if(barba&&mira([1,0,-.6])>-.45){const B=si([zona(barba===1?n=>n[0]>.62&&n[2]<-.62:n=>n[0]>-.02&&n[2]<-.42-.12*Math.max(0,n[0]-.5)||n[0]>-.05&&n[0]<.35&&n[2]<-.12,1.010,1)]);if(B.length){pz(B,cBar||pelo,0);}}
     if(ojos&&mira([1,0,0])>-.3){
       const pt=(x,y,z)=>{const n=nz(x,y,z);return vi(n)>.03?H(man(n),1.010):null;},tr=(a,b,c)=>{const l=[pt(...a),pt(...b),pt(...c)];return l.every(Boolean)?[l[0],[2*l[1][0]-(l[0][0]+l[2][0])/2,2*l[1][1]-(l[0][1]+l[2][1])/2],l[2]]:null;};

@@ -51,7 +51,7 @@ function tiro(e,entra,R,n){
 let V=null;const saca=()=>{if(!V)return;V.vivo=0;removeEventListener('resize',V.re);V=null;};
 /* cambia({i,L,g,quien,arq,que}) avisa cada cosa que pasa, para que la pantalla ponga los puntitos y el cartel */
 function tanda(el,o){
-  saca();FO??=fondo(P0);const R=dado(o.sem||7),L=orden(o.pen,R),K=Jugadas._K({mio:o.mio.kit,riv:o.riv.kit}),cv=el.querySelector('canvas'),li=mjLienzo(cv,{P:P0,cancha:FO,red:JC.red,palos:JC.palos,W,H,HM,PB});
+  saca();mj2d.liviano=false;FO??=fondo(P0);const R=dado(o.sem||7),L=orden(o.pen,R),K=Jugadas._K({mio:o.mio.kit,riv:o.riv.kit}),cv=el.querySelector('canvas'),li=mjLienzo(cv,{P:P0,cancha:FO,red:JC.red,palos:JC.palos,W,H,HM,PB});
   const cu=[0,0],T=L.map(([e,s],i)=>{const q=(e?o.riv:o.mio).pat,k=q[cu[e]++%q.length];return{e,s,quien:k,arq:(e?o.mio:o.riv).arq,n:i,...tiro(e,s,R,(o.sem||7)%997+'-'+i)};});
   const J={},haz=i=>{if(!T[i])return null;if(J[i])return J[i];const x=T[i],l=lista(x.g,K);[x.quien,x.arq].forEach((q,k)=>{if(q.num)l.actores[k].base.num=q.num;if(q.car!=null)l.actores[k].base.car=q.car%16;});const j=arma(l);mj2d.acomoda(j,P0);return J[i]=j;};
   // el teléfono más alto o más largo que 844x390: se llena sin deformar, con el arco siempre entero
