@@ -1633,7 +1633,7 @@ function aplicarPack(pk){
   return[];
 }
 function normalizar(s){
-  if(s.mj&&!s.mj.cv){s.mj.c=FIG_VIEJA[(s.mj.c||0)%8];s.mj.cv=1;}for(const m of[s.mc,s.mj&&s.mj.sl&&s.mj.sl.c&&s.mj.sl.c.mc])if(m&&m.dt&&!m.dt.cv){m.dt.c=FIG_DTV[(m.dt.c||0)%8];m.dt.cv=1;}if(s&&s.jug)puCorrige(s.jug);
+  if(s.mj&&!s.mj.cv){s.mj.c=FIG_VIEJA[(s.mj.c||0)%8];s.mj.cv=1;}for(const m of[s.mc,s.mj&&s.mj.sl&&s.mj.sl.c&&s.mj.sl.c.mc])if(m&&m.dt&&!m.dt.cv){m.dt.c=FIG_DTV[(m.dt.c||0)%8];m.dt.cv=1;}if(s&&s.jug){puCorrige(s.jug);creceAbre(s);}
   s.config.ritmo=s.config.ritmo||'auto';
   if(!s.config.evoReal){if(s.config.evolucion==='suave')s.config.evolucion='real';s.config.evoReal=1;}
   for(const h of s.hist||[]){if(!h.gol)h.gol={};if(!h.rec)h.rec={};
@@ -2077,9 +2077,10 @@ function ordenEtapas(L){
   base.forEach(add);return o;
 }
 // promedio de puntos por partido en las últimas temporadas de esta liga
+const PREVIAS={"uru1":{"2025":{"t1":[78,37],"t2":[79,37],"t3":[65,37],"t5":[53,37],"t6":[49,37],"t4":[61,37],"t11":[61,37],"t7":[55,37],"t12":[46,37],"t9":[31,37],"t10":[49,37],"t8":[43,37],"t14":[39,37]},"2026":{"t1":[69,37],"t2":[62,37],"t3":[62,37],"t13":[63,37],"t5":[64,37],"t6":[65,37],"t4":[43,37],"t11":[41,37],"t15":[49,37],"t7":[40,37],"t16":[44,37],"t12":[42,37],"t9":[57,37],"t10":[38,37],"t8":[33,37],"t14":[37,37]}},"arg1":{"2025":{"t32":[62,32],"t31":[53,32],"t37":[66,32],"t39":[57,32],"t35":[40,32],"t40":[50,32],"t33":[53,32],"t38":[47,32],"t42":[47,32],"t34":[42,32],"t54":[43,32],"t36":[34,32],"t49":[49,32],"t45":[38,32],"t47":[38,32],"t51":[34,32],"t50":[39,32],"t41":[51,32],"t43":[37,32],"t48":[35,32],"t44":[49,32],"t57":[52,32],"t46":[33,32],"t53":[34,32],"t55":[42,32],"t56":[35,32],"t52":[35,32],"t58":[33,32]},"2026":{"t32":[63,32],"t31":[55,32],"t37":[62,32],"t39":[60,32],"t35":[56,32],"t40":[50,32],"t33":[36,32],"t38":[47,32],"t42":[44,32],"t34":[47,32],"t54":[57,32],"t36":[39,32],"t49":[47,32],"t45":[47,32],"t47":[57,32],"t51":[55,32],"t50":[42,32],"t41":[41,32],"t43":[49,32],"t59":[41,32],"t48":[36,32],"t44":[39,32],"t57":[23,32],"t46":[38,32],"t53":[32,32],"t55":[27,32],"t56":[40,32],"t52":[33,32],"t58":[19,32],"t60":[14,32]}},"par1":{"2025":{"t121":[59,44],"t122":[85,44],"t123":[70,44],"t124":[83,44],"t125":[60,44],"t127":[67,44],"t131":[59,44],"t128":[51,44],"t129":[48,44],"t126":[47,44]},"2026":{"t121":[100,44],"t122":[69,44],"t123":[71,44],"t124":[65,44],"t125":[80,44],"t127":[67,44],"t131":[48,44],"t128":[53,44],"t129":[56,44],"t126":[45,44],"t132":[40,44],"t249":[30,44]}},"col1":{"2025":{"t166":[36,40],"t164":[58,40],"t162":[24,40],"t167":[45,40],"t159":[46,40],"t161":[55,40],"t158":[45,40],"t160":[48,40],"t165":[48,40],"t157":[60,40],"t155":[72,40],"t151":[72,40],"t150":[64,40],"t156":[66,40],"t153":[64,40],"t152":[68,40],"t154":[74,40],"t149":[72,40]},"2026":{"t282":[31,36],"t166":[33,36],"t281":[37,35],"t164":[35,36],"t162":[48,36],"t167":[42,36],"t159":[27,36],"t161":[34,36],"t158":[60,36],"t160":[51,36],"t165":[49,36],"t157":[57,36],"t155":[52,36],"t151":[51,36],"t150":[52,35],"t156":[52,36],"t153":[57,35],"t152":[67,35],"t154":[54,36],"t149":[76,36]}}};
 function promedios(id){
   const L=S.se.ligas[id],d=comp(id),k=Math.max(1,(d&&d.promTemp)||3),ant=S.hist.filter(h=>h.year<S.se.year&&h.year>S.se.year-k&&h.ligas[id]).map(h=>h.ligas[id].tabla);
-  return anualDe(L).map(r=>{let p=r.pts,j=r.pj;for(const t of ant){const x=t.find(y=>y[0]===r.id);if(x){p+=x[1];j+=x[2]+x[3]+x[4];}}return{id:r.id,pts:p,pj:j,prom:j?p/j:0};}).sort((a,b)=>b.prom-a.prom);
+  return anualDe(L).map(r=>{let p=r.pts,j=r.pj;for(const t of ant){const x=t.find(y=>y[0]===r.id);if(x){p+=x[1];j+=x[2]+x[3]+x[4];}}const v=PREVIAS[id]&&/Sudam|Mundo/.test(S.pack.nombre)&&PREVIAS[id];if(v)for(let y=S.se.year-k+1;y<S.se.year;y++)if(v[y]&&v[y][r.id]&&!S.hist.some(h=>h.year===y)){p+=v[y][r.id][0];j+=v[y][r.id][1];}return{id:r.id,pts:p,pj:j,prom:j?p/j:0};}).sort((a,b)=>b.prom-a.prom);
 }
 // del mejor al peor para el descenso: los últimos son los que bajan
 function ordenDescenso(id){
@@ -2481,7 +2482,7 @@ function plantelInventado(t,year){
     L.push([nombreNuevo(t.p,r),0,p,t.p,year-e,lv,e<27?Math.min(97,lv+Math.round((27-e)*r()*.9)):lv,Math.round(Math.max(0,e-18)*r()*28),0,null]);}
   L.sort((a,b)=>b[5]-a[5]).forEach((j,i)=>{j[1]=j[2]==='P'&&!L.some(x=>x[1]===1)?1:i+2;j[8]=Math.round(j[7]*(j[2]==='A'?.3:j[2]==='M'?.09:j[2]==='D'?.03:0));});return L;
 }
-function armarPlanteles(st){st.jug=st.jug||{};for(const t of Object.values(st.teams))if(!st.jug[t.id]||st.jug[t.id].length<11)st.jug[t.id]=[...(st.jug[t.id]||[]),...plantelInventado(t,st.year)].slice(0,26);puCorrige(st.jug);for(const k in st.jug)puReparte(st.jug[k]);st.puV=1;for(const t of Object.values(st.teams))t.lv=Math.round(fuerzaJ(st.jug[t.id])*10)/10;}
+function armarPlanteles(st){st.jug=st.jug||{};creceAbre(st);for(const t of Object.values(st.teams))if(!st.jug[t.id]||st.jug[t.id].length<11)st.jug[t.id]=[...(st.jug[t.id]||[]),...plantelInventado(t,st.year)].slice(0,26);puCorrige(st.jug);for(const k in st.jug)puReparte(st.jug[k]);st.puV=1;for(const t of Object.values(st.teams))t.lv=Math.round(fuerzaJ(st.jug[t.id])*10)/10;}
 // los que pueden hacer goles, con lo que pesa cada uno: puesto, nivel y si es titular
 function plantelGol(tid){
   const k='j'+tid;let P=PLANT.get(k);if(P)return P;const L=S.jug[tid],top=Math.max(...L.map(j=>j[5])),B={P:0,D:1.1,M:3.6,A:10},n={};
@@ -2506,10 +2507,11 @@ function mercadoJugadores(antes){
   for(const t of ids){J[t]=J[t].filter(j=>{if(j[13])return true;const lg=dura(j),e0=edadJ(j)-(j[2]==='P'?3:0),e=e0>29?Math.max(29,e0-lg):e0,ul=j[10]&&j[10][j[10].length-1],bien=ul&&ul[0]===S.year-1?ul[2]>=20?1.25:ul[2]<8?.6:1:1;
       // una gran temporada de joven sube el techo
       if(e<23&&ul&&ul[0]===S.year-1&&ul[2]>=20&&j[5]>=S.teams[t].lv&&az()<(j[6]<86?.4:.25))j[6]=Math.min(97,j[6]+1);
-      if(S.mc&&!S.mj&&typeof mcMio==='function'&&mcMio(t)&&edadJ(j)<=24&&j[5]<j[6]){/* los pibes de tu club ya crecieron durante el año: canPlantel y canJugo */}
-      else if(e<27&&j[5]<j[6])j[5]+=Math.min(j[6]-j[5],Math.round((e<=20?1.7:e<=23?1.2:.8)*bien*(j[6]-j[5]>14?2:1)*(j[5]>=88?.8:1)*az()*1.6));
+      if(!(S.mc&&!S.mj&&mcMio(t)))creceOtro(j,edadJ(j),bien);
+      if(S.mc&&!S.mj&&typeof mcMio==='function'&&mcMio(t)&&edadJ(j)<=29&&j[5]<j[6]){/* los pibes de tu club ya crecieron durante el año: canPlantel y canJugo */}
+      else if(e<29&&j[5]<j[6])j[5]+=Math.min(j[6]-j[5],Math.round((e<=20?1.7:e<=23?1.2:.8)*bien*(j[6]-j[5]>14?2:1)*(j[5]>=88?.8:1)*az()*1.6));
       else if(e>=30)j[5]-=Math.round((e>=35?3.6:e>=33?2.8:1.6)*az());else if(az()<.3)j[5]+=az()<.5?1:-1;
-      j[5]=Math.max(18,Math.min(97,j[5]));if(e>=27||j[6]<j[5])j[6]=j[5];
+      j[5]=Math.max(18,Math.min(97,j[5]));if(e>=29||j[6]<j[5])j[6]=j[5];
       const er=edadJ(j)-lg,se=er>=34&&az()<(er-33)*.13+(j[5]<S.teams[t].lv-8?.25:0);if(se)RET.push([j[0],j[2],edadJ(j),t,j[7],j[8],Math.max(j[5],...(j[10]||[]).map(r=>r[4])),j[1]]);return !se;});
     total[t]=J[t].reduce((s,j)=>s+valorJ(j,t),0);const T=S.teams[t];T.cj=Math.min(total[t]*.35+2e5,(T.cj==null?total[t]*.2:T.cj*.8)+total[t]*.09+4e4);}
   const pozo=[];for(const t of ids)for(const j of J[t])(pozo[j[5]]=pozo[j[5]]||[]).push([t,j]);
@@ -2532,7 +2534,7 @@ function mercadoJugadores(antes){
     if(az()<.6)CAN.push([juvenil(L,T,'DMMAA'[Math.floor(az()*5)],ob),t]);
     while(L.length>30){let k=-1;L.forEach((j,i)=>{if(!j[13]&&edadJ(j)>21&&L.filter(x=>x[2]===j[2]).length>(j[2]==='P'?2:6)&&(k<0||j[5]<L[k][5]))k=i;});if(k<0)break;L.splice(k,1);}
     // el trabajo del año (entrenador, preparación, momento del club) empuja un poco a todo el plantel hacia donde apunta
-    const g=mcMio(t)&&!S.mj?0:ob-fuerzaJ(L),a=Math.sign(g)*Math.min(Math.abs(g)*.6,2.2);for(const j of L){if(j[13])continue;const d=Math.floor((a>0&&(j[5]>=88||edadJ(j)>=31)?a*.25:a)+az());if(d){j[5]=Math.max(18,Math.min(97,j[5]+d));if(j[6]<j[5]||edadJ(j)>=27)j[6]=j[5];}}
+    const g=mcMio(t)&&!S.mj?0:ob-fuerzaJ(L),a=Math.sign(g)*Math.min(Math.abs(g)*.6,2.2);for(const j of L){if(j[13])continue;const d=Math.floor((a>0&&(j[5]>=88||edadJ(j)>=31)?a*.25:a)+az());if(d){j[5]=Math.max(18,Math.min(97,j[5]+d));if(j[6]<j[5]||edadJ(j)>=29)j[6]=j[5];}}
     T.lv=nivelJ(t);delete T.ob;
   }
   PLANT.clear();
@@ -2787,17 +2789,59 @@ const canChica=c=>c.j[5]>=S.teams[S.mc.club].lv-5;
 // en Mi club, hasta dónde puede llegar un pibe de otro club también es una estimación, como con los tuyos
 const teRango=(j,t)=>{if(!S.mc||S.mj||edadJ(j)>22||mcMio(t)||j[6]-j[5]<3)return null;const h=hash(jk(j)+'t')%100/100,a=Math.max(j[5]+1,Math.round(j[6]-7*(1-h))),b=Math.min(97,Math.round(j[6]+7*h));return b>a?[a,b]:null;};
 const teTx=(j,t,p='')=>{const r=teRango(j,t);return r?`${r[0]} a ${r[1]}`:p+j[6];};
-const canPibe=j=>edadJ(j)<=23&&j[5]<j[6],canDeAca=k=>(S.mc.sal||[]).some(x=>x.k===k&&x.v==null);
+const canPibe=j=>edadJ(j)<=28&&j[5]<j[6],canDeAca=k=>(S.mc.sal||[]).some(x=>x.k===k&&x.v==null);
 function canSuma(j,anual){
   const m=S.mc,k=jk(j),ta=j[6]-j[5],o=m.cx=m.cx||{};o[k]=(o[k]||0)+anual/Math.max(20,S.se.total)*(.6+Math.random()*.8)*(ta>14?1.35:ta<4?.6:1)*(j[5]>=88?.7:1)*(1+(canNiv()-3)*.05)*(canDeAca(k)?1.15:1)*pibAnimo(k);
   if(o[k]>=1){o[k]-=1;j[5]++;PLANT.clear();S.jugN=(S.jugN||0)+1;}
 }
-const canJugo=(j,mi,no)=>{pibJugo(j);if(!S.mj&&canPibe(j))canSuma(j,(edadJ(j)<=20?4.6:2.6)*Math.pow(Math.min(1,mi/90),.7)*Math.max(.7,Math.min(1.35,1+((no||6.2)-6.2)*.15)));};
-function canPlantel(){for(const j of mcL())if(canPibe(j))canSuma(j,edadJ(j)<=20?1.4:.8);}
-// una vez por año, alguno pega el estirón y a otro se le corta. Jugar ayuda
+const canJugo=(j,mi,no)=>{pibJugo(j);if(!S.mj)creceNota(j,mi,no);if(!S.mj&&canPibe(j))canSuma(j,(edadJ(j)<=20?4.6:edadJ(j)<=23?2.6:2)*Math.pow(Math.min(1,mi/90),.7)*Math.max(.7,Math.min(1.35,1+((no||6.2)-6.2)*.15)));};
+function canPlantel(){for(const j of mcL())if(canPibe(j))canSuma(j,edadJ(j)<=20?1.4:edadJ(j)<=23?.8:.4);}
+/* ---------- crecer: el techo no está escrito en piedra ----------
+   Hasta los 28 el techo se gana en la cancha: jugar seguido y con buena nota lo corre para arriba, y pasarse el año sin jugar lo frena.
+   De grande también puede pasar, muy de vez en cuando: alguno explota a los 28.
+   m.nt[k] = [suma de notas, partidos con nota]; m.tc[k] = lo que lleva ganado de techo en el año. */
+function creceNota(j,mi,no){
+  const m=S.mc,k=jk(j),e=edadJ(j);if(!no)return;const a=(m.nt=m.nt||{})[k]=m.nt[k]||[0,0];a[0]+=no;a[1]++;
+  if(e>28||mi<30||j[6]-j[5]>3||j[6]>=94)return;
+  const T=m.tc=m.tc||{},t0=Math.floor(T[k]||0),tope=e<=20?5:e<=23?4:e<=26?3:2;
+  T[k]=Math.min(tope,(T[k]||0)+Math.max(0,no-CREC_NO)*CREC_F*(e<=23?1:.8)*Math.min(1,mi/80)*(j[6]>=84?.5:1)*32/Math.max(20,S.se.total));
+  const d=Math.floor(T[k])-t0;if(d>0){j[6]=Math.min(95,j[6]+d);if(t0<2&&t0+d>=2)m.nov.push({k:'can',t:`${j[0]} viene creciendo: con lo que está jugando, puede llegar más lejos`});}
+}
+const CREC_NO=6.2,CREC_F=.26;
+// una vez por año, alguno pega el estirón y a otro se le corta. Jugar ayuda, y jugar bien más
 function canSorpresa(j,pj){
-  const q=Math.min(1,pj/20),x=Math.random(),su=.08+.09*q,ba=.13-.08*q,t0=j[6];if(edadJ(j)>21||j[6]>=95&&x<su)return 0;
-  if(x<su)j[6]=Math.min(96,j[6]+3+Math.floor(Math.random()*7));else if(x>1-ba)j[6]=Math.max(j[5]+1,j[6]-3-Math.floor(Math.random()*6));return j[6]-t0;
+  const e=edadJ(j),q=Math.min(1,pj/20),x=Math.random(),a=((S.mc&&S.mc.nt)||{})[jk(j)],bu=a&&a[1]?Math.max(0,Math.min(1,(a[0]/a[1]-6.2)/.6)):0,t0=j[6];
+  if(j[13]||e>31)return 0;
+  if(e<=21){const su=.08+.09*q,ba=.13-.08*q;if(j[6]>=95&&x<su)return 0;
+    if(x<su)j[6]=Math.min(96,j[6]+3+Math.floor(Math.random()*7));else if(x>1-ba)j[6]=Math.max(j[5]+1,j[6]-3-Math.floor(Math.random()*6));return j[6]-t0;}
+  if(e<=28){if(x<(.03+.05*q+.12*q*bu)*(e>26?.6:1))j[6]=Math.min(94,j[6]+2+Math.floor(Math.random()*4));else if(x>.88+.12*q)j[6]=Math.max(j[5],j[6]-1-Math.floor(Math.random()*2));return Math.max(j[6],t0>94?t0:0)-t0;}
+  if(j[5]<86&&x<.012+.06*q*(.3+bu)){j[5]+=2+Math.floor(Math.random()*4);j[6]=j[5];}return j[6]-t0;
+}
+const creceTx=(j,d)=>d<0?`${j[0]} se estancó: ya no promete tanto`:edadJ(j)>28?`${j[0]} explotó a los ${edadJ(j)}: arranca el año mejor que nunca`:`${j[0]} pegó el estirón: puede llegar más alto de lo que se pensaba`;
+// en los demás clubes pasa lo mismo, sin mirarlo partido a partido
+function creceOtro(j,e,bien){
+  const x=Math.random();
+  if(e>=22&&e<=26&&x<.09*bien){if(j[6]<92)j[6]+=1+Math.floor(Math.random()*3);}
+  else if(e>=24&&e<=31&&x>.985&&j[5]<86){j[5]+=2+Math.floor(Math.random()*(j[5]>=78?3:5));if(j[6]<j[5])j[6]=j[5];}
+}
+/* Los paquetes traen casi el mismo margen para todos los de una edad. Acá se abre el abanico, una sola vez por partida: la mayoría queda parecida,
+   unos cuantos prometen de verdad. Sale del nombre, así que es siempre igual. */
+function creceAbre(st){
+  if(st.cre||!st.jug)return;st.cre=1;
+  for(const t in st.jug)for(const j of st.jug[t]){if(j[13])continue;const e=st.year-j[4];if(e>26||j[6]>=92)continue;
+    const h=hash(j[0]+'c'+j[4])%1000/1000,g=hash(j[4]+'m'+j[0])%100/100;let x=h<.35?0:h<.7?1+2*g:h<.92?3+3*g:6+4*g;
+    x*=(e<=20?1:e<=23?.85:.45)*(j[6]>=84?.4:j[6]>=76?.7:1);j[6]=Math.min(93,j[6]+Math.round(x));}
+}
+// los datos que faltaban (partidos, goles, puesto y el nivel que sale de eso), para las partidas empezadas con el paquete anterior. datos26.txt lo arma arma_datos26.py
+async function datosPone(){
+  const st=S;if(!S||!S.jug||S.d26||S.sinElegir)return;
+  try{const r=await fetch('datos26.txt');if(!r.ok)return;const t=await r.text(),M=new Map(),n=x=>parseInt(x,36);for(let i=0;i<t.length;i+=14)M.set(t.slice(i,i+6),t.slice(i+6,i+14));if(S!==st)return;
+    // si la partida ya nació con el paquete nuevo, no se suma dos veces
+    const bus=j=>M.get(hash(j[0]+'|'+j[4]).toString(36).padStart(6,'0'));let si=0,no=0;for(const k in S.jug)for(const j of S.jug[k]){const q=!j[13]&&bus(j),a=q?n(q.slice(2,4)):0;if(a>=40)j[7]<a?si++:no++;}
+    if(si<no*.3||!si){S.d26=1;guardar();return;}
+    const re=S.year<=2028;for(const k in S.jug)for(const j of S.jug[k]){if(j[13])continue;const q=bus(j);if(!q)continue;
+      j[12]=q.slice(0,2).trim();j[7]+=n(q.slice(2,4));j[8]+=n(q.slice(4,6));if(re){j[5]=Math.min(97,j[5]+n(q[6]));j[6]=Math.max(j[5],Math.min(97,j[6]+n(q[7])));}}
+    puCorrige(S.jug);S.d26=1;S.puV=1;PLANT.clear();S.jugN=(S.jugN||0)+1;if(S.mc&&!S.mj)S.teams[S.mc.club].lv=nivelJ(S.mc.club);guardar();if(!pvA())render();}catch(e){}
 }
 // el ayudante, cuando no mirás el partido: refresca a los cansados y, si el partido lo permite, le da un rato a un pibe
 function canAyuda(p){
@@ -2845,7 +2889,7 @@ function canAnio(){
     if(canEdad(c)>=22){se.push(c.j[0]);return false;}return true;});
   const z=CAN_Z[m.oj.z]||CAN_Z.barrio,costo=canCosto(m.oj.z);if(costo&&m.plata<costo)m.oj.z='barrio';else if(costo)canPlata('cantera',-costo,'Ojeadores');
   canPrueba();
-  const so=SO.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0];if(so&&Math.abs(so[1])>=4)m.nov.push({k:'can',t:so[1]>0?`${so[0][0]} pegó el estirón: puede llegar más alto de lo que se pensaba`:`${so[0][0]} se estancó: ya no promete tanto`});
+  const so=SO.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0];if(so&&Math.abs(so[1])>=(edadJ(so[0])>21?2:4))m.nov.push({k:'can',t:creceTx(so[0],so[1])});m.nt={};m.tc={};
   if(se.length)m.nov.push({k:'can',t:se.length===1?`${se[0]} se fue libre: no tenía contrato`:`${se.length} juveniles se fueron libres: no tenían contrato`});
 }
 const canCosto=z=>CAN_Z[z][2]?redPl(Math.max(2e4,mcCaja(S.mc.club)*CAN_Z[z][2])):0;
@@ -6510,6 +6554,7 @@ function pfAct(a,v,id){
 /* --- escudos corregidos: las partidas empezadas antes guardan su propia copia de cada escudo --- */
 const ESC_PACK={'Sudamérica':['sudamerica'],Europa:['europa'],'Norteamérica':['norteamerica'],'Asia y Oceanía':['asia'],'África':['africa'],Mundo:['sudamerica','europa','norteamerica','asia','africa']};
 async function escArregla(){
+  datosPone();
   puPone();
   const st=S,g=S.gid||'p1',L=ESC_PACK[S.pack&&S.pack.nombre];if(S.sinElegir||S.escV===1)return;if(!L){S.escV=1;return;}
   try{const N={};for(const k of L){const r=await fetch(PAQUETES+'escudos-'+k+'.json');if(!r.ok)return;Object.assign(N,await r.json());}
@@ -7601,7 +7646,7 @@ else{
 
 </script>
 <script>
-const JUEGO_V=53;
+const JUEGO_V=54;
 if('serviceWorker' in navigator&&isSecureContext){
   const sw=navigator.serviceWorker,habia=!!sw.controller,t0=performance.now();let reg=null,toco=false,lista=false;
   addEventListener('pointerdown',()=>{toco=true;},{once:true,capture:true});

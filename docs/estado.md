@@ -2,12 +2,12 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (23/12/2026, versión publicada v53)
+## Empezar acá (23/12/2026, versión publicada v54)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 54 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 55 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
@@ -411,3 +411,9 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 ## v53 (23/12/2026): el puesto siempre a la vista
 - **Los convocados** (`miconv.js/.css`): cada jugador muestra su puesto en la cancha, el banco y "Se quedan afuera". `puFuera(j,c)` (`parche_pos.py`) ahora dice siempre el puesto **del jugador**, del color de su línea, y en rojo cuando está lejos de lo suyo (antes solo salía en rojo y decía el puesto del lugar). También se ve en los cambios. En pantallas de menos de 790 px de ancho, el banco va sin camiseta porque no entra.
 - **Puestos corregidos a mano**: `PU_COR` en `parche_pos.py` (nombre, año, lo que traía el paquete, puesto nuevo y línea). Se aplica al crear, al abrir y en las partidas ya empezadas. Primero: José Alberti (Wanderers), de extremo a lateral derecho, con extremo de segundo puesto; lo avisó el usuario (las páginas consultadas solo dicen "mediocampista").
+
+## v54 (23/12/2026): el techo se gana en la cancha, más datos y promedios de verdad
+- **Crecer** (`micrece.js`, `parche_crece.py`): hasta los 28 el techo sube jugando seguido y con nota mayor a 6,2 (`creceNota`, `m.nt` y `m.tc`); una vez por año, estirón, estancamiento o explosión de grande (`canSorpresa`, de 29 a 31); lo mismo en los demás clubes sin mirar partidos (`creceOtro`). `creceAbre` abre el abanico de los techos una vez por partida (`S.cre`). Medido con `mide_crece.py` (6 temporadas sin fichar): Wanderers +3,5 (antes +0,6), Nacional +2,5, Flamengo +0,3; el mundo y los 50 mejores quedan igual.
+- **Datos** (`arma_datos26.py`): dos bases abiertas de Transfermarkt en GitHub (`cruza.py`, `cruza2.py`; se bajan a `/home/claude/fd`) y FBref para Wanderers, Peñarol, Nacional y Defensor (`uru_fb.txt`). 21.417 de 41.398 jugadores encontrados; 2.716 que estaban en cero ya tienen carrera y nivel recalculado; 3.417 puestos corregidos. Las partidas empezadas lo reciben con `datos26.txt` (`datosPone`, `S.d26`), una sola vez.
+- **Falta**: siguen en cero unos 16.600. Lo que menos cubren las bases: Uruguay (los otros 12 de Primera y la B), Chile, Perú, Ecuador, Venezuela, Bolivia, Colombia y casi toda África. FBref tiene una página por plantel con las carreras (`/squads/<id>/2025/roster/...`), algunas dan error.
+- **Promedios** (`PREVIAS`, `arma_previas.py`): Uruguay, Argentina, Paraguay y Colombia arrancan con los puntos reales de 2025 y 2026. Colombia, a una fecha del cierre del descenso.

@@ -1,0 +1,56 @@
+t9
+Leandro Zazpe|234|19
+Mateo Acosta|41|2
+Paulo Lima|235|8
+Alan García|101|3
+Guillermo Borthagaray|9|0
+Rodrigo Rivero|233|26
+Nicolás Queiróz|183|4
+Jonás Luna|28|4
+Joaquín Zeballos|119|26
+Esteban Crucci|34|4
+Santiago Guzmán|41|1
+Pablo Suárez|18|0
+Luciano Cosentino|99|20
+José Río|8|0
+Renzo Sánchez|17|0
+Nahuel Furtado|145|3
+t1
+Nahuel Herrera|45|2
+Maximiliano Olivera|293|21
+Stiven Muhlethaler|17|0
+Leonardo Fernández|305|82
+Eric Remedi|302|4
+Jesús Trindade|365|14
+Eduardo Darias|145|18
+Franco González|84|6
+Tomás Olase|6|0
+Germán Barbas|3|0
+Javier Cabrera|304|21
+Leandro Umpiérrez|52|4
+Matías Arezo|220|77
+t2
+Luis Mejía|193|0
+Ignacio Suárez|29|0
+Emiliano Ancheta|184|3
+Nicolás Rodríguez|322|25
+Tomás Viera|14|0
+Luciano Boggio|238|14
+Lucas Rodríguez|238|9
+Maxi Gómez|351|115
+t4
+Kevin Dawson|384|0
+Guillermo de los Santos|317|15
+Marco Saravia|123|6
+Lucas Agazzi|101|10
+Germán Barrios|56|1
+Xavier Biscayzacú|45|5
+Lucas de los Santos|86|1
+Nicolás Wunsch|63|4
+Juan Manuel Jorge|21|1
+Erico Cuello|29|0
+Geanfranco Rodríguez|6|0
+Lautaro Navarro|20|0
+Alan Torterolo|26|0
+t11
+Ariel Lima|12|1
