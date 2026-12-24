@@ -2,12 +2,12 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (24/12/2026, versión publicada v61)
+## Empezar acá (24/12/2026, versión publicada v62)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 62 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 63 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
@@ -489,7 +489,7 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - Números oscuros con borde blanco en las camisetas claras.
 - El peso del técnico quedó como está (decidiendo todo bien, 4 de cada 10 contra uno muy superior): el usuario dijo "está perfecto". Marca personal: descartada por el usuario.
 
-## v62, sin publicar (24/12/2026): el ayudante pregunta sobre el final
+## v62 (24/12/2026, publicada): el ayudante pregunta sobre el final
 - De los tres momentos propuestos, el usuario descartó el penal (ya se elige quién patea) y el jugador que pide el cambio (ya está resuelto con los cambios). Quedó uno: **empatando sobre el final**, salir a ganarlo o cuidar el punto.
 - Probó un diseño con el ayudante grande y globo de diálogo (`docs/pedidos-imagenes/7-ayudante-descartada.jpg`) y no le convenció: "mucho protagonismo para el ayudante, era un comentario nomás simple, como en la previa". Va la misma franja de la previa en el lugar de los botones de abajo.
 - `miduda.js`, `miduda.css`, `parche_duda.py`. Sale una vez, entre los 78 y los 85, solo mirando el partido, solo si no hay ya una orden de Atacar o Defender: en 1 de cada 4 partidos. La frase cambia según el rival, las piernas y las rojas.
