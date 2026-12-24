@@ -20,7 +20,7 @@ function tnPat(p){
   return[{pat:A.length?A.map(f):[f(g)],arq:f(g)},{pat:B.filter(j=>j!==h).sort((a,b)=>(ps[a[2]]??30)-a[5]*.6-(ps[b[2]]??30)+b[5]*.6).map(r),arq:r(h)}];
 }
 // los puntitos: cinco por lado; en la muerte súbita se ven los últimos cinco
-function tnPts(L,e,n){const v=L.slice(0,n).filter(x=>x[0]===e).map(x=>x[1]),a=Math.max(0,v.length-5,Math.floor((n-1)/2)+1-5);return`<div class="tn-p" role="img" aria-label="${v.map(x=>x?'gol':'errado').join(', ')||'todavía no patearon'}">${[0,1,2,3,4].map(i=>{const q=v[a+i];return`<i class="${q==null?'':q?'g':'x'}"></i>`;}).join('')}</div>`;}
+function tnPts(L,e,n){const v=L.slice(0,n).filter(x=>x[0]===e).map(x=>x[1]),a=Math.max(0,v.length-5,Math.floor((n-1)/2)+1-5);return`<div class="tn-p" role="img" aria-label="${v.map(x=>x?'gol':'errado').join(', ')||'todavía no patearon'}">${[0,1,2,3,4].map(i=>{const q=v[a+i];return`<i class="${q==null?'':q?'pt-si':'pt-no'}"></i>`;}).join('')}</div>`;}
 function tnCab(p,L,n,g){ // el de local a la izquierda, como en todo el partido
   const t=S.mc.club,lado=(q,e,d)=>{const N=nombre(q),x=`<div><b class="${N.length>15?'xl':N.length>10?'l':''}">${esc(N)}</b>${tnPts(L,e,n)}</div>`;return`<div class="pt-e${d?' d':''}">${d?x+dot(q):dot(q)+x}</div>`;},r=p.loc?g:[g[1],g[0]];
   return`<div class="pt-m">${p.loc?lado(t,0,0):lado(p.r,1,0)}<div class="pt-r"><b class="num">${r[0]} - ${r[1]}</b><small>Penales</small></div>${p.loc?lado(p.r,1,1):lado(t,0,1)}</div>`;

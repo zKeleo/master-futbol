@@ -1354,9 +1354,9 @@ button.mj-pu,button.mj-fl,.mj-nu button,.mj-op{cursor:pointer}.mj-op:disabled{op
 @media(max-width:790px){.pt-ay.du p{font-size:13px}.pt-ay.du button{font-size:12.5px;padding:0 9px}}
 @media(min-width:1000px) and (min-height:600px){.pt-ay.du{min-height:60px}.pt-ay.du>i{width:74px;height:74px;margin-top:-16px}.pt-ay.du p{font-size:19px}.pt-ay.du button{height:42px;font-size:17px;padding:0 20px}}
 .ap{display:block;height:4px;border-radius:2px;overflow:hidden;background:rgba(167,178,200,.28)}.ap u{display:block;height:4px;border-radius:2px;background:#7CCBF7}.mos button .ap{grid-column:2;align-self:end;margin-top:6px}.est-i .ap-t{display:flex;align-items:center;gap:8px}.est-i .ap{width:64px;flex:none}.en-op .en-b{position:relative;padding-bottom:5px}.en-op .ap{position:absolute;left:14px;right:14px;bottom:5px;height:3px}.en-op .en-b[aria-pressed=true] .ap{background:rgba(22,36,74,.2)}.en-op .en-b[aria-pressed=true] .ap u{background:#2F62B4}
-.tnd .tn-c{display:contents}.tnd .pt-e>div{display:grid;gap:5px}.tnd .pt-e.d .tn-p{justify-content:flex-end}
+.tnd .tn-c{display:contents}.tnd .pt-e>div{display:grid;gap:5px;flex:1}.tnd .pt-e .dot{flex:none}.tnd .pt-e.d .tn-p{margin-left:auto}.tnd .pt-e.d .tn-p{justify-content:flex-end}
 .tn-p{display:flex;gap:5px}.tn-p i{box-sizing:border-box;width:12px;height:12px;border-radius:50%;border:1.5px solid #7F93BF;display:grid;place-items:center}
-.tn-p i.g{background:#7BE08F;border-color:#7BE08F}.tn-p i.x{background:#FF6B5E;border-color:#FF6B5E}
+.tn-p i.pt-si{background:#7BE08F;border-color:#7BE08F}.tn-p i.pt-no{background:#FF6B5E;border-color:#FF6B5E}
 .tnd.jv-fin .pt-cab .btn{visibility:hidden}.tnd .pt-cab .btn{color:var(--texto)}.tnd .pt-cab .tn-r{color:#DCE5F2}.tn-r{white-space:nowrap;text-shadow:0 1px 3px #0E1A36}.tnd .pt-cab .btn{margin-left:auto!important;position:relative;z-index:2}
 .tn-q{position:absolute;right:calc(18px + var(--sar,0px));bottom:calc(14px + var(--sab,0px));isolation:isolate;min-width:150px;max-width:46%;box-sizing:border-box;padding:9px 22px 10px;text-align:right;pointer-events:none}
 .tn-q::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-14deg);border:1.5px solid var(--bd);border-radius:6px;background:linear-gradient(#263B6D 50%,#192950 50%)}
@@ -3454,7 +3454,7 @@ function tnPat(p){
   return[{pat:A.length?A.map(f):[f(g)],arq:f(g)},{pat:B.filter(j=>j!==h).sort((a,b)=>(ps[a[2]]??30)-a[5]*.6-(ps[b[2]]??30)+b[5]*.6).map(r),arq:r(h)}];
 }
 // los puntitos: cinco por lado; en la muerte súbita se ven los últimos cinco
-function tnPts(L,e,n){const v=L.slice(0,n).filter(x=>x[0]===e).map(x=>x[1]),a=Math.max(0,v.length-5,Math.floor((n-1)/2)+1-5);return`<div class="tn-p" role="img" aria-label="${v.map(x=>x?'gol':'errado').join(', ')||'todavía no patearon'}">${[0,1,2,3,4].map(i=>{const q=v[a+i];return`<i class="${q==null?'':q?'g':'x'}"></i>`;}).join('')}</div>`;}
+function tnPts(L,e,n){const v=L.slice(0,n).filter(x=>x[0]===e).map(x=>x[1]),a=Math.max(0,v.length-5,Math.floor((n-1)/2)+1-5);return`<div class="tn-p" role="img" aria-label="${v.map(x=>x?'gol':'errado').join(', ')||'todavía no patearon'}">${[0,1,2,3,4].map(i=>{const q=v[a+i];return`<i class="${q==null?'':q?'pt-si':'pt-no'}"></i>`;}).join('')}</div>`;}
 function tnCab(p,L,n,g){ // el de local a la izquierda, como en todo el partido
   const t=S.mc.club,lado=(q,e,d)=>{const N=nombre(q),x=`<div><b class="${N.length>15?'xl':N.length>10?'l':''}">${esc(N)}</b>${tnPts(L,e,n)}</div>`;return`<div class="pt-e${d?' d':''}">${d?x+dot(q):dot(q)+x}</div>`;},r=p.loc?g:[g[1],g[0]];
   return`<div class="pt-m">${p.loc?lado(t,0,0):lado(p.r,1,0)}<div class="pt-r"><b class="num">${r[0]} - ${r[1]}</b><small>Penales</small></div>${p.loc?lado(p.r,1,1):lado(t,0,1)}</div>`;
