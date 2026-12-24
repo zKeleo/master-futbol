@@ -3099,10 +3099,28 @@ function pvTecnico(p){const[a,b]=pvForma(p.fo,p.rf),[c,d]=pvChEf(p),l=p.la?Math.
 
 /* --- lo que se ve --- */
 // el vestuario, pintado con los colores del club (el dibujo es del usuario: per/vestuario.webp y los trazos v*)
-const FIG_VT=[[205,340,3],[425,350,0],[868,345,0],[1042,350,0],[1205,360,-3]]; // el medio de cada camiseta y cuánto se inclina
+/* Las franjas siguen el cuerpo, no van rectas: cada camiseta tiene, por altura, dónde caen el costado izquierdo, el medio y el derecho (medidos sobre el
+   dibujo), más el borde de la espalda (de) del lado que se ve (la). Cada manga lleva las suyas a lo largo del brazo: su forma y sus dos bordes */
+const FIG_VT=[
+ {y:[300,330,370,410,440],i:[172,166,152,140,132],c:[212,212,204,190,182],d:[250,254,238,217,214],e:[132,128,117,114,108],l:-1,
+  m:[['152 311 163 321 169 337 170 350 167 362 167 393 127.5 393 128 350 130 332 138 317',[[131,296],[127,345],[126,393]],[[167,296],[170,345],[167,393]]],['257 314 254 334 247 352 237 372 241 389 276 381 269 345 265 322 259 308',[[240,304],[243,350],[241,389]],[[263,300],[269,345],[275,381]]]]},
+ {y:[290,330,370,410],i:[366,365,352,342],c:[405,405,398,390],d:[446,444,432,426],e:[330,330,328,328],l:-1,
+  m:[['345 302 357 313 364 329 366 342 364 354 364 374 324 374 327 335 333 316',[[333,290],[329,335],[326,374]],[[362,290],[366,335],[364,374]]],['447 302 446 318 441 343 460 361 475 333 469 319 456 307',[[438,293],[458,311],[474,334]],[[430,330],[446,348],[460,361]]]]},
+ {y:[290,330,370,410],i:[818,822,840,846],c:[860,860,868,880],d:[900,900,914,926],e:[930,932,935,942],l:1,
+  m:[['914 302 905 316 899 332 898 345 900 355 900 371 937 371 934 335 931 317 922 303',[[898,290],[898,340],[900,371]],[[929,290],[932,335],[936,371]]],['815 304 818 320 825 338 834 356 830 371 798 364 805 330 809 312',[[813,290],[806,328],[799,364]],[[834,300],[834,340],[831,371]]]]},
+ {y:[290,330,370,410],i:[990,994,1006,1004],c:[1032,1033,1042,1047],d:[1080,1077,1086,1093],e:[1100,1100,1100,1106],l:1,
+  m:[['989 302 990 318 995 335 1002 355 1005 371 973 361 979 330 983 312',[[986,290],[981,328],[974,361]],[[1006,296],[1004,335],[1005,371]]],['1091 302 1080 317 1077 335 1080 352 1084 371 1117 361 1109 332 1105 315 1098 303',[[1074,296],[1077,335],[1083,371]],[[1101,296],[1108,330],[1116,361]]]]},
+ {y:[300,330,370,410,440],i:[1146,1149,1165,1180,1183],c:[1187,1187,1196,1209,1216],d:[1230,1234,1246,1262,1268],e:[1268,1270,1277,1284,1289],l:1,
+  m:[['1252 317 1240 328 1233 342 1232 355 1234 368 1234 395 1276 395 1273 355 1270 337 1262 321',[[1233,302],[1232,350],[1234,395]],[[1267,302],[1271,350],[1275,395]]],['1142 319 1146 335 1153 352 1164 377 1160 393 1126 383 1134 345 1137 329',[[1142,305],[1134,345],[1127,383]],[[1164,310],[1164,355],[1161,393]]]]}];
+function figVFran(k,a,b){
+  const en=(Y,V,y)=>{let q=0;while(q<Y.length-2&&y>Y[q+1])q++;const n=Y.length-1,t=(y-Y[q])/(Y[q+1]-Y[q]);return figCr(q?V[q-1]:2*V[0]-V[1],V[q],V[q+1],q+2>n?2*V[n]-V[n-1]:V[q+2],t);},G=Math.PI/180,S7=Math.sin(70*G);
+  return FIG_VT.map((v,n)=>{const X=(g,y)=>{const c=en(v.y,v.c,y),o=en(v.y,g<0?v.i:v.d,y),q=Math.abs(g);return q<=70?c+(o-c)*Math.sin(q*G)/S7:Math.sign(g)===v.l?o+(en(v.y,v.e,y)-o)*Math.sin((q-70)*1.5*G):o+(o-c)*(q-70)/140;};
+    let d='';const y0=v.y[0]-12,y1=v.y[v.y.length-1]+28;for(let f=-120;f<=120;f+=24){const A=[],B=[];for(let y=y0;y<=y1;y+=8){A.push(X(f-6,y).toFixed(1)+' '+y);B.unshift(X(f+6,y).toFixed(1)+' '+y);}d+='M'+A.concat(B).join('L')+'Z';}
+    return`<path d="${d}" fill="${b}"/>${v.m.map(([p,A,B],m)=>`<clipPath id="${k}${n}${m}"><path d="M${p}Z"/></clipPath><g clip-path="url(#${k}${n}${m})"><path d="M${p}Z" fill="${a}"/><path d="${[[.02,.2],[.4,.6],[.8,.98]].map(([q,w])=>figTira(A,B,q,w)).join('')}" fill="${b}"/></g>`).join('')}`;}).join('');
+}
 function figVest(tid){
   const T=S.teams[tid],[a,b]=colores(T),fr=FRANJAS.has(T.n),k='fv'+(++figN),A=figLum(a)<figLum(b),os=A?a:b,osc=figLum(os)<.12?'#2A2B2E':figLum(os)>.55?'#22345F':os,pl=(c,q)=>`<path d="${FIG_T[q]}" fill="${c}" fill-rule="evenodd"/>`;
-  return`<svg class="esc-f" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><clipPath id="${k}"><path d="${FIG_T.vCam}" clip-rule="evenodd"/></clipPath></defs>${pl(a,'vCam')}${fr?`<g clip-path="url(#${k})" fill="${b}">${FIG_VT.map(([x,y,g])=>`<g transform="rotate(${g} ${x} ${y})">${[-4,-3,-2,-1,0,1,2,3,4].map(i=>`<rect x="${x+i*24-6}" y="${y-90}" width="12" height="210"/>`).join('')}</g>`).join('')}</g>`:''}${pl(fr&&figLum(b)>figLum(a)?a:b,'vSho')}${pl(a,'vMed')}${pl(osc,'vBuz')}${pl('#2B3140','vPan')}${figI('vestuario',1344,756)}</svg>`;
+  return`<svg class="esc-f" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><clipPath id="${k}"><path d="${FIG_T.vCam}" clip-rule="evenodd"/></clipPath></defs>${pl(a,'vCam')}${fr?`<g clip-path="url(#${k})">${figVFran(k,a,b)}</g>`:''}${pl(fr&&figLum(b)>figLum(a)?a:b,'vSho')}${pl(a,'vMed')}${pl(osc,'vBuz')}${pl('#2B3140','vPan')}${figI('vestuario',1344,756)}</svg>`;
 }
 const pvY=y=>y-1.5,pvLugP=f=>mcSlots(f).map(([p,x,y])=>{const c=y!==50&&Math.abs(y-50)<14;return[c&&p!=='A'?x-5:x,50+(y-50)*(c?1.14:.92)];}),pvAyud=()=>dtSvg([0,1,2,4,5,6,7].filter(c=>c!==S.mc.dt.c%FIG_DT)[S.mc.club.length%6||1],'#3D62B5','#A7B2C8','51 34 168 168');
 // la franja de la previa: una frase y, si querés, por dónde atacar
