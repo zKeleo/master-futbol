@@ -309,6 +309,17 @@ function alcanza(p,q,a,t){for(const z of a.toca||[]){const d=t-z.t,w=d<0?su(1+d/
     if(z.que==='pie'){const e=l=>{const u=punta(p,l);return Math.hypot(u[0]-m[0],u[1]-m[1]);},l=z.l??=e(-1)<=e(1)?-1:1,i=l<0?3:6,h=[0,1,2].map(k=>p.r[k]+v[0][k]*l*4.700-(k===2?1.500:0)),an=h.map((x,k)=>x+v[i][k]*23+v[i+1][k]*22),dh=Math.hypot(m[0]-h[0],m[1]-h[1])||1,ob=[m[0]-(m[0]-h[0])/dh*12,m[1]-(m[1]-h[1])/dh*12,Math.max(6,m[2]-2)],g=an.map((x,k)=>x+(ob[k]-x)*w);const o=dob([0,0,0],g.map((x,k)=>x-h[k]),23,22,[1,l*.150,.2]);v[i]=o[0];v[i+1]=o[1];}
     else for(const l of[-1,1]){const i=l<0?9:11,U=v[2],k0=v[1][0]*U[0]+v[1][1]*U[1]+v[1][2]*U[2],L=uni(v[1].map((x,k)=>x-U[k]*k0)),h=[0,1,2].map(k=>p.r[k]+U[k]*26+L[k]*l*10.300),an=h.map((x,k)=>x+v[i][k]*15.500+v[i+1][k]*14.500),ob=[m[0]-3,m[1]+l*4.500*Math.abs(L[1]),m[2]+l*4.500*L[2]],g=an.map((x,k)=>x+(ob[k]-x)*w);const o=dob([0,0,0],g.map((x,k)=>x-h[k]),15.500,14.500,[-.4,l*.6,-.5]);v[i]=o[0];v[i+1]=o[1];}
     p={...p,v};}return p;}
+/* hacia dónde va mirando alguien. f(n) da [ángulo que querría, cuánta certeza]: con poca certeza (pasitos, acomodarse) casi no manda, así nadie gira detrás de
+   cada paso que da. Siempre se da vuelta por el lado corto, y como se sabe toda la jugada, el giro se reparte antes y después en vez de llegar tarde */
+function rumbo(N,f,y0,s=8){
+  const D=new Float64Array(N),C=new Float64Array(N),o=new Array(N);let y=y0;for(let n=0;n<N;n++){const[a,c]=f(n,y);D[n]=y+dan(a-y);C[n]=c;y+=(D[n]-y)*Math.min(.300,.140*c);o[n]=y;}
+  const r=s*3,K=[];for(let i=-r;i<=r;i++)K.push(Math.exp(-i*i/(2*s*s)));
+  let Y=o.map((b,n)=>{let a=0,w=0;for(let i=-r;i<=r;i++){const m=n+i;if(m<0||m>=N)continue;const k=K[i+r];a+=k*(C[m]*D[m]+.040*o[m]);w+=k*(C[m]+.040);}return a/w;});
+  // nadie gira más rápido que una persona (unos 500 grados por segundo): si hace falta, empieza a girar antes
+  for(let vu=0;vu<12;vu++){const m=new Float32Array(N);let algo=0;for(let n=1;n<N;n++)if(Math.abs(Y[n]-Y[n-1])>.150){algo=1;for(let i=-12;i<=11;i++)if(n+i>=0&&n+i<N)m[n+i]=Math.max(m[n+i],1-Math.abs(i+.500)/12.500);}
+    if(!algo)break;Y=Y.map((y,n)=>{if(!m[n])return y;let a=0,w=0;for(let i=-9;i<=9;i++){const k=Math.exp(-i*i/32);a+=k*Y[cl(n+i,0,N-1)];w+=k;}return y+(a/w-y)*m[n];});}
+  return Y;
+}
 function arma(j){
   const N=Math.ceil(j.dura*HZ)+1;
   const pos=(r,t)=>{if(t<=r[0][0])return r[0].slice(1,3);for(let i=0;i<r.length-1;i++)if(t<=r[i+1][0]){const a=r[Math.max(0,i-1)],b=r[i],c=r[i+1],d=r[Math.min(r.length-1,i+2)],h=c[0]-b[0],u=(t-b[0])/h,u2=u*u,u3=u2*u;return[1,2].map(k=>{const va=i===0?(c[k]-b[k])/h:(c[k]-a[k])/(c[0]-a[0]),vb=i+2>=r.length?0:(d[k]-b[k])/(d[0]-b[0]);return(2*u3-3*u2+1)*b[k]+(u3-2*u2+u)*h*va+(-2*u3+3*u2)*c[k]+(u3-u2)*h*vb;});}return r[r.length-1].slice(1,3);};
@@ -320,11 +331,11 @@ function arma(j){
       const SG=G.find(z=>(z.k==='barre'||z.k==='cae')&&t>z.t-(z.k==='barre'?.420:0)&&t<z.t+(z.k==='barre'?BAR:CAE));
       if(SG){const d=t-SG.t;if(SG.yk==null){const v=Math.hypot(vx,vy);SG.yk=SG.a?Math.atan2(SG.a[1]-y,SG.a[0]-x):v>.500?Math.atan2(vy,vx):0;SG.v0=SG.k==='barre'?Math.max(4.500,Math.min(6.800,v)):Math.min(6,v);}const w=SG.k==='barre'?SG.v0*(1-su((d+.150)/.950)):SG.v0*(1-su(d/.850));vx=Math.cos(SG.yk)*w;vy=Math.sin(SG.yk)*w;}
       else if(VG&&t>VG.t-.300&&t<VG.t+1.600){const d=t-VG.t,w=su((d+.300)/.200),v=vlat(d)*(VG.fz||1),h=(VG.ya??Math.PI)+VG.s*Math.PI/2;vx=mz(vx,Math.cos(h)*v,w);vy=mz(vy,Math.sin(h)*v,w);}
-      else{const en=PG.some(z=>wPat(z,t)>.500);if(!en){vx+=cl((p0[0]-x)*2.200,-1.600,1.600);vy+=cl((p0[1]-y)*2.200,-1.600,1.600);}}
+      else{const en=PG.some(z=>wPat(z,t)>.500);if(!en){const u=PG.reduce((m,z)=>t>z.t?Math.min(m,mz(.500,1.600,su((t-z.t-.600)/1.200))):m,1.600),ex=(p0[0]-x)*2.200,ey=(p0[1]-y)*2.200,e=Math.hypot(ex,ey),k=e>u?u/e:1;vx+=ex*k;vy+=ey*k;}}
       T[n].vx=vx;T[n].vy=vy;x+=vx/HZ;y+=vy/HZ;}
     T[N-1].vx=T[N-2].vx;T[N-1].vy=T[N-2].vy;let v=Math.hypot(T[0].vx,T[0].vy);for(const q of T){const w=Math.hypot(q.vx,q.vy);v+=(w-v)*.160;q.v=v;}
     { // cuánto acelera, suavizado: para inclinarse en las curvas y al arrancar o frenar
-      const s=[];for(let n=0;n<N;n++){const i=Math.max(0,n-7),k=Math.min(N-1,n+7),h=(k-i)/HZ||1;s.push([(T[k].vx-T[i].vx)/h,(T[k].vy-T[i].vy)/h]);}let ax=0,ay=0;{let h=null,g=0;for(const q of T){const v=Math.hypot(q.vx,q.vy),o=Math.atan2(q.vy,q.vx);if(h===null)h=v>.600?o:a.ya0??0;const d=v>.900?cl(dan(o-h)*.160,-.095,.095):0;g+=(d-g)*.300;h+=g;q.hb=h;}}T.forEach((q,n)=>{ax+=(s[n][0]-ax)*.150;ay+=(s[n][1]-ay)*.150;q.ax=ax;q.ay=ay;});}
+      const s=[];for(let n=0;n<N;n++){const i=Math.max(0,n-7),k=Math.min(N-1,n+7),h=(k-i)/HZ||1;s.push([(T[k].vx-T[i].vx)/h,(T[k].vy-T[i].vy)/h]);}let ax=0,ay=0;{const v=n=>Math.hypot(T[n].vx,T[n].vy),o=n=>Math.atan2(T[n].vy,T[n].vx);let i=0;while(i<N-1&&v(i)<1)i++;rumbo(N,n=>[o(n),su((v(n)-.700)/1.300)],v(i)<1?a.ya0??0:o(i),9).forEach((h,n)=>T[n].hb=h);}T.forEach((q,n)=>{ax+=(s[n][0]-ax)*.150;ay+=(s[n][1]-ay)*.150;q.ax=ax;q.ay=ay;});}
     return{...a,T};});
   /* la pelota */
   const B=[];const pie=(i,z)=>{const q=A[i].T[Math.min(N-1,Math.round(z.t*HZ))],p=pPat(z,z.t),u=z.cab?frente(p):punta(p,z.zur?1:-1),c=Math.cos(z.yk),s=Math.sin(z.yk),f=u[0]*S+.200,l=u[1]*S;return[q.x+f*c-l*s,q.y+f*s+l*c,Math.max(0,u[2]*S-(z.cab?.200:.250))];};
@@ -356,11 +367,22 @@ function arma(j){
     w=w.map((x,i)=>x+(W[i]-x)*.250);const g=Math.hypot(...w)/HZ;if(g>1e-5){const u=uni(w),c=Math.cos(g),q=Math.sin(g);M=M.map(m=>{const d=u[0]*m[0]+u[1]*m[1]+u[2]*m[2],x=[u[1]*m[2]-u[2]*m[1],u[2]*m[0]-u[0]*m[2],u[0]*m[1]-u[1]*m[0]];return m.map((k,i)=>k*c+x[i]*q+u[i]*d*(1-c));});}
     B.push({x:b[0],y:b[1],z:b[2],v,M});}
   /* hacia dónde mira: al correr, hacia donde va; quieto o marcando, a la pelota. Gira de a poco */
-  for(const a of A){const v0=a.T[0];if(!a.arq&&!a.marca&&v0.v>1.800)a.ya0=Math.atan2(v0.vy,v0.vx);let ya=a.ya0,vg=0;for(let n=0;n<N;n++){const q=a.T[n],b=B[n],t=n/HZ,al=Math.atan2(b.y-q.y,b.x-q.x),en=(a.marca||[]).some(m=>t>=m[0]&&t<m[1]);const vd=Math.atan2(q.vy,q.vx);let ob=a.arq||q.v<1?al:en?(q.v<1.800?al:vd+cl(dan(al-vd),-1,1)*cl(Math.abs(dan(al-vd)),0,mz(1.700,.350,su((q.v-1.800)/2.200)))):vd,rap=.110;
-      if(a.arq){const k=PZ.find(s=>s.lleva!=null&&A[s.lleva]===a);if(k&&t>=k.t0-.050)ob=a.yh??=ya;}
-      for(const m of a.mira||[])if(t>=m[0]&&t<m[1])ob=Math.atan2(m[3]-q.y,m[2]-q.x);
-      for(const z of a.gestos||[]){if(z.k==='pega'){const p=pat(z);if(t>p.t0-.250&&t<p.t1-.250){ob=z.yk;rap=.160;}}if(z.k==='vuela'&&t>z.t-.350&&t<z.t+1.900){ob=z.ya??Math.PI;}if((z.k==='barre'||z.k==='cae')&&z.yk!=null&&t>z.t-.450&&t<z.t+(z.k==='barre'?BAR:CAE)){ob=z.yk;rap=.160;}}
-      const ve=cl(dan(ob-ya)*.200,-rap,rap);vg+=(ve-vg)*.350;ya+=vg;q.ya=ya;}}
+  for(const a of A){const v0=a.T[0];if(!a.arq&&!a.marca&&v0.v>1.800)a.ya0=Math.atan2(v0.vy,v0.vx);const ya0=a.ya0;const ll=a.arq?[]:PZ.filter(s=>s.lleva!=null&&A[s.lleva]===a);
+    // para mirar la pelota alcanza con que quede a la vista: el cuerpo gira lo justo y el resto lo hace la cabeza
+    const vista=(al,y)=>{const d=dan(al-y);return y+Math.sign(d)*Math.max(0,Math.abs(d)-.900);};
+    rumbo(N,(n,y)=>{const q=a.T[n],b=B[n],t=n/HZ,v=Math.hypot(q.vx,q.vy)*.5+q.v*.5,al=Math.atan2(b.y-q.y,b.x-q.x),cb=.010+.300*su((Math.hypot(b.y-q.y,b.x-q.x)-1.500)/4.500), // si le pasa pegada no la sigue con todo el cuerpo
+      vd=Math.atan2(q.vy,q.vx);
+      // los gestos mandan sobre todo lo demás
+      for(const z of a.gestos||[]){if(z.k==='pega'){const p=pat(z);if(t>p.t0-.100&&t<p.t1-.250)return[z.yk,25];}if(z.k==='vuela'&&t>z.t-.350&&t<z.t+1.900)return[z.ya??Math.PI,25];if((z.k==='barre'||z.k==='cae')&&z.yk!=null&&t>z.t-.350&&t<z.t+(z.k==='barre'?BAR:CAE))return[z.yk,25];}
+      if((a.gestos||[]).some(z=>(z.k==='festeja'||z.k==='lamenta')&&t>z.t)&&v<2.200)return[y,0];
+      for(const m of a.mira||[])if(t>=m[0]&&t<m[1])return[Math.atan2(m[3]-q.y,m[2]-q.x),1.500];
+      if(a.arq){const k=PZ.find(s=>s.lleva!=null&&A[s.lleva]===a);return k&&t>=k.t0-.050?[y,0]:[al,1];}
+      if(ll.some(s=>t>s.t0-.150&&t<s.t1))return[q.hb,2];
+      const en=(a.marca||[]).some(m=>t>=m[0]&&t<m[1]);
+      // el que marca corre mirando de reojo la pelota; los demás miran para donde corren y, si están casi parados, a la pelota
+      const c=su((v-1.500)/1.200);if(en){const d=dan(al-vd),o=vd+Math.sign(d)*Math.min(Math.abs(d),mz(1.500,.350,su((v-1.800)/2.200)))*(1-su((Math.abs(d)-1.900)/.900));return c>.350?[o,c]:[vista(al,y),cb];}
+      return c>.300?[vd,c]:[vista(al,y),cb*(1-c)];
+    },ya0).forEach((y,n)=>a.T[n].ya=y);}
   for(const s of PZ)if(s.lleva!=null&&A[s.lleva].arq){const a=A[s.lleva],n0=Math.round(s.t0*HZ),p0=B[Math.max(0,n0-1)],h0=[p0.x,p0.y,p0.z];(a.agarra??=[]).push([s.t0,s.t1]);if(!(a.toca||[]).some(z=>z.que==='manos'&&Math.abs(z.t-s.t0)<.300))(a.toca??=[]).push({t:s.t0,que:'manos',p:h0,an:.300,de:.350});
     for(let n=n0;n<=Math.min(N-1,Math.round(s.t1*HZ));n++){const q=a.T[n],p=cuerpoDe(a,q,n/HZ),d=mano(p,-1),e=mano(p,1),c=Math.cos(q.ya),v=Math.sin(q.ya),m=[0,1,2].map(k=>(d[k]+e[k])/2),w=su((n-n0)/14),X=[q.x+(m[0]*c-m[1]*v)*S,q.y+(m[0]*v+m[1]*c)*S,Math.max(0,m[2]*S-.200)];B[n]={...B[n],x:Math.min(j.gol==null?-.140:9,mz(h0[0],X[0],w)),y:mz(h0[1],X[1],w),z:mz(h0[2],X[2],w),v:0,M:p0.M,mano:1};}}
   /* el pie apoyado queda clavado en el pasto: se busca cada apoyo, se elige un punto fijo y se guarda cuánto hay que correr el pie en cada cuadro */
@@ -889,7 +911,9 @@ W.wp[o.m]=[[t1,q[0],q[1],[u[0]*Math.min(5,l/(t1-T)),u[1]*Math.min(5,l/(t1-T))]]]
   if(o.k==='aguanta'){const u=uni([0,0],ini),q=mas(ini,u,2.500),M=F.mios.slice().sort((a,b)=>dis(a.p,ini)-dis(b.p,ini))[0],tp=T+1.300;W.wp[yo]=[[tp,q[0],q[1],[0,0]],[tp+.500,...mas(q,uni(q,M.p),.900)]];const P0=antes(F,yo,tp);if(sale){const z=mas(M.p,uni(M.p,ini),1.500),t1=tp+Math.max(.350,dis(q,z)/11);W.wp[M.i]=[[t1,z[0],z[1]],[t1+1.500,...mas(z,uni(z,[-20,0]),4)]];P0.push({t0:tp,t1,pie:yo,a:[z[0],z[1],0],alto:0},{t0:t1,t1:t1+1.600,lleva:M.i});return{g:cierre(F,W,P0,{dura:t1+1.500,fin:'sigue'}),r:RES(F,i,true,{tit:'La cuidaste bien',tx:'Tu equipo sigue con la pelota',ic:'bien',nota:.200,tec:3,hin:0})};}
     const c=F.riv.slice().sort((a,b)=>dis(a.p,q)-dis(b.p,q))[0];W.wp[c.i]=[[tp,...mas(q,uni(q,c.p),1)],[tp+1.500,...mas(q,uni([0,0],q),6)]];P0.push({t0:tp,t1:tp+.350,a:[...mas(q,uni([0,0],q),1.500),0],alto:0,fr:1.300},{t0:tp+.350,t1:tp+1.900,lleva:c.i});W.estira.push({i:c.i,t:tp,p:[...q,0]});return{g:cierre(F,W,P0,{dura:tp+1.800,ev:tp,fin:'quite'}),r:RES(F,i,false,{tit:'Te la sacaron',tx:`${N(c)||'El defensa'} te ganó la posición`,ic:'mal',nota:-.250,tec:-2,hin:-1})};}
   let pp;const tc=pr?po.t+.010:null;if(pr){pp=F.g.pel.filter(s=>s.t0<po.t-.010).map(s=>({...s}));pp[pp.length-1].t1=po.t;const a=pp[pp.length-1];a.a=[ini[0],ini[1],0];W.wp[yo]=[[po.t,ini[0],ini[1],[go[0]*2,go[1]*2]]];}
-  const de=D0?enR(D0.r,t0+.2):mas(ini,go,4),lad=[1,-1].map(s=>{const q=mas(mas(de,go,.3),[-go[1]*s,go[0]*s],1.900);return{s,q,v:Math.min(...F.riv.filter(r=>r!==D0).map(r=>dis(r.p,q)),6)-Math.abs(q[1])*.040-Math.max(0,q[0]+3)*3};}).sort((a,b)=>b.v-a.v)[0],pas=lad.q,t1=t0+cl(Math.max(dis(ini,pas)/4.800,tarda({p:ini,v:veR(Y.r,t0)},pas)),.600,2);
+  // si venía para otro lado, sale por el costado por el que tiene que girar menos
+  const vY=veR(Y.r,t0),cz=(a,b)=>a[0]*b[1]-a[1]*b[0],vuel=hy(...vY)>1&&(vY[0]*go[0]+vY[1]*go[1])<.300*hy(...vY)?Math.sign(cz(vY,go)):0;
+  const de=D0?enR(D0.r,t0+.2):mas(ini,go,4),lad=[1,-1].map(s=>{const q=mas(mas(de,go,.3),[-go[1]*s,go[0]*s],1.900);return{s,q,v:Math.min(...F.riv.filter(r=>r!==D0).map(r=>dis(r.p,q)),6)-Math.abs(q[1])*.040-Math.max(0,q[0]+3)*3-(vuel&&cz(vY,[q[0]-ini[0],q[1]-ini[1]])*vuel<0?4*Math.abs(vuel):0)};}).sort((a,b)=>b.v-a.v)[0],pas=lad.q,t1=t0+cl(Math.max(dis(ini,pas)/4.800,tarda({p:ini,v:veR(Y.r,t0)},pas)),.600,2);
   if(D0){const l=alc(D0,mas(pas,uni(pas,D0.p),1.350),t1-T);W.wp[D0.i]=[[t1,l[0],l[1],[0,0]],[t1+.900,...mas(l,go,-.500)]];}
   const xy=mas(pas,uni(pas,[-5,pas[1]*.300]),sale?3.800:.300);
   if(sale){W.wp[yo]=(W.wp[yo]||[]).concat([[t1,pas[0],pas[1],[go[0]*4.800,go[1]*4.800]]]);if(D0)W.estira.push({i:D0.i,t:t1-.020,p:[...mas(pas,uni(pas,W.wp[D0.i][0].slice(1,3)),.500),0]});const P0=pr?pp:antes(F,yo,t1);
