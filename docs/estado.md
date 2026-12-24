@@ -2,12 +2,12 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (24/12/2026, versión publicada v60; la v61 está en `planteles` esperando el ok)
+## Empezar acá (24/12/2026, versión publicada v61)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 61 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 62 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
@@ -469,7 +469,7 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - **Número de la camiseta** (también marcado por él: "a veces desaparecen"): va pintado en tiras sobre la espalda curva. No usar transparencia ni umbrales para mostrarlo.
 - **Giros raros** (lo marcó el usuario el 24/12: "en la 20, el 5 la pasa y se gira sobre sí mismo... sobre todo cuando le das a encarar"): `rumbo` en `mj_mueve.js` decide hacia dónde mira cada uno con toda la jugada a la vista. Reglas: los pasitos cortos no mandan, siempre por el lado corto, tope de unos 500 grados por segundo, para ver la pelota el cuerpo gira lo justo (`vista`) y si le pasa pegada no la sigue. Después de una patada vuelve a su recorrido sin tironear. En `mj_decide.js`, el que encara sale por el costado por el que gira menos (`vuel`). `audita_giros.py`: de 304 a 66 en 413 pruebas; encarando, de 0,82 a 0,12 por jugada.
 
-## v61, sin publicar (24/12/2026): el técnico pesa más (falta el ok del usuario)
+## v61 (24/12/2026, publicada): el técnico pesa más
 - Pedido: que la mano del técnico se note. Eligió arrancar por **leer al rival** ("que no sea muy pesada, porque puede ser molesto a la hora de jugar") y **el entretiempo**. Quedan para después: momentos para decidir, marca personal y que el equipo aprenda la idea.
 - Todo en `mitecnico.js`, `mitecnico.css` y `parche_tecnico.py` (después de `parche_peso.py`). Solo Mi club; `t_igual_mj.py` da igual.
 - **La previa**: una franja con una frase del ayudante (el lado flojo del rival si se nota, si no qué idea juega y qué le molesta) y tres botones: por izquierda, por el medio, por derecha (`p.la`). No elegir nada es jugar como siempre.
@@ -479,7 +479,7 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - Pedido del usuario: el retrato del ayudante no se corta por la línea de abajo (busto entero, asoma por arriba de la franja). Anatomía del vestuario revisada persona por persona: las manos entrelazadas del rubio tenían dedos de más y se rehicieron con `arregla_v1.py` (`v1-original.jpg` -> `v1.jpg`). Con cada imagen nueva hay que ampliar manos y caras **antes** de mostrarla.
 - Camisetas a rayas: en el vestuario las franjas siguen el cuerpo y cada manga (`figVFran`, medidas en `FIG_VT`), como en el debut. **Nunca pintar franjas rectas sobre un dibujo**: con cada escena nueva hay que medir costados, medio y mangas, y probarla con Peñarol (`t_vest.py`).
 
-### v61, las camisetas de verdad (24/12/2026, falta el ok)
+### v61, las camisetas de verdad (24/12/2026, publicada)
 - Pedido: buscar la camiseta actual de todos los clubes que se pueda y dibujarlas por estilos (rayas, banda cruzada, franja horizontal...) con los colores de cada uno.
 - **Fuente**: el dibujo de la camiseta titular en la ficha de Wikipedia. Lo bajó el usuario con una página que ya se sacó (desde acá el sitio frena); quedó en `herramientas/planteles/kits/camisetas.json`. No quiere tener que bajar cosas él: antes de pedírselo, buscar otra forma.
 - **1.607 de 1.634 clubes**: 1.392 por el dibujo (`clasifica.py` lo compara con 10.000 plantillas; 119 corregidos a ojo en `corrige.txt` o cruzados con la tabla), 39 por la tabla `conocidas.txt` y 176 solo con sus colores, lisos. 27 no tienen datos (casi todos de Bolivia, Ghana, Congo y Senegal) y siguen con el color inventado.
@@ -487,4 +487,4 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - Para cambiar un club: `corrige.txt`, `python3 arma_kits.py` (en /home/claude/kits) y `armar_todo.sh`. Si el usuario le cambia los colores a un club en el juego (`ck`), mandan los suyos y queda el estilo.
 - Las selecciones: Argentina y Paraguay a rayas, Perú con banda, Croacia a cuadros.
 - Números oscuros con borde blanco en las camisetas claras.
-
+- El peso del técnico quedó como está (decidiendo todo bien, 4 de cada 10 contra uno muy superior): el usuario dijo "está perfecto". **Lo próximo**: los momentos para decidir en pleno partido; después marca personal y que el equipo aprenda la idea; y luego "Versión 1.0" y Android.
