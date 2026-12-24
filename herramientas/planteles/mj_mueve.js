@@ -165,7 +165,7 @@ function escena(J,P,t,vi){
     let X=mz(q0.x,q1.x,u),Y=mz(q0.y,q1.y,u),ya=q0.ya+dan(q1.ya-q0.ya)*u,po=u<.020?a.V[n]:mzV(a.V[n],a.V[n+1],u);
     // al seguir después de elegir: de la pose congelada a la que toca, sin salto
     if(J.de){const w=1-su((t-J.de.t)/.380);if(w>0){const D=J.de.J,z=D.A[J.A.indexOf(a)],k=Math.min(D.N-1,n),k0=Math.min(D.N-1,Math.round(J.de.t*HZ)),r0=a.T[Math.round(J.de.t*HZ)];X+=(z.T[k0].x-r0.x)*w;Y+=(z.T[k0].y-r0.y)*w;ya+=dan(z.T[k].ya-ya)*w;if(w>.020)po=mzV(po,z.V[k],w);}}
-    L.push({...a.base,e:p0[2],x:X,y:Y,ya:ya/rad,mi:[b.x,b.y],po,yo:a.yo});}
+    L.push({...a.base,id:J.A.indexOf(a),or:a.O&&a.O[Math.min(a.O.length-1,Math.floor(n/3))],e:p0[2],x:X,y:Y,ya:ya/rad,mi:[b.x,b.y],po,yo:a.yo});}
   L.sort((a,c)=>a.e-c.e);let es=null;const k=cl((b.v-11)/10);if(k>0&&n>5&&!b0.mano){es={k,p:[]};for(let i=0;i<6;i++){const c=i?J.B[n+1-i]:b;es.p.push(P(c.x,c.y,c.z+.200));}}
   return{L,b,eb:P(b.x,b.y)[2],es,den:b.x>.120&&b.y>-3.700};
 }

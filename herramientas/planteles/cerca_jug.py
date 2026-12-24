@@ -1,10 +1,10 @@
-# cuadros de cerca de una decisión, siguiendo a un futbolista. python3 cerca_jug.py salida id sem opcion sale t0,t1,paso [actor o yo] [zoom]
+# cuadros de cerca de una decisión (opcion -1: la jugada real entera), siguiendo a un futbolista. python3 cerca_jug.py salida id sem opcion sale t0,t1,paso [actor o yo] [zoom]
 import asyncio,sys,io
 from PIL import Image,ImageDraw
 from playwright.async_api import async_playwright
 from aud_jug import abre
 O,ID,SEM,OP,SA,TT=sys.argv[1:7];AC=sys.argv[7] if len(sys.argv)>7 else 'yo';Z=float(sys.argv[8]) if len(sys.argv)>8 else 5
-JS="""([id,sem,i,sale])=>{const d=document.createElement('div');d.id='zz';d.style.cssText='position:fixed;inset:0;z-index:99999';document.body.append(d);const J=__J(id,sem),X=Jugadas.monta(d,J,{quieto:true,suerte:()=>sale});window.__X=X;X.pr.juega(i)}"""
+JS="""([id,sem,i,sale])=>{const d=document.createElement('div');d.id='zz';d.style.cssText='position:fixed;inset:0;z-index:99999';document.body.append(d);const J=__J(id,sem),X=Jugadas.monta(d,J,{quieto:true,suerte:()=>sale});window.__X=X;if(i>=0)X.pr.juega(i);else{const F=X.pr.F,j=mjMueve.arma(mjGuion.lista(F.g,Jugadas._K(J.o)));mjGuion.camara(j,Jugadas._P(!F.ata));X.pr.Jv=()=>j;X.pr.F.T=-1;}}"""
 async def m():
     a,b,s=map(float,TT.split(','));I=[]
     async with async_playwright() as p:

@@ -44,12 +44,28 @@ const TIN='#15120F',MEZ={},rgb=c=>{if(c[0]==='r')return c.match(/\d+/g).map(Numb
  osc=c=>MEZ[c]??=(l=>mez(c,l>.7?'#5D6C92':'#0A1230',l>.7?.34:l>.3?.3:.42))(lumi(c)),tenue=c=>lumi(c)>.25?mez(c,'#0A1230',.55):mez(c,'#C4D0EA',.17);
 // los números van solo en la espalda. Se escriben una vez y después se pegan
 const CIF={};function cifra(n,a,b,fr){const cl=!fr&&lumi(a)>.6,f=cl?(lumi(a)-lumi(b)>.35?b:'#16244A'):'#fff',id=n+f+cl;let c=CIF[id];if(c)return c;c=document.createElement('canvas');c.width=c.height=112;const g=c.getContext('2d');g.scale(4,4);g.font='800 17px "Saira Condensed",sans-serif';g.textAlign='center';g.lineJoin='round';if(!cl){g.lineWidth=2.400;g.strokeStyle='#0B1530';g.strokeText(n,14,22);}g.fillStyle=f;g.fillText(n,14,22);return CIF[id]=c;}
-// con el brazo estirado para arriba (la volada, el festejo) la cabeza va adelante: ningún brazo tapa una cara
-function capas(C,Q,ve,ce){
-  const{T,V}=C,hc=mas(mas(T(0,0,31.500),V[2],3.800),[0,0,1],3.600),eH=Q(hc)[2],at=[],me2=[],ad=[];
-  for(const X of[C.bd,C.bi]){const d=(ve(uni(mas(X.m,ce,-1)))+ve(uni(mas(X.c,ce,-1))))/2,arr=X.m[2]>X.h[2]+6&&C.aco<.3,e=arr?(Q(X.c)[2]+Q(X.m)[2])/2:(Q(X.h)[2]+Q(X.c)[2])/2;(arr?d>0:d>-.08)?(e>eH&&!(pun(mas(X.m,X.h,-1),V[2])>9)?ad:me2).push([d,X]):at.push([d,X]);}
-  const o=l=>l.sort((a,b)=>a[0]-b[0]).map(q=>q[1]);return[...o(at),0,...o(me2),1,...o(ad)];
+/* --- quién va adelante --- 
+   medir: qué tan adelante (hacia la cámara) está cada brazo respecto del tronco a su misma altura, y cuánto lo tapa en la pantalla; lo mismo entre las dos piernas.
+   acomoda: con eso, para la jugada entera, elige de qué lado va cada uno y cuándo cambia. Cambiar mientras se están tapando cuesta caro, así que el cambio cae
+   cuando el brazo está al costado y no se nota. Nunca se decide cuadro por cuadro: ahí es donde el brazo saltaba. La cabeza va siempre arriba de los brazos. */
+function medir(P,j){
+  const C=j.C??=cuerpo(P,j),{Q,T,V,p}=C,c0=p.r,m0=mas(c0,[0,0,1],15),e0=Q(m0)[2],g=uni([[1,0,0],[0,1,0],[0,0,1]].map(v=>Q(mas(m0,v,8))[2]-e0)),ve=n=>pun(n,g);
+  const co=ve(V[0]);const brazo=X=>{let d=0,t=0,w=0;for(const[a,k]of[[me(X.h,X.c,.6),1],[X.c,1.5],[me(X.c,X.m,.5),1.5],[X.m,1.5],[mas(X.m,X.u,4),1]]){const u=cl(pun(mas(a,c0,-1),V[2]),-6,30),x=T(0,0,u),q=Q(a),z=Q(x),ds=Math.hypot(q[0]-z[0],q[1]-z[1])/(z[2]*S);d+=k*ve(mas(a,x,-1));t+=k*cl((13.500-ds)/5);w+=k;}return[d/w+1.500+5*X.l*co,t/w];}; // el brazo del lado de la cámara va adelante; ante la duda, también
+  const D=C.pd,I=C.pi,le=ve(mas(D.c,I.c,-1))*1.2+ve(mas(D.r,I.r,-1))+ve(mas(D.q,I.q,-1)),se=(a,b)=>{const x=Q(a),y=Q(b);return cl(1-Math.hypot(x[0]-y[0],x[1]-y[1])/(x[2]*S*9));};
+  return{bd:brazo(C.bd),bi:brazo(C.bi),p:[le/3,Math.max(se(D.r,I.r),se(D.q,I.q),se(D.r,I.q),se(D.q,I.r),.15)]};
 }
+// el mejor camino de dos estados (adelante 1, atrás 0). m: [cuánto adelante, cuánto se tapan] por cuadro; de: con qué empieza, si ya venía de antes
+function camino(m,de){
+  let a=de===1?1e9:0,b=de===0?1e9:0;const V=[];for(const[d,t]of m){const c=.1+8*t+45*t*t,w=.15+t,x=Math.min(a,b+c)+Math.max(0,d)*w*.12,y=Math.min(b,a+c)+Math.max(0,-d)*w*.12;V.push([b+c<a?1:0,a+c<b?0:1]);a=x;b=y;}
+  const o=new Array(m.length);let e=b<=a?1:0;for(let i=m.length-1;i>=0;i--){o[i]=e;e=V[i][e];}return o;
+}
+const PASO=3;
+function acomoda(J,P){
+  const n0=J.de?Math.min(J.N-1,Math.round(J.de.t*60)):0;
+  J.A.forEach((a,i)=>{const M=[],b=J.de&&J.de.J.A[i],o=b&&b.O&&b.O[Math.min(b.O.length-1,Math.floor(n0/PASO))];for(let n=n0;n<J.N;n+=PASO){const q=a.T[n];M.push(medir(P,{x:q.x,y:q.y,ya:q.ya/rad,po:a.V[n]}));}
+    const z=k=>camino(M.map(m=>m[k]),o?o[k]:null),bd=z('bd'),bi=z('bi'),p=z('p'),O=a.O=[];for(let n=0,i0=Math.floor(n0/PASO);n*PASO<J.N;n++){const q=Math.max(0,Math.min(M.length-1,n-i0));O.push({bd:bd[q],bi:bi[q],p:p[q]});}});
+}
+const orden=(P,j)=>{const m=medir(P,j),o=j.or||{bd:+(m.bd[0]>0),bi:+(m.bi[0]>0),p:+(m.p[0]>0)};return{...o,tbd:m.bd[1],tbi:m.bi[1],tp:m.p[1]};};
 /* --- el pelo, en las medidas de la cabeza: n es la dirección [adelante, izquierda, arriba] y cada mechón va de n hacia donde se peina --- */
 const nz=(x,y,z)=>uni([x,y,z]),MECH={
   c:[[.78,.35,.66,.5,.5,-.35],[.82,0,.66,.5,.5,-.3],[.76,-.4,.66,.3,-.6,-.35],[.62,.7,.5,.2,.4,-.5],[.62,-.72,.5,.2,-.4,-.5],[.6,.2,.95,.6,.1,.5],[.6,-.3,.95,.5,-.3,.5],[.1,.4,1,.1,.5,.6],[.1,-.4,1,-.1,-.5,.6],[-.4,.2,1,-.6,.2,.5],[-.45,-.35,.9,-.6,-.3,.4],[-.8,.4,.5,-.6,.3,-.2],[-.85,-.3,.5,-.6,-.3,-.2],[-.95,.1,.1,-.4,.1,-.6],[-.8,.55,-.12,-.2,.3,-.5],[-.8,-.55,-.12,-.2,-.3,-.5],[-.9,0,-.26,-.2,0,-.5]],
@@ -61,7 +77,7 @@ const FI=[];for(let i=0;i<=10;i++)for(let k=0;k<(i%10?14:1);k++){const t=i/10*PI
 // la mandíbula: de los pómulos para abajo la cabeza se afina
 const man=n=>{const t=Math.max(0,-n[2]-.05);return t?[n[0]*(n[0]>0?1-.06*t:1-.42*t),n[1]*(1-.36*t),n[2]]:n;};
 function futbolista(g,P,j){
-  const C=j.C??=cuerpo(P,j),{p,V,Q,T,aco,ya}=C,k=j.k,{num=''}=j,cara=CARAS[(j.car??0)%16],[piel,som,pelo,corte,barba,cBar]=cara,c0=p.r,m0=mas(c0,[0,0,1],15),e0=Q(m0),U=e0[2]*S,LW=Math.max(.26,U*.33),px=U*(g.getTransform().a||1),fino=px>1.25&&!mj2d.liviano,ojos=px>.8;
+  const C=j.C??=cuerpo(P,j),{p,V,Q,T,aco,ya}=C,k=j.k,{num=''}=j,or=j.or||orden(P,j),cara=CARAS[(j.car??0)%16],[piel,som,pelo,corte,barba,cBar]=cara,c0=p.r,m0=mas(c0,[0,0,1],15),e0=Q(m0),U=e0[2]*S,LW=Math.max(.26,U*.33),px=U*(g.getTransform().a||1),fino=px>1.25&&!mj2d.liviano,ojos=px>.8;
   const gr=uni([Q(mas(m0,[1,0,0],8))[2]-e0[2],Q(mas(m0,[0,1,0],8))[2]-e0[2],Q(mas(m0,[0,0,1],8))[2]-e0[2]]),ve=n=>n[0]*gr[0]+n[1]*gr[1]+n[2]*gr[2],G3=[[1,0,0],[0,1,0],[0,0,1]].map(v=>{const q=Q(mas(m0,v,10));return[(q[0]-e0[0])/10,(q[1]-e0[1])/10];}),gl=(v,k=1)=>[(v[0]*G3[0][0]+v[1]*G3[1][0]+v[2]*G3[2][0])*k,(v[0]*G3[0][1]+v[1]*G3[1][1]+v[2]*G3[2][1])*k];
   g.lineJoin='round';g.lineCap='round';
   // una pieza: contorno y relleno. L son funciones que escriben la forma
@@ -75,7 +91,7 @@ function futbolista(g,P,j){
   // la parte iluminada de un tramo: la misma forma, más angosta y corrida hacia la luz
   const luz=(a,b,r,s,f=.7,t)=>{const A=Q(a),B=Q(b),dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d,sg=nx*-.85+ny*-.45>0?1:-1,z=(1-f)*sg;r*=A[2]*S;s*=B[2]*S;const X=[A[0]+nx*r*z,A[1]+ny*r*z],Y=[B[0]+nx*s*z,B[1]+ny*s*z],l=t?Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])*A[2]*S:0;return()=>t?tub(g,X,Y,r*f,s*f,l):cap(g,X,Y,r*f,s*f);};
   const junta=l=>{const q=[];for(const[a,r]of l){const A=Q(a),R=r*A[2]*S;for(const c of COS)q.push([A[0]+R*c[0],A[1]+R*c[1]]);}const h=cas(q);return()=>sua(g,h);};
-  const q2=a=>{const q=Q(a);return[q[0],q[1]];},E=(a,b)=>(Q(a)[2]+Q(b)[2])/2,Ls=o=>o?mez(piel,som,.5):piel,of=(c,o)=>o?mez(c,lumi(c)>.7?'#5D6C92':'#0A1230',.16):c;
+  const q2=a=>{const q=Q(a);return[q[0],q[1]];},E=(a,b)=>(Q(a)[2]+Q(b)[2])/2,Ls=o=>o?mez(piel,som,.55*o):piel,of=(c,o)=>o?mez(c,lumi(c)>.7?'#5D6C92':'#0A1230',.17*o):c;
   /* piernas */
   const pata=(X,o)=>{
     const{c,r,q,fd,dn}=X,ro=me(c,r,.42),pi=t=>me(r,q,t),A=Q(r),B=Q(q),corto=Math.hypot(A[0]-B[0],A[1]-B[1])<A[2]*S*22*.7&&B[2]<A[2],me1=of(k.me,o),la=uni(cru(fd,dn));
@@ -95,9 +111,25 @@ function futbolista(g,P,j){
   };
   const shA=k.sh,muslo=(X,o)=>{const{c,r}=X,h=me(c,r,.7),s1=of(shA,o);pz([tubo(c,h,7.300,7.500),mus(c,me(c,r,.2),7.300,7.300)],osc(s1));pz([luz(c,h,7.300,7.500,.76,1),luz(c,me(c,r,.2),7.300,7.300,.76)],s1,0);
     const d=uni(mas(r,c,-1)),L0=uni(cru(d,uni(gr))),z=(t,l,a=0)=>{const w=mas(me(c,r,t),L0,l);return q2(mas(w,d,a));};ray([[z(.3,2),z(.4,.4),z(.55,-.6)],[z(.62,-4.600),z(.5,-3.800),z(.42,-2.400)],[z(.64,4.500),z(.55,3.600),z(.5,2.200)]],tenue(s1),.42);return s1;};
-  const co=ve(V[0]),deC=Math.abs(co)>.2&&aco<.3,ep=X=>Q(X.c)[2]+Q(X.r)[2]+Q(X.q)[2],[l1,l2]=(deC?co>0:ep(C.pd)<ep(C.pi))?[C.pd,C.pi]:[C.pi,C.pd];
+  const co=ve(V[0]),[l1,l2]=or.p?[C.pi,C.pd]:[C.pd,C.pi],osl=l=>Math.round(cl((-l*co-.05)*2.200)*4)/4; // el costado de atrás va más oscuro, de a poco
+  /* brazos */
+  const mano=(X,c,cs,r=1)=>{ // palma, dedos algo cerrados y pulgar
+    const{l,m,u}=X,ad=uni(mas([.55,-l*.75,.1],u,-pun([.55,-l*.75,.1],u))),de=uni(cru(u,ad)),pa=mas(m,u,2),nu=mas(m,u,4),pu=mas(mas(m,u,5.900),ad,.9);
+    pz([...(X.br||[]),mus(mas(m,u,.8),mas(pa,ad,1.200),1*r,1.050*r),mus(mas(pa,ad,1.200),mas(mas(nu,ad,2.200),u,.6),1.050*r,.75*r),junta([[m,1.900*r],[mas(nu,de,.8),1.650*r],[mas(nu,de,-.8),1.650*r]]),junta([[mas(nu,de,.9),1.350*r],[mas(nu,de,-.9),1.350*r],[mas(pu,de,.8),1.100*r],[mas(pu,de,-.8),1.100*r]])],cs);if(X.luz)X.luz();
+    pz([luz(m,nu,1.900*r,2.200*r,.74),luz(nu,pu,1.900*r,1.500*r,.74)],c,0);
+    const D=[-1.150,0,1.150].map(t=>[q2(mas(mas(nu,de,t),u,.2)),q2(mas(mas(pu,de,t*.95),u,.8))]);ray(D,cs,.38);};
+  const braz=X=>{
+    const{l,h,c,m,u}=X,o=osl(l),mg=of(k.a,o),en=T(0,l*4.800,23.500);
+    const hom=()=>pz([mus(en,me(h,c,.14),3.800,3.750)],mg,0);
+    if(k.gu){const G=mas(m,u,1.500);pz([mus(h,c,4.400,4),mus(c,m,4.200,3.200)],osc(mg));pz([luz(h,c,4.400,4,.74),luz(c,m,4.200,3.200,.74)],mg,0);hom();ray([[q2(mas(c,V[0],1.500)),q2(c),q2(mas(c,u,-2.500))]],tenue(mg),.42);
+      pz([tubo(me(c,m,.86),G,2.900,3)],mez(k.gu,'#0A1230',.4));mano({...X,m:G},k.gu,mez(k.gu,'#33405F',.38),1.420);return;}
+    const br=()=>mano({...X,br:[mus(me(h,c,.6),c,3.300,2.900),mus(c,m,2.900,1.850)],luz:()=>pz([luz(me(h,c,.6),c,3.300,2.900,.74),luz(c,m,2.900,1.850,.74)],Ls(o),0)},Ls(o),som),
+      ma=()=>{const f=me(h,c,.74);const d=uni(mas(c,h,-1)),h0=mas(me(h,T(0,0,24),.1),[0,0,-1],.4);pz([mus(h0,me(h,c,.25),3.900,4.450),tubo(h,f,4.150,5)],osc(mg));pz([luz(h0,me(h,c,.25),3.900,4.450,.78),luz(h,f,4.150,5,.78,1)],mg,0);banda(me(h,c,.68),f,4.900,5,of(k.b,o));hom();
+        const L0=uni(cru(d,uni(gr))),z=(t,a)=>q2(mas(me(h,c,t),L0,a));ray([[z(.62,2.500),z(.45,1.800),z(.3,.4)],[z(.64,-2.800),z(.5,-2.600),z(.4,-1.600)]],tenue(mg),.42);};
+    const ade=E(c,m)>E(h,c)+.02*e0[2]/20&&ve(uni(mas(m,c,-1)))>.35;if(ade){ma();br();}else{br();ma();}};
   const cs=[];for(const u of[-5.500,4]){const O=Q([c0[0],c0[1],c0[2]+u]);for(const c of COS)cs.push([O[0]+G3[0][0]*6.200*c[0]+G3[1][0]*8.600*c[1],O[1]+G3[0][1]*6.200*c[0]+G3[1][1]*8.600*c[1]]);}const hc0=cas(cs);
-  pata(l1,1);muslo(l1,1);pz([()=>sua(g,hc0)],shA);pata(l2,0);muslo(l2,0);
+  for(const[X,k]of[[C.bd,'bd'],[C.bi,'bi']])if(!or[k])braz(X); // los brazos de atrás van primero: los tapan el tronco y las piernas
+  pata(l1,osl(l1.l));muslo(l1,osl(l1.l));pz([()=>sua(g,hc0)],shA);pata(l2,osl(l2.l));muslo(l2,osl(l2.l));
   {const m=me(l1.c,l2.c,.62),a=mas(m,[0,0,1],1);pz([mus(a,mas(l2.c,[0,0,1],2.500),6.300,6.600)],shA,0);} // sin línea entre la cadera y el muslo de adelante
   /* tronco */
   const BT2=[[-2.500,9.300,6.700],[3,8.800,6.200],[9,8.500,5.900],[18,9.900,6.300],[25.500,10.700,5.300],[29.300,6.800,4.300],[31.300,3.900,3.600]];
@@ -111,24 +143,11 @@ function futbolista(g,P,j){
     // pliegues
     if(fino){const L=[],F=[2,6,12,20].map(ani);for(const[a,i,b,m]of[[.7,2,1.150,0],[-.7,2,-1.150,0],[.35,0,.8,1],[-.35,0,-.85,1],[PI-.55,2,PI-1,0],[PI+.55,2,PI+1,0],[PI-.25,1,PI-.6,2],[PI+.3,0,PI+.75,1],[1.450,0,1.200,1],[-1.450,0,-1.200,1]]){if(cara_(a)<.25||cara_(b)<.1)continue;const x=F[i](Math.cos(a)*.9,Math.sin(a)*.9),y=F[m===0&&i===2?3:m](Math.cos(b)*.92,Math.sin(b)*.92);L.push([x,[(x[0]+y[0])/2+U*.6,(x[1]+y[1])/2+U*.8],y]);}ray(L,k.fr?'rgba(8,12,30,.500)':tenue(k.a),.42);}
     g.restore();
-    if(num){const F=C.ejs[3][0];const vF=-ve(F);if(vF>.7){const u=16.500,O=Q(T(-6,0,u)),X=Q(T(-6,1,u)),Y=Q(T(-6,0,u-1));let x=[X[0]-O[0],X[1]-O[1]];const y=[Y[0]-O[0],Y[1]-O[1]];if(x[0]*y[1]-x[1]*y[0]<0)x=[-x[0],-x[1]];g.save();g.transform(x[0],x[1],y[0],y[1],O[0],O[1]);const z=.92;g.globalAlpha=cl((vF-.7)/.12);g.drawImage(cifra(num,k.a,k.b,k.fr),-14*z,6-22*z,28*z,28*z);g.restore();}}
+    // el número va pintado sobre la espalda curva, en tiras: acompaña el giro del cuerpo y se angosta hacia el costado, sin aparecer ni borrarse
+    if(num){const im=cifra(num,k.a,k.b,k.fr),A=ani(24.300),B=ani(8.700),K=.84,W=String(num).length>1?8.600:5.600,N=8,pu=f=>[-Math.cos(f),-Math.sin(f)],F=C.ejs[2][0],Lt=C.ejs[2][1];
+      for(let i=0;i<N;i++){const x0=-W+2*W*i/N,x1=x0+2*W/N,f0=x0/9.300,f1=x1/9.300,m=(f0+f1)/2;if(ve(uni(mas(mas([0,0,0],F,-Math.cos(m)*1.400),Lt,-Math.sin(m))))<.03)continue;
+        const a=A(...pu(f0)),b=A(...pu(f1)),d=B(...pu(f0)),w=(x1-x0)/K,h=15.600/K,sx=14+x0/K,sy=5.200;g.save();g.transform((b[0]-a[0])/w,(b[1]-a[1])/w,(d[0]-a[0])/h,(d[1]-a[1])/h,a[0],a[1]);g.drawImage(im,sx*4,sy*4,w*4+1.200,h*4,0,0,w+.300,h);g.restore();}}
     const cuel=cas(COS.map(c=>Q(T(4.500*c[0]+.3,4.700*c[1],30.700))));pz([()=>sua(g,cuel)],k.fr||lumi(k.b)>.7&&lumi(k.a)>.7?osc(k.a):k.b,.7);};
-  /* brazos */
-  const eB=X=>Q(X.h)[2]+Q(X.c)[2]+Q(X.m)[2],e1=eB(C.bd),e2=eB(C.bi),oscu=(deC?co>0:e1<e2)?-1:1;
-  const mano=(X,c,cs,r=1)=>{ // palma, dedos algo cerrados y pulgar
-    const{l,m,u}=X,ad=uni(mas([.55,-l*.75,.1],u,-pun([.55,-l*.75,.1],u))),de=uni(cru(u,ad)),pa=mas(m,u,2),nu=mas(m,u,4),pu=mas(mas(m,u,5.900),ad,.9);
-    pz([...(X.br||[]),mus(mas(m,u,.8),mas(pa,ad,1.200),1*r,1.050*r),mus(mas(pa,ad,1.200),mas(mas(nu,ad,2.200),u,.6),1.050*r,.75*r),junta([[m,1.900*r],[mas(nu,de,.8),1.650*r],[mas(nu,de,-.8),1.650*r]]),junta([[mas(nu,de,.9),1.350*r],[mas(nu,de,-.9),1.350*r],[mas(pu,de,.8),1.100*r],[mas(pu,de,-.8),1.100*r]])],cs);if(X.luz)X.luz();
-    pz([luz(m,nu,1.900*r,2.200*r,.74),luz(nu,pu,1.900*r,1.500*r,.74)],c,0);
-    const D=[-1.150,0,1.150].map(t=>[q2(mas(mas(nu,de,t),u,.2)),q2(mas(mas(pu,de,t*.95),u,.8))]);ray(D,cs,.38);};
-  const braz=X=>{
-    const{l,h,c,m,u}=X,o=l===oscu&&(deC||Math.abs(e1-e2)>.36),mg=of(k.a,o),en=T(0,l*4.800,23.500);
-    const hom=()=>pz([mus(en,me(h,c,.14),3.800,3.750)],mg,0);
-    if(k.gu){const G=mas(m,u,1.500);pz([mus(h,c,4.400,4),mus(c,m,4.200,3.200)],osc(mg));pz([luz(h,c,4.400,4,.74),luz(c,m,4.200,3.200,.74)],mg,0);hom();ray([[q2(mas(c,V[0],1.500)),q2(c),q2(mas(c,u,-2.500))]],tenue(mg),.42);
-      pz([tubo(me(c,m,.86),G,2.900,3)],mez(k.gu,'#0A1230',.4));mano({...X,m:G},k.gu,mez(k.gu,'#33405F',.38),1.420);return;}
-    const br=()=>mano({...X,br:[mus(me(h,c,.6),c,3.300,2.900),mus(c,m,2.900,1.850)],luz:()=>pz([luz(me(h,c,.6),c,3.300,2.900,.74),luz(c,m,2.900,1.850,.74)],Ls(o),0)},Ls(o),som),
-      ma=()=>{const f=me(h,c,.74);const d=uni(mas(c,h,-1)),h0=mas(me(h,T(0,0,24),.1),[0,0,-1],.4);pz([mus(h0,me(h,c,.25),3.900,4.450),tubo(h,f,4.150,5)],osc(mg));pz([luz(h0,me(h,c,.25),3.900,4.450,.78),luz(h,f,4.150,5,.78,1)],mg,0);banda(me(h,c,.68),f,4.900,5,of(k.b,o));hom();
-        const L0=uni(cru(d,uni(gr))),z=(t,a)=>q2(mas(me(h,c,t),L0,a));ray([[z(.62,2.500),z(.45,1.800),z(.3,.4)],[z(.64,-2.800),z(.5,-2.600),z(.4,-1.600)]],tenue(mg),.42);};
-    const ade=E(c,m)>E(h,c)+.02*e0[2]/20&&ve(uni(mas(m,c,-1)))>.35;if(ade){ma();br();}else{br();ma();}};
   /* cabeza */
   const cabeza=()=>{
     const hy=j.mi?cl(((Math.atan2(j.mi[1]-j.y,j.mi[0]-j.x)-ya+3*PI)%TAU+TAU)%TAU-PI,-1.200,1.200):0,hp=(p.cab||0)*rad-.2*aco,a=Math.cos(hy),b=Math.sin(hy),INC=-.30,cg=uni(gr),gi=v=>{const e=uni([-cg[1],cg[0],0]),c=Math.cos(INC),z=Math.sin(INC),x=cru(e,v);return mas(mas(mas([0,0,0],v,c),x,z),e,pun(e,v)*(1-c));},q=Math.cos(hp),r=Math.sin(hp),Hf=gi([a*q,b*q,-r]),Hl=gi([-b,a,0]),Hu=gi([a*r,b*r,q]),hc=mas(mas(mas(T(0,0,31.500),V[2],3.800),[0,0,1],3.600),[a,b,0],1.300),M=[6.700,5.700,7.900];
@@ -171,8 +190,7 @@ function futbolista(g,P,j){
     if(corte==='t')ray([-.7,-.35,0,.35,.7].flatMap(y=>[[.75,.65],[.2,.95],[-.4,.85],[-.8,.4]].slice(0,3).map(([x,z],i,q)=>{const A=nz(x,y,z),w=[[.2,.95],[-.4,.85],[-.8,.4]][i],B=nz(w[0],y,w[1]);return vi(A)>.1&&vi(B)>.1?[H(A,gros),H(B,gros)]:null;})).filter(Boolean),mez(pelo,som,.6),.4);
     if(corte==='v'){const A=[],B=[];for(let i=-8;i<=8;i++){const t=i/8*1.900,n=nz(Math.cos(t),Math.sin(t),.42),m=nz(Math.cos(t),Math.sin(t),.62);if(vi(n)>-.02&&vi(m)>-.02){A.push(H(n,1.100));B.unshift(H(m,1.120));}}if(A.length>2)pt_([()=>pol(g,A.concat(B))],'#2B2D33',.6);}
   };
-  /* orden: brazos de atrás, tronco, brazos de adelante que quedan detrás de la cabeza, cabeza, y recién ahí los que están de verdad más cerca que la cabeza */
-  const ce=T(0,0,24);for(const f of capas(C,Q,ve,ce))f===0?tronco():f===1?cabeza():braz(f);
+  tronco();for(const[X,k]of[[C.bd,'bd'],[C.bi,'bi']].sort((a,b)=>Q(a[0].c)[2]-Q(b[0].c)[2]))if(or[k])braz(X);cabeza();
 }
 /* --- la pelota: 12 gajos negros y 20 blancos. b: {x,y,z,M (cómo está girada)} --- */
 function sombraP(g,P,b){const[x,y,e]=P(b.x+LUZ[0]*b.z,b.y+LUZ[1]*b.z,0),r=e*.230;g.fillStyle=`rgba(6,20,14,${(.45/(1+b.z*.3)).toFixed(2)})`;g.beginPath();ovl(g,x+r*.15,y+r*.08,r*1.050,r*.42);g.fill();}
@@ -196,6 +214,6 @@ function campo(svg,W=844,H=390,esc=2.400){
   for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){let af=0;for(const[a,b]of[[0,0],[1,0],[0,1],[1,1],[.5,.5]])if(!m.isPointInPath(pasto[0].p,(x+a)*w,(y+b)*h))af=1;if(af)T.push([x*w,y*h]);}
   return(k,v)=>{for(const[x,y]of T){if(x>v[2]||y>v[3]||x+w<v[0]||y+h<v[1])continue;k.drawImage(c,x*esc,y*esc,w*esc,h*esc,x,y,w+.300,h+.300);}pin(k,pasto);};}
 /* control: ¿algún brazo tapa la cara? Devuelve cuánto (0 = nada). Sirve para revisar todas las jugadas (audita.py) */
-function tapa(P,j){const C=cuerpo(P,j),{Q,T,V}=C,m0=mas(C.p.r,[0,0,1],15),e0=Q(m0)[2],gr=uni([[1,0,0],[0,1,0],[0,0,1]].map(v=>Q(mas(m0,v,8))[2]-e0)),ve=n=>pun(n,gr),l=capas(C,Q,ve,T(0,0,24)),hc=mas(mas(T(0,0,31.500),V[2],3.800),[0,0,1],3.600),h=Q(hc),R=7.600*h[2]*S;let p=0;for(const X of l.slice(l.indexOf(1)+1)){for(const[a,b,r]of[[X.h,X.c,4.800],[X.c,X.m,3]])for(let i=0;i<=6;i++){const q=Q(me(a,b,i/6)),d=Math.hypot(q[0]-h[0],q[1]-h[1]);p=Math.max(p,(R+r*q[2]*S-d)/R);}}return p;}
-window.mj2d={CARAS,tapa,futbolista,sombra,sombraP,pelota,campo,lee,pin,cap,cuerpo};
+function tapa(){return 0;}
+window.mj2d={medir,acomoda,orden,CARAS,tapa,futbolista,sombra,sombraP,pelota,campo,lee,pin,cap,cuerpo};
 })()

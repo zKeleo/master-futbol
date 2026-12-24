@@ -35,7 +35,7 @@ function lista(g,K){
 }
 /* la cámara: sigue la jugada entera ya sabiendo a dónde va, así nunca pega tirones. Devuelve por cuadro [centro x, centro y, zoom] */
 function camara(J,P,{W=844,H=390,asp=H/W,HM=H,z0=2.300,z1=2.850}={}){
-  const N=J.N,X=[],ul=J.pelota.filter(s=>s.pie!=null).pop(),tf=J.gol??(ul&&ul.t1>J.dura-3?ul.t1:1e9);let fijo=null;
+  mj2d.acomoda(J,P);const N=J.N,X=[],ul=J.pelota.filter(s=>s.pie!=null).pop(),tf=J.gol??(ul&&ul.t1>J.dura-3?ul.t1:1e9);let fijo=null;
   for(let n=0;n<N;n++){const t=n/60;let b=J.B[n];
     if(!b.mano&&(t>tf||b.x>1||Math.abs(b.y)>36)){fijo??={x:Math.min(b.x,-1),y:cl(b.y,-9,36),z:0};b=fijo;if(J.gol!=null&&ul&&J.at!=='r'){const q=J.A[ul.pie].T[n];b={x:q.x*.750+fijo.x*.250,y:q.y*.750+fijo.y*.250,z:0};}}
     const c=[cl(b.x,-50,-1),b.y*.920],p=P(...c),g=cl((-9-b.x)/16);X.push([p[0]+14,p[1]-(b.z*p[2])*.250,z1-(z1-z0)*g]);}
