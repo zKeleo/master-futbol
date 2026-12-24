@@ -1,7 +1,7 @@
 // Guarda el juego en el celular para que ande sin internet.
 // Con internet, busca la versión nueva en segundo plano; el juego avisa cuando está lista.
 // 'reload' y 'no-cache': si no, el navegador puede dar una copia vieja que guardó hace unos minutos.
-const CACHE = 'master-futbol-v56';
+const CACHE = 'master-futbol-v57';
 const ARCHIVOS = ['./datos26.txt','./datos26b.txt','./datos26c.txt','./', 'index.html', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-maskable-512.png', 'apple-touch-icon.png', 'estadio.webp', 'escudo.webp', 'nombre.webp', 'sonidos/gol.mp3', 'sonidos/contra.mp3', 'sonidos/uh.mp3', 'sonidos/pito.mp3', 'sonidos/pito2.mp3', 'sonidos/pito3.mp3', 'sonidos/tribuna.mp3', 'sonidos/campeon.mp3', 'sonidos/patea.mp3', 'sonidos/toca.mp3', 'sonidos/abre.mp3', 'jugadas.js', 'jugadas.json', 'per/banderas.webp', 'per/debut.webp', 'per/debut1.webp', 'per/debut2.webp', 'per/f0.webp', 'per/f1.webp', 'per/f10.webp', 'per/f11.webp', 'per/f12.webp', 'per/f13.webp', 'per/f14.webp', 'per/f15.webp', 'per/f2.webp', 'per/f3.webp', 'per/f4.webp', 'per/f5.webp', 'per/f6.webp', 'per/f7.webp', 'per/f8.webp', 'per/f9.webp', 'per/fondo.webp', 'per/mesa.webp', 'per/oficina.webp', 'per/p0.webp', 'per/p1.webp', 'per/p2.webp', 'per/p3.webp', 'per/p4.webp', 'per/p5.webp', 'per/p6.webp', 'per/p7.webp', 'per/prensa.webp', 'per/ropa.webp', 'per/ropat.webp', 'per/t0.webp', 'per/t1.webp', 'per/t2.webp', 'per/t3.webp', 'fuentes/saira-condensed-latin-600-normal.woff2', 'fuentes/saira-condensed-latin-700-normal.woff2', 'fuentes/saira-condensed-latin-800-normal.woff2'];
 
 self.addEventListener('install', e => {

@@ -1,0 +1,14 @@
+#t9
+Freitas MD,M(C);Formiliano D,MD(C);Zazpe D(IC),MD,M(I);Rivero MO(DIC),A(DI);Queiróz MD,M(C);Labandeira MO,A(DIC);Ormeño A(C);Alan García D,MD,M(D);Zeballos A(C);Furtado D,MD,M(D);Renzo Sánchez MO,A(DI);Mencia D,MD,M(I);Guzmán MO,A(C);Luna MO(DIC);Mateo Acosta D(C);Borthagaray D,MD,M(I);Mateo Martínez MD,M(C);Santiago Benítez D,MD(C);Ricca MO,A(DIC);Oriol MD,M(C);Crucci A(C);Pablo Suárez MO(DI),A(DIC);Bajú D,MD,M(I)
+#t2
+Botta MO(DIC),A(DI);Zuculini MD,M(C);Nicolás Rodríguez D,MD,M(D);Lucas Rodríguez MD,M(C);Maxi Gómez A(C);Cándido D,MD,M,MO(I);Rogel D(C);Ancheta D,MD,M(D);Boggio M(C),MO(DIC);Silvera MO(D),A(DC);Tiziano Correa A(C);Viera D(C);Dos Santos M,MO(C);Rodrigo Martínez MO,A(DI);Pavel Núñez A(C);Luciano González M(C),MO(DIC);Benjamín Núñez D,MD,M(I);Juan Ignacio García MD,M(C);Martirena D,MD,M(D);Alejandro Martínez M(DI),MO(DIC);Santiago Silva MD,M(C);Verón Lupi MO,A(DI);Gelos MO,A(DI)
+#t1
+Abel Hernández MO,A(C);Javier Cabrera M,MO(DI);Olivera D(IC),MD(I);Pezzella D(C);Jonathan Rodríguez MO(DI),A(DIC);Trindade D(DI),MD(C);Franco Romero D(DC);Remedi MD,M(C);Leonardo Fernández M,MO(DIC);Nicolás Fernández MD(C),M,MO(DC);Arezo A(C);Darias M(C),MO(DIC);Batista A(C);Franco González M(C),MO(IC);Nahuel Herrera D(C);Luciano González MO,A(C);Barbas MD,M(C);Olase M(C);Umpiérrez MO(DIC),A(DI);Muhlethaler D,MD,M,MO(D);Daguer MD,M(C);Brandon Álvarez MO,A(DI);Lucas Ferreira D(C);Angulo MO(DIC),A(DI);Espinosa D,MD,M,MO(I);Gelini MO(DI),A(DIC);Jaime MO(DIC),A(DI)
+#t3
+Zabala MO,A(DIC);Bentancourt A(C);Barceló A(C);Federico Martínez MO(DI),A(DIC);Rosso D,MD(DI);Lewis D(I),MD,M(IC);Mir MD(C),M,MO(DC);Garayalde MD,M(C);Cayetano D(IC),MD(I);Laquidaín D(IC),MD(I);Milano MD,M(C);Castillo D(IC),MD,M(I);Machado A(C);Perdomo D,MD,M,MO(D);Ezequiel Olivera D,MD,M(I);Lucas Acosta MO,A(DIC);Barrenechea MO(DI),A(DIC);Degregorio MO(DI),A(DIC);Strasorier D(C);de Luca MO(D),A(DC)
+#t4
+Guillermo de los Santos D(C);Montenegro A(C);Facundo Castro MO,A(DIC);Lucas de los Santos MD,M(C);Wunsch M,MO(C);Agazzi D,MD,M,MO(D);Cuello M(C);Barrios D,MD,M(C);Frugone D(I),MD,M(IC);Biscayzacú MO(DIC);Lautaro Navarro A(C);Torterolo MO(DI),A(DIC);Geanfranco Rodríguez D,MD,M(D);Sorondo D(C);Caballero D(C)
+#t12
+Damián Suárez D,MD,M(D);Alemán M(C),MO(DIC);Gianni Rodríguez D(IC),MD,M(I);Miranda MD,M(C);Emiliano Sosa D(I),MD,M(IC);Barros MO,A(DI);Bruno Morales A(C);Emiliano Rodríguez A(C);Butti D(C);Macelli D,MD,M(C);Amaro MD,M(C);Farías D(C);Sena M(C),MO(DIC);Zamurio MO(DI),A(DIC);Cubas MO(DI),A(DIC);Cambón A(C);Guasone D(C);Bregante D,MD,M(I);Ariel Lima D(C);Severo MO,A(DI);Mederos M,MO(C);Nongoy M(C),MO(DIC);Quinteros M(C);Rijo MO(DI),A(DIC)
+#t14
+Cardozo D(IC);Cougo D,MD,M(I);dos Santos A(C);Trasante D,MD,M(D);Gonzalo Silva M,MO(C);Pinheiro MD,M(C);Facundo de León MO,A(DI);Gary Silva A(C);Copelotti A(C);Agustin Paz M,MO(DIC);Solleiro MO,A(DI);Codagnone M,MO(C);Andueza D(C);Nahuel López MO,A(DIC);Colombino MD,M(C)

@@ -1,0 +1,26 @@
+#t9
+Borthagaray LI;Zazpe DFC;Formiliano DFC;Mateo Acosta DFC;Mencia LI;Alan García LD;Santiago Benítez DFC;Furtado LD;Queiróz MC;Oriol MCD;Luna MCO;Freitas MCD;Urretaviscaya MCO;Rivero EI;Ormeño DC;Guzmán DC;Zeballos DC;Renzo Sánchez ED;Labandeira ED
+#t2
+Rogel DFC;Nicolás Rodríguez LD;Ancheta LD;Martirena LD;Cándido LI;Benjamín Núñez LI;Viera DFC;Boggio MC;Santiago Silva MC;Dos Santos MC;Botta MCO;Lucas Rodríguez MC;Zuculini MCD;Luciano González MC;Juan Ignacio García MCD;Maxi Gómez DC;Silvera DC;Alejandro Martínez EI;Pavel Núñez DC;Verón Lupi ED;Tiziano Correa DC;Rodrigo Martínez EI;Gelos ED
+#t10
+Monserrat LI;Piegas DFC;Lucas Correa DFC;Franca LI;Facundo Alvez LD;Nicolás Ramos DFC;Alexander Hernández LD;Marcel MC;Mario García MC;Pandiani MCO;Assis MC;Bertocchi MCD;Jourdan MCD;Gustavo Viera DC;Barone DC;Daguerre DC;Ihojan Pérez DC;Bruno Hernández EI
+#t5
+Parada DFC;Brazionis DFC;Cotugno LD;Felipe Álvarez DFC;Cheuquepal LI;Facundo González LD;Bosca MCD;José Varela MC;Loprete MCD;Oyarzo LI;Álex Vázquez MCO;Sebastián da Silva DC;Franco Suárez EI;Habib DC;Nicolás Sosa DC;Manzur DC;Robinson Ferreira LI;Tomatis DC
+#t7
+Mancebo DFC;Ignacio Fernandez DFC;Lautaro Vázquez LD;Fredy Martínez LI;Mateo Rivero DFC;Jairo O'Neil LI;Agustín Aguirre DFC;Martín González DFC;Juan Acosta LD;Amado MC;Gastón Ramírez MC;Muñoa MCO;Yair González MCO;Facundo Rodríguez DC;Bonfiglio DC;Suhr ED;Avenatti DC;Franco Pérez EI
+#t11
+Pernicone DFC;Martín Cáceres DFC;Morosini DFC;Agustín Pérez LI;Rabino LI;Mauricio Rodríguez LD;Mas LI;Barrandeguy LD;Mujica LD;Risso DFC;Roldan MCD;Cecchini MCD;Facundo Pérez MC;Chagas MCD;Boselli MCO;Gonzalo Gómez LI;Ramiro Peralta MC;Alaníz ED;Larregui DC;Pablo Lago ED;Alejo Cruz EI;Mimbacas DC
+#t1
+Pezzella DFC;Franco Romero DFC;Lucas Ferreira DFC;Olivera LI;Facundo Álvez DFC;Espinosa LI;Nahuel Herrera DFC;Remedi MCD;Nicolás Fernández MC;Leonardo Fernández MCO;Darias MC;Olase MC;Trindade MCD;Muhlethaler ED;Umpiérrez MCO;Franco González MCO;Javier Cabrera ED;Batista DC;Jaime EI;Luciano González DC;Arezo DC;Gelini ED;Jonathan Rodríguez DC;Brandon Álvarez EI;Angulo EI;Abel Hernández DC
+#t6
+Kevin Silva DFC;Würth LD;Leivas LI;Busquets LD;Agüero DFC;Kagelmacher DFC;Silvera LI;Tarán DFC;Pizzichillo MC;Siles MCD;Montes MC;Duré MC;Cáceres MC;Andrade EI;Salomón Rodríguez DC;Nahuel da Silva DC;Lecchini ED;Diogo Guzmán ED;Quintana ED
+#t13
+Fuica DFC;Menosse DFC;Ginzo LD;Tealde DFC;Tormo LI;Juan Ramos LI;Marino LD;Petryk DFC;Joaquín Fernández DFC;Lucas Núñez MCD;Maximiliano González MCD;Sebastián González MCD;Vila MC;Cartagena MCD;Centeno ED;Larrazábal EI;Noble ED;Guillermo López ED;Tabó ED;Renato César DC;Mozzone DC
+#t8
+Emiliano Velázquez DFC;Rinaldi DFC;Leandro Sosa LI;Balatti LD;Jourdan DFC;Cavanagh LI;Millán MCD;Sebastián Rodríguez MCD;Mateo Peralta MCO;Figueroa MC;Rossi MCD;Alexander Velázquez LI;Montaña MCO;Enzo Cabrera ED;Maicol Ferreira ED;Píriz DC;Costantino DC;Femia ED;Sebastián Fernández DC;Mayada LD
+#t3
+Strasorier DFC;Perdomo LD;Rosso LD;Laquidaín DFC;Cayetano LI;Castillo DFC;Lewis LI;Garayalde MC;Milano MCD;Mir MC;Lucas Acosta MCO;Ezequiel Olivera MC;Federico Martínez EI;Machado DC;Degregorio DC;Bentancourt DC;Zabala MCO;Barceló DC;Rabuñal MC
+#t4
+Guillermo de los Santos DFC;Geanfranco Rodríguez DFC;Sorondo DFC;Frugone LI;Caballero DFC;Barrios MC;Wunsch MC;Biscayzacú MCO;Lucas de los Santos MCD;Juan Manuel Jorge MC;Cuello MC;Agazzi ED;Torterolo ED;Montenegro DC;Facundo Castro ED;Lautaro Navarro DC;Brian Lozano EI
+#t15
+Francisco Couture DFC;Lacoste DFC;José Álvarez LI;Matías de los Santos DFC;Andrés Romero LD;Puente LI;Agustín Pereira LD;Ginella MC;Moschión MCD;Pablo Alcoba MCD;Román Gutiérrez MC;Santiago Costa MC;Álvaro López DC;Airala ED;Toledo EI;Mateo Alcoba EI;Briam Acosta ED;Lucas Rodríguez EI;Agustín Vera EI;Tobías Figueroa DC

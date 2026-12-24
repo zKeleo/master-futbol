@@ -2,12 +2,12 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (23/12/2026, versión publicada v56)
+## Empezar acá (23/12/2026, versión publicada v57)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 57 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 58 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
@@ -427,3 +427,8 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - **Segunda División** (`arma_datos28.py`, `uru_b26.txt`): doce clubes con su plantel de 2026 (edad, país, altura, partidos y goles), sacado de BeSoccer (`es.besoccer.com/equipo/plantilla/<club>/2026`) y Rentistas de zerozero. Colón, Uruguay Montevideo, Huracán y Oriental no tenían plantel (los inventaba el juego); los otros ocho estaban viejos. Tacuarembó y Paysandú ya estaban bien: se les sumaron los partidos (`cruza4.py`). Los puestos exactos de los nuevos los reparte `puReparte`; varios nombres vienen con inicial.
 - **Partidas empezadas**: reciben `datos26c.txt` (71 jugadores), pero no cambian de plantel: los planteles nuevos salen en las partidas nuevas.
 - Uruguay queda con 136 en cero de 810. BeSoccer no abrió para Cerro, Albion, Progreso y Central Español. Transfermarkt, FBref (algunos clubes) y Tribuna rechazan el acceso.
+
+## v57 (24/12/2026): los puestos de Primera de Uruguay
+- **Problema**: cuando la fuente decía solo "delantero" o "volante", el puesto exacto era un relleno (el que le faltaba al plantel). Lo avisó el usuario con Cosentino (estaba de 9 y juega de extremo izquierdo o de 10). De 310 revisados, 131 tenían mal el principal y 86 quedaban lejos de su lugar.
+- **Arreglo** (`arma_datos29.py`): principal de Promiedos/365Scores (`uru_pu.txt`) y alternativos de SoccerWiki (`uru_sw.txt`), en 15 clubes de Primera (falta Central Español). `PU_URU` en `parche_pos.py` lo lleva adentro del juego, así también se corrigen las partidas empezadas. Los dichos por el usuario mandan (`MANO`).
+- **En el resto**: 21.297 de 41.527 jugadores tienen el puesto de Transfermarkt; los demás, de Wikipedia o relleno. Lo más flojo: la B uruguaya, Chile, Perú, Ecuador, Bolivia, Venezuela, Paraguay, África y casi toda Asia. Promiedos y 365Scores tienen una página por plantel con el puesto exacto (`/team/<club>/<código>`, `/football/team/<club>-<id>/squad`), y SoccerWiki (`squad.php?clubid=`), que se consulta de a una.
