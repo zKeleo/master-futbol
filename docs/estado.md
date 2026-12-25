@@ -540,3 +540,10 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - Por qué: los clubes compran y mejoran buscando el mismo nivel en las cuatro líneas (en los reales la delantera está 2,4 arriba y el arquero 2,4 abajo: `mide_lin.js`), y las joyas nacen muy lejos de su techo y crecen lento.
 - `parche_techos.py` (ya en `armar_todo.sh`): `LINEA` (cada línea apunta a su nivel, en compras, trabajo del año y juveniles), crecimiento según lo que falta, menos joyas pero que llegan, alguno de 94 a 97 cada tanto, y dos frenos para que no se junten de más arriba (`creceOtro` con techo 85+, trabajo del año de 85 a 87). Medido en 2038-50 (10 partidas): de 90+ 47, de 88+ 127, extremos izquierdos de 88+ 12, arqueros 9, de 94+ 3, techo 90+ que llega a 90 el 46 %. El usuario no quiere más jugadores de 90 que al principio.
 - Para probar otros valores: `BASE=copia_sin_el_parche.html prueba_techos.sh nombre veces W=.. C=.. J=..` y `cuadro_techos.py nombre`.
+
+## La plata en partidas largas (medido el 24/12; propuesta SIN aplicar, falta el ok del usuario)
+
+- Pedido: con el City en 2050 tenía 4.000 millones y podía comprar a cualquiera. Medido con `mide_plata.py` / `corre_plata.sh` (Mundo, 24 años): hoy el City junta 11.000 millones sin comprar y 25.000 comprando.
+- Por qué: la hinchada (`e.hin`) crece hasta 25 veces también en un gigante y los sponsors van con su raíz (494 a 3.385 millones por año); sueldos y mantenimiento casi no se mueven; nadie se lleva lo que sobra.
+- Los precios del comienzo están bien: valor parecido a Transfermarkt (Yamal 273, Haaland 263, Bellingham 207 millones de dólares) y el club pide hasta 1,7 veces.
+- `parche_plata.py` (probado en copia, NO está en `armar_todo.sh`): tope de hinchada según tamaño (`ecHinT`), sueldos no menores al 55 % de lo que entra, la directiva se lleva el 80 % de lo que pasa de una reserva (`ecGuarda`, 0,3 a 1,5 años de ingresos: los chicos pueden ahorrar) y las figuras de clubes grandes piden más. City en 2050: 600 a 900 millones de caja. Wanderers igual. Falta: mostrar el rubro y el aviso en la semana, y pensar que los cracks suplentes pidan irse.
