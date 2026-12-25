@@ -533,7 +533,7 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - `herramientas/planteles/mundo/arma_formatos.py` saca de los paquetes solo los formatos, sin nombres reales (`formatos.json`). Revisar: el control todavía encuentra "MLS" y "MTN". Falta el generador de nombres, colores, camisetas y jugadores.
 - Antes de sacar nada del juego base, guardar el paquete Mundo completo en un solo archivo.
 
-## Nivel y techo a lo largo de las temporadas (para la v65, aplicado y sin publicar)
+## Nivel y techo a lo largo de las temporadas (v65, publicada el 25/12)
 
 - Medido con `mide_techos.py` (Mundo completo, 30 temporadas, 8 partidas; `corre_techos.sh`, `ve_techos.py`, `cuadro_techos.py`; `ACA=1` = un club se lleva a todos los de 90 desde 2031).
 - Hoy: el total de cracks se mantiene (90 o más: 59 en 2027, unos 43 en 2038-50; el promedio baja de 57,5 a 54,4), pero se corren de puesto: con 88 o más, arqueros 4 → 22, extremos izquierdos 16 → 8, centrodelanteros 28 → 14. De 94 o más, 11 → 2. Los inventados con techo 90+ tienen 67 a los 21 y casi ninguno llega (8 % pasa los 90; de los reales, la mitad).
@@ -541,7 +541,7 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - `parche_techos.py` (ya en `armar_todo.sh`): `LINEA` (cada línea apunta a su nivel, en compras, trabajo del año y juveniles), crecimiento según lo que falta, menos joyas pero que llegan, alguno de 94 a 97 cada tanto, y dos frenos para que no se junten de más arriba (`creceOtro` con techo 85+, trabajo del año de 85 a 87). Medido en 2038-50 (10 partidas): de 90+ 47, de 88+ 127, extremos izquierdos de 88+ 12, arqueros 9, de 94+ 3, techo 90+ que llega a 90 el 46 %. El usuario no quiere más jugadores de 90 que al principio.
 - Para probar otros valores: `BASE=copia_sin_el_parche.html prueba_techos.sh nombre veces W=.. C=.. J=..` y `cuadro_techos.py nombre`.
 
-## La plata, las cláusulas y los suplentes (para la v65, aplicado y sin publicar)
+## La plata, las cláusulas y los suplentes (v65, publicada el 25/12)
 
 - Por qué: con el City en 2050 sobraban miles de millones (11.000 sin fichar, 25.000 fichando). La hinchada crecía 25 veces también en un gigante, los sueldos casi no subían y nadie tocaba lo que sobraba. Los precios del comienzo estaban bien.
 - `parche_plata.py`: tope de hinchada según el tamaño (`ecHinT`), sueldos no menores al 55 % de lo que entra, y al empezar el año la directiva se lleva el 80 % de lo que pasa de una reserva (`ecGuarda`: 0,3 a 1,5 años de ingresos; los chicos pueden ahorrar). Aviso en La semana (`e.di`).
@@ -550,7 +550,7 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - Medido (`corre_plata.sh`, 24 años): City fichando termina cada año con 0 a 700 millones, casi siempre menos de 500. Wanderers igual que antes.
 - Pruebas: `t_contrato.py`, `t_banco.py`, `t_merc2.py`. Sin hacer: renovar los contratos propios y que otros paguen la cláusula de los tuyos.
 
-## Los sueldos (para la v65, aplicado y sin publicar)
+## Los sueldos (v65, publicada el 25/12)
 
 - `misueldos.js` / `parche_sueldos.py`. El total que antes era "Sueldos" se parte en Jugadores (65 %) y Personal del club. A cada uno le toca según su nivel (`suRef`; Mbappé 63, Haaland 88 millones).
 - Fichar tiene dos pasos: el club acepta y después se habla con el jugador (`O.r.t==='habla'`, `suVista`, `suCierra`). `suPide`: el que viene en alza pide más de lo que gana; el que pasó los 30, bajó de nivel o es suplente acepta menos (`piso`). Ofrecer de más convence un poco al que duda; tres intentos. Si te vas sin cerrar, el club mantiene el precio. Lo arreglado queda en `S.mc.sl` (4 años) y las primas en `S.mc.pr`.
