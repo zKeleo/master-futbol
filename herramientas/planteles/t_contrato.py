@@ -24,16 +24,18 @@ async def m():
         async def uno(f): return await ev("()=>{const x=mrcIdx().a.find(([j,t])=>{if(t===S.mc.club||j[5]<80)return 0;const i=mrcInfo(t,j);return "+f+"});return x&&x[0][0]}")
         n=await uno("i.cer&&i.cl&&i.p>.3");print('con cláusula',n);await abre(n);await foto('clausula')
         await ev("()=>{S.mc.plata=2.5e9;render()}");await foto('clausula-rico')
-        await pg.click('[data-act=ctClau]');await foto('clausula-paga');print(await ev("()=>[ui.mrcO.r&&ui.mrcO.r.t,S.mc.plata]"))
+        await pg.click('[data-act=ctClau]');await foto('habla');await pg.click('[data-act=mrcPaso][data-v="-1"]');await foto('habla-menos');await ev("()=>{window.R0=Math.random;Math.random=()=>.999}");await pg.click('[data-act=suCierra]');await foto('habla-no');print(await ev("()=>[ui.mrcO.r,ui.mrcO.s,ui.mrcO.pi]"));await ev("()=>{suMonto(ui.mrcO.pi);Math.random=()=>.001}");await pg.click('[data-act=suCierra]');await ev("()=>{Math.random=R0}");await foto('clausula-paga');print(await ev("()=>[ui.mrcO.r&&ui.mrcO.r.t,S.mc.plata]"))
+        print('PIDEN',*await ev("""()=>{const o=[];for(const n of['Kylian Mbappé','Lamine Yamal','Vinícius Júnior','Pedri','Raphinha','Harry Kane','Virgil van Dijk','Luka Modrić','Endrick','Robert Lewandowski','Giorgian de Arrascaeta','Franco Mastantuono','Ibrahim Sangaré']){const x=mrcIdx().a.find(([j,t])=>j[0]===n&&t!==S.mc.club);if(!x)continue;const p=suPide(x[1],x[0]),l=suPide(x[1],x[0],1);o.push(n+' '+edadJ(x[0])+' niv '+x[0][5]+'/'+x[0][6]+' '+S.teams[x[1]].n+' cobra '+plata(p.c)+' acá '+plata(p.m)+' pide '+plata(p.p)+' piso '+plata(p.piso)+' ('+p.tx+') libre '+plata(l.p)+' cuota '+plata(ctPrima(valorJ(x[0],x[1]))))}return o}"""),sep='\n   ')
         n=await uno("i.cer&&!i.cl");await abre(n);await foto('sin-clausula')
         n=await uno("!i.cer&&!i.no2&&i.cl");await abre(n);await foto('normal')
         n=await uno("ctLibre(t,j)&&!i.no2");print('último año',n);
         if n: await abre(n);await foto('ultimo-anio')
         # hasta la mitad del año
         await ev("()=>{ui.mrcO=null;let n=0;while(!ctMitad()&&n++<60){if(S.mc.dec)decElige('mala');mcMejores();jugarFecha();}ui.rev=null;ui.tab='mcSem';render()}");await foto('semana');print('aviso',await ev("()=>[S.se.fecha,mrcVentana().ab,CT_A&&CT_A.o]"))
+        n=await ev("()=>{const x=CT_A&&CT_A.o?null:mrcIdx().a.find(([j,t])=>t!==S.mc.club&&edadJ(j)<33&&ctLibre(t,j)&&mrcQuiere(t,j,mrcCtx()).p>.2);if(x){CT_A.o=[x[1],jk(x[0]),x[0][0]];render()}return x&&x[0][0]}");print('libre a mano',n)
         if await pg.query_selector('[data-act=ctVer]'):
             await pg.click('[data-act=ctVer]');await foto('libre')
-            await ev("()=>{window.R0=Math.random;Math.random=()=>.01}");await pg.click('[data-act=ctFirma]');await ev("()=>{Math.random=R0}");await foto('libre-si');k=await ev("()=>S.mc.pre");print('firmó',k)
+            await ev("()=>{window.R0=Math.random;Math.random=()=>.01}");await pg.click('[data-act=ctFirma]');await foto('libre-habla');await pg.click('[data-act=suCierra]');await ev("()=>{Math.random=R0}");print(await ev("()=>[S.mc.sl,S.mc.pr]"));await foto('libre-si');k=await ev("()=>S.mc.pre");print('firmó',k)
             await ev("()=>{const x=S.mc.pre[0],j=S.jug[x.t].find(q=>jk(q)===x.k);mrcAbrir(x.t,x.k);render()}");await foto('libre-ya')
         else: k=[]
         await ev("()=>{ui.mrcO=null;Object.assign(mrcQ(),{al:false,li:true,mas:true});ui.tab='mcMerc';render()}");await foto('filtro');print('libres en la lista',await ev("()=>[mrcBusca().length,mrcBusca().every(([j,t])=>ctLibre(t,j))]"))

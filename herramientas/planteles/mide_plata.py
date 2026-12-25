@@ -11,6 +11,7 @@ MERC=r"""()=>{const M=S.mc,R=[],r=mrcEstado();if(!mrcVentana().ab)return R;
  for(const[j,t]of C.slice(0,150)){if(n>=6)break;if(!S.jug[t].includes(j))continue;const mejores=mcL().filter(x=>x[2]===j[2]&&x[5]+(x[6]-x[5])*.5>=j[5]+(j[6]-j[5])*.5-.5).length;if(mejores>=ONCE[j[2]]+(j[2]==='P'?0:1))continue;
   if(mcL().length>=29){const p=mcL().filter(x=>x[11]!==S.year).sort((a,b)=>a[5]-b[5])[0];if(p)vende(p);if(mcL().length>=30)break;}
   const I=mrcInfo(t,j);if(I.no2)continue;const m=mrcRed(I.si);if(m>M.plata)continue;if(fpHay()&&fpCuenta(m,valorDe(j[5],j[5],27,S.teams[M.club])).p>FP_TOPE)continue;
+  if(typeof suAbre==='function'){ui.mrcO={t,k:jk(j),m};suAbre(ui.mrcO,j,m);const O=ui.mrcO,ok=!fpHay()||fpCuenta(m,suV(j,M.club),O.s-suRef(j)).p<=FP_TOPE;if(ok){for(let q=0;q<3&&suEs();q++)suCierra();if(O.r.t==='si'){n++;R.push(['c',j[0],j[5],edadJ(j),m,Math.round(O.s/1e5)/10]);}}ui.mrcO=null;continue;}
   if(Math.random()<I.q(m).p){mrcMover(j,t,M.club,m);n++;R.push(['c',j[0],j[5],edadJ(j),m]);}}
  return R}"""
 async def m():
@@ -29,7 +30,7 @@ async def m():
         R={'precios':await ev(PRECIOS),'F':[]};plata0=await ev("()=>S.mc.plata");print('arranca',plata0/1e6,flush=True)
         for i in range(N):
             t=[] if MO=='nada' else await ev(MERC)
-            x=await ev("""()=>{let n=0;const v=valorJug(S.mc.club),fp0=fpHay()?fpCuenta():null;let yaL=0,gr=0;while(!S.se.fin&&n++<400){if('%s'==='compra'&&typeof ctMitad==='function'&&!yaL&&ctMitad()){yaL=1;for(let i=0;i<3;i++){ctAviso();const o=CT_A&&CT_A.o;if(!o)break;ui.mrcO={t:o[0],k:o[1],m:1};ctFirma();CT_A=null;}ui.mrcO=null;gr=(S.mc.pre||[]).length;}if(S.mc.dec)decElige('mala');mcMejores();jugarFecha();for(const q in EC_INS)if(!ec().ob[q]&&ec().ins[q]<ecTope(q)&&S.mc.plata>ecCosto(q)*2&&(q!=='est'||ecQuieren(ec())>ecCap(ec())))ecObra(q);}
+            x=await ev("""()=>{let n=0;const v=valorJug(S.mc.club),fp0=fpHay()?fpCuenta():null;let yaL=0,gr=0;while(!S.se.fin&&n++<400){if('%s'==='compra'&&typeof ctMitad==='function'&&!yaL&&ctMitad()){yaL=1;for(let i=0;i<3;i++){ctAviso();const o=CT_A&&CT_A.o;if(!o)break;ui.mrcO={t:o[0],k:o[1],m:1};ctFirma();if(typeof suCierra==='function'&&suEs())suCierra();CT_A=null;}ui.mrcO=null;gr=(S.mc.pre||[]).length;}if(S.mc.dec)decElige('mala');mcMejores();jugarFecha();for(const q in EC_INS)if(!ec().ob[q]&&ec().ins[q]<ecTope(q)&&S.mc.plata>ecCosto(q)*2&&(q!=='est'||ecQuieren(ec())>ecCap(ec())))ecObra(q);}
               const e=ec(),s=ecSuma(e.an),fp=fpHay()?fpCuenta():null,h=S.mc.his[S.mc.his.length-1];const o={que:Object.values(S.mc.bq||{}).filter(b=>b.s===2).length,gr,y:S.year,pos:h&&h.pos,cop:h&&h.cop.length,lv:+fuerzaJ(S.jug[S.mc.club]).toFixed(1),v,ent:s[0],sal:s[1],plata:S.mc.plata,an:{...e.an},hin:+e.hin.toFixed(2),i0:e.i0,q:+(ecNivelV(S.mc.club)/e.vn).toFixed(2),ins:Object.values(e.ins).join('/'),fp:fp&&[Math.round(fp.p),Math.round(fp.en/1e6)],fp0:fp0&&Math.round(fp0.p),n90:S.jug[S.mc.club].filter(j=>j[5]>=90).length};
               S.mc.hasta=2099;S.mc.conf=80;S.mc.fuera=false;nuevaTemporada();ui.rev=null;o.idos=(S.mc.bqs||[]).length;o.dir=ec().di||0;o.pl0=S.mc.plata;return o}""".replace("'%s'","'"+MO+"'"))
             x['m']=t;R['F'].append(x);json.dump(R,open(O,'w'))

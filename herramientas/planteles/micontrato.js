@@ -31,7 +31,7 @@ const ctTx=(t,j,cl)=>`Contrato hasta ${ctFin(t,j)}${ctLibre(t,j)?', y no renueva
 /* lo que va a la derecha en vez de la oferta, cuando el club no lo vende o el jugador queda libre */
 function ctPanel(O,I,j,cl,caja){
   const M=S.mc,v=I.v;
-  if(ctPre(O.t,j))return caja('Queda libre','Ya firmó con vos','Llega gratis cuando empiece la próxima temporada.','');
+  if(ctPre(O.t,j))return caja('Queda libre','Ya firmó con vos','Llega cuando empiece la próxima temporada.','');
   if(ctLibre(O.t,j)&&ctMitad()&&!O.co&&!mcJ(O.k)&&!I.it.x&&!fpNo()){const m=ctPrima(v),f=m-M.plata,q=mrcQuiere(O.t,j,mrcCtx(),1.6);
     return caja('Queda libre a fin de año','No renueva con '+cl,`Puede firmar ahora y llegar gratis la próxima temporada. Pide una prima de ${ctPl(m)}${f>0?`, y te faltan ${ctPl(f)}`:''}. ${mrcVa(q.p)}.`,(mrcVentana().ab&&!I.no2?'<button class="btn" data-act="ctComprar">Comprarlo ya</button>':'')+`<button class="btn prim" data-act="ctFirma"${f>0?' disabled':''}>Firmar con él</button>`);}
   if(!mrcVentana().ab||I.no2||!I.cer)return'';

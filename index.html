@@ -1320,6 +1320,7 @@ button.mj-pu,button.mj-fl,.mj-nu button,.mj-op{cursor:pointer}.mj-op:disabled{op
 /* el nombre del filtro va adentro de la caja, arriba de lo elegido */
 .m2-p label{position:relative;min-width:0}.m2-p label span{position:absolute;left:12px;top:7px;font-size:11.5px;line-height:1;color:var(--texto2);pointer-events:none}
 .m2-p select{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;height:50px;padding:16px 26px 0 11px;border:1.5px solid var(--bd);border-radius:8px;font-weight:600;font-size:14px;text-overflow:ellipsis;color:var(--texto);background:var(--pan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A7B2C8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 9px center;cursor:pointer}.m2-p select.si{border-color:var(--texto)}.m2-p option{background:var(--panel);color:var(--texto)}
+.su-p{margin:0;font-size:14.5px;line-height:1.3;color:var(--texto2)}.su-p b{color:var(--texto)}.m2-rs.su-r{grid-template-columns:1fr}@media(min-width:1000px) and (min-height:600px){.su-p{font-size:16px;margin-bottom:14px}}@media(max-height:480px){.su-o .mrc-m button{height:44px}.su-o .mrc-cifra{font-size:38px}.su-o .m2-g{height:40px;margin-top:-3px}.su-o .m2-g>div{inset:14px 12px}.su-o .m2-g u{top:4px}.su-o .m2-rs{margin-bottom:6px}}
 /* en la ficha: si vendría y por qué */
 .m2-q{display:flex;align-items:baseline;gap:8px;margin:0;padding:0 16px 12px;font-size:13.5px;line-height:1.2;color:var(--texto2)}.m2-q b{flex:none;font:700 18px/1.1 var(--tit);color:var(--texto)}.m2-q.si b{color:var(--sube)}.m2-q.no b{color:var(--baja)}
 /* la oferta */
@@ -4803,11 +4804,10 @@ const ctCerrado=(t,j,fig,tit)=>{const T=S.teams[t];return(fig||tit&&j[5]>=88)&&T
 const ctMitad=()=>{const V=mrcVentana();return!S.se.fin&&S.se.fecha>0&&(V.ab||V.id==='b');};
 const ctPre=(t,j)=>(S.mc.pre||[]).some(x=>x.t===t&&x.k===jk(j));
 const ctPl=v=>plata(v).replace(/ /g,'\u00a0'); // la plata no se parte en dos renglones
-const ctPrima=v=>mrcRed(v*.3);
+const ctPrima=v=>mrcRed(v*.75/SU_CU); // cada cuota
 function ctFirma(){
   const O=ui.mrcO,j=mrcJ(O),M=S.mc;if(!j||!ctMitad()||!ctLibre(O.t,j)||ctPre(O.t,j)||mcJ(O.k)||fpNo())return;const v=valorJ(j,O.t),m=ctPrima(v),r=mrcEstado(),q=mrcVentana().id+'|'+O.t+'|'+O.k,it=r.int[q]=r.int[q]||{n:0};if(m>M.plata||it.x)return;
-  const Q=mrcQuiere(O.t,j,mrcCtx(),1.6);O.nu=1;
-  if(Math.random()<Q.p){(M.pre=M.pre||[]).push({k:O.k,t:O.t});canPlata('compras',-m,'Prima de '+j[0]);O.r={t:'lib'};}else{it.n=3;it.x=1;O.r={t:'nj',lib:1,tx:mrcMin(Q.con[0]||'Prefiere otro club')};}
+  suAbre(O,j,m,1);
   guardar();
 }
 // al empezar la temporada, antes del mercado de los demás
@@ -4820,9 +4820,9 @@ const ctTx=(t,j,cl)=>`Contrato hasta ${ctFin(t,j)}${ctLibre(t,j)?', y no renueva
 /* lo que va a la derecha en vez de la oferta, cuando el club no lo vende o el jugador queda libre */
 function ctPanel(O,I,j,cl,caja){
   const M=S.mc,v=I.v;
-  if(ctPre(O.t,j))return caja('Queda libre','Ya firmó con vos','Llega gratis cuando empiece la próxima temporada.','');
-  if(ctLibre(O.t,j)&&ctMitad()&&!O.co&&!mcJ(O.k)&&!I.it.x&&!fpNo()){const m=ctPrima(v),f=m-M.plata,q=mrcQuiere(O.t,j,mrcCtx(),1.6);
-    return caja('Queda libre a fin de año','No renueva con '+cl,`Puede firmar ahora y llegar gratis la próxima temporada. Pide una prima de ${ctPl(m)}${f>0?`, y te faltan ${ctPl(f)}`:''}. ${mrcVa(q.p)}.`,(mrcVentana().ab&&!I.no2?'<button class="btn" data-act="ctComprar">Comprarlo ya</button>':'')+`<button class="btn prim" data-act="ctFirma"${f>0?' disabled':''}>Firmar con él</button>`);}
+  if(ctPre(O.t,j))return caja('Queda libre','Ya firmó con vos','Llega cuando empiece la próxima temporada.','');
+  if(ctLibre(O.t,j)&&ctMitad()&&!O.co&&!mcJ(O.k)&&!I.it.x&&!fpNo()){const m=ctPrima(v),f=m-M.plata,q=mrcQuiere(O.t,j,mrcCtx());
+    return caja('Queda libre a fin de año','No renueva con '+cl,`Puede firmar ahora y llegar la próxima temporada. Al club no le pagás nada, pero la plata la pide él: una prima de ${ctPl(m*SU_CU)}, en ${SU_CU} cuotas de ${ctPl(m)}, y el sueldo. ${f>0?`Para la primera te faltan ${ctPl(f)}.`:mrcVa(q.p)+'.'}`,(mrcVentana().ab&&!I.no2?'<button class="btn" data-act="ctComprar">Comprarlo ya</button>':'')+`<button class="btn prim" data-act="ctFirma"${f>0?' disabled':''}>Hablar con él</button>`);}
   if(!mrcVentana().ab||I.no2||!I.cer)return'';
   if(!I.cl)return caja('Vale '+ctPl(v),cl+' no lo vende',`Es intocable y no tiene cláusula. Su contrato termina en ${ctFin(O.t,j)}.`,'');
   const f=I.cl-M.plata;return caja('Vale '+ctPl(v),cl+' no lo vende',`Se va solo si alguien paga la cláusula de ${ctPl(I.cl)}. ${f>0?`Te faltan ${ctPl(f)}.`:`Te quedarían ${ctPl(-f)}. ${mrcVa(I.p)}.`}`+(f>0?'':fpOferta()),`<button class="btn prim" data-act="ctClau"${f>0?' disabled':''}>Pagar la cláusula</button>`);
@@ -4838,12 +4838,74 @@ function ctAct(a,v,id){
   if(a==='ctFirma'){scrollTo(0,0);ctFirma();}else if(a==='ctComprar'){ui.mrcO.co=1;}else if(a==='ctClau'){const O=ui.mrcO,j=mrcJ(O),I=j&&mrcInfo(O.t,j);if(!I||!I.cl)return;O.m=I.cl;O.cla=1;mrcMandar();}
   else if(a==='ctVer'){ui.tab='mcMerc';ui.mrcV=false;mrcAbrir(id,v);}
 }
+/* ---------- los sueldos ----------
+   Lo que paga un club se reparte según el nivel de cada uno (suRef). Con el que fichás se arregla aparte, después de arreglar con el club:
+   S.mc.sl[clave] = [cuántas veces lo normal cobra, hasta qué año]; S.mc.pr[clave] = [cuota de la prima por año, hasta qué año, desde cuál]. El que ya estaba cobra lo normal. */
+const SU_P=.65,SU_E=1.15,SU_CU=5; // qué parte de los sueldos es de los jugadores (el resto es el personal), cuánto pesa ser figura, en cuántas cuotas se paga una prima
+const suV=(j,t)=>valorDe(j[5],j[5],27,S.teams[t]),suPe=(j,t)=>Math.pow(suV(j,t),SU_E),suSuma=t=>S.jug[t].reduce((s,j)=>s+suPe(j,t),0);
+// lo que pagan en otro club, y lo que cobra ahí uno de ellos. A los pibes todavía no les llegó el contrato grande
+const suClub=t=>(.5*valorJug(t)+2e5)*ecSue(t)*SU_P;
+const suCobra=(t,j)=>{const e=edadJ(j);return suClub(t)*suPe(j,t)/suSuma(t)*(e<=19?.45:e===20?.6:e===21?.75:e===22?.9:1);};
+// en tu club: cuánto es lo normal para él, contando que el plantel pasa a valer más
+function suRef(j){const c=S.mc.club,q=ecNivelV(c),v=suV(j,c),w=suPe(j,c),A=ecAnual();return A.base*Math.pow((q+v)/q,.75)*w/(suSuma(c)+w);}
+// cuánto más (o menos) que lo normal pagás en total, por lo que arreglaste con cada uno
+function suVeces(){const sl=S.mc.sl;if(!sl)return 1;let a=0,b=0;const c=S.mc.club;for(const j of S.jug[c]){const w=suPe(j,c),x=sl[jk(j)];b+=w;a+=w*(x&&x[1]>=S.year?x[0]:1);}return b?a/b:1;}
+const suPrimas=()=>Object.values(S.mc.pr||{}).reduce((s,x)=>s+(x[1]>=S.year&&x[2]<=S.year?x[0]:0),0);
+// los que ya no están no cobran más
+function suLimpia(){const M=S.mc;for(const o of[M.sl,M.pr])if(o)for(const k in o)if(o[k][1]<S.year||!mcJ(k)&&!(M.pre||[]).some(x=>x.k===k))delete o[k];}
+/* cuánto pide: el que viene en alza, más de lo que gana; el que baja o ya está grande acepta menos. piso: por menos que eso ni lo piensa */
+function suPide(t,j,li){
+  const e=edadJ(j),c=suCobra(t,j),m=suRef(j),L=(j[10]||[]).filter(r=>r[0]<S.year).slice(-2),cae=L.length&&Math.max(...L.map(r=>r[4]))-j[5]>=2,sube=e<=25&&(j[6]-j[5]>=4||L.length&&j[5]-L[0][4]>=3),lu=mrcLugar(S.jug[t],j)>0;
+  const fx=Math.max(0,Math.min(1,(e>=35?.9:e>=33?.7:e>=31?.4:e===30?.2:0)+(cae?.3:0)+(lu&&!sube?.2:0)-(sube?.2:0)));
+  let p=c>m?m*Math.pow(c/m,.6-.45*fx):Math.max(c*(1.15-.25*fx),m*(1-.25*fx));p*=(sube?1.1:1)*(li?1.25:1)*(.95+hash(jk(j)+S.year)%11/100);
+  p=mrcRed(p);return{p,c,m,fx,piso:p*(.92-.27*fx),
+    tx:fx>=.6?(e>=33?'A su edad ya no pide como antes. Con él se puede hablar':'No viene en su mejor momento. Con él se puede hablar'):li?'Llega libre, así que la plata la quiere para él':sube?'Viene creciendo y lo sabe':c>m*1.15?'Resigna plata para venir, pero hasta ahí':p>=c*1.1?'Quiere ganar más que ahora':'Pide parecido a lo que gana'};
+}
+const suEs=()=>!!(ui.mrcO&&ui.mrcO.r&&ui.mrcO.r.t==='habla');
+// lo que dice él según lo que le ofrecés
+function suDice(O,j){const g=O.s/O.pi,p=mrcQuiere(O.t,j,mrcCtx()).p;if(!p||O.s<O.piso)return 0;return g>=1?Math.min(.97,p+(O.r.lib?.08:0)+Math.min(.25,.32*Math.log2(g))):p*(.3+.7*(O.s-O.piso)/Math.max(1,O.pi-O.piso));}
+function suAbre(O,j,m,li){
+  const x=suPide(O.t,j,li);O.m=m;O.pi=x.p;O.s=x.p;O.piso=x.piso;O.dc=x;O.va=2;O.nu=1;O.r={t:'habla',lib:li};
+}
+function suCierra(){
+  const O=ui.mrcO,j=mrcJ(O),M=S.mc;if(!suEs()||!j||!(O.r.lib?ctMitad():mrcVentana().ab)||O.m>M.plata)return;
+  const p=suDice(O,j),q=mrcQuiere(O.t,j,mrcCtx()),r=mrcEstado(),k=O.k,kk=mrcVentana().id+'|'+O.t+'|'+k,it=r.int[kk]=r.int[kk]||{n:0},ve=O.s/suRef(j);O.nu=1;
+  if(Math.random()<p){
+    (M.sl=M.sl||{})[k]=[Math.round(ve*100)/100,S.year+3+(O.r.lib?1:0)];
+    if(O.r.lib){(M.pre=M.pre||[]).push({k,t:O.t});(M.pr=M.pr||{})[k]=[O.m,S.year+SU_CU-1,S.year+1];canPlata('compras',-O.m,'Prima de '+j[0]);O.r={t:'lib'};}
+    else{O.r={t:'si',de:O.t,j:j.slice(),n:mcL().filter(x=>x[2]===j[2]).length+1};mrcMover(j,O.t,M.club,O.m);O.r.j[1]=j[1];}
+    guardar();return;
+  }
+  // por plata se vuelve a hablar; si lo que no le gusta es el club, no
+  if(O.s<O.pi&&O.va>0){O.va--;O.r.no=O.s<O.piso?'Por esa plata ni lo piensa':'Le parece poco';const p0=O.pi;if(O.s>=O.piso)O.pi=Math.min(p0,Math.max(O.s+mrcPasoDe(O.s),mrcRed(O.pi-(O.pi-O.s)*.4)));O.r.ig=O.pi===p0;guardar();return;}
+  it.n=3;it.x=1;O.r={t:'nj',lib:O.r.lib,tx:O.s<O.pi?'quería cobrar más':mrcMin(q.con[0]||'Prefiere quedarse')};guardar();
+}
+const suTope=O=>O.pi*1.7,suR=O=>({P:suTope(O),pos:m=>m/suTope(O),m:x=>x*suTope(O)});
+const suPlantel=(O,j)=>{const A=ecAnual(),c=S.mc.club,q=ecNivelV(c);return-A.sueldos+A.base*suVeces()*(Math.pow((q+suV(j,c))/q,.75)-1)+(O.s-suRef(j))+(O.r.lib?O.m:0);};
+function suPie(O,j){const f=O.m-S.mc.plata,c=fpHay()?fpCuenta(O.r.lib?0:O.m,suV(j,S.mc.club),O.s-suRef(j)+(O.r.lib?O.m:0)):null;
+  return f>0?`<span class="bj">No te alcanza: te faltan <b>${ctPl(f)}</b></span>`:`Pagarías <b>${ctPl(suPlantel(O,j))}</b> por año en jugadores`+(c&&c.p>FP_TOPE?`<span class="fp-of">Tu plantel pasaría a costar el ${fpPc(Math.max(FP_TOPE+1,c.p))}. El límite es ${FP_TOPE} %</span>`:'');}
+const suBarra=(O,j)=>{const p=suDice(O,j);return`<div class="m2-r"><p><span>Él <b>${p?(p>=.8?'acepta contento':p>=.5?'aceptaría':p>=.25?'lo duda':'no se convence'):'dice que no'}</b></span><em class="num">${mrcPc(p)}</em></p><i><u style="width:${p*100}%"></u></i></div>`;};
+function suVista(O,j,L,nu){
+  const G=suR(O),x=G.pos(O.s)*100,a=G.pos(O.piso)*100,b=G.pos(O.pi)*100,ap=esc(apellidoJ(j[0],j[3])),X=O.dc;
+  const dice=O.r.no?`${O.r.no}. ${O.va?'':'Es la última. '}${O.r.ig?'No baja de':'Ahora pide'} <b>${ctPl(O.pi)}</b>.`:`Pide <b>${ctPl(O.pi)}</b> por año. ${X.tx}.`;
+  return`<div class="mrc-of">${L}<section class="mc-p mrc-o m2-o su-o${nu}"><h2>${O.r.lib?`Hablás con ${ap}`:`El club aceptó, falta ${ap}`}</h2><span class="m2-v">Hoy cobra ${ctPl(mrcRed(X.c))}</span><p class="su-p">${dice}</p>
+<div class="mrc-m"><button data-act="mrcPaso" data-v="-1" aria-label="Ofrecer menos">−</button><div class="mrc-cifra num" aria-live="polite">${plata(O.s)}</div><button data-act="mrcPaso" data-v="1" aria-label="Ofrecer más"${O.s>=G.P?' disabled':''}>+</button></div>
+<div class="m2-g"><div><i style="left:0;width:${a}%"></i><i style="left:${a}%;width:${b-a}%"></i><i style="left:${b}%;right:0"></i></div><u style="--x:${x/100}"></u><input type="range" min="0" max="1000" value="${Math.round(x*10)}" data-ch="mrcR" aria-label="Sueldo por año" aria-valuetext="${plata(O.s)}"></div>
+<div class="m2-rs su-r">${suBarra(O,j)}</div>
+<div class="mrc-pie"><p><span id="mrcQ">${suPie(O,j)}</span></p><button class="btn prim" data-act="suCierra"${O.m>S.mc.plata?' disabled':''}>Cerrar con él</button></div></section></div>`;
+}
+function suMonto(m){
+  const O=ui.mrcO,j=mrcJ(O);if(!j||!$('.su-o'))return;const G=suR(O),p=mrcPasoDe(m);O.s=Math.max(1e3,Math.min(G.P,Math.round(m/p)*p));const x=G.pos(O.s);
+  $('.mrc-cifra').textContent=plata(O.s);$('.m2-g u').style.setProperty('--x',x);const g=$('.m2-g input');g.value=Math.round(x*1000);g.setAttribute('aria-valuetext',plata(O.s));
+  const n=$('.su-r'),V=document.createElement('div');V.innerHTML=suBarra(O,j);n.querySelector('p').innerHTML=V.querySelector('p').innerHTML;n.querySelector('u').style.width=V.querySelector('u').style.width;
+  $('#mrcQ').innerHTML=suPie(O,j);$('.mrc-m button:first-child').disabled=O.s<=1e3;$('.mrc-m button:last-child').disabled=O.s>=G.P;
+}
 /* --- qué dice el club y qué dice el jugador --- */
 function mrcInfo(t,j){
   const T=S.teams[t],Y=S.teams[S.mc.club],L=S.jug[t],k=jk(j),e=edadJ(j),v=valorJ(j,t),r=mrcEstado(),it=mrcInt(t,k),pos=L.filter(x=>x[2]===j[2]&&x[5]>j[5]).length,O=ONCE[j[2]],fig=L.filter(x=>x[5]>j[5]).length<2,cla=!!clasicoNombre(t,S.mc.club);
   let f=1+(fig?.22:0)+(pos<O?.14:pos>=O*2?-.2:0)+Math.max(-.2,Math.min(.28,(j[5]-T.lv)*.03))+(e<=23&&j[6]-j[5]>=6?.12:0)-(e>=32?.25:e>=30?.1:0)+(L.length<=20?.15:0)+(cla?.35:0)+(T.lv>Y.lv+8?.08:0);
   f*=.95+(hash(t+k+S.year)%11)/100;const li=ctLibre(t,j),cer=!li&&ctCerrado(t,j,fig,pos<O),cl=ctCl(t,j,v,fig);if(li)f*=.62;let no=v*f*.76,si=v*f*1.14;if(it.pide)si=Math.min(si,it.pide);if(cer){si=cl||v*99;no=si*.9999;}else if(cl&&si>cl)si=cl;if(no>=si)no=si*.9;
-  const c=mrcCtx(),q=m=>mrcQuiere(t,j,c,m/v),q1=q(v),M=c.L,mio=M.filter(x=>x[2]===j[2]&&x[5]>=j[5]).length,w=mrcQuedan(t,j);
+  const c=mrcCtx(),q=()=>mrcQuiere(t,j,c),q1=q(v),M=c.L,mio=M.filter(x=>x[2]===j[2]&&x[5]>=j[5]).length,w=mrcQuedan(t,j);
   const no2=fpNo()?fpNoTx():r.fue[k]?'Se fue de tu club este año. Podés volver a buscarlo el año que viene.':mcJ(k)?`Ya tenés un ${esc(j[0])} de la misma edad.`:w==='jug'?`${esc(nombre(t))} no lo vende: se quedaría con muy pocos jugadores.`:w==='arq'?`${esc(nombre(t))} no lo vende: se quedaría sin arqueros.`:M.length>=30?'Tu plantel está completo: tenés 30 jugadores. Vendé a uno para hacerle lugar.':it.n>=3?(it.x?'No quiere venir. Probá en el próximo mercado.':'Ya hiciste 3 ofertas por él. Probá en el próximo mercado.'):'';
   return{v,no,si,it,no2,cer,cl,mio,q,p:q1.p,dice:mrcVa(q1.p)+': '+mrcMin(mrcMot(q1)),porque:fig?'es una de sus figuras':e<=23&&j[6]-j[5]>=6?'le ven mucho futuro':pos<O?'es titular':'',
     club:m=>m>=si?1:m>no?Math.max(.02,Math.pow((m-no)/(si-no),2)*.7):0};
@@ -4853,6 +4915,7 @@ const mrcTope=()=>{const x=S.mc.plata,p=mrcPasoDe(x);return Math.floor(x/p)*p;};
 const mrcCabe=m=>Math.max(1e3,Math.min(mrcTope(),mrcRed(m)));
 // la regla: los primeros dos tercios van parejos hasta un poco más de lo que piden; el resto se estira hasta toda tu plata
 function mrcRegla(I){
+  if(suEs())return suR(ui.mrcO);
   const A=Math.max(I.si*1.35,I.v*1.5),P=mrcTope(),k=P>A*1.15?.68:1;
   return{P,pos:m=>m<=A?m/A*k:k<1?k+(1-k)*Math.log(m/A)/Math.log(P/A):1,m:x=>x<=k?x/k*A:A*Math.pow(P/A,(x-k)/(1-k))};
 }
@@ -4862,7 +4925,7 @@ function mrcMandar(pagar){
   const r=mrcEstado(),q=mrcVentana().id+'|'+O.t+'|'+O.k,it=r.int[q]=r.int[q]||{n:0};it.n++;O.nu=1;
   const x=(m-I.no)/(I.si-I.no),z=Math.random(),Q=I.q(m);
   if(m>=I.si||(x>0&&z<x*x*.7)){
-    if(Math.random()<Q.p){O.r={t:'si',de:O.t,j:j.slice(),n:mcL().filter(x=>x[2]===j[2]).length+1};mrcMover(j,O.t,M.club,m);O.r.j[1]=j[1];return;}
+    if(Q.p){it.n--;it.pide=m;suAbre(O,j,m);guardar();return;} // si te vas sin cerrar, el club mantiene el precio
     it.n=3;it.x=1;O.r={t:'nj',tx:mrcMin(Q.con[0]||'Prefiere quedarse')};}
   else if(x>0&&z<.88){it.pide=Math.max(mrcRed(m)+mrcPasoDe(m),mrcRed(I.si*(.9+Math.random()*.1)));O.r={t:'pide',m:it.pide};}
   else O.r={t:'no',tx:x>0?'Lo pensaron y no los convenció':'Les pareció poco'+(I.porque?': '+I.porque:'')};
@@ -4873,22 +4936,24 @@ const mrcDicen=(I,m)=>{const c=I.club(m),q=I.q(m).p,f=(a,b,p)=>`<div class="m2-r
 const mrcMotivos=q=>[...q.fav.slice(0,q.p>=MRC_VI||!q.con.length?2:1).map(x=>['mas',x]),...q.con.slice(0,q.p>=MRC_VI&&q.fav.length?1:2).map(x=>['men',x])].slice(0,3).map(([k,x])=>`<li class="${k}">${x}</li>`).join('');
 // mueve la oferta sin volver a dibujar la pantalla
 function mrcMonto(m){
+  if(suEs())return suMonto(m);
   const O=ui.mrcO,j=mrcJ(O);if(!j||!$('.m2-g'))return;const I=mrcInfo(O.t,j),R=mrcRegla(I),q=S.mc.plata-(O.m=mrcCabe(m)),x=R.pos(O.m)*100;
   $('.mrc-cifra').textContent=plata(O.m);$('.m2-g u').style.setProperty('--x',x/100);const g=$('.m2-g input');g.value=Math.round(x*10);g.setAttribute('aria-valuetext',plata(O.m));
   const N=[...$('.m2-rs').children],V=document.createElement('div');V.innerHTML=mrcDicen(I,O.m);[...V.children].forEach((n,i)=>{N[i].querySelector('p').innerHTML=n.querySelector('p').innerHTML;N[i].querySelector('u').style.width=n.querySelector('u').style.width;});
   $('.m2-mo').innerHTML=mrcMotivos(I.q(O.m));$('#mrcQ').innerHTML=mrcTeQuedan(q);$('[data-act=mrcMandar]').disabled=q<0;$('.mrc-m button:first-child').disabled=O.m<=1e3;$('.mrc-m button:last-child').disabled=O.m>=R.P;
 }
-function mrcPaso(d){const O=ui.mrcO;mrcMonto(O.m+d*mrcPasoDe(d<0?O.m-1:O.m));}
+function mrcPaso(d){const O=ui.mrcO;if(suEs())return suMonto(O.s+d*mrcPasoDe(d<0?O.s-1:O.s));mrcMonto(O.m+d*mrcPasoDe(d<0?O.m-1:O.m));}
 function vMrcOferta(){
   const O=ui.mrcO,R=O.r,ya=R&&R.t==='si',j=ya?R.j:mrcJ(O),V=mrcVentana(),M=S.mc,nu=O.nu?' mrc-ap':'';O.nu=0;
   const izq=(t,tx)=>`<section class="mc-p mrc-j"><div class="mrc-q">${camiseta(t,j[1]||'',j[2]==='P',72)}<div><b>${esc(j[0])}</b><button class="mrc-c" data-act="equipo" data-id="${t}">${dot(t)}<span>${esc(nombre(t))}</span></button></div></div><div class="mrc-d"><div><b>${edadJ(j)}</b><span>años</span></div><div><b>${j[5]}</b><span>nivel</span></div><div><b>${teTx(j,t)}</b><span>puede llegar</span></div></div>${tx}</section>`,de=`${puTx(j)}${NACION[j[3]]?', de '+esc(NACION[j[3]]):''}.`;
-  if(ya)return`<div class="mrc-of">${izq(M.club,`<p>${de} Ahora tenés ${R.n} ${R.n===1?PUESTO[j[2]].toLowerCase():PUESTOS.find(p=>p[0]===j[2])[1].toLowerCase()}.</p>`)}<section class="mc-p mrc-r${nu}"><h2>Pase cerrado</h2><b class="mrc-g">${esc(apellidoJ(j[0],j[3]))} es de ${esc(nombre(M.club))}</b><p>Lo compraste en ${plata(O.m)}. Te quedan ${plata(M.plata)} para fichar.</p><div class="mrc-bs"><button class="btn" data-act="tab" data-v="mcEq">Ver el equipo</button><button class="btn prim" data-act="mrcVolver">Seguir buscando</button></div></section></div>`;
+  if(ya)return`<div class="mrc-of">${izq(M.club,`<p>${de} Ahora tenés ${R.n} ${R.n===1?PUESTO[j[2]].toLowerCase():PUESTOS.find(p=>p[0]===j[2])[1].toLowerCase()}.</p>`)}<section class="mc-p mrc-r${nu}"><h2>Pase cerrado</h2><b class="mrc-g">${esc(apellidoJ(j[0],j[3]))} es de ${esc(nombre(M.club))}</b><p>Lo compraste en ${ctPl(O.m)} y va a cobrar ${ctPl(O.s)} por año. Te quedan ${ctPl(Math.max(0,M.plata))} para fichar.</p><div class="mrc-bs"><button class="btn" data-act="tab" data-v="mcEq">Ver el equipo</button><button class="btn prim" data-act="mrcVolver">Seguir buscando</button></div></section></div>`;
   const I=mrcInfo(O.t,j),pl=PUESTOS.find(p=>p[0]===j[2])[1].toLowerCase(),n=mcL().filter(x=>x[2]===j[2]).length,qd=3-I.it.n;if(!R)O.m=mrcCabe(O.m);
   const L=izq(O.t,`<p>${de} ${n===1?`Tenés un solo ${PUESTO[j[2]].toLowerCase()}`:`Tenés ${n} ${pl}`} y él sería ${I.mio?`el ${I.mio+1}.º`:'el mejor'}. ${ctTx(O.t,j,I.cer?0:I.cl)}</p>${I.it.x?'<ul class="m2-mo"><li class="men">Ya dijo que no</li></ul>':`<ul class="m2-mo">${mrcMotivos(I.q(O.m))}</ul>`}`);
   const intentos=qd>0?`Te ${qd===1?'queda 1 oferta':`quedan ${qd} ofertas`} por él.`:'No podés hacer más ofertas por él en este mercado.';
   const caja=(h,g,p,b)=>`<div class="mrc-of">${L}<section class="mc-p mrc-r${nu}"><h2>${h}</h2><b class="mrc-g">${g}</b><p>${p}</p><div class="mrc-bs">${b}</div></section></div>`,otra=(t,c='btn prim')=>`<button class="${c}" data-act="mrcOtra">${t}</button>`,volver='<button class="btn" data-act="mrcVolver">Buscar a otro</button>',cl=esc(nombre(O.t));
   if(R&&R.t==='no')return caja(`Ofreciste ${plata(O.m)}`,`${cl} dijo que no`,`${R.tx}. ${intentos}`,tiOferta()+volver+(qd>0?otra('Mejorar la oferta'):''));
-  if(R&&R.t==='lib')return caja('Queda libre',`${esc(apellidoJ(j[0],j[3]))} firmó con vos`,`Llega gratis cuando empiece la próxima temporada. Te quedan ${ctPl(Math.max(0,M.plata))} para fichar.`,'<button class="btn prim" data-act="mrcVolver">Seguir buscando</button>');
+  if(R&&R.t==='habla')return suVista(O,j,L,nu);
+  if(R&&R.t==='lib')return caja('Queda libre',`${esc(apellidoJ(j[0],j[3]))} firmó con vos`,`Llega cuando empiece la próxima temporada y va a cobrar ${ctPl(O.s)} por año, más ${ctPl(O.m)} de prima. Te quedan ${ctPl(Math.max(0,M.plata))} para fichar.`,'<button class="btn prim" data-act="mrcVolver">Seguir buscando</button>');
   if(R&&R.t==='nj')return caja(R.lib?'Queda libre a fin de año':O.cla?`Pusiste la cláusula: ${plata(O.m)}`:`${cl} aceptó ${plata(O.m)}`,R.lib?'No quiere venir':'Pero él no quiere venir',`Lo que no lo convence: ${R.tx}. Podés volver a probar en el próximo mercado.`,tiOferta()+volver);
   if(R&&R.t==='pide'){const al=R.m<=M.plata;return caja(`Ofreciste ${plata(O.m)}`,`${cl} pide ${plata(R.m)}`,(al?`Si lo pagás, te quedan ${plata(M.plata-R.m)}. `:`No te alcanza: te faltan ${plata(R.m-M.plata)}. `)+intentos,volver+(qd>0?otra('Ofrecer otra cosa','btn')+(al?`<button class="btn prim" data-act="mrcPagar">Pagar ${plata(R.m)}</button>`:''):''));}
   const ctP=ctPanel(O,I,j,cl,caja);if(ctP)return ctP;
@@ -4973,7 +5038,7 @@ function vMrcVender(){
 function mrcVt(k){const M=S.mc,i=M.vt.indexOf(k);if(i>=0)M.vt.splice(i,1);else{M.vt.push(k);mrcOfrecidos(k);}guardar();}
 /* --- los botones --- */
 // en el mercado y al responder, arriba no va "Jugar": va Vender o Volver
-function mrcTop(h){const r=ui.tab==='mcSem'&&ui.mrcR,m=ui.tab==='mcMerc';if(S.se.fin||!(r||m))return h;const ya=m?ui.mrcO&&ui.mrcO.r:r.r;return h.replace(/<div class="acciones">[\s\S]*?<\/div>/,ya?'':`<div class="acciones"><button class="btn" data-act="${m&&!ui.mrcO&&!ui.mrcV?'mrcVender':'mrcVolver'}">${m&&!ui.mrcO&&!ui.mrcV?'Vender':'Volver'}</button></div>`);}
+function mrcTop(h){const r=ui.tab==='mcSem'&&ui.mrcR,m=ui.tab==='mcMerc';if(S.se.fin||!(r||m))return h;const ya=m?ui.mrcO&&ui.mrcO.r&&!suEs():r.r;return h.replace(/<div class="acciones">[\s\S]*?<\/div>/,ya?'':`<div class="acciones"><button class="btn" data-act="${m&&!ui.mrcO&&!ui.mrcV?'mrcVender':'mrcVolver'}">${m&&!ui.mrcO&&!ui.mrcV?'Vender':'Volver'}</button></div>`);}
 function mrcVolver(){const y=ui.mrcO?ui.mrcY:0;if(ui.tab==='mcSem')ui.mrcR=null;else if(ui.mrcO)ui.mrcO=null;else ui.mrcV=false;render();scrollTo(0,y||0);}
 function mrcAct(a,v,id){ // devuelve true si hay que volver a dibujar
   const q=mrcQ();
@@ -5071,7 +5136,7 @@ function bqFila(){
     hin (hinchada: 1 al llegar, cambia cada año con los resultados), rend (cómo te fue el año pasado, para los sponsors), su (qué parte de i0 son los sueldos), ra (racha),
     ins (nivel de cada instalación), in0 (el nivel al llegar), ob (obras: cuántas fechas les faltan), an (lo del año por rubro),
     cp (copas: lo que vale cada una y hasta dónde cobraste), ge (gente de cada partido de local: [suma, partidos]), ul (lo último que se movió), his}. */
-const RUBROS={entradas:'Entradas',socios:'Socios',tele:'Televisión',spon:'Sponsors',premios:'Premios',ventas:'Ventas',sueldos:'Sueldos',mant:'Mantenimiento',viajes:'Viajes',cantera:'Cantera',compras:'Fichajes',obras:'Obras',multas:'Multas',directiva:'Directiva',inversor:'Inversor'};
+const RUBROS={entradas:'Entradas',socios:'Socios',tele:'Televisión',spon:'Sponsors',premios:'Premios',ventas:'Ventas',sueldos:'Jugadores',personal:'Personal del club',mant:'Mantenimiento',viajes:'Viajes',cantera:'Cantera',compras:'Fichajes',obras:'Obras',multas:'Multas',directiva:'Directiva',inversor:'Inversor'};
 // cada instalación: [nombre, qué cambia, cuánto cuesta, fechas que tarda]
 const EC_INS={est:['Estadio','Va más gente',1.3,12],pre:['Predio de entrenamiento','Los jugadores mejoran más',1,8],can:['Cantera','Suben mejores juveniles',1,8],med:['Cuerpo médico','Menos lesiones',.6,5],fis:['Preparación física','Se cansan menos',.7,5]};
 const EC_NIV=[0,.06,.1,.16,.26]; // lo que cuesta pasar del nivel n al siguiente, en años de lo que mueve el club
@@ -5108,8 +5173,8 @@ const ecHinT=()=>ecEntre(1.35*Math.pow(ecGig(),.6),1.35,25),ecGuarda=()=>ecEntre
 function ecAnual(){
   const e=ec(),T=S.teams[S.mc.club],[pe,ps,pt]=ecRep(T),I=e.i0,B=e.lb0*(.5+.5*I/e.lb0),q=ecEntre(ecNivelV(S.mc.club)/e.vn,.15,8),x=ecX(e),obra=Object.keys(EC_INS).reduce((s,k)=>s+(k==='est'?0:e.ins[k]-e.in0[k]),0),ca=ecCap(e)/EC_CAP[e.in0.est-1],hi=Math.min(e.hin,ca*1.6);
   const socios=I*ps*hi,tele=pt*B*ecLb(e),spon=I*Math.max(.12,.94-pe-ps-pt*B/I)*e.rend*Math.sqrt(e.hin)*Math.pow(x,.4)*Math.sqrt(q);
-  return{socios,tele,spon,
-    sueldos:-Math.max(I*e.su*Math.pow(q,.75)*Math.pow(x,.3),.55*(socios+tele+spon+e.nh*ecVan(e)*ecEntrada(e))),mant:-I*(.115+.03*ca+.008*obra)};
+  const su=Math.max(I*e.su*Math.pow(q,.75)*Math.pow(x,.3),.55*(socios+tele+spon+e.nh*ecVan(e)*ecEntrada(e))),base=su*SU_P,r={socios,tele,spon,sueldos:-(base*suVeces()+suPrimas()),personal:-su*(1-SU_P),mant:-I*(.115+.03*ca+.008*obra)};
+  Object.defineProperty(r,'base',{value:base});return r;
 }
 const ecCap=(e,mas=0)=>EC_CAP[Math.min(20,e.ins.est+mas)-1];
 // los que quieren ir: la hinchada, y un poco más si la cancha es nueva
@@ -5159,7 +5224,7 @@ function ecDeuda(){
   M.of=[];
 }
 function ecNueva(){
-  let e=ec();const t=S.mc.club,l=mcLiga();
+  let e=ec();const t=S.mc.club,l=mcLiga();suLimpia();
   if(e.y===S.year)e=S.mcEco[t]=ecNace(t,e); // club nuevo: pudo nacer en medio del mercado, antes de armar las copas
   else{const en=['entradas','socios','tele','spon','premios'].reduce((s,k)=>s+(e.an[k]||0),0),so=S.mc.plata-en*ecGuarda();e.di=0;if(so>en*.02){e.di=Math.round(so*.8);mcMover('directiva',-e.di,'La directiva se quedó con parte de lo que sobró');}
     const[a,b]=ecSuma(e.an);e.his.unshift([e.y,a,b,S.mc.plata]);e.his.length=Math.min(8,e.his.length);e.nt=[fpNeto(e),...(e.nt||[])].slice(0,2);e.pz=e.an.premios||0;}
@@ -5186,7 +5251,7 @@ const ecFe=n=>`${n} ${n===1?'fecha':'fechas'}`,ecBar=n=>`<i class="ec-niv" role=
 function ecAvisos(){const m=S.mc,e=ec(),o=[fpAviso()].filter(Boolean);
   if(m.plata<0&&!rtAnda('fun'))o.push(`<div class="mc-f"><span>El club debe ${plata(-m.plata)}<small>Si termina el año así, la directiva vende a alguien</small></span><button class="btn" data-act="ecVer" data-v="cuentas">Ver las cuentas</button></div>`);
   if(e.di>0&&S.se.fecha===0&&!S.se.fin)o.push(`<div class="mc-f"><span>La directiva se quedó con ${plata(e.di)}<small>Te dejan ${plata(Math.max(0,m.plata))} para la temporada</small></span></div>`);
-  const li=S.mc.lib&&S.se.fecha===0&&!S.se.fin?S.mc.lib:[];if(li.length)o.push(`<div class="mc-f"><span>${li.length>1?`Llegaron gratis ${li.length} jugadores`:`Llegó gratis ${esc(li[0].split('|')[0])}`}<small>${li.length>1?li.map(k=>esc(apellidoJ(k.split('|')[0]))).join(', '):'Se le había terminado el contrato'}</small></span></div>`);
+  const li=S.mc.lib&&S.se.fecha===0&&!S.se.fin?S.mc.lib:[];if(li.length)o.push(`<div class="mc-f"><span>${li.length>1?`Llegaron ${li.length} jugadores libres`:`Llegó ${esc(li[0].split('|')[0])}`}<small>${li.length>1?li.map(k=>esc(apellidoJ(k.split('|')[0]))).join(', '):'Se le había terminado el contrato'}</small></span></div>`);
   const ctA=ctAviso();if(ctA)o.push(ctA);
   if(e.vd&&e.vd.length&&S.se.fecha===0)for(const[n,t,v]of e.vd.slice(0,2))o.push(`<div class="mc-f"><span>La directiva vendió a ${esc(n)}<small>${esc(nombre(t))} pagó ${plata(v)}: el club tenía deudas</small></span></div>`);
   if(e.lista)o.push(`<div class="mc-f"><span>Terminó la obra: ${e.lista==='est'?`ahora entran ${ecMil(ecCap(e))} personas`:`${EC_INS[e.lista][0].toLowerCase()}, nivel ${e.ins[e.lista]}`}</span></div>`);return o;}
@@ -5202,7 +5267,7 @@ function vEcIns(){
 <section class="mc-p ec-det"><h2>${es&&I.estadio&&ecEsc(n)===ecEsc(e.in0.est)?esc(I.estadio):es?EC_ESC[ecEsc(n)]:t}</h2>${est}<div class="ec-pie">${pie}</div></section></div>`;
 }
 function vEcCuentas(){
-  const m=S.mc,e=ec(),an=e.an,[a,b]=ecSuma(an),mx=Math.max(a,b,1),fijos=[['entradas','socios','tele','spon','premios'],['sueldos','mant','viajes']],K=[[],[]];
+  const m=S.mc,e=ec(),an=e.an,[a,b]=ecSuma(an),mx=Math.max(a,b,1),fijos=[['entradas','socios','tele','spon','premios'],['sueldos','personal','mant','viajes']],K=[[],[]];
   for(const r of new Set([...fijos.flat(),...Object.keys(an)])){const v=an[r]||0,q=v?(v>0?0:1):fijos[0].includes(r)?0:1;K[q].push([RUBROS[r]||r,Math.abs(v)]);}
   const tope=Math.max(1,...K.flat().map(x=>x[1])),lista=(L,c)=>L.sort((p,q)=>q[1]-p[1]).map(([n,v])=>`<div class="ec-r"><span>${esc(n)}</span><i><u class="${c}" style="width:${v?Math.max(2,v/tope*100):0}%"></u></i><b class="num">${v?plata(v):'0'}</b></div>`).join(''),fin=ecFinal();
   return`<div class="ec-cu"><section class="ec-an"><h2>${S.se.fin?'Terminó':'En lo que va de'} ${S.se.fin?'la '+S.se.year:S.se.year}</h2><b class="ec-g ${a<b?'bj':a>b?'sb':''}">${a>b?'+':''}${ecP(a-b)}</b><div class="ec-2"><span>Entró</span><i><u class="en" style="width:${a/mx*100}%"></u></i><b class="num">${ecP(a)}</b><span>Salió</span><i><u class="sa" style="width:${b/mx*100}%"></u></i><b class="num">${ecP(b)}</b></div><p>${S.se.fin?`Quedaron <b>${ecP(m.plata)}</b> en la caja.`:`Si sigue así, terminás el año ${fin<0?`debiendo <b>${plata(-fin)}</b>. Hay que vender a alguien`:`con <b>${ecP(fin)}</b>`}.`}</p></section>
@@ -5216,13 +5281,13 @@ const vEcClub=()=>{if(ui.ecV==='fp'&&!fpHay())ui.ecV='club';return`<div class="e
    Cuesta: los sueldos de un año y lo que se gastó de más en pases, repartido en tres años. Se revisa al terminar la temporada:
    e.fp cuenta los años seguidos pasado. 1: aviso y multa. 2: no se ficha hasta volver al límite. 3: además, un año sin copas
    internacionales (S.mc.fpv={t (club), y (año)}, lo mira clasificados). e.nt: lo gastado en pases los dos años de antes; e.pz: los premios del año pasado. */
-const FP_TOPE=70,FP_PARTE=.78; // de los sueldos del club, la parte de los jugadores y el técnico
+const FP_TOPE=70,FP_PARTE=1.2; // los sueldos de los jugadores, y un poco más por el técnico y los agentes
 const fpHay=()=>{const l=S.jug&&S.mc&&mcLiga(),p=l&&S.teams[S.mc.club].p;return!!l&&l.tier===1&&(contClub(p)==='E'||p==='BRA');};
 const fpNeto=e=>-((e.an.compras||0)+(e.an.ventas||0));
 // mas: lo que se está por pagar; suma: lo que sube el valor del plantel con ese jugador
-function fpCuenta(mas=0,suma=0){
+function fpCuenta(mas=0,suma=0,sue=0){
   const e=ec(),A=ecAnual(),l=mcLiga(),q=ecNivelV(S.mc.club),pz=Math.max(e.an.premios||0,e.pz==null?ecPremioLiga(e,Math.min(S.mc.pide.pos,l.teams.length),l.teams.length):e.pz);
-  const neto=(fpNeto(e)+mas+(e.nt||[]).reduce((a,b)=>a+b,0))/3,su=-A.sueldos*FP_PARTE*Math.pow((q+suma)/q,.75),en=A.socios+A.tele+A.spon+e.nh*ecVan(e)*ecEntrada(e)+pz+Math.max(0,-neto),fi=Math.max(0,neto);
+  const neto=(fpNeto(e)+mas+(e.nt||[]).reduce((a,b)=>a+b,0))/3,su=(-A.sueldos*Math.pow((q+suma)/q,.75)+sue)*FP_PARTE,en=A.socios+A.tele+A.spon+e.nh*ecVan(e)*ecEntrada(e)+pz+Math.max(0,-neto),fi=Math.max(0,neto);
   return{en,su,fi,p:(su+fi)/en*100,ps:Math.round(su/en*100),pf:Math.round(fi/en*100),libre:en*FP_TOPE/100-su-fi};
 }
 // al terminar la temporada
@@ -7973,6 +8038,7 @@ document.addEventListener('click',e=>{
   if(/^mj[A-Z]/.test(a)){if(mjAct(a,v))render();return;}
   if(/^rt[A-Z]/.test(a)){if(rtAct(a,v))render();return;}
   if(/^(pf|cf)[A-Z]/.test(a)){if(pfAct(a,v,id))render();return;}
+  if(a==='suCierra'){scrollTo(0,0);suCierra();render();return;}
   if(/^ct[A-Z]/.test(a)){ctAct(a,v,id);render();return;}
   if(a.startsWith('mrc')){if(mrcAct(a,v,id))render();return;}
   switch(a){

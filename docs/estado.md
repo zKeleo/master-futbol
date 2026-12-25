@@ -549,3 +549,12 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - `mibanco.js` / `parche_banco.py`: el que por nivel debería jugar y no juega quiere jugar más y después pide irse (`S.mc.bq`); si es de 85 o más se va al terminar esa temporada, los demás un año después.
 - Medido (`corre_plata.sh`, 24 años): City fichando termina cada año con 0 a 700 millones, casi siempre menos de 500. Wanderers igual que antes.
 - Pruebas: `t_contrato.py`, `t_banco.py`, `t_merc2.py`. Sin hacer: renovar los contratos propios y que otros paguen la cláusula de los tuyos.
+
+## Los sueldos (para la v65, aplicado y sin publicar)
+
+- `misueldos.js` / `parche_sueldos.py`. El total que antes era "Sueldos" se parte en Jugadores (65 %) y Personal del club. A cada uno le toca según su nivel (`suRef`; Mbappé 63, Haaland 88 millones).
+- Fichar tiene dos pasos: el club acepta y después se habla con el jugador (`O.r.t==='habla'`, `suVista`, `suCierra`). `suPide`: el que viene en alza pide más de lo que gana; el que pasó los 30, bajó de nivel o es suplente acepta menos (`piso`). Ofrecer de más convence un poco al que duda; tres intentos. Si te vas sin cerrar, el club mantiene el precio. Lo arreglado queda en `S.mc.sl` (4 años) y las primas en `S.mc.pr`.
+- El que queda libre pide el 75 % de su valor como prima, en 5 cuotas, y un 25 % más de sueldo (idea del usuario: el caso Mbappé).
+- El usuario no quiere el sueldo de cada jugador a la vista: aparece solo al hablar con él.
+- Medido 24 años fichando: City 617 millones de caja como máximo, Real Madrid 513; Wanderers igual de justo. Las pruebas `t_merc*.py` ya hacen el segundo paso.
+- Para la 66: renovar los contratos propios y que otros paguen la cláusula de los tuyos (pantallas nuevas: mostrarlas dibujadas antes).
