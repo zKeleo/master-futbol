@@ -583,3 +583,4 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 
 - `misegu.js` / `parche_segu.py`: todo paquete o partida que llega por archivo o link se limpia antes de usarse (texto y claves sin < > " `, imágenes solo las que vienen adentro, sin links de afuera, tope de peso). Antes, el nombre de un país podía ejecutar código. Prueba: `t_pack_malo.py index.html`.
 - En marcha: importador con vista previa y biblioteca, creador de paquetes en el juego, guía y plantillas para la web. Imágenes de referencia: `docs/pedidos-imagenes/11` a `14`. Sin estrellas ni calificaciones (decisión del usuario).
+- **Pantallas de paquetes** (26/12, en una copia, falta el ok del usuario): `mipaqui.js` y `mipaqui.css`, hoja "Paquetes y creador" del lienzo (`lienzo28.py`). Elegir mundo, importar, qué trae un paquete, creador (pestaña Clubes) y editar un club. Faltan las pestañas Torneos, Clásicos y Datos, y conectar el importador.
