@@ -8084,10 +8084,21 @@ function packTexto(pk){
   for(const k of L)if(pk[k])t+=`,\n  "${k}": [\n${pk[k].map(x=>'    '+JSON.stringify(x)).join(',\n')}\n  ]`;
   return t+'\n}\n';
 }
+/* ---------- lo que viene de afuera ----------
+   Un paquete o una partida que llega por archivo o link es de otra persona: solo datos, nunca código. Antes de usarlo se limpia todo el texto (sin < > " ` ni caracteres raros,
+   tampoco en las claves) y de las imágenes quedan solo las que vienen adentro. Los links de afuera se sacan: avisarían a ese sitio cada vez que alguien abre el juego. */
+const SEG_MAX=6e7,SEG_IMG=/^data:image\/(?:png|webp|jpeg|gif);base64,[A-Za-z0-9+/=]+$/,SEG_TX={'<':'‹','>':'›','"':'”','`':'’'};
+const segTx=s=>/[<>"`\u0000-\u001f\u007f\u2028\u2029]/.test(s)?s.replace(/[<>"`]/g,c=>SEG_TX[c]).replace(/[\u0000-\u001f\u007f\u2028\u2029]/g,' '):s;
+function segLimpia(o,n=0){
+  if(typeof o==='string'){if(/^\s*(data|https?|javascript|blob|file):/i.test(o))return SEG_IMG.test(o)&&o.length<2e6?o:'';return segTx(o);}
+  if(!o||typeof o!=='object')return o;if(n>40)return null;
+  if(Array.isArray(o))return o.map(x=>segLimpia(x,n+1));
+  const r={};for(const k of Object.keys(o)){if(k==='__proto__'||k==='constructor'||k==='prototype')continue;r[segTx(k)]=segLimpia(o[k],n+1);}return r;
+}
 async function cargarPack(obtener){
   let pk;try{pk=await obtener();}catch(e){return msgPack(e.message||'No se pudo cargar el paquete.',true);}
   if(pk&&pk.formato==='master-futbol-partida')return msgPack('Ese archivo es una partida guardada, no un paquete: abrilo con “Cargar partida”.',true);
-  const err=validarPack(pk);
+  pk=segLimpia(pk);const err=validarPack(pk);
   if(err.length)return msgPack('Ese paquete no se puede usar. '+err.join(' '),true);
   if(!confirm(`¿Cargar el paquete “${pk.nombre}”${pk.autor?` de ${pk.autor}`:''}?\n\nEmpieza una partida nueva con sus ${pk.equipos.length} equipos y la partida actual se pierde. Si la querés conservar, primero guardala en un archivo.`))return;
   aplicarPack(pk);ajustarUi();ui.tab='armado';msgPack(`Listo: empezó una partida nueva con el paquete “${pk.nombre}”.`,false);
@@ -8096,13 +8107,13 @@ async function packDesdeLink(url){
   if(!url)throw new Error('Pegá primero el link del paquete.');
   let r;try{r=await fetch(url,{cache:'no-store'});}catch(e){throw new Error('No se pudo bajar nada de ese link. Revisá que esté bien escrito y que haya internet; algunos sitios no dejan bajar archivos desde otra página.');}
   if(!r.ok)throw new Error(`El link no funcionó (el sitio respondió con un error ${r.status}).`);
-  return parsear(await r.text(),'un paquete');
+  const tx=await r.text();if(tx.length>SEG_MAX)throw new Error('Ese paquete es demasiado pesado para el juego.');return parsear(tx,'un paquete');
 }
 async function cargarPartida(f){
   let o;try{o=parsear(await leerArchivo(f),'una partida');}catch(e){return msgPack(e.message,true);}
   if(o&&o.formato==='master-futbol-pack')return msgPack('Ese archivo es un paquete, no una partida: cargalo con “Cargar paquete desde archivo”.',true);
   if(o&&o.formato==='master-futbol-partida'&&+o.version>1)return msgPack('Esa partida se guardó con una versión más nueva del juego.',true);
-  const s=o&&o.formato==='master-futbol-partida'?o.partida:o;
+  const s=segLimpia(o&&o.formato==='master-futbol-partida'?o.partida:o);
   if(!s||s.v!==1||!s.teams||!Array.isArray(s.comps)||!s.se||!s.config||!Array.isArray(s.hist))return msgPack('Ese archivo no es una partida de Master Fútbol.',true);
   if(!confirm(`¿Cargar la partida del archivo (temporada ${s.year})?\n\nReemplaza la partida actual, que se pierde si no la guardaste.`))return;
   const antes=JSON.stringify(S);
@@ -8529,7 +8540,7 @@ else{
 
 </script>
 <script>
-const JUEGO_V=66;
+const JUEGO_V=67;
 if('serviceWorker' in navigator&&isSecureContext){
   const sw=navigator.serviceWorker,habia=!!sw.controller,t0=performance.now();let reg=null,toco=false,lista=false;
   addEventListener('pointerdown',()=>{toco=true;},{once:true,capture:true});

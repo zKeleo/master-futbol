@@ -2,12 +2,12 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (26/12/2026, versión publicada v66)
+## Empezar acá (26/12/2026, versión publicada v67)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 67 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 68 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
@@ -578,3 +578,8 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - Partidas viejas: el primer año no se le termina a nadie (`rn.g`).
 - Medido (`mide_renueva.py`, `ve_renueva.py`, 14 temporadas, 3 veces cada club): renovando, Peñarol y Wanderers quedan con el mismo nivel y plata parecida que sin el cambio. Los sueldos suben hasta 12 %. Cláusulas pagadas: de 2 a 6 en 14 años. Sin renovar a nadie, el club pierde de 5 a 10 puntos de nivel.
 - Mi jugador da igual (`t_igual_mj`). Reglas y capturas: `t_renueva.py [index] ANCHOxALTO` (844x390, 740x360 y 1180x820).
+
+## Paquetes de afuera (v67 publicada el 26/12: seguridad)
+
+- `misegu.js` / `parche_segu.py`: todo paquete o partida que llega por archivo o link se limpia antes de usarse (texto y claves sin < > " `, imágenes solo las que vienen adentro, sin links de afuera, tope de peso). Antes, el nombre de un país podía ejecutar código. Prueba: `t_pack_malo.py index.html`.
+- En marcha: importador con vista previa y biblioteca, creador de paquetes en el juego, guía y plantillas para la web. Imágenes de referencia: `docs/pedidos-imagenes/11` a `14`. Sin estrellas ni calificaciones (decisión del usuario).
