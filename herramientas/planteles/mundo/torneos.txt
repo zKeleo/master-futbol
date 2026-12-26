@@ -1,0 +1,114 @@
+sud-1>Copa de Próceres de Sudamérica
+sud-2>Copa de Plata de Sudamérica
+sud-s>Gran Duelo de Sudamérica
+eur-1>Copa de las Coronas de Europa
+eur-2>Copa de Plata de Europa
+eur-3>Copa de Bronce de Europa
+eur-s>Duelo de las Coronas de Europa
+nor-1>Copa Dos Océanos del Norte
+nor-2>Copa de la Frontera Norte
+nor-s>Duelo de la Frontera Norte
+cen-1>Copa Ceiba de Centroamérica
+car-1>Copa de las Islas del Caribe
+asi-1>Copa de la Seda de Asia
+asi-2>Copa de Plata de Asia
+asi-3>Copa de Bronce de Asia
+oce-l>Liga de los Mares de Oceanía
+oce-1>Copa de los Arrecifes de Oceanía
+afr-1>Copa de los Baobabs de África
+afr-2>Copa de Plata de África
+afr-s>Duelo de los Baobabs de África
+mun-c>Duelo de los Continentes
+mun-1>Copa del Planeta
+copa-uru>Copa del Candombe {}
+super-uru>Duelo de Charrúas {}
+copa-arg>Copa de las Pampas {}
+super-arg>Duelo de Gauchos {}
+copa-bra>Copa de la Samba {}
+super-bra>Duelo de Jaguares {}
+copa-par>Copa del Lapacho {}
+super-par>Duelo de Yaguaretés {}
+copa-chi>Copa de la Cordillera {}
+super-chi>Duelo de Cóndores {}
+copa-col>Copa de la Cumbia {}
+super-col>Duelo de Arrieros {}
+copa-ecu>Copa del Colibrí {}
+super-ecu>Duelo de Galápagos {}
+copa-per>Copa de la Marinera {}
+super-per>Duelo de Chasquis {}
+copa-bol>Copa del Altiplano {}
+copa-ven>Copa del Araguaney {}
+super-ven>Duelo de Centauros {}
+copa-eng>Copa de los Condados {}
+copaliga-eng>Copa de la Niebla {}
+super-eng>Duelo de Caballeros {}
+copa-esp>Copa de las Plazas {}
+super-esp>Duelo de Hidalgos {}
+copa-ita>Copa de los Campanarios {}
+super-ita>Duelo de Gladiadores {}
+copa-ger>Copa de los Bosques {}
+super-ger>Duelo de Castillos {}
+copa-fra>Copa de los Viñedos {}
+super-fra>Duelo de Mosqueteros {}
+copa-por>Copa de los Azulejos {}
+copaliga-por>Copa del Fado {}
+super-por>Duelo de Navegantes {}
+copa-ned>Copa de los Tulipanes de Países Bajos
+super-ned>Duelo de Molinos de Países Bajos
+copa-bel>Copa de los Adoquines {}
+super-bel>Duelo de Leones {}
+copa-tur>Copa del Gran Bazar {}
+super-tur>Duelo de Sultanes {}
+copa-sco>Copa de los Clanes {}
+copaliga-sco>Copa de los Lagos {}
+copa-gre>Copa de los Olivos {}
+super-gre>Duelo de Titanes {}
+copa-sui>Copa de los Glaciares {}
+copa-aut>Copa del Vals {}
+copa-den>Copa de los Faros {}
+copa-nor>Copa de los Fiordos {}
+copa-swe>Copa de la Aurora {}
+copa-pol>Copa del Ámbar {}
+copa-cze>Copa del Cristal {}
+copa-cro>Copa de las Mil Islas {}
+copa-srb>Copa de los Dos Ríos {}
+copa-ukr>Copa del Girasol {}
+copa-rou>Copa de los Castillos {}
+copa-crc>Copa de la Carreta {}
+copa-gua>Copa del Quetzal {}
+copa-slv>Copa del Izote {}
+copa-nca>Copa del Gran Lago {}
+copa-jam>Copa del Reggae {}
+copa-usa>Copa Costa a Costa de EE. UU.
+copa-can>Copa del Arce {}
+super-mex>Duelo de Luchadores {}
+copa-ksa>Copa de las Dunas {}
+copa-jpn>Copa de la Grulla {}
+copaliga-jpn>Copa de los Mil Templos {}
+copa-kor>Copa del Abanico {}
+copa-aus>Copa del Canguro {}
+copa-chn>Copa de los Faroles {}
+copa-qat>Copa de la Perla {}
+copa-uae>Copa del Halcón {}
+copa-irn>Copa de las Alfombras {}
+copa-uzb>Copa de la Caravana {}
+copa-tha>Copa del Loto {}
+copa-ind>Copa del Monzón {}
+copaliga-ind>Copa de las Especias {}
+copa-nzl>Copa del Kiwi {}
+copa-egy>Copa de los Obeliscos {}
+copaliga-egy>Copa del Papiro {}
+super-egy>Duelo de Faraones {}
+copa-mar>Copa del Zoco {}
+copa-alg>Copa del Desierto {}
+super-alg>Duelo de Fénecs {}
+copa-tun>Copa del Jazmín {}
+super-tun>Duelo de Corsarios {}
+copa-rsa>Copa de la Sabana {}
+copaliga-rsa>Copa del Diamante {}
+super-rsa>Copa de la Protea {}
+copa-nga>Copa del Tambor {}
+copa-gha>Copa del Cacao {}
+copa-civ>Copa de la Laguna {}
+copa-sen>Copa de la Piragua {}
+copa-cod>Copa del Okapi {}

@@ -8,43 +8,37 @@ const MM_F={l:[["uru1","74746866636262615958585757565654","3-2",{campeon:"final"
 const MM_T=`URU>Arroyo,Paso,Cerro,Rincón,Puerto,Bajo_Hondo,del Tala,Moreno,del Ombú,Sereno,Escondido,Bravo/Villa,Loma,Barra,Cañada,Punta_del Ceibo,Mora,Oriental,del Sauce,Clara,Serena/Los Teros,La Candela,El Hornero,La Curtiembre,Los Aromos,Las Garzas,La Herradura,San Fermín,San Baldomero,Santa Elvira,Santa Brígida,El Pampero,La Tahona,Los Zorzales,El Rosedal,Barrio Estación,Tres Molinos,Playa Verdún,La Calera Vieja,Puente Nuevo,San Eusebio,El Ceibal,Quinta Vieja,Las Tunitas,La Paloma Sur,Los Cardos>Atlético {}*4;Deportivo {}*4;Sportivo {}*3;Unión {}*2;Juventud de {}*2;Estrella de {};{}*7;Racing de {};Central {};Progreso de {}*1;@*9>Ferroviarios,Curtidores,Tranviarios,Canteros,Faroleros,Sol de Abril,14 de Marzo,30 de Enero,11 de Noviembre,8 de Febrero,Nueva Estrella,La Constancia,Huracanes del Sur,Marineros,Charrúas Unidos,Albor,Sud Oriental,Navegantes,Primero de Marzo
 ARG>Colonia,Loma,Laguna,Villa,Estancia_Brava,del Monte,Aurora,del Quebracho,Celeste,Rosales,Larga,Chañar/Paso,Cerro,Médano,Pozo,Campo,Fortín_del Puma,del Cóndor,del Yaguar,Azulado,Quemado,de los Vientos,Salinas/General,Coronel,Capitán_Olmos,Rivarola,Luna,Escalada,Barrientos,Quiroga,Ferreyra/Los Horneros,La Rinconada,Las Achiras,San Elmo,El Talar Sur,Barrio Molino,Las Tunas,Tres Lagunas,Santa Leonor,San Hilario,Parque Norte,El Algarrobal,La Merced Vieja,Los Paraísos,Aguas Mansas,Villa Tranvía,El Zorzal,La Cautiva,Los Ñandúes,El Mataco,La Pulpería,Barrio Obrero Sur,Santa Paula Norte,Monte Bagual,La Querencia,El Chasqui,Puente Viejo,Las Calandrias,San Eleuterio>Atlético {}*6;Deportivo {}*6;Sportivo {}*3;Unión {}*2;Juventud de {}*2;Defensores de {}*3;Gimnasia de {}*2;{}*9;Racing de {};Social {};Círculo {};@*6>Ferroviarios del Sur,Herreros Unidos,Molineros,Tipógrafos,19 de Abril,3 de Junio,21 de Marzo,Albores del Norte,Estrella Federal,Sol Naciente,Obreros del Puerto,Libres del Sud,La Fragua,Gauchos Unidos,Triunfo,Almafuerte Junior,Juventud del Plata,Los Hacheros
 PAR>Ita,Yby,Pira,Guavi,Tata,Mbara,Yvo,Capi,Aru+guasú,porá,pytá,cuá,mirí,tymí,rory,berá/Loma,Villa,Costa_Lapacho,Tereré,Pindó,Jazmín,Alegre>Sportivo {}*6;Deportivo {}*2;Atlético {}*3;{}*4;Unión {};@*5>8 de Marzo,29 de Junio,14 de Enero,Karai Unidos,Rayo del Este,Sol del Este,Juventud Obrera,Flor de Mayo,Jakare,24 de Agosto,Tajy Unidos,Leñadores
-CHI>Quilla,Antu,Cura,Colli,Lonco,Pangui,Curi,Mallo,Llanca,Ruca+hue,lemu,pulli,leufú,mávida,lafquén,repu,rayén,co/Puerto,Cerro,Valle_Araucaria,Copihue,Nevado,Arauco Viejo,Cochayuyo/San Aurelio,Santa Irene,Quebrada Seca,Caleta Honda,El Boldal,Las Araucarias,Isla Ballena,El Coigüe,Peñablanca Alta,Los Queltehues,Los Boldos,Las Vertientes,El Salitral,La Pampilla Alta,Tres Volcanes>Deportes {}*6;Unión {}*3;Deportivo {}*3;{} Unido*2;Atlético {}*2;{}*5;Provincial {}*2;Academia {};Universidad de {}*1;@*2>Salitreros,Arrieros,Cóndores,Mineros del Norte,Copihue Rojo,Cruz del Sur,Balleneros,Audaces
+CHI>Quilla,Antu,Cura,Llolle,Lonco,Pangui,Curi,Mallo,Llanca,Ruca+hue,lemu,pulli,leufú,mávida,lafquén,repu,rayén/Puerto,Cerro,Valle_Araucaria,Copihue,Nevado,Arauco Viejo,Cochayuyo/San Aurelio,Santa Irene,Quebrada Seca,Caleta Honda,El Boldal,Las Araucarias,Isla Ballena,El Coigüe,Peñablanca Alta,Los Queltehues,Los Boldos,Las Vertientes,El Salitral,La Pampilla Alta,Tres Volcanes>Deportes {}*6;Unión {}*3;Deportivo {}*3;{} Unido*2;Atlético {}*2;{}*5;Provincial {}*2;Academia {};Universidad de {}*1;@*2>Salitreros,Arrieros,Cóndores,Mineros del Norte,Copihue Rojo,Cruz del Sur,Balleneros,Audaces
 COL>Villa_Rosalba,Jacinta,Orquídea,Palmar/Santa_Rosalba,Jacinta,Catalina Norte/Río,Valle,Puerto,Monte_Claro,Dorado,Cafetal,Guadual,Esmeralda,Turpial,del Sol/La Ceiba Alta,El Guayacán,Las Orquídeas,Monterrosa,Quimbará,Tres Palmas,Los Yarumos,El Cafetal,Guacarí Alto,Sierra Morena,Las Lomitas,Caracolí,La Cumbrera,Los Naranjos,Aguablanca,El Turpial,Los Samanes,La Macarena Sur,Tamarindo,Alto Bonito,San Pelayo Sur,El Arrayán>Deportes {}*4;Atlético {}*5;Real {}*3;Deportivo {}*5;Independiente {}*1;{} FC*3;Unión {}*3;{}*3;@*3>Cafeteros,Boteros del Río,Leones del Valle,Arrieros Paisas,Vallenatos,Tigres del Llano,Estrella Caribe,Cóndores Andinos,Ruiseñores
 VEN>Cari,Guai,Tama,Yara,Tucu,Maca,Orito,Paria,Cuna+cuare,nima,guata,ruco,yure,pano,bana/Puerto,Valle,Cerro_Araguaney,Turpial,Moriche,Canoabo,Cocuy>Deportivo {}*6;Atlético {}*4;{} FC*5;Estudiantes de {}*1;Academia {}*2;Unión {}*2;Real {}*2;Pescadores de {};{}*3;@>Petroleros,Arauca Libre,Centauros,Araguatos,Samanes,Cunaguaros,Cardenalitos
-AND1>Inti,Sumac,Illa,Chasca,Runa,Pucar,Quilli,Yana,Hatun,Chaqui,Mullu,Sora,Tamia,Allin,Wayra,Ccori+pamba,cocha,yacu,marca,llacta,orcco,tambo,punco/Villa_Jacaranda,Quinua,Retama/Pampa,Laguna_Colorada Sur,Azulada,de las Vicuñas,Serrana/Valle,Cerro_Dorado,Imperial,Nublado,Antawara/Los Molles,Las Totoras,Tres Cruces Altas,San Isauro,Cantuta,Los Eucaliptos,Alto Mirador,Las Retamas,Piedra Parada Sur,El Molle,Los Capulíes,San Hermenegildo,Santa Domitila,Agua Dulce Alta,Los Nevados>Deportivo {}*6;Atlético {}*3;Unión {}*3;{}*3
-ECU=AND1>{} SC*4;Sport {}*1;Liga de {}*2;{} FC*2;Juventud {};@>Bananeros,Camaroneros,Astilleros Sur,Cóndor Andino,Nueve de Marzo,Mitad del Mundo,Colibríes
-PER=AND1>Sport {}*4;Alianza {}*1;Juventud {}*2;Academia {}*1;Cultural {}*2;Defensor {}*2;{} FC*2;Real {};@*2>Textiles,Los Caimanes Sur,Sol de Oro,Hijos del Sol,Pescadores Unidos,Los Chasquis,Vicuñas,Los Amautas
-BOL=AND1>Real {}*3;{} FC*2;Universitario de {}*1;Ferroviario {}*2;Club {}*2;Minero {}*2;@*2>Quirquinchos,Wiphala,Altiplano,Kantuta,Illimani Star,Totoreños,Mariscales
-CAM1>Río,Valle,Monte,Puerto,Cerro_Verde Sur,Dulce,Brumoso,Quetzal,Azulejo,del Jaguar,Cacao,Colibrí/San_Tiburcio,Evaristo,Gaspar,Leandro,Anselmo,Damián/Villa_Matilde,Flora,Palmera,Lucrecia/Santa_Matilde,Lucrecia,Flora/La Ceibita,El Guanacaste,Los Volcanes,Las Marimbas,Tierra Alta,El Trapiche,Los Cocos,Las Heliconias,Playa Honda,Ojo de Agua Sur,Bahía Serena,El Cenote,La Libertad Sur,Los Almendrales,El Tamarindo,Las Guacamayas,Puerto Coral,Agua Zarca,La Palizada,Los Ceibos,El Naranjal,Las Tortugas,Barrio Lourdes,Tres Ríos Sur,El Jocote,La Laguneta,Los Izotes,Cayo Bonito,Quebrada Honda,El Cacaotal,La Loma Verde,Pueblo Viejo Sur,El Roblar,Los Manglares,Costa Brava Sur,El Copal,La Esperancita>Deportivo {}*5;Real {}*2;Municipal {}*2;Atlético {}*4;Juventud {}*2;{} FC*4;Sporting {}*1;Unión {}*2;{}*4;Independiente {}*1;Social {}*1
-CRC=CAM1>@*1>Carreteros,Tucanes,Volcánicos
-GUA=CAM1>@*1>Quetzales,Xinca,Marimberos
-HON=CAM1>@*1>Lencas,Bananeros HN,Pinares
-SLV=CAM1>@*1>Pipiles,Torogoces,Izalcos
-PAN=CAM1>@*1>Canaleros,Molas,Portobelo Star
-NCA=CAM1>@*1>Lagunas,Masayos,Nicaraos
+ECU>Chimbo,Pasta,Azo,Guano,Tungu,Sangol,Pichi,Cotaca,Puela,Yanun+lagua,pamba,quí,gasí,rango,bug,paccha,huaico/Puerto,Boca de,Isla_Manglar,Garza,Carey,Cacao,Fragata/Valle,Río,Mirador_del Cóndor,Nublado,Colibrí,del Volcán,Sereno/San Isauro,Santa Domitila,La Floreana Sur,Los Capulíes,El Bananal,Los Tagüeros,Las Iguanas,La Chorrera Alta,El Palmital,Los Guayacanes,Nueva Costa,Bahía Mangle,Los Arrayanes Altos,Balsapamba Vieja>{} SC*5;Deportivo {}*5;Sport {}*1;Liga de {}*2;{} FC*3;Juventud {}*1;Atlético {}*2;{}*3;@*4>Bananeros,Camaroneros,Astilleros del Sur,Cóndor Andino,Nueve de Marzo,Mitad del Mundo,Colibríes,Manabas,Pescadores del Golfo,Sombrereros,Cacaoteros,Primero de Julio
+PER>Huayla,Chinchay,Pampa,Anta,Rumi,Vilca,Cotahua,Sayhua,Lampa,Ocro,Quilca+marca,bamba,pata,yoc,raccay,ccasa,huasi/Puerto,Caleta,Valle,Fundo_Chicama Viejo,Algarrobo,Lobos,Totora,Dorado,Pelícano/Alto,Cerro,Pueblo_Mirador Azul,Colorado,Cantuta,Retama/San Isauro,Santa Domitila,Las Vicuñas,Los Ficus,Los Algarrobos,La Totorilla,Huacachina Sur,El Molle,Los Geranios,San Hermenegildo,La Huaringa,Alto Selva>Sport {}*5;Deportivo {}*4;Alianza {}*1;Juventud {}*2;Academia {}*1;Cultural {}*2;Defensor {}*2;Unión {}*3;{} FC*2;Atlético {}*2;{}*3;@*4>Textiles,Los Caimanes del Norte,Sol de Oro,Hijos del Sol,Pescadores Unidos,Los Chasquis,Los Amautas,Cahuide,Deportivo Marinera,Azucareros,Sport Quinua,Los Tumis,Caballeros del Mar
+BOL>Achu,Callu,Tiwa,Copaca,Jach'a,Wari,Pacaj,Suri,Chuqui,Kala+marka,pampa,huma,uyu,qullu,jawira,pata/Villa,Valle,Laguna,Cerro_Kantuta,Colorada Sur,Totora,Imperial,Tunari Bajo,Plateada/Puerto,Estancia,Monte_Tajibo,Toborochi,Pirarucú,Motacú,Yacaré/San Isauro,Los Molles,Santa Domitila,San Hermenegildo,El Tajibal,Los Penocos,Tres Cruces Altas,Las Thakis,Salar Blanco,Quebrada Morena>Deportivo {}*5;Real {}*3;{} FC*3;Universitario de {}*1;Ferroviario {}*2;Club {}*2;Minero {}*2;Atlético {}*2;Unión {}*2;{}*3;@*4>Quirquinchos,Altiplano,Kantutas,Illimani Star,Totoreños,Tiahuanacos,Estañeros,Toborochis,Salineros,Diablada,Quebrachos
+CRC>San_Bosco,Gerardo Sur,Isidro Alto,Cayetano/Santa_Rafaela,Isidora,Teresita/Río,Valle,Alto,Playa_Tucán,Perezoso,Guaria,Cafetal,Turrubal,Quetzal,Guanacaste/Paraíso Verde,Los Yigüirros,La Guaria,Tierra Blanca Alta,Cerro Chompipe,Barva Vieja,Ojo de Agua Sur,Las Carretas,El Higuerón,La Fortuna Sur,Bajo Caliente,Curridaba,Tres Volcanes>Municipal {}*3;AD {}*4;Deportivo {}*3;{} FC*4;{}*4;Sporting {}*1;@*3>Carreteros,Tucanes,Volcánicos,Cafetaleros del Valle,Yigüirros,Boyeros
+GUA>Chichi,Totoni,Quetza,Momos,Chima,Ixta,Solo,Zacu,Xela+tenango,cají,tepeque,juyú,huapa,lapa/San_Cayetano Abaj,Tiburcio,Evaristo/Santa_Apolonia,Tecla Alta/Volcán,Lago,Valle_Azul,Quetzal,Jade,del Maíz/Los Izotes,El Jocotal,Las Marimbas,Barranca Honda,Monte Jade,La Ceiba Real,Los Barriletes>Deportivo {}*6;Municipal {}*3;{} FC*3;Atlético {}*2;{}*3;Juventud {}*1;@*3>Quetzales,Marimberos,Barrileteros,Tejedores,Jaguares de Jade,Cardamomo
+HON>Villa,Puerto,Valle,Cayo_Pinares,Lempira Sur,Esmeralda,Caoba,Garífuna,Guara Roja/San_Eleuterio,Zenón/Santa_Fidelia,Evarista/Oro,Gua,Tauca,Yama+maca,lancho,ranguila,maya,sagua/Los Ceibones,El Bananal,Las Champas,La Mosquitia,Minas Viejas,El Pinar,Monte Pacaya,Copán Nuevo,Bahía Estela,Las Guacamayas,El Junco,Tierra Olanchana>Real {}*4;Deportivo {}*4;{} FC*3;Atlético {}*2;Juventud {}*2;{}*3;Club {}*2;@*3>Lencas,Pinares,Guacamayos,Tolupanes,Estrella Garífuna,Tabacaleros,Bananeros del Norte
+SLV>Izal,Cojute,Zacate,Usu,Suchi,Tona,Ahua,Chala+tepec,luca,coluca,yutique,pango,cali/San_Dionisio,Alejo Alto/Santa_Elena Sur,Rafaela/Volcán,Lago,Playa,Cerro_del Torogoz,Coatepe,Bálsamo,Lava,Añil/Los Izotes,El Jocote,Las Pupusas,El Cafetalito,La Pedrera,El Espino,El Carbonal>CD {}*6;Atlético {}*3;{} FC*4;Juventud {}*2;Once {}*1;Real {}*2;{}*3;Fuerte {}*2;@*3>Torogoces,Izalcos,Añileros,Volcanes Unidos,Los Cuscatlos,Cafetaleros
+PAN>Puerto,Isla,Bahía,Río,Playa,Punta_Mola,Mangle,Guacamaya,Perlas,Congo,Coiba Norte,del Canal,Tamborito/San_Balbino,Ciriaco/Santa_Librada,Eulalia/Los Diques,Las Esclusas,El Marañal,Barrio Tranvía,El Mirador del Istmo,Cerro Azulejo,La Palizada,Arraiján Nuevo,Los Algarrobos,Las Garzas,Boca Brava Sur>{} FC*6;Atlético {}*2;CD {}*2;Sporting {}*2;Deportivo {}*3;{}*3;Unión {}*1;{} City*1;@*3>Canaleros,Molas,Istmeños,Tamboreros,Marineros del Istmo,Águilas Harpías
+NCA>Masa,Nindi,Jino,Mata,Este,Oco,Diria+tepe,galpa,lingalpa,guasca,zapa/Volcán,Laguna,Isla,Puerto_Momotó,Cocibol,Guardabarranco,Azul,Zanate/San_Fabián,Lázaro Sur/Santa_Emilia,Domitila/El Cacaotal,Los Madroños,La Marimba,El Trapiche,Los Chilamates,El Sacuanjoche>Real {}*4;Deportivo {}*5;{} FC*4;Atlético {}*2;Unión {}*2;{}*3;@*3>Lagunas,Volcanes,Nicaraos,Guardabarrancos,Alfareros,Peloteros
 DOM>Cayo,Batey,Villa,Playa_Coral,Tamarindo,Caoba,Bonita,Larimar/Los Flamboyanes,El Batey Alto,Boca Clara,Guayabal Sur>Atlético {}*3;{} FC*4;Deportivo {}*2;@>Taínos,Palmeros,Merengues SD
-MEX>Tepe,Xalo,Ahua,Izta,Coyo,Mazo,Zaca,Teco,Oco,Tonal,Chima,Nexa+tlán,calco,pango,huacán,zingo,titlán,yuca,milco/San_Epigmenio,Tarsicio,Jacobo,Refugio/Real,Valle,Puerto,Cerro_de Plata,Mezquite,Ocotillo,del Águila,Alacrán>Deportivo {}*4;Atlético {}*4;Club {}*3;{} FC*3;Real {}*2;@ de {}*7;{}*5;Unión {}*1;Universidad de {}*1;@*2>Potros,Coyotes,Halcones,Mineros,Cañeros,Alacranes,Charros,Mapaches,Jabalíes,Gavilanes,Ocelotes,Cenzontles,Henequeneros
+MEX>Tepe,Xalo,Ahua,Izta,Coyo,Mazo,Zaca,Teco,Ocoxo,Tonal,Chima,Nexa+tlán,calco,pango,huacán,zingo,titlán,yuca,milco/San_Epigmenio,Tarsicio,Jacobo,Refugio/Real,Valle,Puerto,Cerro_de Plata,Mezquite,Ocotillo,del Águila,Alacrán>Deportivo {}*4;Atlético {}*4;Club {}*3;{} FC*3;Real {}*2;@ de {}*7;{}*5;Unión {}*1;Universidad de {}*1;@*2>Potros,Coyotes,Halcones,Mineros,Cañeros,Alacranes,Charros,Mapaches,Jabalíes,Gavilanes,Ocelotes,Cenzontles,Henequeneros
 ESP>Valde,Villar,Torre,Fuente,Peña,Casar,Roble,Montes+mora,luna,rrubio,salina,serrano,cuervo,tomillo/Villa,Peña_Amparo,Brisa,Marina Alta,Ribera/Puerto,Campo_Almenara,Olivar,Romeral/San Lisardo,San Leandro del Mar,Santa Lucinda,Santa Basilia/Arrieta,Goikomendi,Urkola,Mendialde,Etxaurren,Iturralde/Vilafosca,Montserra,Puigbell,Castellroig,Riudolmo/As Fontes,Ribadouro,Costa Meiga,Monte Faro/Los Almendros,Azahar,Navarredonda Sur,Albariza,Almoradia,Cantarrana,Encinar Real,La Dehesa Alta,Miralrío,Aguaviva,Las Adelfas,La Almazara,Guadalmina Sur,Sierra Tejada,Las Salinas,Alcornocal,El Espinar Alto,Los Trigales>CD {}*7;UD {}*5;Real {}*3;Atlético {}*2;SD {}*4;CF {}*2;{}*9;Racing de {}*1;Deportivo {}*3;Cultural {}*1;Gimnástica {}*1;Unión {}*2;Recreativo {}*1;@>Alameda,Ferroviaria,Alfareros,Hispania,Numancios,Balompié del Sur
 BRA>Ribeirão,Campo,Porto,Morro,Rio_Dourado,do Sol,Sereno,das Araras,do Ipê,Formoso,do Cedro/Serra,Lagoa,Barra,Praia,Vila_Encantada,do Tucano,das Palmas,Dourada,da Mata,do Jacarandá/São_Valério,Leôncio,Cândido,Eustáquio/Santa_Quitéria,Eulália,Marcelina/Vargem Bonita,Pedra Lisa,Ouro Fino Velho,Boa Esperança do Mar,Cachoeirinha Alta,Mata Virgem,Bela Aurora,Riacho Fundo Sul,Passo das Tropas,Pinheirais,Coqueirais,Laranjal do Sul/Itapu,Ibira,Jacara,Guara,Tapiri,Para,Caju,Urua+runa,poranga,jara,tuba,mirim,eté,cema>{}*12;{} EC*4;{} FC*2;Atlético {}*3;Esporte {}*2;União {}*2;Operário {}*2;Ferroviário {}*1;Estrela de {}*1;Real {}*1;Nacional de {}*1;Comercial {}*1;@*4>Sete de Abril,Dois de Março,Bandeirantes do Sul,Seringueiros,Garimpeiros,Tropeiros,Jangadeiros,Vaqueiros,Carnaúba,Beija-Flor,Ipê Amarelo,Navegantes do Sul,Araucária,Sabiá,Boiadeiros,Mandacaru,Cruz de Prata,Lampião,Candeeiros
 POR>Vila,Ponte,Quinta,Serra,Foz,Ribeira_Serena,da Lua,Clara,do Moinho,das Vinhas,do Salgueiro,Velha/Monte,Vale,Cabo,Castelo_Sereno,do Mar,Pardo,do Lince,Alto/Alcaria,Almorim,Sobreiral,Oliveirinha,Carvalhosa,Pinhal Novo Sul,Azenha,Moinhos,Santa Benedita,São Romualdo>SC {}*4;CD {}*3;{}*7;FC {}*4;União de {}*2;Desportivo de {}*1;Estrela de {}*1;GD {}*3;@>Marinheiros,Lusos do Norte,Corticeiros,Caravelas,Moliceiros
-ANG1>Caso,Luba,Moxi,Quili,Benga,Catu,Huam,Nama,Zavu+ngo,mbala,nda,cuso,ndula,wane/Rio,Porto,Vale_Negro,do Leopardo,da Palmeira>{} FC*2;Desportivo {}*3;{}*2;Progresso {}*1;Ferroviário {}*1;@>Diamantes,Palancas,Petroleiros,Pescadores
 ITA>Monte,Castel,Rocca,Borgo,Pietra+falco,verna,sereno,brina,luna,rosso,merlo,fiora,spina/Porto_Corallo,Ulderico,Vitale/San_Bastiano,Ulderico,Vitale Mare/Valdora,Lunaria,Altavigna,Ripamonte,Sant'Orsola,Fiumebianco,Selvanera,Vallescura,Gardolino,Montalba,Porticello,Serravento,Ombrina,Acquadolce,Fontanara,Marisola,Cortenova,Vallombra,Solcara,Civitanera,Olivara,Brunese,Lagomare,Torrescura,Collefiore,Trebisana,Vignola Alta,Campodoro>{}*14;AC {}*3;US {}*4;AS {}*2;Virtus {}*3;Pro {}*3;Audace {}*2;Libertas {}*2;{} Calcio*2;Unione {}*1;Fortitudo {}*1;Real {}*1;@>Aurora Adriatica,Tirrenia,Vesuviana,Alpina,Robur et Mare,Aquila Nera
 FRA>Mont,Roche,Beau,Clair,Val,Font,Belle,Haut,Puy+fleury,vigne,morin,brune,sault,combe,courval,lieu,rive,joux/Saint-+Aubry,Gervin,Loubet,Mérande,Florac,Tréguier/Port,Bois,Clos_Ormeaux,Mistral,Doré,Lavande>{}*8;AS {}*4;FC {}*4;Olympique {}*2;Stade {}*2;US {}*3;RC {}*2;SC {}*3;AJ {}*1;Étoile {}*1;Racing {}*1;Entente {}*1;@>Les Corsaires,Forgerons,Girondelle,Cheminots
-MAG1>Sidi,Oued,Bab,Dar,Aïn,Bir,Ras,Borj_Marwan,Zitoun,Hamra,Salma,Nour,Yasmine,Chergui,Larbaa,Mimoun,Rihane,Touta,Zahra>AS {}*3;US {}*3;JS {}*3;MC {}*2;CR {}*2;ES {}*2;Olympique {}*1;Union {}*2;Club {}*1;{}*4;@*2>Nejma Sud,Étoile du Rif,Amal Atlas,Hilal Oasis,Fennecs,Gazelle Noire,Jasmin Club,Nassim,Dattiers
-ARA1>Wadi,Ras,Bir,Jabal,Tal,Umm,Ain,Qasr_Salma,Nour,Zayn,Hamra,Marwan,Luban,Yamam,Sidra,Rimal,Ghazal>{}*4;@*12;@ {}*1;{} Club*1>Al-Sadaf,Al-Marjan,Al-Rimal,Al-Qamar,Al-Rawabi,Al-Zawraq,Al-Bayraq,Al-Lulu,Al-Fanar,Al-Sindibad,Al-Safina,Al-Barq,Al-Raad,Al-Bustan,Al-Rabwa,Al-Majarra,Al-Nawras,Al-Jawad,Al-Asifa,Al-Haddaf,Al-Dalafin,Al-Mizan,Al-Miqdam,Al-Yasmin,Al-Zumurrud,Al-Bahhar,Al-Qindil,Al-Shiraa,Al-Najda,Al-Sarab,Al-Qurtas,Al-Anbar,Al-Fursan,Al-Baraka,Al-Ghaba,Al-Marsam,Al-Nakhla,Al-Burj,Al-Khayma,Al-Dallah,Al-Mawj,Al-Qafila,Al-Rukn,Al-Ufuq,Al-Waha,Al-Nahr,Al-Zaytun,Al-Suhail,Al-Jisr,Al-Sayf,Al-Rumh,Al-Thurayya,Al-Sahra,Al-Mahara,Al-Zuhur,Al-Ramz,Al-Asala,Al-Khuzama,Al-Bawaba,Al-Manzil,Al-Misk,Al-Hibr
 EGY>Kafr,Mit,Bir,Kom,Deir,Tal_El Nakhl,Salma,El Qamar,El Fanar,Hamada,El Warda,Zahra,El Berka>{}*4;@*6;@ {}*1;Misr {}*1;{} SC*3>El Nawras,El Marakby,El Safina,El Qotn,El Bardi,El Horus,El Fayrouz,El Lotus,El Sayadin,El Hadid SC,El Sakhra,El Wefaq SC,El Karnak,El Ghazl,El Rayan SC
 ENG>Ash,Brack,Thorn,Marl,Wyn,Fen,Raven,Pem,Kels,Hollo,Copper,Elder,Win,Lam,Stave,Mar,Hether,Col+wick,combe,mere,ley,stead,thorpe,den,bridge,worth,gate,mouth,ham,ton/North,South,East,West,Great,Little_Harrow,Marsden,Thornley,Alderby,Penwick,Holme/Port_Alder,Merrow,Oswin/Foxcombe,Sandbourne,Millhaven,Whitcliffe,Saltmarsh,Redcastle,Otterbridge,Swanmoor,Larkfield,Kingsmere,Hazelgrove,Bellingham Park,Silverdale Green,Eastmoor,Cobblestone>{} Town*9;{} United*7;{} City*6;{} Rovers*4;{} Athletic*3;{} Albion*2;{} Wanderers*3;{}*9;{} County*2;{} Rangers*1;{} Victoria*1
 SCO>Glen,Inver,Strath,Kil,Dal,Loch,Bal,Auchter,Craig+morran,brae,dour,lawie,carron,tarrow,nethan,garvie,muir,bannoch>{} Thistle*3;{} Athletic*3;{} Rovers*3;{} United*3;{}*6;{} City*1;{} FC*2;St. @*3>Fergan,Brennoch,Colmar,Drostan,Mungan
-USA>Port,Lake,Fort,New_Madison,Harmon,Granger,Carlow,Whitman,Delmar,Sheridan,Ashton,Marlow/Cedar,Silver,Pine,Golden,Copper,Eagle,Willow_Bay,Harbor,Ridge,Mesa,Springs,Falls,Point/Santa Paloma,Paloma Beach,Río Alto,Redstone,Bellmont,Clearbrook,Stonebridge,Summerfield,Lakemont,Riverton,Ashbury,Kingsley,Westmoor,Tamarack,Brookhollow,Fairmeadow,Hawthorne Bay,Millhaven,Juniper Hills,Santa Rosita,Tennebrook,Kanawa City,Ohanna,Shenando,Wabashaw>{} FC*6;{} SC*5;{} City*2;{} United*4;{} @*6;AC {}*1>Pioneers,Comets,Stallions,Ramblers,Owls,Riverhawks,Bisons,Voyagers,Forgers,Condors,Mustangs,Otters
+USA>Port,Lake,Fort,New_Madison,Harmon,Granger,Carlow,Whitman,Delmar,Sheridan,Ashton,Marlow/Cedar,Silver,Pine,Golden,Copper,Eagle,Willow_Bay,Harbor,Ridge,Mesa,Springs,Falls,Point/Santa Paloma,Paloma Beach,Río Alto,Redstone,Bellmont,Clearbrook,Stonebridge,Summerfield,Lakemont,Riverton,Ashbury,Kingsley,Westmoor,Tamarack,Brookhollow,Fairmeadow,Hawthorne Bay,Millhaven,Juniper Hills,Santa Rosita,Tennebrook,Ohanna,Shenando,Wabashaw>{} FC*6;{} SC*5;{} City*2;{} United*4;{} @*6;AC {}*1>Pioneers,Comets,Stallions,Ramblers,Owls,Riverhawks,Bisons,Voyagers,Forgers,Condors,Mustangs,Otters
 CAN>Maple,Moose,Caribou,Timber,Frost,Beaver,North_Bay,Harbour,Falls,Lake,Point,Rapids/Prairie Hills,Whitepine,Kettle Creek,Evergreen,Belle-Rivière,Granite Sound,Fort Kinsley>{} FC*4;{} United*3;{} SC*2;{} @*3>Voyageurs,Herons,Lynx,Trappers,Huskies,Polars
 AUS>Warra,Killa,Burra,Banda,Tooro,Mulla+goola,binga,mundi,wong,noora/Coral,Opal,Wattle,Banksia,Jarrah_Bay,Creek,Heads,Point,Plains>{} FC*3;{} United*3;{} City*2;{} Wanderers*1;{} @*4>Waves,Kookaburras,Sharks,Dingoes,Emus,Breakers
 NZL>Wai,Rangi,Whaka,Papa,Moa,Kowhai,Tara+roro,toru,kura,mata,puke,tahi>{} FC*3;{} United*3;{} City*2;{} Rovers*2;{} AFC*3;{} @*1>Tuis,Kauris,Kea
-CAR1>Coral,Palm,Mango,Sugar,Ginger,Pelican,Hibiscus,Conch,Lime_Bay,Town,Gardens,Hill,Cove,Point,Pen/St. Ambrose,St. Lucan,Old Harbour Bay,Port Clarence,Blue Lagoon,Runaway Hill,Spanish Gate,Morant Cove,Bamboo Walk,Long Lane,Pirates Bay,Turtle Beach,Windward Hill,Parrot Town,Breadfruit Tree,Silver Sands>{} FC*5;{} United*4;{} Stars*2;{} Rovers*1;{} SC*2;{}*2;{} @*1>Marlins,Tridents,Barracudas
 GER>Eich,Falken,Birken,Hirsch,Erlen,Grün,Hohen,Wolfs,Tannen,Silber,Eber,Mühl,Kron,Stern+bach,feld,hausen,burg,berg,stadt,heim,tal,rode,brück,see,hafen/Bad,Nieder,Ober_Arnsau,Quellheim,Reichau,Lohfeld>FC {}*5;SV {}*5;VfB {}*2;VfL {}*2;TSV {}*3;1. FC {}*3;SC {}*4;SpVgg {}*1;Eintracht {}*2;Fortuna {}*1;Viktoria {}*1;Germania {}*1;Concordia {}*1;{}*3;FSV {}*1
 AUT>Kogel,Gams,Donner,Adler,Stein,Föhren,Lärchen,Murm,Edel,Enzian,Hoch+kirchen,ach,dorf,berg,tal,stetten,alm,egg,see,wörth>SV {}*4;SK {}*3;FC {}*4;SC {}*4;Union {}*2;ATSV {}*1;{}*5;ASK {}*1
 NED>Oost,Zand,Molen,Duin,Veen,Linden,Water,Berken,Rijk,Koren,Zilver,Eiken,Vogel+dijk,hoven,meer,dam,veld,kerk,wijk,drecht,broek,haven,oord,beek>FC {}*4;SC {}*3;VV {}*3;{}*9;Excelsior {}*1;Quick {}*1;Fortuna {}*1;Concordia {}*1;{} Boys*1;@*2>De Valken,De Zwanen,Oranje Ster,Zeevogels,Blauwe Molen,De Kraaien,Hollandia Oost
-BEL=NED,FRA>KV {}*3;KFC {}*3;RFC {}*2;Royal {}*1;SK {}*1
-SUI=GER,FRA>FC {}*8;SC {}*3
+BEL>Lier,Wal,Ron,Oude,Hee,Meers,Zoute,Dender,Kapel,Lede,Heide+gem,degem,velde,beke,hout,brugge,laar,zele,kerke,dries/Mont,Fleur,Bois,Han,Roche,Houf,Marche,Char,Wau,Rive+igny,ville,court,emont,fays,lez,euse,neuve/Saint-+Lambin,Vaast-le-Vieux,Hubertin,Servais-Mont/Terre Noire,Val-de-Meuse,Zwarte Molen,Hoogdijk,De Panne Oost>KV {}*4;KFC {}*4;RFC {}*3;Royal {}*2;SK {}*3;{}*5;Union {}*2;RC {}*2;KSV {}*2;Olympic {}*1;@*1>Zwarte Leeuwen,Les Mineurs,Verriers,De Brouwers
+SUI>Wil,Alt,Ober,Rüti,Win,Mur,Brem,Lang,Diet,Hägg,Sar,Rohr+swil,ikon,matt,egg,bühl,ried,gen,nau,ingen,dorf/Mont,Cor,Cha,Vill,Yver,Cour,Pré,Roma+ens,vernay,igny,ollier,telon,mont,vaux/Ponte,Val,Bella_Verzasca,Leventa,Collina,Ceresio/Bad Quellheim,Steinalp,Edelmatt,Zwischenbach,La Côte Neuve,Lac Bleu,Seeblick>FC {}*10;SC {}*3;{}*3;Étoile {}*1;Stade {}*1;Concordia {}*1;US {}*1;AC {}*1>
 DEN>Sønder,Vester,Skov,Fugle,Hav,Birke,Ager,Lyng,Ravns,Klit,Egens,Mose,Elle,Sol+by,borg,strup,holm,lund,havn,bæk,rup,ager,sund>{} IF*4;{} BK*4;FC {}*3;{}*6;{} FC*1;{} fB*1
 NOR>Fjell,Elve,Bjørk,Stor,Lang,Ulve,Tind,Furu,Skar,Hval+dal,vik,nes,heim,fjord,øy,vang,foss,lien>{} IL*4;{}*7;{} FK*3;{} BK*2;SK {}*1
 SWE>Björk,Gran,Sten,Häst,Lind,Hög,Kungs,Älv,Vinter,Räv,Tall+vik,fors,hamn,ås,holm,torp,sund,valla,berga,näs>{} IF*4;{}*6;IFK {}*3;{} BK*3;{} FF*3;IK {}*1
@@ -52,15 +46,15 @@ FIN>Kivi,Honka,Lumi,Karhu,Kuusi,Halla,Susi+lahti,niemi,saari,mäki,ranta,vuori>F
 POL>Zielono,Nowo,Staro,Biało,Kamien,Brzozo,Wilko,Orlo,Lipo,Jasno+wice,grodno,pole,brzeg,wiec,góra,mosty>Stal {}*3;Górnik {}*2;Orzeł {}*3;Sokół {}*2;Unia {}*2;Polonia {}*1;Iskra {}*2;Olimpia {}*1;KS {}*4;{}*4;Błękitni {}*1;Kolejarz {}*1;Start {}*1;MKS {}*2
 CZE>Horní,Dolní,Starý,Bílý,Zlatý,Nový,Jelení,Vlčí_Potok,Mlýn,Kámen,Vrch,Hrad,Důl,Les/Lipo,Dubo,Bukov,Javor,Kamen+vice,nice,ány,ovec,ina>FK {}*5;SK {}*4;FC {}*4;Slovan {}*2;Baník {}*1;Viktoria {}*1;Sokol {}*2;Tatran {}*1;{}*5;Slavoj {}*1
 CRO>Novi,Donji,Gornji,Zlatni,Kameni,Orlov_Brod,Potok,Vrh,Most,Dol,Zaton,Otok/Jasen,Bukov,Lipov,Hrast,Kamen,Dubrav,Javor+ac,ica,ik,grad,njak>NK {}*7;HNK {}*2;{}*6;Mladost {}*1;Sloga {}*1;Primorac {}*1
-SVN=CRO>!NK {}*5;ND {}*2
-SRB=CRO>!{}*3;FK {}*8;Radnički {}*2;Mladost {}*2;Sloga {}*1;Borac {}*1;Železničar {}*1;Proleter {}*1;Omladinac {}*1
-BIH=CRO>!FK {}*8;Sloga {}
+SVN>Zgornji,Spodnji,Novi,Beli_Gaber,Hrast,Vrh,Potok,Log/Jasen,Lipov,Bukov,Hrib,Jezer+nica,ica,je,ovec,nik>NK {}*6;ND {}*2;NŠ {}*1;{}*2>
+SRB>Novo,Belo,Crno,Zlato,Stari,Velo,Dobro,Kraljo,Duna+brod,selo,grad,polje,vode,vica,žar/Bela,Stara,Gornja,Donja,Mala_Morava,Šuma,Dubica,Kruška,Palanka Nova,Reka/Banja Vrelo,Orlovac,Šljivik,Topolje,Jablanik,Vinogradi,Bukovik,Ravna Gorica,Lipov Dol,Kestenovac>FK {}*9;Radnički {}*2;Mladost {}*2;Sloga {}*2;Borac {}*2;Železničar {}*1;Proleter {}*1;{}*4;Omladinac {}*1;OFK {}*2;Metalac {}*1;Jedinstvo {}*1>
+BIH>Gornja,Donja,Bijela,Nova_Rijeka,Vrela,Stijena,Dubrava,Mahala/Jelov,Hrast,Kamen,Šehov,Bukov+ac,ići,ik,grad,ina>FK {}*7;NK {}*3;Sloga {}*1;Rudar {}*2;{}*2>
 BUL>Belo,Cherno,Zlato,Orlo,Vrano,Dubo+grad,gorets,polis,vrah,brod,rechie>Lokomotiv {}*1;Minyor {}*2;FC {}*3;{}*3;Spartak {}*1
 UKR>Zoloto,Bilo,Novo,Kamiano,Dubo,Sokolo,Vovcho,Stepo,Verbo+hirsk,pillia,var,hradiv,dar,brid,stav,liv>FC {}*6;Metalurh {}*1;Zirka {}*2;Lokomotyv {}*1;Avanhard {}*1;Nyva {}*1;{}*6;SC {}*2;Budivelnyk {}*1
 ROU>Valea,Poiana,Piatra,Dumbrava,Cetatea_Ursului,Lupului,Brazilor,Cerbului,Rece,Soarelui/Râul,Podul,Izvorul,Dealul_Alb,Vechi,Verde,Vulturului/Stejaru,Brădetu,Vadu Lung,Mesteacăn,Vișinești,Corbeni>FC {}*4;CS {}*3;ACS {}*2;Gloria {}*2;Unirea {}*2;Minerul {}*1;Progresul {}*1;{}*6;Recolta {}*1
 HUN>Kis,Nagy,Fehér,Zöld,Arany,Sár,Holló+vár,falva,halom,szeg,hegy,kút,erdő>{} FC*3;{} SE*2;{}*3;{} VSE*1
 GRE>Kali,Palio,Xero,Mavro,Chryso,Aspro,Lefko,Agrio+thea,kastro,neri,petra,limni,potamos,vouni,chora/Agios,Neos_Myron,Leandros,Pylonas,Akritas>AO {}*4;{}*7;Apollon {}*1;Doxa {}*2;Ethnikos {}*2;Niki {}*1;Keravnos {}*2;Ermis {}*1;PAS {}*1;AE {}*2
-CYP=GRE>AE {}*3;{}*2
+CYP>Agios,Kato,Pano_Mamas,Pylonas,Lefkos,Potamos,Akritas/Kala,Mavro,Asp,Troo,Chryso,Pera+vouni,dromo,petra,chorio,kampos>AE {}*3;{}*2;Doxa {}*2;Ethnikos {}*2;Digenis {}*1;Enosis {}*1;Olympias {}*1>
 TUR>Kara,Ak,Yeşil,Demir,Altın,Gök,Taş,Çam,Kızıl,Bey,Kurt,Çınar+dere,tepe,ova,pınar,kaya,hisar,su,yurt,köprü,burun>{}spor*14;Yeni {}spor*1;{} SK*2;{} FK*2;{}gücü*2
 AZE>Qara,Ağ,Yeni,Daş,Günəş+dağ,kənd,bulaq,qala,çay>{} FK*3;{}*2
 ALB>Guri,Mali,Ura,Fusha_e Bardhë,e Kuqe,e Gjatë,e Lumit>KF {}*3;{}*2
@@ -70,114 +64,466 @@ LTU>Ąžuol,Berž,Upy,Vilk+ynas,iškės,tė,aičiai>FK {}*3;{}*2
 LVA>Ozol,Kalna,Jūras,Bērz+ciems,muiža,pils,kalns>FK {}*3;{}*2
 KAZ>Aq,Qara,Altyn,Kök,Tas+dala,tau,bulaq,qalan,özen>FC {}*4;{}*3
 ISR>Kiryat,Ramat,Nahal,Tel,Givat_Oren,Tzur,Alon,Shaked,Eshel>Hapoel {}*3;{} FC*2;{}*2
-AND=ESP>!UE {}*3;FC {}*3
-GIB=CAR1>
-KSA=ARA1>
-QAT=ARA1>
-UAE=ARA1>
-IRQ=ARA1>
-JOR=ARA1>
-BHR=ARA1>
-OMA=ARA1>
-KUW=ARA1>
-LBN=ARA1>
-SYR=ARA1>
-LBY=ARA1>
-SDN=ARA1>
-MTN=MAG1>
-MAR=MAG1>
-ALG=MAG1>
-TUN=MAG1>
+AND>Sant,Santa_Climent,Eulària,Romà,Quirze Vell/Vall,Coll,Pic,Riu_Negre,Fosc,Blanc,del Cirerer,Alt>UE {}*4;FC {}*4;{}*1;Atlètic {}*1>
+GIB>Rock,Europa,Catalan,Windmill,Lighthouse,Harbour,Upper,Straits_Point,Bastion,Bay,Steps,Tower,Hill>{} FC*4;{} United*2;{} Athletic*1;{}*1>
+KSA>Wadi,Jabal,Qasr,Najd,Dirat,Raudat,Hafr,Ain,Umm_Al-Ghada,Salma,Al-Nakhil,Al-Rimal,Tuwaiq,Al-Arfaj,Al-Khuzam,Sidra/Al-Khuzama,Al-Rabwa,Al-Dirah,Al-Sarawat,Al-Nafud,Al-Buraida,Al-Kharjain,Al-Hafuf>{}*9;@*12;{} Club*2>Al-Sarab,Al-Sayf,Al-Bayraq,Al-Rimal,Al-Barq,Al-Raad,Al-Jawad,Al-Haddaf,Al-Miqdam,Al-Zumurrud,Al-Fursan,Al-Nakhla,Al-Qafila,Al-Rumh,Al-Sahra,Al-Asala,Al-Misk,Al-Thurayya,Al-Suhail,Al-Dallah,Al-Majarra,Al-Khayma,Al-Hisan,Al-Mahra,Al-Aridh,Al-Ghazal,Al-Nasim,Al-Qimma,Al-Rukn,Al-Humam
+QAT>Umm,Ras,Al,Bir,Rawdat,Dukhan_Al-Sadaf,Al-Dana,Al-Hamad,Al-Qurm,Shaqab,Lijmil>{}*4;@*10;{} SC*2>Al-Lulu,Al-Sadaf,Al-Marjan,Al-Bahhar,Al-Shiraa,Al-Dana,Al-Safina,Al-Nawras,Al-Mawj,Al-Hayrat,Al-Maha,Al-Sidra,Al-Ghaws,Al-Bidda
+UAE>Ras,Bur,Jumeirat,Khor,Wahat,Sih_Al-Falaj,Al-Ghaf,Al-Saqr,Al-Zafra,Al-Hajar,Al-Barari,Al-Mina>{}*4;@*9;{} Club*3>Al-Saqr,Al-Falaj,Al-Burj,Al-Fanar,Al-Hajin,Al-Qalaa,Al-Mina,Al-Ghaf,Al-Nakheel,Al-Waha,Al-Barza,Al-Sadu,Al-Majd,Al-Reeh
+IRQ>Tal,Bab,Nahr,Jisr,Shatt_Al-Rafid,Babil,Al-Nakhil,Sumer,Ashur>{}*3;@*6;{} SC*2>Al-Rafidayn,Al-Mashhuf,Al-Naft Al-Ahmar,Al-Sanasil,Al-Jisr,Sumer,Al-Tumur,Al-Khalij Al-Sharq,Al-Qithara
+JOR>Wadi,Tal,Ain,Jabal_Al-Ward,Al-Batra,Zaytun,Al-Shih,Ajlan,Al-Khazna>{}*4;@*5;{} SC*2>Al-Batra,Al-Khazna,Al-Anbat,Al-Sawsana,Al-Badiya,Al-Shomar
+BHR>Ras,Umm,Jazirat,Qalat_Al-Lulu,Dilmun,Al-Nakhla,Al-Dana,Al-Muhar>{}*4;@*5;{} Club*2>Dilmun,Al-Muhar,Al-Ghawas,Al-Dana,Al-Jazira Al-Hamra,Al-Ayn Al-Zarqa
+OMA>Wadi,Jabal,Falaj,Ras,Sur_Al-Luban,Al-Akhdar,Al-Khanjar,Al-Ward,Al-Dhow,Al-Sultanat>{}*4;@*5;{} Club*2>Al-Luban,Al-Khanjar,Al-Dhow,Al-Falaj,Al-Maha,Al-Bahhara,Al-Husn
+KUW>Umm,Ras,Bar,Jazirat_Al-Diwan,Al-Sadu,Al-Bum,Failak,Al-Arfaj,Al-Subiya>{}*3;@*6;{} SC*2>Al-Bum,Al-Diwaniya,Al-Sadu,Al-Nokhatha,Al-Arfaj,Al-Sanbuk,Al-Abraj
+LBN>Ain,Deir,Beit,Kfar,Wadi_Al-Arz,El Snoubar,Zeitoun,El Karm,Rihan>{}*4;@*4;{} SC*2;Riyadi {}*2>Al-Arz,Cedar Stars,Al-Snoubar,El Finiq,Al-Mina,Al-Sawt
+SYR>Tal,Bab,Qalat,Nahr,Wadi_Al-Yasmin,Tadmora,Al-Nawair,Al-Fustuq,Al-Ward,Al-Ghar>{}*4;@*5;{} SC*2>Al-Yasmin,Al-Nawair,Al-Nasr Al-Sharqi,Al-Fustuq,Al-Ghar,Al-Damashq
+LBY>Wadi,Ras,Bir,Ain,Jabal_Al-Lotus,Al-Nafusi,Al-Zaytun,Sirtica,Al-Ghibli,Al-Waha>{}*4;@*5;{} SC*2>Al-Ghibli,Al-Lotus,Al-Jamahir,Al-Qalaa,Al-Mukhtar,Al-Barari
+SDN>Umm,Wad,Kosti,Jebel,Hilla_Al-Neel,Al-Tundub,Al-Toub,Kush,Al-Sunut>{} SC*3;{}*3;@*6>Al-Neelain,Kush,Al-Sunut,Al-Shallal,Al-Tamasih,Al-Dahab
+MTN>Oued,Aïn,Adra,Ksar,Tichi,Chin_Tidjik,Nakhil,Zemour,Guidi,Safia,Oualat>FC {}*4;AS {}*3;{}*2;ASC {}*3;@*2>Nejma Sahel,Chameliers,Hilal Dunes
+MAR>Oued,Ksar,Aït,Tizi,Jebel,Dar,Bab,Riad,Bou_Zitoun,Argane,Safran,Tamazirt,Atlas,Chergui,Yasmine,Ourika Sud,Tifaout,Zellige/Tarou,Agou,Tamer,Imou,Ouar+zit,zagha,rirt,naghine,zate>Union {}*3;JS {}*2;AS {}*3;Olympique {}*2;Renaissance {}*2;Club {}*2;Chabab {}*3;{} AC*1;{}*3;@*4>Étoile du Rif,Amal Atlas,Lions du Désert,Najm Souss,Arganiers,Cigognes FC,Jasmin Club,Nahda Atlantique,Zelligeurs
+ALG>Aïn,Sidi,Oued,Bordj,Hammam,Beni,Ouled,Tizi,Ksar_Zitoun,Nour,Tassili,Rihane,Hoggar,Yasmina,El Kerma,Mimoun,Touta,Sebaou,Djurdjur>JS {}*4;MC {}*4;CR {}*3;USM {}*2;ES {}*3;AS {}*2;NC {}*2;WA {}*2;MO {}*1;{}*2;@*2>Fennecs,Amal Tassili,Hilal Oasis,Nejma Hoggar,Dattiers du Sud,Ittihad El Bahr
+TUN>Ras,Henchir,Ksar,Sidi,Bou,Menzel,Dar,Borj,Zaouiet_El Yasmine,El Bhar,Zarrouk,Jerid,Chaâbane,Ennour,Zembra,Hannon,Essalem>ES {}*3;CS {}*3;AS {}*3;US {}*3;Stade {}*2;Olympique {}*2;Avenir de {}*2;Espoir de {}*2;Club {}*2;{}*2;@*2>Jasmin Bleu,Dattiers,Corsaires du Cap,Étoile du Jérid,Hannibal FC,Oliviers du Sahel
 IRN>Gol,Zar,Mehr,Nil,Sang,Baran,Dasht,Simin,Tala,Pars+rud,estan,kuh,dasht,var,abad,shahr>{}*5;Sanat {}*2;Shahrdari {}*2;Setareh {}*2;@ {}*4;@*2;{} FC*2>Tondar,Simorgh,Oghab,Palang,Toofan,Rakhsh,Kaveh,Azarakhsh
 UZB>Yangi,Oq,Qora,Temir,Kumush,Olmos,Tosh,Oltin+obod,qala,tog,soy,kent,daryo,bulak>{}*7;FK {}*4;Metallurg {}*1;Paxtakash {}*1;@*1>Humo Star,Afrosiyob,Registon,Ipak Yoli
-TKM=UZB>FC {}*4
-TJK=UZB>FC {}*4
+TKM>Ahal,Mary,Garagum,Altyn,Köpet,Balkan,Daş+abat,depe,ýurt,kala,suw,jan>FK {}*3;{} FK*2;{}*3;@*2>Bedew,Ak Altyn,Garagumçy
+TJK>Pomir,Khat,Vakh,Zeraf,Qurgon,Hisor,Norak+obod,teppa,shahr,kul,dara,zamin>FC {}*4;{}*2;@*2>Pamir Eagles,Zarafshon,Sadoqat,Barqi Kuh
 JPN>Hoshi,Mina,Kage,Asa,Tsuru,Kiri,Yuki,Shira,Aka,Kuro,Haru,Mizu,Iwa,Hina,Kaze+kawa,hama,zaki,oka,mura,ura,sawa,moto,shima,hara>{} @*13;{} FC*4;{} SC*2;FC {}*2>Vento,Fenice,Astral,Marea,Gaviota,Selva,Cometa,Polaris,Garza,Lince,Tifone,Lumina,Aviaro,Zefiro,Nautica,Estela,Raiden,Kitsune,Orca,Brisa,Valor,Fiero,Tsubame,Aurora,Ondina,Corvo,Albatro,Hayate
 KOR>Hae,Seo,Geum,Eun,Baek,Han,Mu,Cheon,Yeon,Sol,Byeol+san,won,seong,nae,ho,ryeong,gang,hwa,rim>{} FC*5;{} United*2;{} City*3;{} @*6>Comets,Cranes,Herons,Otters,Panthers,Titans,Arrows,Falcons,Magpies,Whales,Storm,Bears
 CHN>Hai,Long,Jin,Yun,Qing,Lin,Ping,Bai,Hong,Feng+shan,he,ning,hu,cheng,gang,ling,feng,quan>{} @*10;{} FC*2>Feihu,Baima,Xuebao,Haiyan,Leiting,Qilin,Yunlong,Huolong,Hongyan,Tiema,Xingguang
-TPE=CHN>
+TPE>Tai,Hua,Ping,Hsin,Yun,Kao,Miao,Chia+lien,dong,shan,chuan,liao,nan,hai>{} City*3;{} Steel*2;{} FC*3;{} Leopard*1;{} AC*2;@*1>Formosa Bears,Jade Mountain,Blue Magpies FC
 HKG>Tsing,Pak,Lung,Wong,Hoi_Shek,Mun,Wan,Fung,Tin>{} FC*3;{} SA*2;{} Star*1
 THA>Khao,Wang,Bang,Nong,Don,Tha_Kaew,Thong,Luang,Saeng,Ngam,Chang,Dao>{} FC*5;{} United*4;{} City*1;@ {}*2>Phaya,Suea,Krut
 CAM>Prey,Phnom,Stung,Wat_Sor,Meas,Krahom,Thmei>{} FC*3;{} United*1
 MYA>Shwe,Nga,Ayar,Mya,Tha+myo,taung,wady,pyin,lay>{} FC*2;{} United*3
 VIE>Hà,Sông,Phú,Long,Thanh_Lâm,Hải,Vân,Sơn,Bạch>{} FC*4;{}*2;CLB {}*1
 MAS>Bukit,Karang,Muara,Tanjung,Gunung,Teluk_Intan Biru,Jati,Emas,Permata,Seri,Kenanga>{} FC*4;{} United*4;Bintang {}*2
-IDN=MAS>PS {}*3
-BRU=MAS>
-SGP=MAS>
-PHI>San Aurelio,Bahía Azul,Lawa,Mayon Sur,Tala,Bagumbay,Sampalok Norte>{} FC*4;{} United*2
+IDN>Suka,Tirta,Bumi,Karang,Gunung,Kali,Rawa,Tanjung,Wana,Sumber+jaya,sari,rejo,mulya,agung,baru,asri/Teluk,Pulau_Cendana,Komodo,Melati>PS {}*4;{} FC*3;{} United*3;Putra {}*2;@*2>Garuda Muda Jaya,Komodo Raya,Rajawali Timur,Harimau Jawa
+BRU>Kampong,Bukit,Muara,Sungai,Kuala_Kubah,Emas,Sultana,Damai,Borneo,Bakau>{} FC*4;{} SC*2;MS {}*2;{} United*1>
+SGP>Kampong,Tanjong,Bukit,Lion,Marina,Orchid,Changi_Bay Rovers,Merah,Bahru,Tiong,Seraya,Nanas,Bayu>{} FC*4;{} United*3;{} Rangers*2;{} Stars*1>
+PHI>San Aurelio,Bahía Azul,Lawa,Tala,Bagumbay,Sampalok Norte>{} FC*4;{} United*2
 IND>Chandra,Surya,Deva,Shiv,Amar,Sona,Indra,Nila,Megh,Kamal,Vijay+pur,nagar,garh,puram,kot,vati>{} FC*7;{} United*3;{} SC*2;{} @*2>Cobras,Falcons,Riders,Panthers
-BAN=IND>{} Sporting*1
+BAN>Padma,Meghna,Jamuna,Surma,Sundar,Rupsha,Karna+ganj,pur,khali,bari,nagar,hat>{} Sporting*3;{} SC*2;{} United*2;@*2>Bengal Tigers KC,Ilish Boys,Royal Shapla
 BHU>Druk,Tashi,Wang,Norbu_Dzong,Chhu,Gang>{} FC*3;{} United*1
 RSA>Thaba,Moro,Khaya,Lethu,Sebo,Mabo,Umzi,Nkanga+nong,langa,tseng,keng,leni,zane/Wit,Klip,Rooi,Blou,Groot+fontein,rivier,drift,kloof>{} FC*3;{} United*5;{} Stars*4;{} Rovers*1;{} City*2;@*2>Black Mambas,Golden Impalas,Royal Protea,Royal Hornbills,Cape Gannets,Highveld Rhinos,Bush Rangers
-ZAM=RSA>
+ZAM>Kaf,Mong,Chil,Kab,Luan,Solw,Ndo,Mpi,Chin+ula,ezi,anga,wema,ata,gola>{} FC*2;{} United*3;{} Rangers*2;{} Stars*2;@*3>Copper Eagles,Victoria Mist,Green Baobabs,Fish Eagles
 NGA>Oke,Umu,Isa,Oru,Ogbo,Igba,Eri,Alaro,Oba+dun,oko,rin,nta,shola,kpo,bere>{} United*5;{} Stars*4;{} FC*4;{} Warriors*2;{} City*2;{} Rovers*2;{} Lions*1
 GHA>Asu,Kwa,Nsu,Boa,Aku,Eko,Dwo,Mampo+benso,siman,tiako,kro,hene,domaso>{} FC*3;{} Stars*3;{} United*3;Great @*2;Royal @*2;{} Rovers*1>Akoma,Sankofa,Kente,Adinkra,Baobab
-AFO1>Kou,Sama,Dia,Nia,Tama,Fara,Kéni,Yama,Bou,Soko+kro,ndougou,kolo,ndé,fata,bara,léma,roko>AS {}*4;FC {}*4;Étoile de {}*2;US {}*3;Racing {}*1;Olympique {}*1;{}*3;AC {}*1;Stade {}*1;@ de {}*3>Lions,Aigles,Caïmans,Panthères,Renaissance,Espoir
-CIV=AFO1>
-SEN=AFO1>
-MLI=AFO1>
-GUI=AFO1>
-CMR=AFO1>
-TOG=AFO1>
-HAI=AFO1>
+CIV>Yamo,Bou,Daba,Gagni,Sassa,Abo,Tia,Korho,Zoua,Ada,Bondou,San+koro,kro,sou,bo,dougou,ssalé,noa,pleu/Port,Grand,Petit_Cocody Sud,Lagune,Banco,Akwaba,Ébrié>AS {}*3;FC {}*3;Stade {}*2;SO {}*2;Racing {}*1;{} FC*2;USC {}*2;{}*3;ES {}*2;@*3>Éléphanteaux,Cacaoyers,Lagune Star,Akwaba FC,Planteurs,Ivoire Académie
+SEN>Thiar,Kao,Mbou,Diour,Ngué,Louga,Sédh,Ndia,Podo,Rufi,Kébé,Tamba+lène,khole,mbel,kane,niaye,goune,wane/Guet,Keur,Pointe,Île_Ndar Sud,Téranga,Baobab,Massar Diop,Sérigne,Sarène>AS {}*3;US {}*3;ASC {}*5;{} FC*2;Stade {}*2;{}*2;Entente {}*2;@*3>Lionceaux,Téranga FC,Piroguiers,Baobabs,Pélicans du Fleuve,Génération Dakar Sud,Lutteurs
+MLI>Ban,Siko,Dji,Kou,Tom,Ségou,Mandé+koura,dougou,ba,tiala,la,koro>AS {}*3;Stade {}*2;FC {}*3;{}*2;USC {}*2;@*3>Étoiles du Mandé,Chasseurs,Balafon FC,Aiglons
+GUI>Kin,Foré,Lab,Kank,Bok,Mam,Nzé+dia,carou,ankan,ouna,éwa,oulé>AS {}*3;FC {}*3;{}*2;Étoile {}*2;@*3>Syli Stars,Fouta Djalo FC,Baobab Conakry Sud,Bauxitiers
+CMR>Yabas,Bafou,Mbal,Ebo,Doua,Ngaou,Nkong,Bamen,Mfou+si,lowa,mayo,dja,ndjock,kribi,samba>{} FC*2;Union {}*2;AS {}*2;{}*2;Racing {}*1;Aigle {}*2;Panthère {}*2;@*3>Lionceaux du Mfou,Sawa Star,Makossa FC,Grands Fauves
+TOG>Kpa,Atak,Sok,Ané,Dapa,Tsé,Not+limé,pamé,odé,hoé,ong,vié>AS {}*3;Étoile {}*2;{} FC*2;{}*2;Entente {}*2;@*3>Éperviers du Sud,Koutammakou FC,Agouti FC
+HAI>Morne,Anse,Port,Cap,Fond,Rivière,Belle_Flamboyant,Mapou,Hibiscus,Corail,à Vent,des Palmes,Soleil>{} FC*2;AS {}*3;Aigle {}*1;Étoile {}*2;Don {}*1;{}*2;Triomphe {}*1>
 COD>Lu,Ka,Mba,Kasa,Kin,Mo,Bu+bemba,longo,kasha,lengwe,mbuta,vanza,dimba>AS {}*4;FC {}*4;SC {}*2;OC {}*2;US {}*2;@ {}*2;Racing {}*1>Lualaba Star,Okapi,Zèbres,Dragons
-ANG=ANG1>
-MOZ=ANG1>
+ANG>Rio,Porto,Vale,Baía,Morro_Kwanzu,Palanca,Welwitsch,da Palmeira,do Imbondeiro,Negro/Lub,Benga,Huam,Malan,Cabi,Mox,Cuna+ango,bela,endo,ico,ende,anga>Desportivo {}*4;{} FC*2;Progresso {}*1;Atlético {}*2;{}*3;Académica {}*2;@*3>Diamantes,Palancas,Petroleiros,Imbondeiros,Semba FC
+MOZ>Maxi,Naca,Queli,Inham,Chimo,Pem,Mocu+xe,lane,bane,oio,ba,ngo/Baía,Costa,Ilha_do Coral,do Índico,dos Cajueiros,Tofo Sul>Ferroviário {}*2;Desportivo {}*3;{} FC*2;Clube {}*2;{}*2;@*2>Cajueiros,Marrabenta FC,Pescadores do Índico
 TAN>Mzi,Kili,Ndovu,Pemba,Zana,Ruva+bari,kuu,mwitu,zuri,ngoma>{} FC*4;{} United*2;{} Stars*2;{} City*1
-JAM=CAR1>
-TRI=CAR1>
-BLZ=CAR1>
-SUR=NED>!{}*2;SV {}*3
-ISL1>Vai,Nuku,Tau,Mana,Savu,Toa,Lau,Moto,Fale+lele,roa,mana,nui,loa,ura,tapu,sina>{} FC*4;{} United*3;{} Tigers*1;{}*2
-PNG=ISL1>
-SOL=ISL1>
-FIJ=ISL1>
-VAN=ISL1>
-ASA=ISL1>
-COK=ISL1>
-SAM=ISL1>
-TGA=ISL1>
-TAH=ISL1>AS {}*5
-NCL=ISL1>AS {}*5
-SVK=CZE>`;
-/* nombres de jugadores para los países que no tenían (los demás son los del juego: NOM_ES, NOM_PT, NOM_PAIS). X=Y: los mismos que Y */
-const MM_J=`MLI,GUI,CMR,TOG,HAI=FRW
-SDN,LBY,MTN,IRQ,JOR,LBN,SYR=ARN
-BHR,OMA,KUW=KSA
-ANG,MOZ=POR
-CYP=GRE
-SVK=CZE
-SVN=CRO
-BIH=SRB
-AND=ESP
-GIB=ENG
-TRI,BLZ=JAM
-SUR=NED
-HKG,TPE=CHN
-KAZ,TKM,TJK=UZB
-ZAM=RSA
-BRU,IDN,SGP=MAS
-PNG,SOL,FIJ,VAN,TAH,NCL,ASA,COK,SAM,TGA>Tavita,Sione,Manu,Tomasi,Semisi,Viliame,Penaia,Josua,Teva,Moana,Keoni,Ratu,Simione,Epeli,Maui,Teiva>Tamata,Vaka,Fonoti,Lautaha,Naivalu,Teriki,Matagi,Koroi,Tufuga,Palelei,Faleolo,Tuivasa,Manase,Ravouvou,Tehau,Kalo
+JAM>Coral,Mango,Sugar,Ginger,Pelican,Pimento,Ackee,Breadfruit,Bamboo,Lignum,Cedar,Cane_Town,Gardens,Hill,Walk,Pen,Valley,Bay,Hall,Spring/St. Ambrose,St. Lucan,Old Mill Bay,Blue Lagoon,Runaway Hill,Morant Cove,Long Lane,Doctor Bird Hill,Trench Lane,Maroon Town,Half Mile Tree,Constant Hill,Harbour Heights>{} FC*5;{} United*5;{}*2;{} SC*2;{} Rovers*1;{} Lions*1;@*2>Reggae Stars,Maroons United,Blue Mountain FC,Kingfish United,Doctor Birds
+TRI>Scarlet Ibis,Pitch Lake,Port Laventille,San Rafael Bay,Mayaro Point,Caroni Fields,Cocoa Valley,Steelpan Town,Maracas Hill,Humming Bay>{} FC*4;{} United*3;{} Rangers*2;AC {}*1;{} Strikers*2>
+BLZ>Toledo Cay,Jaguar Creek,Blue Hole Bay,San Pedrito Cay,Corozal Norte,Mahogany Town,Orange Creek,Placencia Point,Toucan Village,Garifuna Bay>{} FC*4;{} United*3;{} Bandits*2;{} Jaguars*1>
+SUR>Para,Coro,Maro,Wani,Boto,Sara,Bro+nie,wijne,pasi,kreek,condre,maka>SV {}*5;SC {}*2;{}*2;FC {}*2;SV @*2>Kolibrie,Kankantri,Jaguar,Faya Lobi
+PNG>Lae,Mora,Goro,Sepi,Madang,Wewa,Hagen,Kavi+tana,mata,eng,bari,ka,doro>{} FC*5;{} United*3;@*2>Cassowary FC,Paradise Birds,Highlands Kumuls Boys
+SOL>Hono,Mala,Auki,Guada,Kira,Savo,Gizo,Maki+lonu,ita,kanai,bona,vella,sola>{} FC*5;{} Warriors*1;{} United*2;@*1>Solwara Boys,Bonito FC,Lagoon Kings
+FIJ>Nadro,Laba,Ba,Suva,Rewa,Naus,Tavu,Sigo+sari,vatu,koro,levu,nua,lala>{} FC*6;{} United*3;@*1>Coral Coast Stars,Bula Boys
+VAN>Tafe,Malo,Porto,Ifi,Lena,Tana,Epi,Pele+mala,kula,sale,ra,voli,tuan>{} FC*5;{} United*2;AS {}*2;@*1>Nakamal Boys,Yasur FC,Wan Tok Stars
+ASA,SAM>Vai,Fale,Leau,Pago,Tafu,Sale,Aga,Mata+tele,lele,vaea,pule,moana,sina,utu>{} FC*4;{} SC*2;{} United*2;@*1>Manumea FC,Siva Tau
+COK>Tupa,Nika,Titi,Ava,Aro,Puai,Mata+ruā,kura,vera,rangi,tiki,nui>{} FC*5;{} United*2;{}*1;@*1>Tiare Maori,Vaka Boys
+TGA>Nuku,Hala,Vava,Lapa,Kolo,Ha'a,Mata+lofa,moana,motu,hau,nui,foou,tonga>{} FC*4;{} United*2;@*1>Kava Kings,Ika Moana,Lofa Stars
+TAH>Papa,Faa,Pue,Tara,Mahi,Moo,Tiare,Vai+vao,pahi,tea,rama,tua,noni,rea>AS {}*7;{}*2;Olympic {}*1;JS {}*2;@*1>Tiki Mana,AS Mana Moana,Pahoro Nui
+NCL>Nou,Kou,Hien,Poin,Lifo,Païta,Bour,Thio+méa,né,ghène,dimié,wé,ail,mou>AS {}*6;{} FC*1;JS {}*2;@*1>Cagou Sport,Nickel FC,AS Flamboyant
+SVK>Horná,Dolná,Nová,Stará,Biela_Lipa,Lúka,Studňa,Skala,Hora/Dubo,Lipo,Jas,Kamen,Javor,Orav+any,nica,ovce,nik,ina>FK {}*4;MŠK {}*4;FC {}*2;TJ {}*2;Tatran {}*1;ŠK {}*3;Baník {}*1>`;
+/* nombres de jugadores por país: código>nombres>apellidos. X=Y+Z suma los de Y y Z; lo que no está acá sale de las listas del juego (mmJuego) */
+const MM_J=`CYP=GRE>Kyriakos,Marinos,Loizos,Pieros,Ioannis,Charalampos>Charalampous,Efstathiou,Kyriakou,Panayi,Loizou,Kousoulos,Theofanous,Andreou
+URU>Matías,Nicolás,Agustín,Facundo,Santiago,Federico,Joaquín,Martín,Diego,Rodrigo,Gonzalo,Sebastián,Maximiliano,Franco,Lucas,Emiliano,Ignacio,Bruno,Mathías,Cristian,Leandro,Mauro,Brian,Thiago,Valentín,Enzo,Juan Manuel,Pablo,Andrés,Germán,Ramiro,Fabricio,Nahuel,Marcelo,Washington,Darwin,Álvaro,Gastón,Renzo,Felipe>González,Rodríguez,Fernández,López,Martínez,Pérez,Gómez,Díaz,Sánchez,Suárez,Álvarez,Acosta,Medina,Silva,Castro,Ramírez,Sosa,Núñez,Cabrera,Olivera,Méndez,Ferreira,Correa,Giménez,Cardozo,Pereira,Techera,Viera,Pereyra,Barrios,Machado,Lemos,Bentancor,Píriz,Rocha,Da Silva,Borges,Olveira,Laxalde,Etcheverry,Larrosa,Umpiérrez,Berrutti,Curbelo,Moreira,Arbelo
+ARG>Matías,Nicolás,Agustín,Facundo,Santiago,Federico,Joaquín,Martín,Rodrigo,Gonzalo,Maximiliano,Franco,Lucas,Emiliano,Ignacio,Bruno,Gastón,Cristian,Leandro,Mauro,Brian,Tomás,Valentín,Lautaro,Enzo,Ezequiel,Juan Cruz,Julián,Germán,Ramiro,Alexis,Jonathan,Nahuel,Marcelo,Luciano,Braian,Iván,Tobías,Milton,Ulises>González,Rodríguez,Fernández,López,Martínez,Pérez,Gómez,Díaz,Sánchez,Romero,Álvarez,Benítez,Acosta,Medina,Herrera,Ramírez,Flores,Sosa,Giménez,Cardozo,Ortiz,Paredes,Villalba,Molina,Aguirre,Peralta,Godoy,Ledesma,Quiroga,Cáceres,Bustos,Ojeda,Maidana,Cuello,Insaurralde,Echeverría,Lugo,Barrientos,Ferreyra,Bianchi,Moretti,Zanetta,Ponce,Coronel,Sandoval,Funes,Gallardi,Luque,Escudero,Tévez
+PAR>Óscar,Derlis,Blas,Alcides,Richard,Rodney,Júnior,Mathías,Iván,Néstor,Celso,Arnaldo,Fabián,Cristhian,Hugo,Robert,Édgar,Juan José,Osvaldo,Pedro,Gustavo,Marcos,Braian,Víctor,Aldo,Teodoro,Isidro,Ronaldo,Lorenzo,Enso>Benítez,Cáceres,Ayala,Villalba,Ortigoza,Ovelar,Báez,Espínola,Riveros,Franco,Caballero,Duarte,Alonso,Giménez,Cardozo,Gamarra,Rolón,Samudio,Vera,Recalde,Cabañas,Insfrán,Ojeda,Centurión,Florentín,Amarilla,Bogado,Fleitas,Torales,Portillo,Aquino,Domínguez,Candia,Colmán,Brítez,Galeano,Sanabria,Martínez,Ferreira,Delvalle,Melgarejo,Mendieta
+CHI>Benjamín,Vicente,Cristóbal,Claudio,Marcelo,Iván,Esteban,Patricio,Rodrigo,Eduardo,Mauricio,Felipe,Matías,Nicolás,Joaquín,Francisco,Diego,Bastián,Luciano,Ignacio,José Luis,Pablo,Ángelo,Yerko,Boris,Fabián,Sebastián,Tomás,Gonzalo,Álvaro>Muñoz,Rojas,Díaz,Soto,Contreras,Silva,Sepúlveda,Morales,Fuentes,Valenzuela,Araya,Espinoza,Castillo,Tapia,Reyes,Gutiérrez,Castro,Pizarro,Álvarez,Vásquez,Carrasco,Cortés,Herrera,Jara,Vergara,Riquelme,Figueroa,Bravo,Henríquez,Parra,Cárdenas,Campos,Olivares,Sandoval,Huerta,Catalán,Millán,Paillán,Leiva,Saavedra,Aránguez,Toledo,Zamorano,Poblete
+COL>Juan Camilo,Andrés Felipe,Yerson,Jhon,Wilmar,Duván,Yeison,Cristian,Brayan,Jefferson,Harold,Edwin,Fabián,Mauricio,Óscar,Freddy,Santiago,Sebastián,Camilo,Daniel,Julián,Dayro,Jáminton,Kevin,Leider,Éder,Steven,Víctor,Germán,Nelson,Jhon Jairo,Luis Carlos,Carlos Mario,Estiven>Rodríguez,Mosquera,Moreno,Murillo,Palacios,Córdoba,Cuesta,Hinestroza,Mena,Asprilla,Rentería,Valencia,Gómez,Ospina,Restrepo,Londoño,Cardona,Zapata,Arango,Giraldo,Castaño,Ramírez,Hurtado,Lerma,Cabezas,Angulo,Balanta,Caicedo,Quintero,Arboleda,Perea,Ibargüen,Berrío,Pabón,Torres,Barrera,Vargas,Rincón,Bolaños,Tello,Garcés,Montoya,Marulanda,Chaverra,Viáfara
+VEN>Yeferson,Jhon,Wilker,Rómulo,Ronald,Luis,José Luis,Jesús,Alexander,Júnior,Edson,Carlos,Miguel,Ángel,Eduard,Yohan,Leonardo,Rafael,Samuel,Darwin,Tomás,Roberto,Anthony,Néstor,Ricardo,Franklin,Oswaldo,Christian,Gabriel,Danny>González,Rondón,Hernández,Machís,Rosales,Figuera,Herrera,Osorio,Ferraresi,Savarino,Chancellor,Moreno,Rincón,Romero,Vizcarrondo,Mago,Flores,Peña,Farías,Bello,Cedeño,Marcano,Salazar,Zambrano,Colmenares,Contreras,Uzcátegui,Villasmil,Fuenmayor,Yépez,Granadillo,Pernía,Belisario,Urdaneta,Quijada,Camacaro,Arismendi,Rengifo,Lugo,Parra,Bastidas,Graterol
+ECU>Byron,Jefferson,Jordy,Ángel,Robert,Félix,Fidel,Romario,Joao,Leonardo,Moisés,Pervis,Marcos,Anderson,Cristhian,Jhegson,Jonathan,Alexander,Luis,Walter,Segundo,Dixon,Janner,Michael,Darío,Kevin,Bryan,Willian,Holger,Carlos>Caicedo,Quiñónez,Preciado,Arboleda,Mina,Plata,Ayoví,Castillo,Delgado,Angulo,Corozo,Chalá,Tenorio,Minda,Micolta,Bolaños,Quinteros,Valencia,Méndez,Espinoza,Cevallos,Vera,Zambrano,Alvarado,Guamán,Quishpe,Paredes,Narváez,Salazar,Ortiz,Cortez,Lastra,Carabalí,Borja,Congo,Medina,Porozo,Nazareno,Pilla,Chila
+PER>Christian,Edison,Renato,Yoshimar,Miguel,Luis,Aldo,Carlos,Raúl,André,Wilder,Marcos,Jhilmar,Jesús,Horacio,Alexander,Paolo,Josepmir,Kevin,Jairo,Bryan,Piero,Joao,Alberto,Sergio,Percy,Julio César,Erick,Santiago,Nilson>Quispe,Flores,Rojas,Ramos,Advíncula,Farfán,Tapia,Cueva,Huamán,Mamani,Vílchez,Zambrano,Castillo,Carrillo,Trauco,Araujo,Valera,Reyna,Yupanqui,Condori,Garcés,Chumpitaz,Guevara,Cáceda,Polo,Salas,Paredes,Zevallos,Távara,Ascues,Loayza,Bazán,Cartagena,Zegarra,Palacios,Solís,Ormeño,Benavente,Cabanillas,Chávez,Ampuero,Huaccha
+BOL>Marcelo,Juan Carlos,Ramiro,Erwin,Rudy,Henry,Leonel,Jaime,Carlos,Boris,Diego,Fernando,Luis,Efraín,Roberto,Miguel,Gabriel,Moisés,Víctor,Danny,Wálter,Limberg,Ronald,Edward,Cristhian,Óscar,José María,Rodrigo,Adrián,Jeyson>Mamani,Quispe,Condori,Choque,Flores,Vaca,Justiniano,Suárez,Rojas,Arce,Saucedo,Chumacero,Jusino,Bejarano,Vargas,Villarroel,Céspedes,Terrazas,Roca,Melgar,Castro,Cuéllar,Algarañaz,Arrascaita,Bustamante,Ribera,Méndez,Antelo,Cardozo,Zenteno,Hurtado,Ovando,Montaño,Peredo,Limachi,Huanca,Colque,Rocabado,Vaca Díez,Aramayo
+MEX>Jesús,José Juan,Luis Ángel,Héctor,Érick,Édson,Raúl,Uriel,Jorge,Alan,Kevin,Omar,Jonathan,Carlos,Fernando,Roberto,Alexis,Orbelín,Israel,Gerardo,Ángel,César,Érik,Rodolfo,Víctor,Ricardo,Miguel,Diego,Adrián,Guillermo,Eduardo,Emmanuel,Heriberto,Saúl>Hernández,García,Martínez,López,González,Pérez,Rodríguez,Sánchez,Ramírez,Cruz,Flores,Gómez,Morales,Vázquez,Reyes,Jiménez,Torres,Gutiérrez,Ruiz,Mendoza,Aguilar,Ortiz,Moreno,Castillo,Romero,Álvarez,Chávez,Juárez,Guzmán,Velázquez,Rangel,Orozco,Zúñiga,Cervantes,Salcedo,Montes,Escoto,Govea,Araujo,Lozano,Alvarado,Beltrán,Pineda,Nava,Huerta,Cisneros
+CAM0>José,Carlos,Luis,Kevin,Jonathan,Allan,Bryan,Óscar,Marvin,Christian,Róger,Wilmer,Danilo,Alex,Erick,Juan Carlos,Randall,Ariel,Rolando,Cristian,Denis,Josué>Hernández,López,Martínez,García,Rodríguez,Flores,Castillo,Ramírez,Mejía,Morales,Reyes,Cruz,Rivera,Pineda,Guzmán,Aguilar
+CRC=CAM0>Keylor,Joel,Celso,Yeltsin,Francisco,Esteban,Johan,Gerson,Keysher,Orlando,Bryan,Youstin,Aarón,Jefferson,Randall,Warren,Manfred,Ronald>Calvo,Brenes,Quesada,Umaña,Chaves,Mora,Solano,Vargas,Ugalde,Arguedas,Solís,Campos,Céspedes,Alfaro,Salas,Badilla,Araya,Segura,Fallas,Bolaños,Chacón,Villalobos,Zúñiga,Azofeifa,Matarrita,Cascante,Madrigal,Granados
+GUA=CAM0>Rubén,Stheven,Moisés,Rudy,Nicholas,Mynor,Edi,Marlon,Wilson,Elmer,Rafael,Selvin,Gerardo,Pedro,Darwin>Barrios,Cifuentes,Aparicio,Samayoa,Lemus,Ajanel,Xicará,Morán,Pappa,Estrada,Monterroso,Ordóñez,Tujab,Galindo,Ceballos,Santis,Chocooj,Sicán,Marroquín,Betancourth,Contreras,Lorenzana,Figueroa,Coyoy
+HON=CAM0>Alberth,Maynor,Romell,Michaell,Boniek,Bryan,Emilio,Edwin,Deybi,Elvin,Marcelo,Jerry,Anthony,Rigoberto,Luis Fernando,Jorge>Suazo,Bodden,Norales,Güity,Arriola,Izaguirre,Álvarez,Quioto,Elis,Bengtson,Figueroa,Beckeles,Palacios,Lozano,Peralta,Discua,Zelaya,Najar,Thomas,Bernárdez,Espinal,Chirinos,Benguché,Meléndez
+SLV=CAM0>Nelson,Darwin,Alexander,Rodolfo,Marcelo,Narciso,Jaime,Bryan,Gerson,Rubén,Mauricio,Isaac,Henry,Edwin,Salvador,Fabricio>Cerén,Portillo,Orellana,Menjívar,Landaverde,Zelaya,Escobar,Larín,Monterroza,Henríquez,Alas,Melara,Rugamas,Zavaleta,Ayala,Bonilla,Villalta,Serrano,Zometa,Tejada,Cañas,Marroquín
+PAN=CAM0>Aníbal,Adalberto,Édgar,Cecilio,Ismael,Abdiel,Roderick,Armando,Alberto,Harold,Freddy,Michael,Omar,Azarías,Irving,Eric,Yoel,Rolando>Quintero,Murillo,Córdoba,Bárcenas,Waterman,Blackman,Ávila,Camargo,Carrasquilla,Godoy,Escobar,Davis,Cooper,Machado,Tejada,Cummings,Baloy,Gondola,Miller,Browne,Fajardo,Londoño,Samudio,Batista,Small,Ayarza
+NCA=CAM0>Juan Ramón,Jaime,Byron,Henry,Bismarck,Ricardo,Josué,Marlon,Lester,Evert,Matías,Douglas,Harvin,Widman>Chavarría,Bonilla,Montenegro,Espinoza,Téllez,Selva,Moreira,Barrera,Copete,Quijano,Acevedo,Urbina,Zeledón,Sequeira,Obando,Talavera,Zapata,Narváez,Alemán,Lacayo,Cuadra
+DOM>Edipo,Domingo,Heinz,Ronaldo,Gerard,Junior,Carlos,Jean Carlos,Rafael,Dorny,Edison,Miguel,Erick,Pablo,Luis,Óscar,Yunior,Manny>Rosario,Peña,De la Cruz,Mercedes,Báez,Féliz,Polanco,Encarnación,Santana,Paulino,Reynoso,Jiménez,Núñez,Lantigua,Marte,Almonte,Vásquez,Tavárez,Ortega,Familia
+CUB=DOM>Yordan,Onel,Maykel,Yosniel,Aricheell,Dairon,Roberney,Cavafe>Hernández,Reyes,Pérez,Corrales,Piedra,Valdés,Sánchez,Paradela
+JAM>Damion,Leon,Ricardo,Andre,Shamar,Kemar,Dwayne,Javon,Romario,Tyrone,Oshane,Devon,Garth,Kevaughn,Junior,Omar,Rolando,Jermaine,Khari,Lamar,Winston,Chevaun>Campbell,Brown,Williams,Morrison,Lawrence,Powell,Gordon,Reid,Clarke,Grant,Francis,Bailey,Blake,Hylton,Gayle,Salmon,Whyte,Bryan,Lowe,Wright,Dawkins,Pinnock,McKenzie,Foster,Ricketts,Swaby,Binns,Malcolm
+TRI=JAM>Levi,Joevin,Kevin,Khaleem,Aubrey,Neveal,Akeem,Radanfah>Mohammed,Phillip,Garcia,Joseph,Charles,Hyland,Ramdass,Persad,Baptiste,Alexander,Peters,Winchester
+BLZ=JAM>Deon,Elroy,Jordy,Evan,Nana,Norman,Harrison>Flores,Lennan,Casey,Gaynair,Torres,Mariano,Arana,Middleton,Salazar,Trapp
+HAI>Jean,Frantzdy,Duckens,Wilde-Donald,Ricardo,Carlens,Stéphane,Mechack,Kervens,Johnny,Réginald,Steeven,Wisner,Fabrice,Emmanuel,Ronaldo,Djimy,Pierre>Pierre,Jean-Baptiste,Louis,Joseph,Charles,Saint-Fleur,Desir,Etienne,Guerrier,Lafrance,Maurice,Alexis,Bazile,Christian,Placide,Belfort,Jérôme,Exantus,Toussaint,Casimir,Dorival,Thermidor
+SUR>Gleofilo,Ryan,Dion,Sheraldo,Stefano,Nigel,Diego,Mitchell,Donovan,Shaquille,Ridgeciano,Jaïr,Myenty,Virgill,Roché>Pinas,Vlijter,Biervliet,Doorson,Misidjan,Kwasi,Eersteling,Rijssel,Wijks,Koulen,Alberg,Donk,Ramdin,Van Dijk,Amimba,Sabajo,Tjin-Asjoe,Kejansi
+CUW=SUR>Juninho,Leandro,Gersinho,Jearl,Rangelo,Elson>Martina,Bacuna,Janga,Kuwas,Hansen,Antonisse,Felida,Maria,Isenia,Martha
+CAN=ENG>Liam,Alphonse,Mathieu,Samuel,Olivier,Zachary,Tristan,Gurpreet,Noah,Félix>Tremblay,Gagnon,Roy,MacDonald,Bouchard,Gill,Campbell,Singh,Fortin,Osei,Pelletier,Fraser,Nguyen,Côté
+USA=ENG>Tyler,Brandon,Diego,Cristian,Alex,Cole,Mason,Hunter,Jesús,Ricardo,Chase,Austin,Trevor,Caleb,Brady,Logan>Johnson,Miller,Davis,Anderson,Ramirez,Lopez,Gutierrez,Morales,Clark,Robinson,Sullivan,Hernandez,Kowalski,Schmitt,Greene,Brooks,Delgado,Reyes,Peterson,Washington
+IRL>Seán,Conor,Aidan,Cian,Darragh,Eoin,Shane,Ronan,Killian,Declan,Pádraig,Oisín,Brendan,Cathal,Niall,Rory>Murphy,Kelly,O'Sullivan,Walsh,O'Brien,Byrne,Ryan,O'Connor,Doyle,McCarthy,Gallagher,Doherty,Kennedy,Lynch,Quinn,Moore,McLoughlin,Nolan,Farrell,Brady
+NIR=IRL>Corry,Gareth,Jamie,Trai,Craig,Stuart>McCann,Magennis,McNair,Donnelly,Dallas,Ferguson,Lavery,McGinn
+WAL>Rhys,Owain,Dylan,Gethin,Ieuan,Aled,Gareth,Tomos,Harri,Morgan,Iwan,Llew,Ethan,Osian,Daniel,Joe>Jones,Williams,Davies,Evans,Thomas,Roberts,Lewis,Hughes,Morgan,Griffiths,Edwards,Owen,Rees,Pritchard,Jenkins,Powell,Bowen,Vaughan
+SCO>Callum,Euan,Fraser,Angus,Rory,Jamie,Lewis,Ryan,Scott,Greg,Craig,Finlay,Kieran,Blair,Cameron,Ross,Aaron,Murray,Declan,Liam>McDonald,Campbell,Stewart,Robertson,Murray,Ferguson,McKenzie,Cameron,Fraser,Hamilton,Graham,McLean,Kerr,Duncan,Hunter,Paterson,Gordon,Sinclair,Boyd,Craig,McGregor,Burns,Wallace,Douglas,Munro,Ross,Forbes,Crawford,Muir,Baird,Rennie,Mackay
+GIB=ENG+ESP>Kian,Liam,Lee,Jayce,Ethan>Bossano,Olivero,Chipolina,Santos,Montegriffo,Risso,Ferro
+ISL>Aron,Birkir,Gylfi,Jón,Kári,Hörður,Sverrir,Alfreð,Viðar,Arnór,Ísak,Guðmundur,Rúnar,Kolbeinn>Gunnarsson,Sigurðsson,Jónsson,Bjarnason,Árnason,Magnússon,Þorsteinsson,Ólafsson,Einarsson,Kristjánsson,Pálsson,Hauksson,Traustason,Helgason
+AUT>Lukas,Florian,Stefan,Philipp,Thomas,Michael,Dominik,Andreas,Christoph,Marcel,Patrick,Raphael,Manuel,Alexander,Maximilian,Jakob,Elias,Valentino,Matthias,Gernot>Gruber,Huber,Bauer,Wagner,Pichler,Steiner,Moser,Mayer,Hofer,Leitner,Berger,Fuchs,Eder,Fischer,Schmid,Winkler,Weber,Schwarz,Maier,Reiter,Mayr,Wimmer,Egger,Brunner,Lang,Baumgartner,Auer,Binder,Lechner,Haas,Ilić,Yıldız,Trauner,Kogler
+SUI>Noah,Fabian,Silvan,Loris,Nico,Yannick,Kevin,Michel,Cédric,Dominik,Joël,Ruben,Steven,Christian,Vincent,Dan,Admir,Gian,Luca,Mattia,Jérémy,Nils,Remo,Urs>Müller,Meier,Schmid,Keller,Weber,Huber,Schneider,Meyer,Steiner,Fischer,Gerber,Brunner,Baumann,Frei,Zimmermann,Moser,Favre,Rochat,Aebischer,Zbinden,Ammann,Bischof,Wüthrich,Rüegg,Jaquet,Bernasconi,Krasniqi,Stojković,Cuénat,Hefti,Studer,Sutter
+BEL=NED+FRA>Thibaut,Dries,Jelle,Pieter,Arne,Simon,Siebe,Loïc,Mehdi,Maarten,Brecht>Peeters,Janssens,Maes,Willems,Claes,Goossens,Wouters,De Smet,Dumont,Leclercq,Vandenberghe,Lemmens,Michiels,De Clercq,Verhaegen,Coppens
+LUX=BEL>>Thill,Muller,Weber,Pereira,Schmit
+POR>João,Pedro,Diogo,Tiago,Rúben,Gonçalo,Nuno,André,Bruno,Ricardo,Rui,Francisco,Tomás,Bernardo,Hugo,Fábio,Miguel,Afonso,Rafael,Duarte,Vasco,Martim,Nélson,Henrique,Sérgio,Luís,Daniel,Paulo>Silva,Santos,Ferreira,Pereira,Oliveira,Costa,Rodrigues,Martins,Jesus,Sousa,Fernandes,Gonçalves,Gomes,Lopes,Marques,Alves,Almeida,Ribeiro,Pinto,Carvalho,Teixeira,Moreira,Correia,Mendes,Nunes,Soares,Vieira,Monteiro,Cardoso,Rocha,Neves,Coelho,Cruz,Cunha,Pires,Ramos,Reis,Simões,Antunes,Matos,Fonseca,Tavares
+AND=ESP>Marc,Jordi,Ildefons,Cristian,Ludovic,Àlex,Moisès>Vales,Rebés,Clemente,Pujol,Lima,Cervós,Alavedra,Riera
+SVK>Marek,Martin,Peter,Juraj,Róbert,Ján,Milan,Tomáš,Michal,Dávid,Lukáš,Adam,Samuel,Matúš,Ondrej,Patrik,Vladimír,Erik,Denis,Branislav>Kováč,Horváth,Varga,Tóth,Nagy,Baláž,Molnár,Szabó,Balog,Lukáč,Novák,Polák,Gajdoš,Hudák,Kollár,Hudec,Oravec,Mihálik,Urban,Pavlík,Sloboda,Bartoš,Valent,Šulek,Greguš,Kucka
+SVN>Luka,Jan,Žan,Miha,Jaka,Matej,Rok,Jure,Domen,Tim,Petar,Andraž,Blaž,Nejc,Aljaž,Timi,Gregor,Klemen>Novak,Horvat,Kovačič,Krajnc,Zupančič,Potočnik,Mlakar,Kos,Vidmar,Golob,Turk,Kralj,Zupan,Bizjak,Hribar,Kotnik,Kavčič,Rozman,Oblak,Petek,Kolar,Žagar,Korošec,Pirc
+BIH>Edin,Emir,Haris,Amar,Adnan,Kenan,Mirza,Senad,Armin,Dario,Goran,Dejan,Ermin,Nermin,Srđan,Benjamin,Jasmin,Damir,Eldar,Tarik>Hodžić,Hadžić,Čengić,Delić,Demirović,Kovačević,Halilović,Bašić,Mehmedović,Suljić,Omerović,Begić,Muratović,Imamović,Alić,Salihović,Jukić,Marić,Savić,Petrović,Avdić,Memić,Zukić,Husić
+MNE=SRB>Vuk,Balša,Vladan,Žarko,Mirko,Marko>Vučinić,Radulović,Vukčević,Bulatović,Đukanović,Raičević,Perović,Šćekić,Kaluđerović,Martinović
+MKD>Goran,Stefan,Aleksandar,Darko,Kire,Boban,Daniel,Enis,Arben,Ilija,Vlatko,Filip,Visar,Gjoko,Tihomir>Stojanovski,Petrovski,Nikolovski,Trajkovski,Jovanovski,Ristovski,Dimitrievski,Angelovski,Velkovski,Ademi,Musliu,Atanasov,Zajkov,Spirovski,Miovski
+ALB>Ardit,Erion,Klodian,Besnik,Ilir,Genti,Altin,Dritan,Endri,Fatos,Albi,Lorik,Arlind,Kristian,Sokol,Taulant,Elseid>Hoxha,Shehu,Prifti,Kola,Marku,Dervishi,Gjoni,Leka,Hasani,Basha,Dushku,Çela,Hysa,Doda,Lika,Bajrami,Rama,Kurti,Muça
+KOS=ALB>Arbër,Valon,Florent,Milot,Edon,Leart,Mërgim,Blendi>Krasniqi,Gashi,Berisha,Morina,Rexhepi,Shala,Kryeziu,Zeqiri,Thaqi,Bytyqi,Selmani,Haliti
 BUL>Georgi,Dimitar,Ivan,Nikolay,Petar,Hristo,Martin,Kiril,Todor,Stefan,Vasil,Radoslav,Borislav,Plamen,Yordan,Simeon>Ivanov,Georgiev,Dimitrov,Petrov,Nikolov,Hristov,Stoyanov,Todorov,Iliev,Vasilev,Atanasov,Angelov,Kolev,Marinov,Yankov,Stefanov
 HUN>Bence,Máté,Balázs,Gergő,Dávid,Ádám,Zsolt,Tamás,Péter,Norbert,Attila,Krisztián,Márk,László,Botond,Áron>Nagy,Kovács,Tóth,Szabó,Horváth,Varga,Kiss,Molnár,Németh,Farkas,Balogh,Papp,Lakatos,Takács,Juhász,Mészáros
+RUS>Aleksandr,Dmitri,Sergey,Andrey,Aleksey,Ivan,Maksim,Nikita,Roman,Ilya,Pavel,Denis,Igor,Kirill,Artyom,Vladislav>Ivanov,Smirnov,Kuznetsov,Popov,Vasiliev,Sokolov,Mikhailov,Novikov,Fyodorov,Morozov,Volkov,Lebedev,Kozlov,Pavlov,Zaitsev,Orlov,Belov,Gusev
+BLR=RUS>Uladzimir,Yauhen,Mikalai,Aliaksei,Siarhei>Kavalenka,Kazlou,Navitski,Zhuk,Bandarenka,Shevchuk,Hrynkevich
+MDA=ROU>>Rusu,Ceban,Cojocaru,Bodiu,Racu
 FIN>Mikko,Juha,Antti,Ville,Teemu,Eero,Aleksi,Joonas,Lauri,Matti,Niko,Onni,Sami,Jere,Otto,Tuomas>Korhonen,Virtanen,Mäkinen,Nieminen,Mäkelä,Hämäläinen,Laine,Heikkinen,Koskinen,Järvinen,Lehtonen,Saarinen,Salminen,Niemi,Heinonen,Kinnunen
-ISR>Omer,Itay,Yossi,Eran,Gil,Lior,Nir,Tomer,Roi,Idan,Shai,Amit,Dor,Guy,Noam,Eitan>Cohen,Levi,Mizrahi,Peretz,Biton,Dahan,Avraham,Friedman,Malka,Azulay,Katz,Yosef,Amar,Ohayon,Gabay,Shapira
+EST>Kristjan,Rasmus,Karl,Markus,Taavi,Siim,Joosep,Henrik,Erik,Martin,Rauno>Tamm,Saar,Sepp,Mägi,Kask,Kukk,Rebane,Ilves,Pärn,Koppel,Oja,Lepik
+ISR>Omer,Itay,Yossi,Eran,Gil,Lior,Nir,Tomer,Roi,Idan,Shai,Amit,Dor,Guy,Noam,Eitan,Munir,Ahmad>Cohen,Levi,Mizrahi,Peretz,Biton,Dahan,Avraham,Friedman,Malka,Azulay,Katz,Yosef,Amar,Ohayon,Gabay,Shapira,Abu Hanna,Khalaila
 ARM>Armen,Tigran,Hayk,Gevorg,Karen,Narek,Artur,Vahan,Aram,Davit,Hovhannes,Edgar>Sargsyan,Harutyunyan,Grigoryan,Hovhannisyan,Petrosyan,Khachatryan,Karapetyan,Vardanyan,Gevorgyan,Hakobyan,Manukyan,Avetisyan
 GEO>Giorgi,Levan,Irakli,Nika,Luka,Zurab,Otar,Tornike,Saba,Davit,Lasha,Vakhtang>Beridze,Kapanadze,Gelashvili,Maisuradze,Giorgadze,Lomidze,Tsiklauri,Mchedlishvili,Bolkvadze,Nozadze,Khutsishvili,Abashidze
-LTU,LVA>Lukas,Tomas,Mantas,Andris,Jānis,Edgars,Rokas,Artūrs,Paulius,Mārtiņš,Karolis,Raivis>Kazlauskas,Bērziņš,Jankauskas,Ozols,Petrauskas,Kalniņš,Stankevičius,Liepiņš,Butkus,Krūmiņš,Žukauskas,Balodis
-ALB>Ardit,Erion,Klodian,Besnik,Ilir,Genti,Altin,Dritan,Endri,Fatos,Albi,Lorik>Hoxha,Shehu,Prifti,Kola,Marku,Dervishi,Gjoni,Leka,Hasani,Basha,Dushku,Çela
 AZE>Elvin,Rashad,Tural,Orxan,Kamran,Vüsal,Ramil,Emin,Araz,Elnur,Nicat,Samir>Məmmədov,Əliyev,Hüseynov,Quliyev,Həsənov,İsmayılov,Abbasov,Kərimov,Rzayev,Mustafayev,Cəfərov,Babayev
-VIE>Văn Hùng,Đức Minh,Quang Huy,Tuấn Anh,Hữu Phúc,Thành Long,Minh Khôi,Xuân Bắc,Công Danh,Hoàng Nam,Trọng Nghĩa,Bảo Sơn>Nguyễn,Trần,Lê,Phạm,Hoàng,Phan,Vũ,Đặng,Bùi,Đỗ,Hồ,Ngô
-MAS>Ahmad,Hafiz,Syafiq,Rizal,Farhan,Azlan,Iskandar,Budi,Agus,Rizky,Dimas,Irfan,Faisal,Zulkifli>Rahman,Abdullah,Ismail,Hidayat,Santoso,Wijaya,Nugroho,Hassan,Yusof,Saputra,Kurniawan,Osman,Ibrahim,Pratama
+LTU>Lukas,Tomas,Mantas,Rokas,Paulius,Karolis,Domantas,Justas,Vytautas,Edvinas,Gytis,Saulius,Arvydas,Modestas>Kazlauskas,Jankauskas,Petrauskas,Stankevičius,Butkus,Žukauskas,Vasiliauskas,Balčiūnas,Urbonas,Navickas,Kavaliauskas,Paulauskas,Černiauskas
+LVA>Andris,Jānis,Edgars,Artūrs,Mārtiņš,Raivis,Kristaps,Roberts,Dāvis,Vladislavs,Renārs,Gints,Kaspars,Antons>Bērziņš,Ozols,Kalniņš,Liepiņš,Krūmiņš,Balodis,Eglītis,Zariņš,Petersons,Vītols,Jansons,Ozoliņš,Freimanis
+KAZ>Nurlan,Yerlan,Askhat,Bauyrzhan,Dauren,Islambek,Maksim,Marat,Ruslan,Serikzhan,Temirlan,Abat,Aybar,Sultanbek,Yan>Akhmetov,Omarov,Suleimenov,Nurgaliev,Kairatov,Abdrakhmanov,Muratov,Zhumabaev,Tastanbekov,Seidakhmet,Orazov,Beisebekov,Kuat,Shaikenov,Baizhanov,Petrov
+KGZ=KAZ>Azamat,Kairat,Bekzhan,Mirlan>Asanov,Mamatov,Toktosunov,Sadykov
+TKM>Arslan,Merdan,Rovshan,Döwlet,Vahyt,Altymyrat,Mämmet,Serdar,Begench,Gurban,Myrat,Suleyman>Amanow,Annadurdyýew,Orazow,Hojaýew,Saparow,Mingazow,Berdiýew,Gurbanow,Batyrow,Nuryýew,Titow,Babajanow
+TJK>Manuchekhr,Parvizdzhon,Alisher,Zoir,Nuriddin,Farkhod,Khurshed,Dzhakhongir,Amadoni,Sorbon,Rustam,Daler>Dzhalilov,Umarbaev,Nazarov,Davronov,Safarov,Rahimov,Karimov,Boboev,Sharipov,Mirzoev,Saidov,Hanonov
+KSA>Mohammed,Abdullah,Salem,Fahad,Khalid,Saud,Faisal,Ali,Hassan,Yasser,Sultan,Nasser,Turki,Omar,Ahmed,Abdulrahman,Ibrahim,Mansour,Bandar,Majed,Nawaf,Musab,Ziyad,Hattan>Al-Ghamdi,Al-Harbi,Al-Qahtani,Al-Otaibi,Al-Shehri,Al-Zahrani,Al-Dossari,Al-Mutairi,Al-Shammari,Al-Asiri,Al-Malki,Al-Juhani,Al-Yami,Al-Bishi,Al-Subaie,Al-Balawi,Al-Faraj,Al-Najjar,Al-Khaibari,Al-Rashidi,Al-Amri,Al-Hamdan,Al-Saleh,Al-Enezi
+QAT>Hassan,Abdulaziz,Akram,Almoez,Boualem,Karim,Tarek,Homam,Yusuf,Jassem,Mubarak,Hamad,Tameem,Khalifa,Saad,Mohammed,Salem,Ismaeel>Al-Kuwari,Al-Marri,Al-Hajri,Al-Sulaiti,Al-Naimi,Al-Mohannadi,Al-Emadi,Al-Kaabi,Al-Thani,Al-Yazidi,Al-Ansari,Al-Rawi,Al-Attiyah,Al-Malki,Hatem,Salman,Khoukhi,Boudiaf,Abdulsalam
+UAE>Khalfan,Ali,Majed,Ahmed,Walid,Bandar,Saif,Rashid,Hamdan,Mohammed,Sultan,Zayed,Khamis,Abdulla,Harib,Tahnoun,Yahya,Fares>Al-Hammadi,Al-Mansouri,Al-Marzouqi,Al-Shamsi,Al-Ketbi,Al-Zaabi,Al-Nuaimi,Al-Mazrouei,Al-Suwaidi,Al-Ali,Al-Balushi,Al-Dhaheri,Al-Romaithi,Al-Attas,Al-Ahbabi,Al-Naqbi,Mubarak,Al-Hosani
+BHR=QAT>Sayed,Komail,Jaafar,Mahdi>Al-Aswad,Al-Romaihi,Al-Hashash,Madan,Al-Shaikh,Haram,Marhoon,Al-Humaidan
+KUW=KSA>Bader,Yousef,Fawaz,Hamad,Shabaib,Fahad>Al-Mutawa,Al-Ajmi,Al-Rashidi,Al-Hajeri,Al-Enezi,Al-Fadhel,Al-Sulaiman,Al-Khaldi,Al-Azemi
+OMA>Ahmed,Said,Harib,Muhsen,Jameel,Issam,Arshad,Zahir,Salaah,Abdullah,Khalid,Mataz,Rabia,Amjad>Al-Balushi,Al-Habsi,Al-Saadi,Al-Khaldi,Al-Alawi,Al-Harthi,Al-Ghassani,Al-Rushaidi,Al-Yahmadi,Al-Mushaifri,Al-Busaidi,Al-Kaabi,Al-Hinai,Al-Maqbali
+YEM=OMA>Saleh,Nashwan,Ala>Al-Sasi,Al-Matari,Al-Worafi,Al-Haydari
+IRQ>Ali,Mohanad,Hussein,Amjad,Aymen,Alaa,Bashar,Saad,Ibrahim,Dhurgham,Karrar,Hasan,Mustafa,Zidane,Safaa,Ammar,Humam,Aso>Jassim,Hashim,Abdulkarim,Attwan,Nadhim,Natiq,Bayesh,Kadhim,Resan,Hamid,Majeed,Abbas,Al-Ammari,Salman,Jabbar,Karim,Rostam,Mahmood,Ridha,Al-Saedi
+JOR>Musa,Yazan,Anas,Baha,Odai,Mahmoud,Ihsan,Noor,Saed,Ali,Yousef,Amer,Khalil,Feras,Abdallah,Rajaei>Al-Khatib,Haddad,Abu Zaid,Al-Rawashdeh,Al-Majali,Shelbaieh,Bani Attiah,Al-Dardour,Khattab,Nasib,Abu Hashish,Ayed,Al-Ajalin,Samir,Al-Naber,Deeb
+PLE=JOR>Oday,Tamer,Rami,Islam>Dabbagh,Battat,Al-Bahdari,Seyam,Abu Warda,Qunbar,Chihadeh
+LBN>Hassan,Rabih,Bassel,Joan,Hilal,Nader,Felix,Mohamad,Georges,Alexander,Soony,Ali,Karim,Majed,Mouhammed,Tony>Haidar,Mansour,Khoury,Saad,Matar,Dhaini,Jradi,Haddad,Shour,El Zein,Melki,Osman,Hajj,Antar,Ataya,Farran
+SYR=JOR>Omar,Firas,Mahmoud,Aiham,Amro,Ibrahim,Thaer>Al-Mawas,Al-Soma,Kharbin,Krouma,Midani,Al-Ajaan,Jenyat,Anez,Ousou
+EGY>Mahmoud,Mostafa,Ahmed,Mohamed,Amr,Tarek,Ramy,Karim,Hossam,Omar,Hamdy,Marwan,Emam,Ayman,Khaled,Sherif,Akram,Ibrahim,Kahraba,Yasser,Islam,Hady>El Sayed,Fathy,Hassan,Abdelrahman,Ashour,Gaber,Samir,Hegazy,Shehata,Sobhi,Ragab,El Shennawy,Attia,Mansour,Kamal,Reda,Abdelmonem,Farouk,Naguib,Youssef,Galal,Salem,Tawfik,Hamed,Zaki,Mahrous,El Badry,Refaat
+MAR>Youssef,Achraf,Hakim,Noussair,Sofyan,Romain,Yassine,Ayoub,Zakaria,Nayef,Jawad,Anass,Soufiane,Hamza,Mehdi,Badr,Walid,Reda,Ismaïl,Abdelhamid,Oussama,Bilal>El Idrissi,Benjelloun,Amrani,Bennani,El Fassi,Alaoui,Tazi,Berrada,Chaoui,El Amrani,Ouahabi,Lahlou,Ziani,Benkirane,El Khattabi,Zniti,Boussaid,Rahimi,Harkass,Mokhtari,Naciri,El Mansouri,Tahiri,Ait Benali,Ouhaddou,Belkadi
+ALG>Yacine,Islam,Riyad,Sofiane,Baghdad,Djamel,Ramy,Aïssa,Hichem,Youcef,Farès,Mehdi,Adem,Billel,Zinedine,Raouf,Walid,Nabil,Samir,Abdelkader,Houssem,Ryad>Boudiaf,Belkacem,Benali,Bouzid,Mansouri,Zerrouki,Haddad,Khelifi,Boumediene,Slimani,Brahimi,Hamidi,Meziane,Saïdi,Cherif,Ziani,Benhamouda,Aouar,Kaddour,Amrane,Belaïd,Bensaïd,Mokrani,Oukaci,Guendouz,Lounis
+TUN>Wahbi,Youssef,Ferjani,Dylan,Naïm,Hamza,Montassar,Ali,Mohamed,Anis,Seifeddine,Ellyes,Taha,Ghailene,Aymen,Bilel,Yassine,Oussama,Moez,Hannibal,Nader,Saad>Trabelsi,Jebali,Bouazizi,Gharbi,Ben Ali,Ben Amor,Mejri,Hammami,Ayari,Jaziri,Dridi,Khazri,Ben Salah,Chebbi,Laïdouni,Maâloul,Bouzaiene,Zouari,Mahjoub,Sassi,Khlifi,Bguir,Chaouachi,Guedri,Ferchichi,Mathlouthi
+LBY>Muaid,Hamdou,Faisal,Anis,Ahmed,Mohamed,Moataz,Sanad,Muad,Ali,Nouri,Omar,Taher,Salem>El Houni,Al-Badri,Al-Werfalli,Saltou,Al-Mahdi,Ellafi,Al-Taktak,Zubya,El Trbi,Masoud,Fathi,Al-Ghanodi,El Khoja,Benali
+SDN>Muhannad,Athar,Ramadan,Nasr,Mohamed,Walieldin,Yasir,Seif,Abdelrahman,Amir,Bakri,Mustafa,Salah,Khalid>El Tahir,Ibrahim,Agab,Khidir,Kamal,Idris,Osman,Bashir,Hamid,Abdallah,Adam,Karshoum,Babiker,Mukhtar,Elhassan
+MTN>Aboubakar,Cheikh,El Hacen,Mohamed,Bessam,Ismaël,Hemeya,Khassa,Adama,Moctar,Sidi,Bakary,Abdallahi>Ould Ahmed,Ould Mahmoud,El Id,Camara,Ba,Diakité,Kamara,Abeid,Sy,Tandja,Ould Salem,Dellahi,Gueye,Soueid
+CIV>Yao,Serge,Franck,Wilfried,Jean-Philippe,Ghislain,Max-Alain,Sébastien,Oumar,Christian,Simon,Evan,Ibrahim,Odilon,Seko,Didier,Koffi,Aristide,Gervais,Habib,Cheick,Éric>Kouassi,Kouamé,Konan,Yao,Koné,Ouattara,Traoré,Bamba,Coulibaly,N'Guessan,Kouadio,Aka,Gnagnon,Zadi,Boli,Dosso,Kossounou,Sangaré,Doumbia,Fofana,Tapé,Loba,Assalé,Gbagbo,Zohouri,N'Dri
+SEN>Cheikh,Moussa,Ousmane,Idrissa,Pape,Ismaïla,Abdou,Mamadou,Lamine,Saliou,Formose,Boulaye,Krépin,Pathé,Habib,Babacar,El Hadji,Alioune,Assane,Modou,Souleymane,Youssouph>Diop,Ndiaye,Fall,Gueye,Sarr,Diallo,Sow,Faye,Mbaye,Cissé,Sy,Ba,Diatta,Badji,Mendy,Niang,Seck,Thiam,Diouf,Ndour,Sané,Kane,Ciss,Diédhiou,Mbengue,Dieng,Tine,Wade
+GAM=SEN>Omar,Musa,Bubacarr,Ablie,Ebrima,Modou,Saidy,Assan>Jallow,Ceesay,Touray,Janneh,Colley,Barrow,Jatta,Sanneh,Bah,Darboe,Njie,Sowe
+MLI>Amadou,Moussa,Adama,Hamari,Yves,Seydou,Cheick,Massadio,Boubacar,Kalifa,Lassana,Ibrahima,Modibo,Fousseni,Bakary,Sékou>Traoré,Coulibaly,Keïta,Diarra,Koné,Sissoko,Haïdara,Doumbia,Sangaré,Touré,Dembélé,Samaké,Camara,Konaté,Bagayoko,Kouyaté,Maïga,Niakaté,Diabaté
+GUI=MLI>Naby,Mohamed,Ilaix,Morgan,Aguibou,Mory,Facinet>Bangoura,Sylla,Soumah,Barry,Diallo,Condé,Bah,Kanté,Conte,Cissé
+BFA=MLI>Bertrand,Issa,Issoufou,Blati,Edmond,Abdoul,Steeve,Hervé>Ouédraogo,Kaboré,Sawadogo,Zongo,Nikiéma,Tapsoba,Bancé,Ouattara,Yago,Compaoré
+NIG=MLI>Youssef,Oumarou,Zakari,Ali>Mohamed,Moussa,Sacko,Garba,Adebayor,Issoufou,Wonkoye,Mahamadou
+TOG>Kodjo,Komlan,Serge,Djene,Ihlas,Kossi,Floyd,Mathieu,Alaixys,Gilles,Euloge,Koffi,Karim,Samsondin>Ayité,Mensah,Agbegniadan,Akakpo,Dakonam,Lawson,Amewou,Laba,Romao,Bebou,Atakora,Ouro-Sama,Denkey,Sunu,Koudjo
+BEN=TOG>Steve,Stéphane,Cédric,Khaled,Jodel,Olivier>Hountondji,Mounié,Dossou,Adénon,Verdon,Sessègnon,Tijani,Allagbé,Gnonlonfin
+CMR>Vincent,André-Frank,Karl,Christian,Nicolas,Samuel,Clinton,Georges-Kévin,Pierre,Martin,Jean-Pierre,Moumi,Ignatius,Olivier,Collins,Arnaud,Fabrice,Benjamin,Stéphane,Didier>Mbarga,Ngadeu,Ondoua,Atangana,Etame,Fotso,Nkoulou,Ebosse,Kamga,Njie,Mvondo,Tchamba,Onguéné,Bassong,Ngando,Essomba,Tchouameni,Kunde,Ekambi,Biyik,Enow,Moukandjo,Nouhou,Talla
+GAB=CMR>Bruno,Denis,Guélor,Lévy,Didier>Allevinah,Ecuele,Obiang,Ndong,Boupendza,Moussavou,Nzengue,Mbina,Ovono,Kanga
+EQG=CMR>Iban,Saúl,Pablo,Carlos,Emilio>Nsue,Edu,Obiang,Ganet,Machín,Bikoro,Nlavo,Ondo,Esono
+COD>Chancel,Cédric,Arthur,Yannick,Samuel,Gaël,Dieumerci,Merveille,Jackson,Meschack,Joris,Glody,Silas,Théo,Fiston,Trésor,Héritier,Ngonda,Jordan,Christian,Patou,Aaron>Mbemba,Ilunga,Kabongo,Mukendi,Tshibola,Kalala,Mulumba,Kasongo,Mbokani,Masuaku,Bolasie,Ngoyi,Lukaku,Mputu,Kabamba,Mwamba,Tshimanga,Kayembe,Bakambu,Kitoko,Luyindama,Makiese,Ntumba,Banza,Elia,Moutoussamy
+CGO=COD>Thievy,Prince,Bradley,Dylan,Delvin,Francis>Bifouma,Oniangué,Ngakosso,Mabiala,Nkounkou,Mazikou,Ganvoula,Makouta,Samba,Itoua
+ANG>Gelson,Fredy,Mateus,Clinton,Hélder,Bastos,Manuel,Ary,Zito,Núrio,Domingos,Buatu,Kialonda,Jonathan,Show,Edmilson,Adilson,Paizinho>Dala,Costa,Gaspar,Carneiro,Neto,Domingos,Afonso,Lunda,Mabululu,Quissanga,Kitumba,Mendes,Miguel,Cafumana,Loide,Sebastião,Muanza,Capita,Fortuna,Zini
+MOZ=ANG>Elias,Reinildo,Edmilson,Geny,Kamo-Kamo,Witi,Dominguês>Mandava,Pelembe,Macuácua,Langa,Mussagy,Sitoe,Nhantumbo,Cossa,Mucavele,Chissano
+CPV>Ryan,Garry,Jamiro,Kenny,Dylan,Stopira,Vozinha,Júlio,Patrick,Willy,Steven,Deroy,Gilson,Nuno>Mendes,Rodrigues,Monteiro,Rocha,Tavares,Andrade,Lopes,Semedo,Fortes,Borges,Duarte,Varela,Cabral,Livramento
+GNB=CPV>Mama,Alfa,Moreto,Piqueti,Opa,Jorginho>Baldé,Djaló,Sambú,Mané,Cassamá,Embaló,Camará,Indjai,Mango,Sanhá
+NGA>Chidi,Emeka,Ahmed,Kelechi,Victor,Samuel,Moses,Taiwo,Kehinde,Sunday,Musa,Ifeanyi,Obinna,Femi,Tunde,Chukwuma,Daniel,Joseph,Ibrahim,Peter,Ayo,Uchenna,Segun,Terem,Ikechukwu,Olumide,Shehu,Godwin>Okafor,Okeke,Adebayo,Balogun,Eze,Nwosu,Ibrahim,Musa,Oladipo,Onuoha,Obi,Chukwu,Akande,Bello,Mohammed,Uche,Nwankwo,Ogunleye,Adeyemi,Igwe,Okoro,Yusuf,Lawal,Umar,Ajayi,Olawale,Ekong,Etim,Danjuma,Abubakar,Nnamdi,Okonkwo
+LBR>Sekou,Kpah,Oscar,Peter,Emmanuel,Van-Dave,Mohammed,Tonia,Sam,Murphy,Marcus>Johnson,Sherman,Dorley,Wilson,Jebor,Kamara,Tisdell,Weah,Gebro,Macauley,Sangare
+SLE=LBR>Alhaji,Mustapha,Kei,Umaru,Steven,Ibrahim>Bangura,Kamara,Conteh,Sesay,Koroma,Kargbo,Turay,Buya,Bundu,Caulker
+KEN>Brian,Kevin,Eric,Francis,Michael,Dennis,Victor,Joash,Allan,Johnstone,Kenneth,Clifton,Duke,Ayub>Otieno,Omondi,Ochieng,Wanjiru,Kamau,Mwangi,Odhiambo,Kipchumba,Onyango,Juma,Muguna,Wafula,Kimani,Were,Owino,Barasa
+UGA=KEN>Emmanuel,Farouk,Khalid,Denis,Moses,Godfrey,Milton>Okello,Ssemakula,Kizza,Mugisha,Lubega,Mutebi,Kasozi,Aucho,Walusimbi,Byaruhanga,Karisa
+TAN>Juma,Hamisi,Rashidi,Salum,Baraka,Shabani,Erasto,Daudi,Kelvin,Ramadhani,Yusufu,Ibada,Bakari,Simon,Feisal,Himid>Mwakyusa,Kapombe,Mushi,Mrisho,Mkude,Kimaro,Massawe,Msuya,Ngassa,Shayo,Mbwana,Lyimo,Nyoni,Mzamiru,Salim,Mwenda
+RWA>Jean-Claude,Meddie,Djihad,Ange,Eric,Olivier,Emery,Thierry,Kevin,Patrick>Mugisha,Uwimana,Niyonzima,Hakizimana,Bizimana,Nshuti,Habimana,Manzi,Mutsinzi,Ndayishimiye
+BDI=RWA>Saido,Cédric,Fiston,Gaël>Ntibazonkiza,Amissi,Nduwarugira,Nahimana,Bigirimana,Ndikumana
+ETH>Getaneh,Shimelis,Abel,Dawit,Surafel,Gatoch,Yared,Amanuel,Mesud,Bereket>Kebede,Bekele,Tesfaye,Girma,Alemu,Tadesse,Panom,Yohannes,Hotessa,Dagnachew,Mekonnen
+RSA>Thabo,Sipho,Themba,Percy,Bongani,Teboho,Lebogang,Mothobi,Kagiso,Thapelo,Siyanda,Mandla,Sibusiso,Ricardo,Grant,Oswin,Lucky,Andile,Nkosinathi,Jabulani,Riaan,Katlego,Sfiso,Tshepo>Dlamini,Nkosi,Mokoena,Ndlovu,Khumalo,Mahlangu,Zulu,Sithole,Mabaso,Zwane,Mthembu,Radebe,Morena,Maseko,Molefe,Ngcobo,Mokwena,Davids,Petersen,Adams,Williams,Jacobs,Botha,Mabunda,Mkhize,Buthelezi,Langa,Motaung,Van Wyk,Ramokgopa
+ZAM>Fashion,Kings,Patson,Enock,Stoppila,Lubambo,Augustine,Clatous,Kabaso,Emmanuel,Benson,Rainford,Justin,Lameck,Prince,Kelvin>Banda,Phiri,Mwansa,Mulenga,Tembo,Chanda,Zulu,Musonda,Sakala,Bwalya,Kangwa,Chama,Lungu,Mwila,Sikombe,Chongo,Kapumbu
+ZIM>Knowledge,Tino,Teenage,Marvelous,Prince,Khama,Ovidy,Tendayi,Kudakwashe,Ronald,Jordan,Terrence,Gerald,Divine>Moyo,Ncube,Sibanda,Ndlovu,Dube,Chikwanha,Mapfumo,Karuru,Musona,Hadebe,Zemura,Katsande,Chirewa,Lunga,Nyoni,Takwara
+MWI=ZAM>Gabadinho,Chiukepo,Limbikani,Stanley>Mhango,Msowoya,Chirwa,Mbewe,Ngalande,Kayira
+NAM=RSA>Deon,Peter,Benson,Willy,Petrus,Joslin>Shalulile,Hotto,Kamatuka,Stephanus,Nyambe,Haukongo,Shitembi,Amutenya
+IRN>Mehdi,Ali,Reza,Hossein,Mohammad,Amir,Saeid,Milad,Alireza,Omid,Ehsan,Majid,Vahid,Farshad,Sina,Kaveh,Hamid,Arash,Morteza,Shahin,Peyman,Danial,Siavash,Shoja>Hosseini,Ahmadi,Mohammadi,Karimi,Rezaei,Moradi,Jafari,Rahimi,Ebrahimi,Heydari,Kazemi,Ghasemi,Sadeghi,Hashemi,Akbari,Mousavi,Azizi,Shojaei,Norouzi,Bagheri,Rostami,Nazari,Salehi,Yousefi,Noorollahi,Kanaani,Zareh,Soleimani,Bahrami,Farahani
+KOR>Min-jun,Ji-hoon,Seung-ho,Hyun-woo,Dong-hyun,Jae-sung,Young-min,Sang-woo,Jun-ho,Tae-hwan,Kyung-ho,Sung-jin,In-beom,Woo-jin,Ji-ho,Do-yun,Chang-min,Gi-hun,Seok-ju,Hee-chan,Joon-young,Tae-seok,Min-gyu,Seung-woo,Yong-hwan,Dae-won>Kim,Lee,Park,Choi,Jung,Kang,Cho,Yoon,Jang,Lim,Han,Oh,Seo,Shin,Kwon,Hwang,Ahn,Song,Ryu,Hong,Jeon,Ko,Moon,Yang,Bae,Baek,Nam,Heo,Sim,Noh,Ha,Koo
+PRK=KOR>Kwang-song,Il-gwan,Chol-su,Yong-il>Ri,Pak,Jong,So
+CHN>Wei,Haoran,Lei,Jun,Peng,Yuning,Zihao,Tao,Chao,Xinyu,Kai,Mingyang,Jie,Junjie,Rui,Tianyi,Zhen,Cheng,Shaocong,Linpeng,Yifan,Weijun,Hanwen,Zhixiang,Guobin,Yongjia>Wang,Li,Zhang,Liu,Chen,Yang,Zhao,Huang,Zhou,Wu,Xu,Sun,Hu,Zhu,Gao,Lin,He,Guo,Ma,Luo,Liang,Song,Zheng,Xie,Han,Tang,Jiang,Wei,Deng,Feng
+TPE>Chun-ching,Chih-hao,Po-liang,Wei-chuan,Yi-chun,Ting-yang,Hao-wei,Ming-hsiu,Hsiang-wei,Kuan-wu,Jui-chieh,Shao-chi>Chen,Lin,Huang,Chang,Wu,Tsai,Hsu,Cheng,Hung,Chiu,Lai,Hsieh
+HKG>Chun Ho,Wai Him,Ka Wai,Hin Ting,Siu Kwan,Tsz Chun,Lok Him,Ho Yin,Pak Lun,Chi Ho,Yiu Hin,Long Hin>Chan,Wong,Cheung,Leung,Lau,Ng,Tsang,Lam,Yu,Fung,Tam,Ho,Kwok
+VIE>Văn Hùng,Đức Minh,Quang Huy,Tuấn Anh,Hữu Phúc,Thành Long,Minh Khôi,Xuân Bắc,Công Danh,Hoàng Nam,Trọng Nghĩa,Bảo Sơn,Văn Dũng,Đình Khang,Tiến Đạt>Nguyễn,Trần,Lê,Phạm,Hoàng,Phan,Vũ,Đặng,Bùi,Đỗ,Hồ,Ngô,Dương,Đoàn
+THA>Somchai,Anan,Kittisak,Nattapong,Supachai,Thanawat,Worawut,Surachat,Jakkrit,Teerasak,Weerathep,Kritsada,Chanathip,Sarayut,Narongsak,Thitiphan,Peerapat,Adisak,Ratthanakorn,Phitiwat,Tanaboon,Chatchai,Pokklaw,Wanchai>Srisuk,Boonmee,Saelim,Chaiyasit,Rattana,Phongsa,Thongchai,Wongsa,Suksai,Kaewmanee,Intharat,Promsri,Jantarat,Buaphan,Sombat,Charoen,Panya,Sangthong,Yodkaew,Kaewprom,Phala,Bunmathan,Sornjai,Khamsing,Chaimongkol,Thongdee
+MAS>Ahmad,Hafiz,Syafiq,Rizal,Farhan,Azlan,Iskandar,Irfan,Faisal,Zulkifli,Safawi,Akram,Nazmi,Shahrul,Dominic,Syamer,Hakimi,Kumaahran>Rahman,Abdullah,Ismail,Hassan,Yusof,Osman,Ibrahim,Aziz,Rahim,Razak,Tan,Saad,Kamaruddin,Subramaniam,Idris,Zakaria,Mansor
+SGP=MAS>Irfan,Hariss,Zharfan,Song,Gabriel,Jacob>Quak,Lim,Fandi,Harun,Ong,Tan,Anuar
+BRU=MAS>Azwan,Hendra,Najib,Razimie>Said,Ramlli,Azman,Hanif,Metali
+IDN>Budi,Agus,Rizky,Dimas,Yusuf,Bagus,Asep,Wahyu,Andik,Ricky,Fachruddin,Hansamu,Egy,Witan,Saddil,Arya,Eko,Fajar,Ilham>Santoso,Wijaya,Nugroho,Saputra,Kurniawan,Pratama,Hidayat,Setiawan,Ramadhan,Maulana,Suryadi,Firmansyah,Kambuaya,Wanggai,Siregar,Lestaluhu,Ginting,Putra
 MYA>Aung,Zaw,Kyaw,Min,Thiha,Nay,Htet,Ko,Win,Ye>Min Thu,Lin Htun,Zin Oo,Myat Naing,Moe Aung,Kyaw Swe,Htet Lwin,Naing Win,Thura Soe,Pyae Phyo
 CAM>Sokha,Vannak,Dara,Rithy,Bora,Samnang,Visal,Piseth,Chan,Kosal>Sok,Chea,Keo,Chhim,Prak,Heng,Mao,Nhem,Tep,Ouk
-TAN>Juma,Hamisi,Rashidi,Salum,Baraka,Shabani,Erasto,Daudi,Kelvin,Ramadhani,Yusufu,Ibada>Mwakyusa,Kapombe,Mushi,Mrisho,Mkude,Kimaro,Massawe,Msuya,Ngassa,Shayo,Mbwana,Lyimo
-PHI>Jose,Marvin,Paolo,Jericho,Rommel,Ariel,Dennis,Miguel,Ramil,Efren>Santos,Reyes,Cruz,Bautista,Dela Cruz,Villanueva,Mendoza,Aquino,Manalo,Salonga
+PHI>Jose,Marvin,Paolo,Jericho,Rommel,Ariel,Dennis,Miguel,Ramil,Efren,Jarvey,Stephan,Manny,Curt>Santos,Reyes,Cruz,Bautista,Dela Cruz,Villanueva,Mendoza,Aquino,Manalo,Salonga,Gayoso,Panhay,Aguinaldo
+IND>Rahul,Arjun,Anirudh,Rohit,Vikram,Suresh,Akash,Pritam,Manvir,Sahal,Ashish,Bipin,Subhasish,Lalengmawia,Nikhil,Harmanjot,Deepak,Chinglensana,Vinit,Roshan,Amrinder,Parthib,Seiminlen,Mehtab>Singh,Kumar,Das,Fernandes,Sharma,Nair,Thapa,Roy,Bose,Patel,Menon,Reddy,Rai,Gomes,Mondal,Khan,Joseph,Pereira,Ghosh,Biswas,Meitei,Ralte,Doungel,Pillai,Rawat,Chakraborty,Varghese,Lalrinzuala
 BAN>Rakib,Tariq,Sohel,Jamal,Mamun,Rasel,Arif,Imran,Sabbir,Topu,Nasir,Shahin>Hossain,Rahman,Islam,Ahmed,Miah,Uddin,Chowdhury,Sarkar,Khan,Karim,Alam,Mollah
-BHU>Tshering,Karma,Sonam,Pema,Kinley,Ugyen,Tenzin,Jigme,Dorji,Namgay>Dorji,Wangchuk,Tshering,Gyeltshen,Norbu,Tenzin,Penjor,Rinzin,Wangdi,Phuntsho`;
+BHU>Tshering,Karma,Sonam,Pema,Kinley,Ugyen,Tenzin,Jigme,Dorji,Namgay>Dorji,Wangchuk,Tshering,Gyeltshen,Norbu,Tenzin,Penjor,Rinzin,Wangdi,Phuntsho
+AUS=ENG>Mitchell,Jayden,Bailey,Cooper,Lachlan,Riley,Aiden,Brodie,Angus,Awer,Mathew,Dimitri,Marko>Kelly,Ryan,McDonald,Wilson,Thompson,Kovacevic,Petrovic,Nguyen,Antoniou,Deng,Russo,Hannigan,Lawler,Popovic,Buchanan,Whitlock
+NZL=ENG>Tane,Kauri,Nikau,Matiu,Hemi,Liberato,Campbell,Angus,Finn,Sione>Wilson,Thompson,Ngata,Parata,Te Rangi,Walker,McKay,Tamihana,Rata,Fraser,Singh,Henare,Faleafa,Ropata
+MLT>Karl,Luke,Jurgen,Joseph,Matthew,Steve,Teddy,Zach>Borg,Camilleri,Vella,Farrugia,Zammit,Galea,Micallef,Grech,Muscat,Azzopardi
+FIJ>Roy,Setareki,Iosefo,Tevita,Simione,Epeli,Ratu,Josaia,Savenaca,Nickel,Rahul,Ilisoni,Kolinio>Naivalu,Koroi,Ravouvou,Waqa,Tuivuna,Chand,Prasad,Kumar,Nakalevu,Baravilala,Dunadamu,Verevou,Singh
+PNG>Raymond,David,Nigel,Emmanuel,Koriak,Alwin,Tommy,Jacob,Felix,Ati,Roland>Gunemba,Dabinyaba,Upaiga,Komolong,Semmy,Simon,Kepo,Joe,Bala,Mautu,Warisan
+SOL>Benjamin,Micah,Jerry,Atkin,Gagame,Hudson,James,Judd,Henry,Jeffery,Philip>Totori,Lea'alafa,Donga,Kaua,Feni,Fa'arodo,Naka,Molea,Bule,Ifunaoa,Suri
+VAN=SOL>Jean,Bong,Kensi,Brian,Fenedy,Dalong>Kaltak,Tangis,Kalo,Nalau,Masauvakalo,Natou,Saniel,Kalotang
+NCL>Bertrand,César,Jacques,Roy,Jean-Brice,Wesley,Emile,Jordan,Didier,Albert>Kaï,Wajoka,Haeko,Kayara,Hnautra,Béaruné,Wadenges,Hmaen,Gope-Fenepej,Zéoula
+TAH>Teaonui,Heimano,Tauhiti,Manuarii,Teva,Steevy,Raimana,Tamatoa,Alvin,Vehia,Ariihau>Tehau,Bourebare,Keck,Tinomana,Teriitehau,Vairoa,Hnanyine,Tetuanui,Maiarii,Faatau,Salem
+SAM,ASA>Tavita,Manu,Silao,Desmond,Luki,Semisi,Faitalia,Jarrell,Taufailematagi,Andrew,Lapalapa>Faleolo,Tuivasa,Malo,Palelei,Fonoti,Matagi,Tumua,Setefano,Tufuga,Ott,Gosche
+TGA>Sione,Viliame,Penaia,Kilifi,Hemaloto,Semisi,Folio,Vai,Lafaele,Mateaki>Uhatahi,Vaka,Fonua,Lautaha,Polovili,Taufahema,Moala,Uele,Tonga,Feao
+COK>Taylor,Grover,Maro,Teariki,Paul,Campbell,Tekotia,Allan,Nikorima,Ngereine>Saghabi,Harmon,Best,Tamarua,Te Miha,Boere,Willis,Maringikura,Nicholas,Tisam`;
+/* extranjeros por liga: país>cada cien de primera, y de dónde vienen con lo que pesa cada uno>lo mismo de segunda. Sale de extranjeros.py */
+const MM_X=`URU>13ARG60PER4COL3PAR2BRA2CRC1PAN1LTU1>9ARG26BRA9COL7PER1PAR1CIV1MEX1USA1
+ARG>11URU40PAR32COL25CHI18SYR5ECU3ARM3USA2>3PAR9URU8COL6VEN1SYR1CHI1USA1CHN1
+BRA>18ARG47URU27COL26PAR10ECU9POR7ESP3VEN3>5ARG12COL9URU5POR3PAR3VEN2ECU2ANG1
+PAR>13ARG51URU11COL3NZL1CHI1GER1VEN1SYR1>8ARG19BRA6URU3COL3VEN1
+CHI>14ARG59URU14PAR10COL3PAN3VEN2CPV1ECU1>10ARG41URU22COL4VEN2MEX1PLE1BRA1
+COL>8ARG25URU10VEN10ECU4PAR4CHI1USA1BRA1>3ARG7PAN2PAR2VEN2MEX2ECU1SWE1ESP1
+ECU>17ARG57URU12COL11PAR7PAN5VEN3NGA2PER1>8COL10ARG7PAR4BOL1ESP1BRA1
+PER>20ARG51URU24ECU20COL17PAR10CHI6PAN4VEN4>11COL22ARG19URU6ECU2PAR2PAN1BRA1
+BOL>13ARG24BRA14COL13URU9PAR7ECU6VEN4PAN3>10ARG7COL3URU1BRA1
+VEN>11ARG22COL21URU6PAN6ECU2PER1HON1NGA1>6COL17PAN2CHI1POR1PAR1URU1ECU1GHA1
+ENG>45FRA35NED32BRA25ESP18GER16ARG15BEL14WAL14>42IRL42SCO33WAL29FRA20DEN16NIR12USA11AUS11
+ESP>29ARG23FRA16MAR14BRA13URU10NED9POR8BEL7>20FRA17POR11ARG10MAR10NED8URU8GHA6ITA6
+ITA>45FRA27ESP26ARG23BRA20NED17POR16ENG15CRO15>19FRA14BRA9ARG7NOR5DEN5SUI5ALB5NED5
+GER>38FRA30AUT22JPN14SUI13TUR11BEL10DEN10CRO9>29DEN15AUT14JPN13TUR11SWE9FRA8USA8CRO7
+FRA>41SEN20ALG18CIV18MAR17BEL13DEN13POR12MLI11>28SEN30CIV16MAR13CMR12MLI10COD8ALG8BEL6
+POR>45BRA92ESP52FRA26ENG10URU10CRO9BEL9ARG8>38BRA97ESP39FRA16GNB13NGA12CPV9COL9SRB5
+NED>36BEL22GER20DEN17MAR17FRA14NOR12ESP10SUR10>24BEL33GER24MAR18CUW16FRA13SUR6SWE6ESP5
+BEL>43FRA36JPN20GER17SEN16MAR15NED13CIV13ENG10>35FRA40GER10MAR10SEN9COD6GUI5ENG5GHA5
+TUR>36BRA14FRA13GER11NGA10CIV10MLI10POR9SEN9>20BRA13SEN10ALB9NGA9FRA7GAM6BIH5CRO5
+SCO>45ENG50IRL15AUS14WAL13GER8NED7NIR7USA6>18ENG22IRL7NIR5WAL4GHA3AUS3FRA3NGA2
+GRE>42ESP28ARG20POR14FRA14SRB12BRA10MAR8SEN8>19ARG23ALB14ESP7BRA6NGA6URU4POR4CIV3
+SUI>38FRA26GER19KOS15ITA13BRA8SWE7AUT6SRB5>28FRA25KOS13CIV6POR5GHA4ESP4GER3MAR3
+AUT>32GER22CIV6MLI6SRB6FRA6DEN5USA5BRA5>24GER21BRA12JPN6BIH5CRO5SVN4SRB4TUR3
+DEN>37NOR19ISL14SWE11GER9GHA7FIN7CIV6SEN5>18NOR10SWE6ISL6NED5USA5NGA5GHA3GER3
+NOR>22DEN31SWE20ISL9NGA9GHA6NED5KOS4SEN4
+SWE>29DEN31NOR16FIN13GHA10ISL8CIV8NGA8GUI6
+POL>35ESP24POR18SWE17CRO17GRE11FRA10BRA8BIH8
+CZE>28SVK37NGA24UKR7GAM6SRB6CMR6CIV5POL4
+CRO>27BIH9SVN8ESP6BRA6ALB5SWE4FRA4POR4
+SRB>24GHA15MNE13BIH13NGA9BRA8AUT6CIV6MKD5
+UKR>18BRA31GEO7ALB6ESP6NGA5VEN3BIH3GAM3
+ROU>30FRA20POR17BRA9HUN9ESP8NGA7CRO7CPV6
+SVK>44SVN2PAN2UKR2GAM2SRB2ARM1GHA1JPN1
+AZE>45FRA2NGA2RWA1JAM1CRO1SRB1CUW1KAZ1
+HUN>36BEL2CIV1SVK1GUI1SRB1IRL1CRO1ARG1
+SVN>32CRO3LTU2BLR1RUS1ESP1NGA1KOS1NED1
+CYP>45BRA6SWE3NED3POR3ROU2BIH2GRE2SUR1
+ISR>26BRA2JAM1SRB1BUL1GHA1PER1POR1SEN1
+BUL>45BRA6POR4ARG3FRA2IRL2BLR2SRB1MLI1
+ARM>34BRA4POR3GNB1KEN1SEN1MOZ1COL1FRA1
+FIN>31GHA3FRA2NCA1SWE1AUT1ARG1GAM1DEN1
+BIH>41SRB6SVN3MKD2CRO2MNE2COL1NED1CUW1
+KAZ>24BRA3POR2FIN2ISR1BLR1
+LVA>43BRA5CRC2GHA2GAM1COL1CMR1ESP1NED1
+AND>45ESP19MAR2MEX1MLI1COL1FRA1
+LTU>45CRO3BRA2FRA2BEL1JPN1AUS1GEO1ARG1
+GEO>18NGA2LUX1UKR1CRO1URU1BRA1FRA1
+ALB>30BRA2CIV2BEL1CRC1AZE1KOS1ESP1GEO1
+MEX>26ARG43COL26URU18BRA17USA13ESP10ECU7PAR6>7COL10USA4ESP4ARG3URU3BRA3ECU3VEN2
+USA>43CAN52BRA39ARG31COL25GER17ENG16GHA14ESP13>34ENG23MEX18FRA16CAN15JAM15BRA13SEN12GHA10
+CAN>26MEX9FRA8TRI5NED4ENG3USA2TUN2ESP2
+CRC>13MEX12PAN7CUB5HON5COL3ARG3NCA3SLV2
+GUA>15MEX13COL10ARG9CRC6PAR5CUB3URU3BRA3
+HON>10COL14ARG10PAN8URU7BRA3CRC1PAR1
+SLV>10COL21ARG5PAN5BRA3ECU2ESP1MEX1CHI1
+NCA>15ARG13CRC11COL7HON3CUB3BRA3URU1ESP1
+PAN>7COL22NCA1ECU1VEN1USA1
+JAM>3HAI3SUR1SRB1
+DOM>16COL7URU2HAI1ARG1ESP1
+KSA>25FRA22BRA17POR12SEN11ESP9MAR7CIV6GUI6>13BRA15POR7ALG6NGA6SEN5CIV4NED3FRA3
+JPN>12BRA53KOR15AUS7ESP6ISR2SRB2GER2DEN2>7BRA30KOR16AUS4THA4DOM1NZL1COL1SLE1
+KOR>12BRA27ESP3SWE3NED3JPN3POL2CIV2POR2>10BRA38COL4POR4JPN3ESP2SRB2AUS2GEO2
+AUS>21NZL43JPN8SCO5ENG4MLT4WAL3BRA3ESP2
+CHN>15BRA31HKG11POR7ESP5ROU5GHA4FRA3SRB3
+QAT>34ESP18BRA12ALG10MAR8FRA7EGY7PLE7JOR7
+UAE>39BRA62MAR18IRN12SRB10ARG9NGA9MLI8SEN8
+IRN>3UZB5CRO3PAR2CGO1MNE1HUN1ALB1POR1
+THA>23BRA76ESP13PHI11JPN8AUS4KOR4FRA3IRN2
+UZB>15SRB16GEO13RUS8BRA7NGA6MNE5IRQ3UKR3
+IND>13ESP15BRA6SRB5COL4ARG3NGA3PLE2MNE2
+NZL>27AUS21ENG9USA5CZE2JPN2NGA2ESP1KOS1
+IRQ>18NGA2SYR2TUN1JOR1ARG1ALG1COD1SEN1
+JOR>13BRA2PLE2KEN1NED1ROU1COL1OMA1BFA1
+MAS>36ESP10BRA5JPN2CMR2NED1SVN1AZE1EQG1
+VIE>17BRA7NGA2SLE1CMR1AUS1POL1JAM1
+OMA>4CMR1
+KUW>15SEN4MAR2EST1ETH1SYR1IRN1PLE1NED1
+IDN>31BRA9ARG4JPN2FRA2BIH1MNE1CRO1COL1
+SGP>45JPN8CRO3NED2GER2BRA2FRA1AUS1GEO1
+HKG>28BRA10ESP6JPN1CHN1TPE1KOR1ARG1COL1
+CAM>45NED3JPN3BRA3POR2GHA1SCO1MAR1AUT1
+LBN>13TUN2SEN1NGA1PLE1CMR1ALG1CAN1BRA1
+TJK>23RUS2SRB2UKR1ARM1UZB1
+BAN>10GAM2NGA1JPN1
+PHI>36GAM7NGA1JPN1GHA1CMR1CHN1
+TPE>15CIV1RUS1BRA1KOR1GUI1
+EGY>11NGA14MAR13PLE8GHA8ALG6CIV5TUN4CMR4
+MAR>13SEN6FRA6CGO4COD3ANG3TUN3POR3NED3
+ALG>9CIV9SEN6GUI5MTN4CMR3JOR3COD3GAB3
+TUN>16SEN15NGA11CMR9CIV9ALG7FRA7MLI5BFA4
+RSA>10NGA6ZIM5NAM4CIV4BRA3NZL3MLI3KEN3
+NGA>3GHA6LBR2SEN1CIV1CMR1
+GHA>3CIV2CMR2GUI1MAR1COD1BFA1UGA1
+CIV>4TOG3RWA2GHA1CMR1BFA1
+SEN>3FRA1
+COD>27CGO5SEN4MLI4NIG2NGA2CMR2BEN1
+SDN>31MTN2BFA2LBR2NGA2SEN1NAM1MLI1GHA1
+TAN>33CIV7GHA7COD6SEN4NGA3KEN3RSA2ZAM2
+ANG>27BRA7POR4COD4HON3PER1CGO1
+GUI>8MLI2COD1
+LBY>11TUN3MAR2
+MOZ>15NGA4SEN1
+TOG>18MLI3BEN1LBR1GHA1SEN1
+ZAM>11COD2BRA1CMR1UGA1
+GIB>40ESP12ENG8ARG4POR3
+BLZ>14HON5GUA4MEX2JAM2COL1
+HAI>3DOM3JAM1
+SUR>5CUW2HAI2BRA1
+TRI>5JAM4COL1
+BHR>18BRA5NGA4TUN3SYR3JOR2
+TKM>2UZB1GEO1
+SYR>4LBN2IRQ1NGA1
+BHU>9IND3BRA2GHA1JPN1
+MYA>10BRA3NGA3CIV2JPN1
+BRU>15MAS5BRA3NGA2JPN1
+FIJ>7SOL3VAN2NZL2
+PNG>7SOL5FIJ2VAN1
+SOL>5VAN3FIJ2
+VAN>7SOL4FIJ2NCL1
+TAH>8FRA5NCL2VAN1
+NCL>8VAN4FRA3TAH1
+ASA>9SAM6NZL1TGA1
+SAM>9ASA3NZL4FIJ2
+TGA>9NZL4SAM2FIJ2
+COK>12NZL8TAH2
+MTN>14SEN6MLI5CIV2
+CMR>3GAB2NGA1
+MLI>4CIV2BFA2GUI1`;
+// los nombres de las copas; {} es "de " y el país
+const MM_N=`sud-1>Copa de Próceres de Sudamérica
+sud-2>Copa de Plata de Sudamérica
+sud-s>Gran Duelo de Sudamérica
+eur-1>Copa de las Coronas de Europa
+eur-2>Copa de Plata de Europa
+eur-3>Copa de Bronce de Europa
+eur-s>Duelo de las Coronas de Europa
+nor-1>Copa Dos Océanos del Norte
+nor-2>Copa de la Frontera Norte
+nor-s>Duelo de la Frontera Norte
+cen-1>Copa Ceiba de Centroamérica
+car-1>Copa de las Islas del Caribe
+asi-1>Copa de la Seda de Asia
+asi-2>Copa de Plata de Asia
+asi-3>Copa de Bronce de Asia
+oce-l>Liga de los Mares de Oceanía
+oce-1>Copa de los Arrecifes de Oceanía
+afr-1>Copa de los Baobabs de África
+afr-2>Copa de Plata de África
+afr-s>Duelo de los Baobabs de África
+mun-c>Duelo de los Continentes
+mun-1>Copa del Planeta
+copa-uru>Copa del Candombe {}
+super-uru>Duelo de Charrúas {}
+copa-arg>Copa de las Pampas {}
+super-arg>Duelo de Gauchos {}
+copa-bra>Copa de la Samba {}
+super-bra>Duelo de Jaguares {}
+copa-par>Copa del Lapacho {}
+super-par>Duelo de Yaguaretés {}
+copa-chi>Copa de la Cordillera {}
+super-chi>Duelo de Cóndores {}
+copa-col>Copa de la Cumbia {}
+super-col>Duelo de Arrieros {}
+copa-ecu>Copa del Colibrí {}
+super-ecu>Duelo de Galápagos {}
+copa-per>Copa de la Marinera {}
+super-per>Duelo de Chasquis {}
+copa-bol>Copa del Altiplano {}
+copa-ven>Copa del Araguaney {}
+super-ven>Duelo de Centauros {}
+copa-eng>Copa de los Condados {}
+copaliga-eng>Copa de la Niebla {}
+super-eng>Duelo de Caballeros {}
+copa-esp>Copa de las Plazas {}
+super-esp>Duelo de Hidalgos {}
+copa-ita>Copa de los Campanarios {}
+super-ita>Duelo de Gladiadores {}
+copa-ger>Copa de los Bosques {}
+super-ger>Duelo de Castillos {}
+copa-fra>Copa de los Viñedos {}
+super-fra>Duelo de Mosqueteros {}
+copa-por>Copa de los Azulejos {}
+copaliga-por>Copa del Fado {}
+super-por>Duelo de Navegantes {}
+copa-ned>Copa de los Tulipanes de Países Bajos
+super-ned>Duelo de Molinos de Países Bajos
+copa-bel>Copa de los Adoquines {}
+super-bel>Duelo de Leones {}
+copa-tur>Copa del Gran Bazar {}
+super-tur>Duelo de Sultanes {}
+copa-sco>Copa de los Clanes {}
+copaliga-sco>Copa de los Lagos {}
+copa-gre>Copa de los Olivos {}
+super-gre>Duelo de Titanes {}
+copa-sui>Copa de los Glaciares {}
+copa-aut>Copa del Vals {}
+copa-den>Copa de los Faros {}
+copa-nor>Copa de los Fiordos {}
+copa-swe>Copa de la Aurora {}
+copa-pol>Copa del Ámbar {}
+copa-cze>Copa del Cristal {}
+copa-cro>Copa de las Mil Islas {}
+copa-srb>Copa de los Dos Ríos {}
+copa-ukr>Copa del Girasol {}
+copa-rou>Copa de los Castillos {}
+copa-crc>Copa de la Carreta {}
+copa-gua>Copa del Quetzal {}
+copa-slv>Copa del Izote {}
+copa-nca>Copa del Gran Lago {}
+copa-jam>Copa del Reggae {}
+copa-usa>Copa Costa a Costa de EE. UU.
+copa-can>Copa del Arce {}
+super-mex>Duelo de Luchadores {}
+copa-ksa>Copa de las Dunas {}
+copa-jpn>Copa de la Grulla {}
+copaliga-jpn>Copa de los Mil Templos {}
+copa-kor>Copa del Abanico {}
+copa-aus>Copa del Canguro {}
+copa-chn>Copa de los Faroles {}
+copa-qat>Copa de la Perla {}
+copa-uae>Copa del Halcón {}
+copa-irn>Copa de las Alfombras {}
+copa-uzb>Copa de la Caravana {}
+copa-tha>Copa del Loto {}
+copa-ind>Copa del Monzón {}
+copaliga-ind>Copa de las Especias {}
+copa-nzl>Copa del Kiwi {}
+copa-egy>Copa de los Obeliscos {}
+copaliga-egy>Copa del Papiro {}
+super-egy>Duelo de Faraones {}
+copa-mar>Copa del Zoco {}
+copa-alg>Copa del Desierto {}
+super-alg>Duelo de Fénecs {}
+copa-tun>Copa del Jazmín {}
+super-tun>Duelo de Corsarios {}
+copa-rsa>Copa de la Sabana {}
+copaliga-rsa>Copa del Diamante {}
+super-rsa>Copa de la Protea {}
+copa-nga>Copa del Tambor {}
+copa-gha>Copa del Cacao {}
+copa-civ>Copa de la Laguna {}
+copa-sen>Copa de la Piragua {}
+copa-cod>Copa del Okapi {}`;
 // lo que no se puede usar porque ya existe (clubes, ciudades con club y futbolistas). Van como números para no tener ningún nombre real en el juego
-const MM_NO=new Set('10el 10k8 10r1 11l7 11ui 1384 150p 15x3 15zq 1788 17iu 17pu 17yb 189g 19zp 1aph 1dvf 1eg7 1gto 1hpq 1hu8 1i9n 1k45 1k9i 1keh 1lau 1li4 1llv 1mzp 1nk6 1nt4 1oda 1ogc 1ojw 1pbn 1pr2 1pwd 1q09 1q4f 1qpk 1r01 1r54 1s6y 1vae 1w8p 1wl0 1wva 1y9n 1z6f 1zqi 207e 21x3 225u 22ei 23zk 25pn 262b 26sl 270 27vf 292b 29bl 29w5 2afq 2b50 2bxp 2cgf 2dx 2dzf 2e6o 2fhg 2fho 2g84 2hz7 2i12 2iec 2iuv 2jmb 2lci 2lxr 2n4g 2n68 2ohz 2po3 2qji 2qks 2rrm 2rtp 2s5u 2sq4 2tyb 2usb 2uy3 2vk9 2vy 2y2u 308i 31hc 324z 32ax 32u5 349b 34dh 34ei 35hd 35hj 35qe 35qy 3665 37bj 37d6 37vy 3883 393m 39bx 39kq 39qz 3ad4 3b1t 3b2z 3baq 3bza 3ddz 3fr6 3ic4 3ig 3k00 3kdr 3kg2 3koo 3lkp 3lm5 3mer 3n1e 3od 3p8j 3qlh 3sdg 3tv7 3wph 3xfo 3xh4 3yi2 3zaf 3zmt 3zvj 40hj 40or 413j 41c7 41dn 41ti 428n 43hn 46y8 4896 48ru 49fq 49tr 4ab1 4bid 4ci6 4d4r 4f4t 4f6k 4fz8 4gd9 4h33 4h3b 4h7p 4hpk 4huo 4i6o 4j16 4jf1 4jrk 4jt7 4kv1 4kyu 4mdg 4n9x 4o0w 4o8w 4ok3 4oql 4qkv 4qvo 4sd9 4tsq 4w1z 4wfn 4x7b 4xet 4yg 4yq6 4yv8 4z7g 4za8 4ziz 4zjg 5154 520o 52bd 52c2 538q 54pg 57cm 58hp 58wu 59f4 5atn 5awr 5bs2 5bzv 5dhd 5dk0 5e4e 5e74 5edk 5f75 5gy 5h62 5hl 5hno 5i4d 5if2 5iuk 5joe 5jwa 5l1a 5ld0 5lkm 5lmj 5lmq 5m6a 5mma 5moo 5n77 5nc6 5ook 5pnv 5r69 5rpu 5rr5 5ruw 5rvi 5s0x 5uxc 5vdx 5vy 5x9s 5xld 5yaf 5yct 5zuy 6077 60er 610n 6137 61r6 629g 62a3 62h2 63eg 63yl 64wn 65wg 662e 674d 68d0 68g8 6a1g 6a23 6bcz 6bd4 6cfs 6cq1 6dlu 6f46 6fet 6fg3 6fzj 6g1k 6i4w 6jx9 6l0w 6leq 6lpe 6lxg 6m84 6ma4 6mer 6mj1 6msx 6mv1 6nsd 6nyu 6o1q 6o34 6rej 6s2q 6sng 6tm6 6u0b 6ufb 6v14 6v15 6vei 6wep 6wnc 6x5f 6xpf 6xsu 6y6q 6z9i 6zet 6zqp 7132 71xw 721n 72l2 739n 73gl 73lb 740z 746w 75ua 75uh 7824 78tu 79ng 7bib 7bow 7c8o 7ca0 7cpg 7d13 7dsg 7e52 7ev8 7fe 7fld 7fmt 7fyh 7gjn 7hsl 7hye 7j57 7js0 7juq 7jwr 7k7k 7l4a 7l9f 7lam 7ljq 7m39 7n7c 7nmr 7o20 7oop 7py 7qge 7qw1 7rpr 7ser 7uxc 7vew 7vrl 7wlo 7wwf 7xr5 7y3f 7yrb 7zba 7znj 7zny 7zsl 7zzp 803m 80ag 80jj 8362 83b8 83hu 851b 859g 86v1 86v8 883j 88f6 88p2 8ag2 8b7 8bce 8btd 8c0t 8cjs 8ejm 8ep3 8epw 8f0j 8fpy 8g33 8g5o 8h5r 8izg 8jr5 8kej 8kqu 8ky3 8l0b 8m0o 8mln 8or2 8ppg 8q2w 8q54 8qfn 8r9t 8sj5 8t3g 8t9l 8u1q 8ur 8wgx 8wl9 8x49 8ydj 8yj4 8yuy 8zbd 907a 90b1 918g 91ch 91ux 9228 923m 92d8 92pp 95w3 975i 97iu 97mr 98ul 99gn 99ht 99rm 9b71 9dzj 9ej5 9ew0 9eye 9fbf 9gp2 9h26 9i6i 9if0 9iyj 9jf 9jx8 9k3z 9kn3 9knl 9l14 9mk7 9ns5 9nun 9ori 9our 9p3p 9p54 9p93 9p9q 9r2c 9rm7 9ssu 9sun 9tbt 9vpy 9xz0 a0h6 a0yt a1cw a2ba a2e9 a3xw a40d a73y a76p a7ce a7di a7gv aae8 aaz7 ab9k advs ae72 ae8d aecc af07 afbg affl afh0 ag8a agbr agf5 aiup ajfi akb8 akyk al2j alxs ameg an16 ao5y aoit apn2 apnc aq4b ar68 arcx arsy assy atbg atjg au1r aukt avhc avq2 aw2j awlt awpy awpz ax2k ay3u ayej ayon az3z az8y b01l b2qq b2v1 b2yh b5hg b5zy b6si b7nd b7nk b8dn b8w8 b9fc b9xy bc1u bdx6 be6t beae bevb bflu bfmm bful bg4x bi87 bic2 bj9a bjp3 bkg5 bks7 bmp8 bobw bowi bpyw bqfv broe bspw bu9o bwb9 byfd byu8 c20y c2cr c36o c3fd c3qi c4dq c50z c8ih c9m6 ca6r cafq cahc cbl cd15 cdlu cems cf1y cfnv cg2c ch4f ch7v chw0 ci64 cj68 cj86 ck0v ck45 ckpi cl55 cldo cln1 clvz cm3u cm97 cmpj cnd1 cnma coes cpta cr5f crmi cs2u csc4 csls cszp ctla cwhs cxba cxo1 cyz3 czdc d0yr d1wa d425 d6jc d6rg d765 d9qd d9x1 dadi dau9 db9j dbkd dbv3 dcq9 dd24 ddfn depc dfae dgdh dh1n dh9c dho0 dhw5 di6j dict dixn djip dkib dkou dku2 dl68 doh0 dozz dq4c dqb5 dqsm dr9c dscl dsxy dv25 dvgq dwm5 dxij e1eq e2kx e2w8 e3kk e3vn e4fi e5ug e5vr e75m e7ro e81u e8tz e9hz e9lq ea5u eapg eapu eaq3 eb8t ebqc ec2h ec82 echu eci1 ecnd ed1m ed2c edvt eg46 eh24 eh7z ehfv ehg9 ehh eisi eixo eo2h eohm epi epwc eq9b eqiy esta et4a etq2 etzj eul4 eurj ev1p evpq ewv9 exbg exlt exoj exph exu2 ez5x f0vc f27p f2ti f33r f3lh f4ea f674 f7k2 f7s9 f875 f8yc fay8 fc0u fcri fdb6 fe7x fed7 feom fevw ffaz ffeo fg26 fhgo fhuz fj7c fkhk fl6v fltj flwq fmwh fn52 fn63 fod6 for3 foxv fp7p fpdh fpz8 fq0f fr2 fr3v frnw frp1 fsyx ftjv fuy3 fv0i fvxv fvzp fwne fy1a fz0d g1sy g2jm g314 g3lm g537 g66j g6a6 g6d5 g6j8 g6wu g7iw ga7r gb9d gblh gbln gcf2 gcjn gcub gfpr ggu5 gh0u gh99 ghdp ghre ghv6 gijl gj0o gjiw gjqa gjy1 gkg4 glri gm8f gmjf gna4 gnhn gpgl gpn2 gq8m grlh gscd gtdg gu4n gvn0 gvwu gw57 gwa6 gx72 gxeg gy1o gz3z gz9h gzgq gzhz gzsv h0dh h1fv h1o7 h3hp h3js h3q3 h5e3 h5of h5om h5rw h6au h72 h7bq h8ad h8fz h91r h9ui haod hbal hciz hco8 hdb0 hdj5 hez0 hg4a hh7c hhcz hicm hide hjqb hkfz hknt hmee hnw4 hoef homm hq85 hr7x hrlf ht02 htjm htng hv1o hvo0 hvvj hwcx hwyf hyrk hz7g hz7h i0ej i0t1 i1pk i25g i2ho i2iw i322 i3hv i3l2 i3mp i4m4 i5o5 i7zd i92e i9n6 ia2s ia8u iboe iczn id1m id6z idt0 idyy ie0z iepp ieu8 ifut ifwp ig1z igku igp3 ihed ihyl ij40 ij51 ijcz ijlv ijz5 ikh9 ikix ilnq ilqm imhn imxr inh inj6 inre io28 ior1 ipga iqu2 irax ird4 is1k isuw iuqv iv0p ivue ivuq iwjy iwtn ix1u ixvb iy66 iyea izdv j19b j1ri j21f j3r4 j455 j4kv j51y j536 j556 j6rw j85l j8kw j8p9 j8sz j9l4 j9ou j9w5 ja60 japa jd1c jd5o jddd jdjo jdwe jdwf jeex jeks jf6c jf92 jff5 jfhy jho0 ji92 jiao jifv jiyd jje7 jk5d jluj jm40 jngr jodp jpaf jq6n jq7j jqc0 jqrq jqtt jqzi jr6o jr98 jrjq jrqq js0o jt7f jtuu ju3s jun8 jvi1 jvnd jw9w jwvb jx0r jx57 jxvm jy6v jy9y jyif jz6t jzxe k2ob k2sy k2ti k4cx k4fh k4mf k55r k5bt k7l0 k8ml k92a k9h6 ka63 ka74 kde1 kdym kh0t kh9i kho2 kivm kjyn klmf kly2 kn2u kowf kqiu kr7d krd krsc krv4 kt4m ktj6 kuf3 kunp kxco kxnj kxth kynb kyov kzq1 kzrp l0c0 l0zk l1ie l1jf l1ul l2bc l2gi l4v4 l589 l5a5 l5lc l5nu l94v l9sd l9y3 lae9 laeq lba2 ldbl lek6 lexh lfhb lfrb lg99 lgkv lgon lhaq lhb9 lirp ljn6 lkkb lku5 lmas lo3b lp96 lshi lsuj ltnx lu4x lul0 lvzg lw5o lwem lwph ly13 lywu lyz4 lz5u m1hy m276 m2sw m345 m4fb m518 m631 m6lk m73j m7jm m85n m8e1 m90r male mam2 mczz md53 melb mgxd mh9x mhbr miex mjrg mmqr mnfs mng0 moim mpei mpsx mpug mrvn ms9y mu0z mupp musv mwxu mxji mz47 mzht n12d n1lf n2b4 n3oy n3vh n4i n4lh n4vw n697 n736 n7t2 n88w n8k8 n9ej na0f nam5 nb9b nbcg ndep ndh1 ndiz ndjy nea6 nfat ng83 nh6z nhsu nj0l njat nkd7 nkw9 nlzg nneh np3n npvm npw npxz nq2v nqkx nr00 nr0p nsv0 ntkn nutz nval nvsw nwil nxou nyiq nyqz o05a o05q o0mx o0n4 o179 o2pi o2z7 o338 o3ez o4ae o52s o61a o7tk o8nx o8wa o9ow oavz oazx oblz obse octt ocyb oe8w of6o of7d ofhn ogzc oh23 oh9w oicg oiwh ol8a olva olx2 om2t om38 onhu onn6 oo4x ook ooun op3e ophj oq8q oq8w oq9k os0r os0y osia ouis ov1y ow69 owmk owv2 ozo9 ozu4 p0h6 p0i8 p11z p292 p3kf p4vx p7d2 p7lh p7lo p92j p99r p9b4 p9nr p9qw papq pb1 pcv7 pdlt pfq8 pg0y pha1 phbi pj18 pkpu plfw plkg pmge pnyz po5i po8u posd pozm prmb ps7q ps8l ps8r psc7 psyi ptmw ptnl ptpz pu1y pu6j punp pvmv pvzv pw2x pwpj q09t q12n q19j q1di q1su q1tk q207 q3xx q5bt q5lq q5q0 q5tn q6mk q7tv q81d q8y3 qa61 qad5 qakz qb6m qbff qc7y qcje qcvi qd3k qe0u qe22 qe6s qenl qev qf49 qfc qg3a qi09 qi97 qjft qloz qnl1 qnxp qoqj qpah qsgr qus5 qvd5 qvn2 qwcp qx8m qxmo qzb0 qzzs r0i6 r0ia r35o r49d r4bn r4uk r5xu r725 r735 r7mx r8ne r9f9 ra9p rbr9 rcw6 rdit rete reyg rffx rg7k ri3c ri6x rj91 rjkc rk6w rk91 rkpp rkzf rl3h rlui rnw9 rp5e rpde rpkn rqdx rqrb rqs1 rr43 rrm8 rs7z rsrc rss4 rv1f rw9u rwlm rxxg rxxk rz1x rzr3 s0do s18a s1on s34l s3dp s3pe s3rh s4jy s5rx s5y9 s71x s7f1 s7j1 s86n s95n s9ta s9to saa sabh sbin scnh sdjq sdlq sdub sdz1 se86 shqe shvi si3s si7r simk sixn sj1u skez smfm so8i sp27 spaj spnu spsm sqwu srl2 ss2u su19 svdr swvw sx3l syxt sz7n sze4 szmn szuu t01m t1o2 t1q2 t20w t2ft t2rl t3d0 t3eq t4wt t4xa t58u t5lh t731 t7pi taep tbil tbyr td66 td6w tdky teme teu8 thms thpk ti1t tizl tjlx tk41 tkr0 tl81 tl8p tnkj toe2 tojm toua tr0j tsai tt88 twu3 ty7i tzuw u0gl u0ly u119 u1jb u1ks u25g u3wk u4xd u52y u7gj u7hu u92a ubg5 uc9v ucbi ucy udlb uduo uegf uf6z ufsx ugz8 uh85 uig uk2n ukkt ukud ulcm ulfv ulqq umr0 una2 unew uo4s ur7f usit uwp7 uxu3 uy8d uyek v1fq v1t6 v38f v3a2 v449 v47l v4b3 v4cu v4z5 v5iq v5uq v618 v65j v69f v6ls v7c5 v8ey v8is v9tw vao vaz7 vbx8 vcff vcs2 vfir vg17 vg3h vh89 vi2w viuk viw7 vjrn vkdq vkfy vkpk vmkr vn73 vnau vnkf vort vp7j vpjm vq5w vqeg vqh9 vr3m vrj vrmk vsgh vsxk vt7p vtz3 vuk9 vvpz vw0w vw8u vxn5 vy3 vyll vyvh vzek vzg0 vzl8 w15i w2i7 w3b8 w3rl w5oy w5pn w7js w803 w82t w8lc w8lz w94h w98m w9hx w9qh w9xk wa9i wav0 wbt1 wcfs wer6 wf6o wg8g whg2 whnd whz7 wi9k wii0 wj3e wjha wmjq wmk7 wmu9 wnm wp8d wpvg wq7f wqxc wr8u wrt4 ws2e ws45 wsjm wth1 wtyl wxbr wxm7 wxqo wxv3 wy7p wy9p wyhd x1yw x2qq x3cv x5in x5pk x8we x90q x9zj xb7 xcgf xd6a xdad xdm5 xego xewo xfbn xgd5 xhcy xhy7 xijt xjv0 xlmd xm5m xoca xoq xoq3 xpww xqm3 xsri xt82 xum5 xwo3 xwy6 xx2b xxts xxum xydb xzpz y0hc y0sj y1h8 y1p2 y386 y38a y3mo y5na y71d y8uk y9fc y9zt ya0f yagt ybmq ybx5 ycbr yd47 yddv ye2k yg6x yh44 yh5 yh9a yhrl yhti yir5 yj7i yk63 ykcc yklb yld0 ylfe ylwc ym44 ym9k ymcn ymy9 ymyu ynpt yocu yolv ys9u ysa5 ysbj yt4n ytrc yu7k yvyg yw02 yzd8 yzii z109 z10q z10x z1ej z1no z1zn z2g z2vl z3ul z4cy z5ew z5no z61v z6n7 z805 z9mp zajq zaw5 zc0a zc3w zcld zdlo ze80 zf4r zf55 zfmu zg2j zgbd zgkl zh0f zh4f zhe5 ziwi zk6c zlbg zm09 znpt zp2g zpnn zpuw zqcg zrwj zstq ztvd zwr9 zxm8 zyci'.split(' '));
+const MM_NO=new Set('10el 10k8 10r1 10vo 115j 11l7 11o2 11o9 11tj 11ui 125x 12c0 12l1 1384 13cm 150p 155o 15d7 15f6 15jf 15x3 15zq 162x 169b 1788 17iu 17pu 17yb 189g 18my 19zp 1a0b 1a8e 1aph 1bja 1bye 1c8o 1ck4 1d2y 1dvf 1eg7 1fl 1gep 1ghy 1gto 1gux 1gxg 1h94 1h9u 1hbc 1hpq 1hu8 1i9n 1iaz 1ibk 1k45 1k9i 1keh 1kur 1lau 1li4 1llv 1m39 1mbg 1nk6 1npz 1nqt 1nt4 1oda 1ogc 1ojw 1ovo 1ox4 1pbn 1pr2 1pwd 1q09 1q2s 1q4f 1qpk 1r01 1r54 1s4s 1s6y 1stq 1t3h 1vae 1viz 1vze 1w8p 1wbt 1wl0 1wva 1y1m 1y9n 1ygq 1yl8 1yoy 1yw8 1z6f 1zqi 1zs8 207e 20ih 21x3 225u 22bg 22ei 23p7 23up 23zk 2420 24c5 25pn 262b 267h 26sl 26z 270 273r 27pd 27vf 28nr 292b 29bl 29mm 29w5 29x9 2a7k 2aau 2afq 2b3j 2b50 2bbr 2bxp 2cgf 2cyi 2d1a 2dda 2dli 2dzf 2e6o 2ezt 2f0o 2fhg 2fho 2g84 2gpw 2h7a 2ha9 2hb3 2hz7 2i08 2i4g 2iec 2iuv 2jmb 2klg 2kmh 2kxi 2l94 2lci 2lnl 2lur 2lxr 2mhx 2n4g 2n68 2nu4 2o05 2o6i 2o8z 2po3 2qji 2qks 2r2c 2r6c 2reb 2rfb 2rrm 2rtp 2s5u 2sfs 2sn1 2sq 2sq4 2tyb 2usb 2uy3 2vam 2vir 2vk9 2vy 2vy9 2w0v 2w82 2wdb 2wha 2wu1 2x6q 2xng 2xqi 2y2u 2z22 308i 3174 31hc 31ox 31qn 324z 32ax 32b0 32cs 32dy 32h3 32u5 33ae 349b 34dh 34ei 34u0 353v 35f9 35hj 35qe 35qy 35rv 3665 36ki 36qa 37d6 37vy 3883 38g4 38zb 393m 39bx 39kq 39qz 3a5h 3ad4 3agf 3asj 3ax9 3b1t 3b2z 3b9r 3baq 3bkh 3bza 3c2l 3d98 3ddz 3dsw 3eol 3eq0 3ezr 3f6h 3fr6 3g8u 3grx 3h43 3h53 3hkk 3i9z 3ic4 3ig 3ihj 3ivg 3k9j 3kg2 3koo 3kxl 3l7u 3le7 3lf3 3lkp 3lo7 3m1m 3meo 3mer 3n1e 3n5k 3oee 3oit 3p8j 3pg7 3pqx 3pup 3q3k 3qlh 3qvd 3qzk 3r7z 3rq3 3sdg 3sw3 3tv7 3us2 3vdq 3vw2 3wam 3wm3 3wph 3xfo 3xfs 3xh4 3xwg 3yi2 3zaf 3zmt 3zvj 40h2 40or 40rr 411y 413j 41c7 41eq 41ti 41vy 425f 428n 42ka 42w4 435c 43hn 45t8 45vn 46y8 47ss 481g 4896 48fx 48ru 49fq 49jy 49qp 49zf 4ab1 4beh 4bid 4bvn 4cbu 4cc4 4ci6 4cu8 4d4r 4e1b 4f4t 4f6k 4f8u 4fz8 4gcb 4gd9 4gg1 4gwv 4h3b 4h7c 4h7p 4hbe 4hgh 4hjn 4hpk 4huo 4i00 4i6o 4j16 4j8p 4jbu 4jf1 4jrk 4jt7 4kv1 4kyu 4l7b 4lf2 4m1n 4mdg 4ms9 4n9x 4o0w 4o8w 4ok3 4oql 4owl 4qkv 4qvo 4rcg 4sd9 4tsq 4ui1 4vjr 4vki 4wfn 4xet 4xie 4xj3 4xu8 4xw0 4xzv 4y8n 4yjm 4yl6 4yq6 4yr2 4yv8 4z7g 4z9a 4za8 4zjg 50xn 511a 5154 51o0 520o 52bd 52c2 52fm 5389 538q 53t3 548k 54pg 55iu 55lk 57cm 57g7 57kf 581m 58hp 5991 59df 59ts 5atn 5awr 5bs2 5c7o 5ca5 5cwz 5d7c 5d7w 5dhd 5dk0 5e74 5edk 5f0d 5f75 5gey 5gy 5h62 5hno 5hol 5hyt 5if2 5ipn 5iu7 5iuk 5joe 5js9 5jwa 5kyx 5l1a 5lcx 5lkm 5lmj 5lmq 5mbe 5mma 5moo 5n77 5nc6 5nhk 5nkk 5ook 5pnv 5psy 5r69 5rkl 5rpu 5rr5 5ruw 5s0x 5s38 5s93 5s9m 5str 5top 5trr 5uxc 5vy 5wcn 5wss 5x9s 5xh5 5xld 5xvc 5y1q 5yaf 5yct 5z95 5zgb 5zp8 5zuy 6077 60gs 60kf 60yh 610n 6137 61b 61p2 61r6 620l 621p 629g 62a3 62h2 6325 63eg 63gu 63rp 63sz 63t 63yl 644z 646f 648q 64wn 64xo 65v2 662e 66a1 66bt 674d 67c8 684w 685a 68d0 68g8 68sx 6963 69it 69tj 6a23 6agc 6anp 6bcz 6bxc 6c93 6cq1 6den 6dlu 6dug 6ebw 6ekh 6f46 6fd8 6fet 6fg3 6fji 6fzj 6g1k 6hdd 6i4w 6imo 6irz 6iyt 6jx9 6k96 6l0w 6leq 6lpe 6lxg 6m84 6ma4 6mce 6mj1 6msx 6mv1 6nr1 6nsd 6nuu 6nyu 6o42 6ozf 6p3y 6pqd 6rej 6rjd 6rya 6s2q 6s58 6s6q 6s9r 6sng 6t7u 6t8n 6tgd 6tm6 6tsw 6u0b 6u9v 6uap 6ufb 6ui5 6ux2 6v14 6v15 6v8 6vei 6vv5 6w2g 6wdp 6wep 6wg 6x5f 6x68 6xpf 6xq4 6xsu 6y6q 6y8u 6ycc 6yef 6z9i 6zet 6zfa 6zme 6znn 6zqp 6zqy 711x 7132 7170 71f8 71xw 721n 72ec 72h9 72l2 72lz 739n 73cz 73eo 73gl 73lb 740z 746w 74ii 75g6 75l7 75mg 75mn 75ua 75uh 760b 7651 7698 76c1 76h7 76of 7824 782y 78cz 78tu 794c 79go 79ng 7aga 7amo 7aui 7bib 7c8o 7ca0 7cm0 7cpg 7d13 7d82 7e52 7ev8 7ez2 7f1c 7fe 7fld 7fmm 7fmt 7fyh 7g00 7gdw 7gjn 7gow 7gw 7hfr 7hsl 7hye 7i3t 7j57 7juc 7jue 7jwr 7jx5 7k4d 7k7k 7kui 7kxy 7l4a 7l9f 7lam 7lbe 7ljq 7luq 7m39 7n7c 7nmr 7o20 7p2j 7pv8 7py 7q0o 7q23 7qge 7qw1 7rpr 7rqf 7rzu 7s0b 7sc1 7ser 7t6m 7ut3 7uxc 7vew 7vk1 7vrl 7wwf 7wx6 7xr5 7y3f 7yrb 7zba 7zgn 7znj 7zny 7zsl 7zub 7zzp 803m 80ag 80rg 81on 81p9 81ya 82fm 8362 83b8 83hu 83t1 851b 8590 85vm 86v1 86v8 86zy 874w 8810 883j 88f6 88p2 88xc 890j 8ag2 8awl 8b7 8bce 8btd 8c0t 8c81 8cjs 8d0f 8dbr 8dpw 8dxx 8e3f 8e7h 8ejm 8ejp 8f0j 8far 8fpy 8g33 8g5o 8gc7 8gcr 8gx9 8h78 8iq7 8izg 8jr5 8jyi 8kde 8kej 8kqu 8ky3 8lwt 8lyn 8m0o 8mln 8mlo 8mpc 8msu 8nb3 8oar 8oej 8or2 8ox7 8oxn 8ppg 8q2w 8q54 8qfn 8qyx 8qzd 8r9t 8rb6 8sj5 8t3g 8t9l 8u1q 8ur 8uwt 8uxf 8v5z 8vx8 8vzu 8wa9 8wgx 8wl9 8x49 8x4q 8ydj 8yfg 8yi8 8yi9 8yj4 8yuy 8z7h 8zbd 8zgc 8zi5 8zxm 907a 90b1 918g 91ch 91lm 91oz 91ux 9228 923m 92d8 92pp 92ut 92xg 931t 93ii 9436 94hc 95gz 95w3 96fv 970i 975i 97dl 97iu 97jr 97n2 97t 981f 98cr 98zh 99gn 99ht 99rm 9ab3 9b4w 9b71 9d3s 9du4 9dzj 9ej5 9emj 9ew0 9eye 9ezh 9fbf 9fyr 9fzu 9gjv 9gl4 9gp2 9gxh 9h26 9i6i 9i8a 9if0 9jc9 9jf 9jp4 9jx8 9k3z 9kn3 9knl 9kpg 9kxp 9l14 9laj 9mk7 9mtm 9ns5 9nun 9ocr 9ori 9our 9ova 9p3p 9p54 9p93 9p9q 9q8k 9qph 9r2c 9rm7 9se9 9ssu 9sun 9tbt 9u9t 9uk1 9vpy 9wrc 9xeb 9xqy 9xz0 a00r a01x a0h6 a0n4 a0yt a1cw a25d a2ba a2e9 a3l8 a3xw a40d a5i1 a60h a71a a73y a76p a7ce a7di a7gv a7jv a8ss a9ff aae8 aaqd aaz7 abnz abpa acu0 advs ae6f ae72 ae8d aecc aeoo af07 afbg affl afh0 ag35 ag8a agbr agf5 agl6 ahao ahxt aik1 aj2s ajfi ajmy ajwo akb1 akgi akyk alj0 alxs ameg amm4 an16 anbf anbh ank7 anzk ao5y ao8p aoit aov3 apn2 apnc aq4b aqd3 ar68 arcx aroo arpm arsy artz as0f as31 as4h assy atbg atjg atkq atom au1r au7b aukt avhc avlp avq2 aw2j awe9 awpy awpz axn5 ay3u ayej ayon az3z az8y b01l b0o5 b1xq b2h3 b2po b2qq b2v1 b2yh b38c b3a0 b3nz b4tv b4vt b5hg b5zy b6h b6ih b6si b7kg b7nd b7nk b8dn b8em b8ep b8rj b8w8 b8wg b9fc b9xy bac3 baf2 batw bbsr bbv8 bc1u bcuf bdx6 be6t beae bend bevb bfmm bful bg4x bgj4 bi87 bic2 bik bixz bj2l bj5e bj9a bjl0 bjp3 bjt1 bk3s bkg5 bks7 bmby bmp8 bmth bn1p bobw bon5 bp1r bpyw bqfv broe bs0f bt38 bt69 bt99 btaf bu1y bu5g bu9o buvo bvkf bvon bvzi bw6h bwb9 bwqy bxod byfd bypy byu8 bzwm bzx1 c0qd c20y c2cr c2vc c36o c3fd c3h5 c3qi c4dq c4g5 c4kg c4s0 c4s9 c4yd c4ys c50z c7wn c87d c8ih c9kl c9m6 ca4z ca6r cafq cart cbhb cbl cbwr cd15 cd1z cdlu cdn9 cems cf1y cf47 cfnv cfos cg2c cgpi ch4f ch7v chmu chw0 cids cj5z cj68 cj86 cjv3 ck0v ck45 ckb5 ckjj ckml ckpi cl55 cldo clfr clgd cln1 cloe clvz cm3u cm60 cm97 cmpj cn0p cnd1 cnma co8z coes cpta cqlc cr24 cr5f crin crma crmi cs2u csc4 cse1 csod cszp ct41 ctez ctla ctvk cur cvga cvk2 cwhs cxba cxo1 czdc d0t6 d0yr d1wa d2e1 d2qe d425 d4jh d5hw d5rc d6bu d6jc d6ns d6rg d765 d7rw d7wj d8el d8kt d8sy d9qd d9x1 dadi dau9 db8g db9j dbg dbkd dbv3 dbx2 dc93 dcq9 dczb dd24 dd8i ddfn ddpd ddwg dehy depc dfae dfe7 dffk dfoj dfs9 dgdh dh1n dh9c dho0 dhw5 di2s di35 di6j dict dil5 dish divj dixn djip dk0e dk2a dkib dkou dku2 dl68 dln2 dmcx dml6 dmtp dnle doh0 dozz dpkr dq4c dqb5 dqsm dr1o dr9c dscl dsro dsvb dsxy dtkz dtw0 dv25 dvgq dwm5 dxij dyyx e0kr e1eq e2kx e2w8 e3hp e3kk e3vn e3xt e41e e5vr e6de e75m e7ro e7x9 e81u e95f e971 e9c1 e9gc e9hz e9lq e9pa ea5u eapu eaq3 ec43 ec82 echu eci1 ecna ecnd ed1m ed2c edcb edvf edvt edxp ee8z eecg eevb efcr eg46 eg4s eh24 eh4q eh7z ehg9 ei37 ei7x eisi eixo eizr el31 el5p el81 elcg eltr em6q endv eo0y eo2h eo33 eohm epi epk5 epon epwc epy0 eq2o eq4v eq9b eqiy eqnj es3e esnb esqf esqm esta esum et4a etq2 etyl etzj eu5j eujm eurj evpq evr0 evus ewo0 ewv9 ex1 exbg exk5 exlt exph exu2 ez5x ez6q ezjg f0vc f0xt f27p f2ja f2ti f33r f3lh f3ns f4ea f5bz f5c9 f5e5 f60 f674 f7aw f7k2 f7s9 f875 f89l f93x f9g4 f9la fa6k fauy fay8 fc0u fc5t fcap fcki fcri fd60 fdb6 fdg4 fdhh fdi fdqr fe7x fea9 fed7 feom ffeo fg26 fhgo fhuz fhwa fi7 fia6 fib1 fj4k fj7c fk0r fkhk fkjv flab flho fltj flvb flwq fmwh fn52 fn63 fnf5 fod6 foe1 fokd for3 foxv fp7p fpdh fpk5 fpz8 fq0f fq3n fqw fr2 fr2a fr3v fr7e fr9q frnw frp1 frr4 fryz fs0l fsl1 fsuj fsyx ft60 ftdj ftjv ftl fu5k fuak fubh fuy3 fv0i fval fvit fvlo fvub fvxv fvzp fw9l fwc4 fwg1 fwne fx47 fxr4 fxsf fy1a fy4f fyck fyyf fyzq fz0d g0i1 g1sy g2jm g311 g314 g3rn g3uh g4ds g537 g5yc g663 g66j g6a6 g6d5 g6ey g6wu g74q g78j g7do g7iw g7ph g9ov ga1r ga7r gabv gabw gaxl gblh gbro gcf2 gcib gcjn gcq8 gcub gd6w gda6 gdor gdrf ged7 gf3l gffp gfpr ggu5 gguz ggwr gh0u gh99 ghdp ghre ghtm ghv6 gijl gj0o gj31 gjiw gjqa gjy1 glri gm6k gm8f gmc8 gmjf gna4 gnhn gnlc gntv gp88 gpgl gpn2 gpyb gpzl gq0a gq68 gq8m gqnj grl0 grlh gscd gtdg gtic gu4n gu68 gubf guy5 gv4e gvn0 gvxa gw57 gwa6 gwi0 gx72 gxeg gxgu gxhu gxtf gy1o gys5 gz3z gz91 gz9h gzgj gzgq gzhz h0dg h0dh h0mq h15e h1fv h1gq h1o7 h2hr h2w7 h3hp h3js h4bs h531 h599 h5e3 h5iw h5nq h5of h5om h5rw h5xt h671 h6au h6pq h72 h78z h7bx h7d h8ad h8fz h91r h992 h9f7 h9ui ha6s haod hap0 hbal hcmf hco8 hd27 hdb0 hdj5 hez0 hf4 hg4a hh7c hhcz hhtu hicm hide hikt hjqb hkgy hkhh hknt hlwf hmp2 hmro hnwt hodt hoef hokr hq85 hr7x hrkx hrlf ht8d htjm htng hv1o hvo0 hvvj hw1p hw3 hwhv hwyf hxjm hxl2 hyf5 hyfo hyrk hyyc hz7g hz7h hz92 hzwz i0ej i0f8 i0t1 i0xa i1pk i1rp i27j i30t i322 i3dl i3hv i3mp i3w8 i3wn i4e1 i4fh i4fy i4m4 i5fp i5o5 i6jf i6r3 i70f i7b6 i7it i7qr i92e i94d i9dt i9n6 ia1z ia2s ia8u iaq4 ibe9 iboe icsf icu6 iczn id1m idt0 idyy iegf iepp ieu8 ifwp ig1z igku igp3 igqz igx2 igxd ihdi ihyl ij40 ij4l ijcz ijll ijlv ijt8 ijz5 ikh9 ikrt ildz ilmi ilnq ilqm imhn iml1 imxr inh inj6 inre io28 ior1 ip6b ipfu ipga ipkj iqsa iqu2 ir1y ird4 is1k isrf isuw it8x itc4 itoz iv0p iv1w iv5v iv72 ivjw ivue ivuq iwjy iwtn ix1u ixnn ixvb ixwj iy66 iyea iysq izdv izf izwk j0dp j0vh j19b j1ri j1yp j21f j2zd j3kd j3r4 j430 j455 j46u j4bh j4kv j4uf j575 j5cc j6ft j6rw j85l j8kw j8p9 j8rr j8sz j8wg j9dg j9l4 j9ou j9w5 ja60 jad0 jadd jaeq japa jblt jd5o jdwe jdwf je2z jeex jefp jeks jely jet6 jf6c jf92 jff5 jffd jfhy jg15 jg3h jgdt jgrb jgsa jhgl jho0 ji3m ji92 jiao jifv jihd jiou jiyd jj49 jje7 jjsz jju4 jk2i jk5d jl06 jlkb jluj jluu jm40 jn7d jngr jodp jolj josl jou jpaf jpex jpi3 jpw0 jq6n jq7j jqc0 jqrq jqtt jqzi jr6o jrjq jrqq js0o js6 jsce jt7f jts1 jtuu ju3s ju4p jurh jv4y jvi1 jvnd jvxe jw9w jwid jwvb jwys jx0r jx57 jxfp jxvm jy6v jy9y jyif jyos jz6i jz6t jzd1 jzin jzxe k0c0 k1b0 k1u8 k25k k2ob k2sy k2ti k3lf k4cx k4fh k4im k4mf k4nz k4qd k55r k5bt k5ft k69y k6i3 k7l0 k92a k9h6 k9lf ka63 ka74 kb8j kbe kc26 kd94 kdym ke1w ke5f kefj kej5 keqq kfcf kfld kgeo kh0t kh4l kh9i kho2 ki16 kirg kixt kj11 kj4p kjm4 kjou kjyn kk12 kkf4 kl91 kljk klmf klt2 kly2 km7t kmim kn2u kom8 kowf kqgg kqiu kr2c kr7d krd kre9 krsc krv4 kt4m ktj6 ktk4 kunp kvav kvmk kvxf kwl7 kx2r kxco kxnj kxqm kxth kynb kynq kyov kzq1 kzrp l0c0 l0zk l11v l17x l1ie l1jf l1ug l1ul l1vd l2bc l2eo l2gi l3nl l3p4 l3p9 l3rf l3tp l49 l4v4 l4yx l4z l589 l5a5 l5lc l5nu l6tm l7o l94v l9sd l9y3 lae9 laeq lafi lb08 lb09 lba2 lbg0 lbtz lci5 lczr ldbl ldsu lexh lfh3 lfhb lfkk lfrb lg99 lgkv lgon lhaq lhb9 lhou liis lijh liot liz3 lj2o ljn6 lkkb llrd lmas lo3b loor lp96 lpht lrhj lrhk lrst lrt0 ls1x ls8r lsb4 lshi lsuj lsze ltrl ltt9 lu2i lu4x lul0 lvet lvzg lw4 lw82 lwbq lwem lwh lwph lx5z lxtx ly13 lyay lywu lyz4 lz5u m0cz m1hy m1lq m1p0 m276 m2sw m345 m3cx m3m4 m4fb m518 m57j m631 m66h m66m m6ha m6lk m6nf m73j m7bi m7jm m7l7 m85n m890 m90r male mam2 maqh mb26 mb37 mbgn mbka mc04 mc2d mca5 mcff mcfi mczz md53 mdm7 mdu melb merc mexq mf3a mfx5 mgxd mh9x mhbr mhow mhpu miex mjoa mjrg mjzu mklq mlqb mm59 mmnh mmqr mmxw mn5r mnf0 mnfs mng0 moim mpei mpsh mpsx mpug mqfr mrgs mrvn ms43 ms9y mt6f mtnl mtvq mu0z mupp musv mv5m mwhf mwxu mxi9 mxj3 mxji mxxu mz47 mzht n08a n0br n0fp n0t4 n0uu n12d n1lf n3jg n3nx n3oy n3vh n4i n4lh n4sl n4ye n4zg n5ov n697 n6co n736 n7t2 n7zt n88w n8k8 n9ej na0f naqm nb9b nbcg nbn4 ncgb ncuz nd9q ndep ndgk ndh1 ndjy ndrh nea6 neo8 neox nf0t nf4j nfat ng83 ngz2 nh6z nhsu nj0l nkd7 nkhe nkw7 nkw9 nlzg nm6x nmqm nneh np3n npcl npvm npw npxz npy8 nq10 nq2v nqfr nqkx nr00 nr0p nrzo ns1a nsdd nsf1 nsgy nslc nsv0 nte3 ntkn ntyw nuhc nume nutz nval nvsw nvv0 nwil nwrp nxee nxic nxou nxph nyd8 nyiq nyqz nzvk o05a o05q o0mx o0n4 o179 o29i o2e0 o2pi o2z7 o338 o3do o3ez o4ae o4dg o4f1 o4si o61a o87s o8nx o8wa o9ow oa96 oafi oalt oavz oazx obb4 oblz obse ocis octt ocyb odeu oe8w of3m of6o of7d ofbz ofhn oggn ogzc oh23 oh3r oh9w oid0 oiwh ojxf okse okzg ol8a olgj olva olx2 om1t om2t om38 onhu onn6 oo06 oo4x ook ooun op6u ophj opwj oq8q oq8w oq9k or9n os0r os0y osia ouis ov1y ov8l ovbw ovw4 ow69 owev owmk owv2 ox7t oyqy ozeh ozo9 ozu4 p0h6 p0i8 p0jx p292 p2zo p3ho p3kf p3q4 p4vx p59z p5ab p6eg p6r4 p7d2 p7lh p7lo p7y4 p92j p97y p99r p9b4 p9n3 p9nr p9qs patp pbiq pc4w pcv7 pd8j pdlt pez0 pfnw pfq8 pfqa pg0y pgkg pgl5 pgoe pgsi ph49 ph4n pha1 phbi pi23 pii9 pino pj18 pkpu pkuv pl2 pl7k plfw plkg plth pm7j pmge pmwl pn7g pnlb pnyt pnyz po8u pohy pojd por0 posd pozm pp8d ppc7 pqee pqvg pr5e prmb prmd prse ps8r psc7 psyi pt5u ptmw ptnl ptpz pu1y pu2w pu6j pu8v pudg pumy punp pv46 pvaa pve8 pvmv pvrr pvwb pvzv pw2x pw56 pwbu pwpj pxdb pxf7 pxqz py1a pycr pz1f pz8z q09t q12n q1bx q1cx q1di q1ef q1p3 q1su q1tk q207 q2bu q3i7 q3s1 q3wx q3xx q45x q4c3 q4dl q4tc q5bt q5lq q5q0 q5tn q5zy q6fm q6mk q6y9 q75e q7tv q8v0 q8y3 q9ep qa61 qad5 qakz qb6m qbff qbjq qbkj qbu2 qc1g qc5a qc7y qcje qcvi qcyu qd3k qdbq qe0u qe22 qe6s qe9z qenl qev qf49 qfc qfij qfs2 qg3a qhgm qi09 qi1i qi4a qiuj qjft qkyz qljf qlu8 qly8 qmc8 qnl1 qnu6 qnxp qo0q qode qoov qoqj qp4z qpah qpmy qq5d qqgx qqqi qr15 qra2 qrlt qsg8 qsgr qss4 qsua qu9a qus5 qvd5 qwcp qwz7 qx7m qxmo qxp4 qzb0 qzgd qzv4 qzwv qzzs r0i6 r0qv r2pz r2u8 r35o r3q9 r49d r4bn r4n r4uk r5gx r5vn r5xu r60y r6wh r725 r735 r7mx r82n r8ne r9ac r9f9 r9ob ra3w ra9p rafq rb16 rbh6 rbjf rbmh rc17 rclf rcw6 rcwc rdar rdhw rdit re0g re6g rete reyg rffx rg7k rh79 rhkr ri3c ri63 ribi riw0 rj91 rjkc rk6w rk91 rkpp rkzf rl3h rl4s rlui rlz0 rmbn rmit rn5u rnub rnw9 rnyf rp08 rp5e rpde rpel rpkn rql1 rqrb rqs1 rqv0 rr99 rrjs rrm8 rrow rs7z rsh9 rss4 rszb rt7y rv1f rw9u rwlm rwxx rxo1 rxrx rxxg rxxk ry3m rysc rysl rz1x rzkx rzr3 rztd s03f s0do s0ne s0zg s18a s1on s1q8 s2cg s2k4 s2s4 s34l s38w s3ap s3dp s3pe s3rh s4jy s59r s5rx s5y9 s638 s671 s6no s71x s74m s7e0 s7f1 s7x3 s825 s86n s8yl s91z s94n s95n s9ta s9to saa sabh sag sbin scd9 scnh sd0v sd45 sdeh sdjq sdjw sdlq sdub sdz1 se86 sedf sfhr sh5s sh92 shqe shvi si3s si7r simk siw5 sixn sj1u sj21 sjta sjun skez smcu smfm smpa sn2r so8i soho sorj souh sp0o sp27 spaj spnu spsm sq1e sq97 sr1b srrk sry1 ss2u ss5j stlz su19 suky svdr sw5m sw6o swjl sx3l sxci sy74 sys6 syxt sz7n szuu t01m t1q2 t20w t27r t2ft t2uf t3d0 t3eq t4wt t4xa t4zw t58u t5at t5hl t5lh t6dc t6oq t731 t75z t85e tacn taep tb86 tbil tbpg tbyr tc1k tczl td6w tdky tduf teme teu8 tf5k tg54 thms thpk thsd ti1t tim5 tizl tj70 tj9z tjgw tjlx tk41 tkik tkr0 tl7u tl81 tl8p tldo tnkj toe2 togz toua toyz tp3h tpaa tpel tpjt tr0j tru tsai tt3k tt3u tt88 tt93 tu8e tuyv twu3 ty7i ty8v tyad tzfd tzuw u07d u0gl u119 u1jb u1ks u213 u250 u25g u2et u3wk u413 u46j u4g2 u4xd u52y u6ek u6u1 u7gj u7hu u8x0 u92a ua2b ubg5 ubvh uc04 uc3w uc9v ucbi uce6 ucjr ucy ud18 ud9g ude8 udlb uduo udva uegf uf6z ufsx ughb ugp3 ugsz uh85 uhq3 ui7n uig uiqj ujix ujje uk2n uk9h uki6 ukrc ukud ul8i ulcm ulcy ulfv ulqq umr0 uo4s uo8c uonj upn uqck uqs8 ur7f usib usit usj2 utc6 uto0 uu8y uw1h uwa6 uwp7 uxao uxu3 uxy4 uy8d uyek uzps v1fq v1g0 v1t6 v38f v3ck v3q2 v3s9 v449 v47l v4b3 v4cu v4z5 v5au v5iq v5uq v5xk v65j v69f v6ls v7c5 v7oc v8ey v8is v8le v9tw v9ya vao vaz7 vbx1 vbx8 vca2 vcff vcs2 vdra vdzs veq5 vf5i vf6m vfch vfir vfjc vg17 vg3h vg3y vgaj vgtn vh89 vi2w vi7m vi9h viuk viw7 viy8 vj2d vjqg vjrn vk45 vkbc vkdq vkdx vkf9 vkfy vkjw vkkw vlk0 vlyk vm5f vmkr vmre vn47 vn73 vnau vnkf vnua vo2d vo40 vo9v voho vort vp7j vpee vpjm vpmk vpmu vq5w vqeg vqh9 vr3m vrmk vrsc vs5o vs9s vsgh vsxk vt7p vtc1 vtrj vtz3 vu4k vuk9 vuoy vurx vv4 vvaq vvpz vvv2 vw0w vw8u vxbu vxn5 vy0n vy3 vy7b vyll vyy5 vzek vzg0 vzl8 vzz3 w07u w15i w1mn w2i7 w2rr w3b8 w3rl w3yc w40v w4bs w5oy w5pn w803 w82t w8aa w8lc w8lz w94h w98m w9ep w9hx w9xk wa9i wav0 wb7u wbt1 wchy wd8w wdoj wer6 wf5n wfev wfez wfq9 wg8g whdb whj whz7 wi9k wiae wii0 wiyr wj3e wjha wjnm wjwg wkxp wlrg wmjq wmk7 wmu9 wmwk wndc wnm wodv wpe wpvg wq7f wqnx wqxc wr8u wrt4 ws2e ws45 wsjm wt8p wtai wtcj wth1 wtuf wtyl wu7j wufo ww6p wx83 wxbr wxgs wxm7 wxqo wxv3 wy7p wy9p wyhd wyzi x04g x066 x149 x1b x1r6 x1yw x22f x289 x2qq x38g x3cv x5in x5pk x5tk x8a2 x8we x90q x9hh x9m x9zj xa1p xa8r xad6 xakt xar4 xb7 xbm0 xcdg xcgf xczp xd6a xdad xdm5 xego xewo xfbn xfr6 xfu6 xgd5 xgli xgrl xhcy xhy7 xi04 xi6s xijt xjc8 xjv0 xjv5 xlli xlmd xlp5 xlqo xm5m xm7w xmv5 xn4c xne2 xoca xoq xoq3 xpvj xpww xq7r xqaz xql8 xqm3 xsri xt82 xtdh xtvb xum5 xuqg xw1e xwo3 xwy6 xx2b xxl3 xxts xxum xy01 xy29 xydb xymu xyx2 y0hc y0sj y1kd y1p2 y1ri y28t y2nx y2um y34j y386 y38a y3mo y3v5 y4fe y4i4 y4rs y4zt y5d3 y5na y605 y65y y67w y71d y7eo y84g y8uk y9fc y9zt ya0f ya8k yagt yanv ybmq ybth ybx5 yc0s yc2u ycbr ycw5 yd47 yddv ydip ye2k ye30 yen7 yf98 yfo9 yfuj yfv6 yg6x ygb1 ygep yghv ygu0 yguk yh27 yh44 yh5 yh9a yhdi yhmk yhnn yhrl yib7 yiig yir5 yj7i yk63 ykcc yklb ykvn ylch yld0 yle7 ylfe ylwc ym44 ym98 ym9k ymcn ymy9 ymyu ynh8 ynpt yocu yoeg yolv ypfv ypxy yq52 yqve yrq6 ys9u ysa5 ysbj yt4n ytbk ytqv ytr4 ytrc yu2l yu7k yvyg ywbb ywmt yxv2 yzn3 yzo4 z09f z0yq z10q z10x z1cv z1ej z1no z1ze z1zn z1zr z23w z27f z2g z2vl z34g z3ul z4cy z4qs z573 z5a3 z5ew z5no z6n7 z73a z7s3 z805 z8i7 z8rn z9mp zajc zajq zaw5 zb9x zbhv zbok zbzi zc0a zc3w zcld zd52 zd9e zdlo ze80 zel7 zf4r zf55 zg2j zgbd zgkl zgvz zh0f zhe5 zhj0 zi1l ziea ziwd ziwi ziwx ziz3 zj9p zjl1 zjqb zjuh zk6c zkcc zkkp zkv4 zlw zm09 zm44 zmau zmnt zmv0 zn42 znad zng6 zoln zp2g zpnn zpuw zqbo zqcg zr81 zrwj zs6i zstq zswi zt3y ztvd zujc zwr9 zxm8 zxou zyci zywv zz3w zzki'.split(' '));
 const mmLim=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[øØ]/g,'o').replace(/[łŁ]/g,'l').replace(/[đĐ]/g,'d').replace(/ı/g,'i').replace(/ß/g,'ss').replace(/æ/gi,'ae').replace(/ə/gi,'e').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 // la letra de los títulos no trae ş, ğ, ə, ł...: en los nombres de clubes van sin adorno ("Tassu"), así no salta a otra letra
 const mmLat=s=>[...s].map(c=>c>'ÿ'?({'ı':'i','ł':'l','Ł':'L','đ':'d','Đ':'D','ə':'e','Ə':'E'})[c]||c.normalize('NFD')[0]:c).join('');
@@ -191,6 +537,12 @@ const mmMol=m=>m?m.split(';').map(x=>{const[t,n]=x.split('*');return[t,+n||1];})
 function mmLug(c){return c.L||(c.L=c.l.split('/').map(g=>{const s=/[+_]/.exec(g);if(!s)return g.split(',').filter(x=>!mmReal(x));const[A,B]=g.split(s[0]).map(x=>x.split(','));
   return A.flatMap(a=>B.filter(b=>a[a.length-1]!==b[0]&&!b.startsWith(a.toLowerCase())).map(b=>a+(s[0]==='_'?' ':'')+b)).filter(x=>!mmReal(x));}).filter(g=>g.length));}
 function mmZona(p,r){const c=MM_C[p];if(!c.de)return{L:mmLug(c),M:mmMol(c.m),W:mmPal(c.w)};const z=mmZona(c.de[Math.floor(r()*c.de.length)],r);return{L:z.L,M:c.m[0]==='!'?mmMol(c.m.slice(1)):[...mmMol(c.m),...z.M],W:[...mmPal(c.w),...z.W]};}
+// cuántas temporadas lleva cada liga (las demás, 60) y cuántas ediciones cada copa entre países; partidos por año donde hay promedios
+const MM_ED={URU:120,ARG:118,BRA:68,PAR:105,CHI:92,COL:78,ECU:66,PER:98,BOL:72,VEN:68,ENG:122,ESP:92,ITA:112,GER:104,FRA:90,POR:90,NED:110,BEL:115,TUR:66,SCO:124,SUI:112,AUT:104,DEN:104,SWE:98,NOR:78,POL:88,CZE:33,CRO:34,SRB:20,UKR:34,ROU:98,MEX:88,USA:30,CAN:8,JPN:34,KOR:43,CHN:32,AUS:21,KSA:50,QAT:52,UAE:50,IRN:42,UZB:34,THA:30,IND:19,NZL:50,EGY:68,RSA:30,NGA:52,JAM:52,HON:60,PAN:36},
+  MM_EI={'sud-1':66,'sud-2':24,'eur-1':70,'eur-2':54,'eur-3':5,'nor-1':60,'nor-2':6,'cen-1':20,'car-1':28,'asi-1':44,'asi-2':21,'asi-3':11,'oce-l':1,'oce-1':24,'afr-1':61,'afr-2':22,'mun-c':50,'mun-1':10,'sud-s':34,'eur-s':50,'afr-s':32,'nor-s':7},MM_PJ={uru1:37,arg1:32,par1:44,col1:36};
+// los países que juegan cada copa entre países
+const mmCopa=c=>/^(sud|eur|nor|cen|car|asi|oce|afr|mun)-[1-3slc]$/.test(c.id);
+const mmCont=(K,id)=>{const k={sud:0,eur:1,nor:2,asi:3,oce:3,afr:4}[id.slice(0,3)],o='AUS NZL FIJ PNG SOL TAH VAN NCL ASA COK SAM TGA'.split(' ');return id==='nor-2'?['MEX','USA','CAN']:id==='cen-1'?['CRC','GUA','HON','SLV','PAN','NCA','BLZ']:id==='car-1'?['JAM','DOM','HAI','SUR','TRI']:id.startsWith('oce')?o.slice(1):id.startsWith('mun')?[...K[0][1],...K[1][1]]:id.startsWith('asi')?K[k][1].filter(p=>p==='AUS'||!o.includes(p)):K[k][1];};
 const MM_DE={NED:'de los Países Bajos',UAE:'de los Emiratos',COD:'del Congo',IND:'de la India'},mmPs=()=>Object.fromEntries(MM_F.p.split(',').map(x=>[x.slice(0,3),x.slice(3)])),mmDe=(P,p)=>MM_DE[p]||'de '+P[p];
 /* los colores: cada pareja con lo que sale. La primera letra es el color de la camiseta y la segunda el de los detalles */
 const MM_TIN={r:'d0202e c8102e e0312f',R:'7d1a2e 8e1b2f',a:'1f3f91 1d57b8 0b4ea2',A:'14274e 1b2c6b',c:'7fc4ea 6cb4e4 8fd0ee',v:'14803c 1d7a3e 0a8a4a',V:'0e5230 0f5b3a',y:'f2c200 ffd21f f5b800',n:'1a1a1c',b:'ffffff',m:'5b2d8e 6a35a8',o:'ee6a1c f07d1a',t:'12807a',p:'ef8fb4'};
@@ -205,7 +557,7 @@ const MM_ICO=[[/^URU/,'yn ny','rgft'],[/^(ARG|URU|PAR|CHI|ECU|PER)/,'ay ab ba','
 const MM_FEO=/^(ANO|PUT|CUL|SEX|ASS|FAG|KKK|NAZ|PIS|TIT|CON|PED|CAG|CAC|PEN|VAG|FUK|FUC|CUM|GAY|MEA|POR|SID|MOR|BOL|KAK|SHI|COC|CIA|KGB|PIJ|PAJ|ORT|TET|TRO|BOB|FEO|MAL|HIV|SOB|DIK|COK|CUN|NIG|JAP|FAS|HAM|ETA|KOL|KUK|PIC|CHO|NEG)$/;
 function mmArma(sem){
   const r=mmRng((sem==null?Math.random()*4294967296:sem)>>>0),al=a=>a[Math.floor(r()*a.length)],ent=(a,b)=>a+Math.floor(r()*(b-a+1)),mez=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-  const pes=L=>{let s=0;for(const x of L)s+=x[1];s*=r();for(const x of L)if((s-=x[1])<0)return x[0];return L[L.length-1][0];},gau=()=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(6.2832*r()),P=mmPs(),T=[],ES=MM_F.e;
+  const pes=L=>{let s=0;for(const x of L)s+=x[1];s*=r();for(const x of L)if((s-=x[1])<0)return x[0];return L[L.length-1][0];},gau=()=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(6.2832*r()),P=mmPs(),T=[],ES=MM_F.e,TN=Object.fromEntries(MM_N.split('\n').map(x=>x.split('>')));
   /* ---- los formatos ---- */
   const n36=s=>s.split('.').flatMap(x=>{const[a,b=a]=x.split('-').map(y=>parseInt(y,36)),o=[];for(let i=a;i<=b;i++)o.push('t'+i);return o;}),pu=s=>{const[a,b=a]=s.split('-');return{desde:+a,hasta:+b};},K=MM_F.k.split(',').map(x=>{const[n,p]=x.split(':');return[n,p.split(' ')];});
   const eta=e=>{if(typeof e==='number')e=ES[e];const[id,n,q,x]=e,o={id,n,tipo:q[0]==='t'?'todos':'llave',...(q[0]==='t'?{vueltas:1}:{}),...x};
@@ -220,7 +572,7 @@ function mmArma(sem){
     C.push({id,type:'liga',name:(tier===1?'Primera ':'Segunda ')+mmDe(P,p),p,tier,formato:'iv',baja:b?{a:p.toLowerCase()+(tier+1),n:+b.split('-')[0],up:+b.split('-')[1]}:null,teams:[],...x,...(x.etapas?{etapas:x.etapas.map(eta)}:{})});}
   const SN=MM_F.s.split(' ').map(s=>mez(niv(s)).map(l=>pon(s.slice(0,3),l)));
   for(const[id,n,p,f,x={}]of MM_F.c){const e=x.efecto&&x.efecto.split(' '),d=p&&mmDe(P,p);
-    C.push({type:'copa',grupos:8,pasan:2,gruposIV:false,llavesIV:false,finalUnica:true,cruces:'posicion',orden:'puesto',cuando:'durante',formato:'todos',id,p:p||'INT',name:n||(e?'Playoffs por el ascenso ':id.startsWith('copaliga')?'Copa de Plata ':id.startsWith('copa')?'Gran Copa ':'Duelo de Campeones ')+d,fuentes:f.split('|').map(fue),...x,efecto:e?{arriba:e[0],abajo:e[1],plazas:+e[2]}:null,...(x.etapas?{etapas:x.etapas.map(eta)}:{})});}
+    C.push({type:'copa',grupos:8,pasan:2,gruposIV:false,llavesIV:false,finalUnica:true,cruces:'posicion',orden:'puesto',cuando:'durante',formato:'todos',id,p:p||'INT',name:(TN[id]||n||(e?'Playoffs por el ascenso {}':'Copa {}')).replace('{}',d),...(e||id.startsWith('super')?{}:{tit:p?id.split('-')[0]:id}),fuentes:f.split('|').map(fue),...x,efecto:e?{arriba:e[0],abajo:e[1],plazas:+e[2]}:null,...(x.etapas?{etapas:x.etapas.map(eta)}:{})});}
   /* ---- los nombres ---- */
   const us=new Set(),lug=new Set(),ciu={},sig={},clas=[],cu={},np={};for(const t of T)np[t.p]=(np[t.p]||0)+1;
   // un lugar: primero el grupo (así los sueltos salen seguido) y después uno. Que no empiecen todos igual ("Loma Brava", "Loma Larga"...)
@@ -252,9 +604,39 @@ function mmArma(sem){
   for(const t of T){sigla(t);for(const k of['q','e','fi','l'])delete t[k];}
   // el orden de la liga es el de la temporada pasada: manda el nivel, con sorpresas. De ahí salen los que entran a las copas del primer año
   for(const c of C)if(c.type==='liga')c.teams=LG[c.id].map(t=>[t.id,t.lv+gau()*2.5]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
-  return{formato:'master-futbol-pack',version:1,nombre:'Mundo',autor:'Master Fútbol',descripcion:'Todos los países y sus torneos, con clubes y jugadores inventados. En cada partida, los grandes son otros.',anio:2027,semilla:sem,paises:P,continentes:K,equipos:T,competiciones:C,clasicos:clas};
+  /* ---- la historia ---- : los títulos de antes, el campeón vigente de cada copa y los puntos de las temporadas que cuentan para el promedio */
+  const tt=(t,k)=>{const x=t.info.tit=t.info.tit||{};x[k]=(x[k]||0)+1;},lin=new Map(T.map(t=>[t.id,t])),primera=C.filter(c=>c.type==='liga'&&c.tier===1),gr={},campeones={},previas={};
+  for(const t of T)gr[t.id]=.55*Math.max(-2,Math.min(2,gau())); // lo grande que fue, más allá de cómo está hoy
+  const bol=(L,k)=>{const m=Math.max(...L.map(t=>t.lv)),a=[];let s=0;for(const t of L)a.push(s+=Math.exp((t.lv-m)/k+gr[t.id]));return()=>{const q=r()*s;return L[a.findIndex(x=>x>q)];};};
+  for(const l of primera){const L=[...l.teams,...(LG[l.id.slice(0,3)+2]||[]).map(t=>t.id)].map(i=>lin.get(i)).filter(t=>!t.filial&&t.p===l.p),n=(MM_ED[l.p]||60)-1,g=bol(L,4);for(let i=0;i<n;i++)tt(g(),'liga');tt(lin.get(l.teams[0]),'liga');}
+  for(const c of C)if(c.tit){const de=c.p==='INT'?mmCont(K,c.id):[c.p],L=(c.p==='INT'?T.filter(t=>!t.filial&&de.includes(t.p)):T.filter(t=>t.p===c.p&&!t.filial)),n=c.p==='INT'?MM_EI[c.id]||20:Math.round((MM_ED[c.p]||60)*(c.tit==='copa'?.6:.35)),z=/^(sud|eur|asi|afr)-2/.test(c.id)?6:c.id.endsWith('-3')?12:0,M=z?L.map(t=>({id:t.id,lv:-Math.abs(t.lv-(Math.max(...L.map(x=>x.lv))-z)),t})):L,g=bol(M,c.p==='INT'?2.6:5),cp=campeones[c.id]=[],ant=/^(sud|eur|afr)-s$/.test(c.id)?[c.id.slice(0,3)+'-1',c.id.slice(0,3)+'-2']:c.id.startsWith('mun')?['eur-1','sud-1']:0,
+      B=ant&&mez(L.flatMap(t=>Array(ant.reduce((q,k)=>q+((t.info.tit||{})[k]||0),0)).fill(t))); // el duelo y las del mundo las ganan los que antes ganaron su copa, y no más veces que esa
+    for(let i=ant?Math.min(n,B.length):n;i>0;i--){const x=ant?B[i-1]:lin.get(g().id);tt(x,c.tit);if(i<=(c.p==='INT'&&c.id!=='mun-1'?4:1))cp.push([c.id==='mun-1'?2025:2027-i,x.id]);}}
+  for(const t of T){const q=t.info.tit;if(q)t.info.fund=Math.min(t.info.fund,Math.max(1888,2026-Math.round((q.liga||0)*1.8+(q.copa||0)*.6)-ent(4,20)));} // nadie gana más de lo que dan sus años
+  for(const c of C)if(c.descenso&&c.descenso!=='anual'){const L=c.teams.map(i=>lin.get(i)),n=L.length,m=L.reduce((s,t)=>s+t.lv,0)/n,sd=Math.sqrt(L.reduce((s,t)=>s+(t.lv-m)**2,0)/n)||1,pj=MM_PJ[c.id]||2*n-2,up=c.baja?c.baja.up:0,o=previas[c.id]={};
+    // los que subieron recién no tienen puntos de antes: son los últimos del orden de la temporada pasada
+    const ppp=t=>Math.max(.55,Math.min(2.25,1.36+.27*(t.lv-m)/sd+gau()*.17)),nue=new Set(L.slice(n-up)),ant=mez(L.filter(t=>!nue.has(t)).slice(n>>1)).slice(0,up);
+    for(let y=(c.promTemp||3)-1;y>0;y--){const A=L.filter(t=>!nue.has(t)&&!(y>1&&ant.includes(t)));let V=A.map(ppp);if(y===1)V.sort((a,b)=>b-a);o[2027-y]=Object.fromEntries(A.map((t,i)=>[t.id,[Math.round(V[i]*pj),pj]]));}}
+  return{formato:'master-futbol-pack',version:1,nombre:'Mundo',autor:'Master Fútbol',descripcion:'Todos los países y sus torneos, con clubes y jugadores inventados. En cada partida, los grandes son otros.',anio:2027,semilla:sem,paises:P,continentes:K,equipos:T,competiciones:C,clasicos:clas,campeones,previas};
 }
-/* ---- los jugadores ---- : a las listas del juego se suman las de los países que faltaban, y si sale el nombre completo de un futbolista que existe, se sortea otro */
-const MM_JN={};for(const l of MM_J.split('\n')){const[k,a,b]=l.split('>'),[q,de]=k.split('=');for(const p of q.split(','))MM_JN[p]=de?de:[a.split(','),b.split(',')];}
-function mmListas(p){const x=MM_JN[p];return typeof x==='string'?mmListas(x)||x:x;}
-function mmNombre(N,A,r){let n='';for(let i=0;i<12;i++){n=N[Math.floor(r()*N.length)]+' '+A[Math.floor(r()*A.length)];if(!mmReal(n))break;}return n;}
+/* ---- los jugadores ---- : cada país con sus nombres, y si sale el nombre completo de un futbolista que existe, se sortea otro */
+const MM_JN={},MM_JC={},MM_XT={};for(const l of MM_J.split('\n')){const[k,a='',b='']=l.split('>'),[q,de]=k.split('=');for(const p of q.split(','))MM_JN[p]=[de?de.split('+'):[],a?a.split(','):[],b?b.split(','):[]];}
+function mmListas(p){if(MM_JC[p])return MM_JC[p];const x=MM_JN[p];if(!x)return typeof mmJuego==='function'?mmJuego(p):null;const B=x[0].map(q=>mmListas(q)||[[],[]]);return MM_JC[p]=[1,2].map(i=>[...x[i],...B.flatMap(b=>b[i-1])]);}
+// en Corea, China y Vietnam va primero el apellido, que es como lo lee el juego
+function mmNombre(p,r){const x=mmListas(p)||mmListas('ARG'),d=/^(KOR|PRK|CHN|TPE|HKG|VIE)$/.test(p);let n='';for(let i=0;i<14;i++){const a=x[0][Math.floor(r()*x[0].length)],b=x[1][Math.floor(r()*x[1].length)];n=d?b+' '+a:a+' '+b;if(a!==b&&!mmReal(n))break;}return n;}
+for(const l of MM_X.split('\n')){const[p,...D]=l.split('>');MM_XT[p]=D.map(d=>{const m=/^(\d+)(.*)$/.exec(d);let s=0;return[+m[1]/100,(m[2].match(/[A-Z]{3}\d+/g)||[]).map(x=>[x.slice(0,3),s+=+x.slice(3)]),0];});}
+for(const l of MM_F.l){const p=l[0].slice(0,3).toUpperCase(),x=MM_XT[p]&&MM_XT[p][l[0].slice(3)-1],v=l[1].match(/\d\d/g).map(Number);if(x)x[2]=v.reduce((a,b)=>a+b,0)/v.length;}
+/* Viste un plantel recién inventado (L, con el nivel, la edad y el techo ya puestos, que no se tocan): de dónde es cada uno, cómo se llama y lo que jugó.
+   Los clubes más fuertes de cada país tienen más extranjeros: el porcentaje va del de primera al de segunda según el nivel. */
+function mmPlantel(t,L,year){
+  const r=mmRng([...t.id+t.n+'mm'].reduce((h,c)=>Math.imul(h,31)+c.charCodeAt(0)|0,7)),g=()=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(6.2832*r()),X=MM_XT[t.p],a=X&&X[0],b=X&&X[1]||a,k=!X||a===b?0:Math.max(0,Math.min(1,(a[2]-t.lv)/Math.max(3,a[2]-b[2]))),pc=X?a[0]+(b[0]-a[0])*k:.05,de=X&&(k>.5?b:a)[1],T={P:1,D:4,M:3,A:3},n={},V=new Set();
+  for(const j of L.slice().sort((x,y)=>y[5]-x[5])){const e=year-j[4],q=n[j[2]]=(n[j[2]]||0)+1,tit=q<=T[j[2]];
+    if(de&&de.length&&r()<pc*(tit?1.15:.9)*(e<20?.35:1)*(j[2]==='P'?.7:1)){const z=r()*de[de.length-1][1];j[3]=de.find(x=>x[1]>z)[0];}
+    for(let i=0;i<8;i++){j[0]=mmNombre(j[3],r);if(!V.has(j[0]))break;}V.add(j[0]);
+    // partidos: desde que debutó, entre 15 y 22 por año los titulares y algo menos los demás. Los arqueros arrancan más tarde
+    const an=Math.max(0,e-Math.max(16.5,(j[2]==='P'?20.6:j[2]==='A'?18.7:19.2)+(tit?0:1)-(j[5]>=75?.8:0)+g()*1.1)),pj=an*(j[2]==='P'?(tit?21:9):tit?(j[2]==='D'?23.5:26):19)*Math.min(1,.57+an*.02)*Math.exp(g()*.2-.02);
+    // goles por partido, repartidos como en los planteles de verdad: el 9 que la mete, el volante que llega y el defensor que cabecea
+    const go={P:0,D:.037,M:.078,A:.2}[j[2]]*(tit?1.1:.92)*Math.exp(g()*{P:0,D:.62,M:.68,A:.42}[j[2]])*(1+Math.max(-.2,Math.min(.2,(j[5]-t.lv)*.02)));
+    j[7]=Math.round(pj);j[8]=Math.min(Math.round(j[7]*{P:0,D:.2,M:.36,A:.66}[j[2]]),Math.max(0,Math.round(j[7]*go+(r()-.5)*.8)));if(j[2]==='P'&&j[7]>120&&r()<.03)j[8]=1;}
+  return L;
+}

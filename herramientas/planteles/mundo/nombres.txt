@@ -1,43 +1,37 @@
 URU>Arroyo,Paso,Cerro,Rincón,Puerto,Bajo_Hondo,del Tala,Moreno,del Ombú,Sereno,Escondido,Bravo/Villa,Loma,Barra,Cañada,Punta_del Ceibo,Mora,Oriental,del Sauce,Clara,Serena/Los Teros,La Candela,El Hornero,La Curtiembre,Los Aromos,Las Garzas,La Herradura,San Fermín,San Baldomero,Santa Elvira,Santa Brígida,El Pampero,La Tahona,Los Zorzales,El Rosedal,Barrio Estación,Tres Molinos,Playa Verdún,La Calera Vieja,Puente Nuevo,San Eusebio,El Ceibal,Quinta Vieja,Las Tunitas,La Paloma Sur,Los Cardos>Atlético {}*4;Deportivo {}*4;Sportivo {}*3;Unión {}*2;Juventud de {}*2;Estrella de {};{}*7;Racing de {};Central {};Progreso de {}*1;@*9>Ferroviarios,Curtidores,Tranviarios,Canteros,Faroleros,Sol de Abril,14 de Marzo,30 de Enero,11 de Noviembre,8 de Febrero,Nueva Estrella,La Constancia,Huracanes del Sur,Marineros,Charrúas Unidos,Albor,Sud Oriental,Navegantes,Primero de Marzo
 ARG>Colonia,Loma,Laguna,Villa,Estancia_Brava,del Monte,Aurora,del Quebracho,Celeste,Rosales,Larga,Chañar/Paso,Cerro,Médano,Pozo,Campo,Fortín_del Puma,del Cóndor,del Yaguar,Azulado,Quemado,de los Vientos,Salinas/General,Coronel,Capitán_Olmos,Rivarola,Luna,Escalada,Barrientos,Quiroga,Ferreyra/Los Horneros,La Rinconada,Las Achiras,San Elmo,El Talar Sur,Barrio Molino,Las Tunas,Tres Lagunas,Santa Leonor,San Hilario,Parque Norte,El Algarrobal,La Merced Vieja,Los Paraísos,Aguas Mansas,Villa Tranvía,El Zorzal,La Cautiva,Los Ñandúes,El Mataco,La Pulpería,Barrio Obrero Sur,Santa Paula Norte,Monte Bagual,La Querencia,El Chasqui,Puente Viejo,Las Calandrias,San Eleuterio>Atlético {}*6;Deportivo {}*6;Sportivo {}*3;Unión {}*2;Juventud de {}*2;Defensores de {}*3;Gimnasia de {}*2;{}*9;Racing de {};Social {};Círculo {};@*6>Ferroviarios del Sur,Herreros Unidos,Molineros,Tipógrafos,19 de Abril,3 de Junio,21 de Marzo,Albores del Norte,Estrella Federal,Sol Naciente,Obreros del Puerto,Libres del Sud,La Fragua,Gauchos Unidos,Triunfo,Almafuerte Junior,Juventud del Plata,Los Hacheros
 PAR>Ita,Yby,Pira,Guavi,Tata,Mbara,Yvo,Capi,Aru+guasú,porá,pytá,cuá,mirí,tymí,rory,berá/Loma,Villa,Costa_Lapacho,Tereré,Pindó,Jazmín,Alegre>Sportivo {}*6;Deportivo {}*2;Atlético {}*3;{}*4;Unión {};@*5>8 de Marzo,29 de Junio,14 de Enero,Karai Unidos,Rayo del Este,Sol del Este,Juventud Obrera,Flor de Mayo,Jakare,24 de Agosto,Tajy Unidos,Leñadores
-CHI>Quilla,Antu,Cura,Colli,Lonco,Pangui,Curi,Mallo,Llanca,Ruca+hue,lemu,pulli,leufú,mávida,lafquén,repu,rayén,co/Puerto,Cerro,Valle_Araucaria,Copihue,Nevado,Arauco Viejo,Cochayuyo/San Aurelio,Santa Irene,Quebrada Seca,Caleta Honda,El Boldal,Las Araucarias,Isla Ballena,El Coigüe,Peñablanca Alta,Los Queltehues,Los Boldos,Las Vertientes,El Salitral,La Pampilla Alta,Tres Volcanes>Deportes {}*6;Unión {}*3;Deportivo {}*3;{} Unido*2;Atlético {}*2;{}*5;Provincial {}*2;Academia {};Universidad de {}*1;@*2>Salitreros,Arrieros,Cóndores,Mineros del Norte,Copihue Rojo,Cruz del Sur,Balleneros,Audaces
+CHI>Quilla,Antu,Cura,Llolle,Lonco,Pangui,Curi,Mallo,Llanca,Ruca+hue,lemu,pulli,leufú,mávida,lafquén,repu,rayén/Puerto,Cerro,Valle_Araucaria,Copihue,Nevado,Arauco Viejo,Cochayuyo/San Aurelio,Santa Irene,Quebrada Seca,Caleta Honda,El Boldal,Las Araucarias,Isla Ballena,El Coigüe,Peñablanca Alta,Los Queltehues,Los Boldos,Las Vertientes,El Salitral,La Pampilla Alta,Tres Volcanes>Deportes {}*6;Unión {}*3;Deportivo {}*3;{} Unido*2;Atlético {}*2;{}*5;Provincial {}*2;Academia {};Universidad de {}*1;@*2>Salitreros,Arrieros,Cóndores,Mineros del Norte,Copihue Rojo,Cruz del Sur,Balleneros,Audaces
 COL>Villa_Rosalba,Jacinta,Orquídea,Palmar/Santa_Rosalba,Jacinta,Catalina Norte/Río,Valle,Puerto,Monte_Claro,Dorado,Cafetal,Guadual,Esmeralda,Turpial,del Sol/La Ceiba Alta,El Guayacán,Las Orquídeas,Monterrosa,Quimbará,Tres Palmas,Los Yarumos,El Cafetal,Guacarí Alto,Sierra Morena,Las Lomitas,Caracolí,La Cumbrera,Los Naranjos,Aguablanca,El Turpial,Los Samanes,La Macarena Sur,Tamarindo,Alto Bonito,San Pelayo Sur,El Arrayán>Deportes {}*4;Atlético {}*5;Real {}*3;Deportivo {}*5;Independiente {}*1;{} FC*3;Unión {}*3;{}*3;@*3>Cafeteros,Boteros del Río,Leones del Valle,Arrieros Paisas,Vallenatos,Tigres del Llano,Estrella Caribe,Cóndores Andinos,Ruiseñores
 VEN>Cari,Guai,Tama,Yara,Tucu,Maca,Orito,Paria,Cuna+cuare,nima,guata,ruco,yure,pano,bana/Puerto,Valle,Cerro_Araguaney,Turpial,Moriche,Canoabo,Cocuy>Deportivo {}*6;Atlético {}*4;{} FC*5;Estudiantes de {}*1;Academia {}*2;Unión {}*2;Real {}*2;Pescadores de {};{}*3;@>Petroleros,Arauca Libre,Centauros,Araguatos,Samanes,Cunaguaros,Cardenalitos
-AND1>Inti,Sumac,Illa,Chasca,Runa,Pucar,Quilli,Yana,Hatun,Chaqui,Mullu,Sora,Tamia,Allin,Wayra,Ccori+pamba,cocha,yacu,marca,llacta,orcco,tambo,punco/Villa_Jacaranda,Quinua,Retama/Pampa,Laguna_Colorada Sur,Azulada,de las Vicuñas,Serrana/Valle,Cerro_Dorado,Imperial,Nublado,Antawara/Los Molles,Las Totoras,Tres Cruces Altas,San Isauro,Cantuta,Los Eucaliptos,Alto Mirador,Las Retamas,Piedra Parada Sur,El Molle,Los Capulíes,San Hermenegildo,Santa Domitila,Agua Dulce Alta,Los Nevados>Deportivo {}*6;Atlético {}*3;Unión {}*3;{}*3
-ECU=AND1>{} SC*4;Sport {}*1;Liga de {}*2;{} FC*2;Juventud {};@>Bananeros,Camaroneros,Astilleros Sur,Cóndor Andino,Nueve de Marzo,Mitad del Mundo,Colibríes
-PER=AND1>Sport {}*4;Alianza {}*1;Juventud {}*2;Academia {}*1;Cultural {}*2;Defensor {}*2;{} FC*2;Real {};@*2>Textiles,Los Caimanes Sur,Sol de Oro,Hijos del Sol,Pescadores Unidos,Los Chasquis,Vicuñas,Los Amautas
-BOL=AND1>Real {}*3;{} FC*2;Universitario de {}*1;Ferroviario {}*2;Club {}*2;Minero {}*2;@*2>Quirquinchos,Wiphala,Altiplano,Kantuta,Illimani Star,Totoreños,Mariscales
-CAM1>Río,Valle,Monte,Puerto,Cerro_Verde Sur,Dulce,Brumoso,Quetzal,Azulejo,del Jaguar,Cacao,Colibrí/San_Tiburcio,Evaristo,Gaspar,Leandro,Anselmo,Damián/Villa_Matilde,Flora,Palmera,Lucrecia/Santa_Matilde,Lucrecia,Flora/La Ceibita,El Guanacaste,Los Volcanes,Las Marimbas,Tierra Alta,El Trapiche,Los Cocos,Las Heliconias,Playa Honda,Ojo de Agua Sur,Bahía Serena,El Cenote,La Libertad Sur,Los Almendrales,El Tamarindo,Las Guacamayas,Puerto Coral,Agua Zarca,La Palizada,Los Ceibos,El Naranjal,Las Tortugas,Barrio Lourdes,Tres Ríos Sur,El Jocote,La Laguneta,Los Izotes,Cayo Bonito,Quebrada Honda,El Cacaotal,La Loma Verde,Pueblo Viejo Sur,El Roblar,Los Manglares,Costa Brava Sur,El Copal,La Esperancita>Deportivo {}*5;Real {}*2;Municipal {}*2;Atlético {}*4;Juventud {}*2;{} FC*4;Sporting {}*1;Unión {}*2;{}*4;Independiente {}*1;Social {}*1
-CRC=CAM1>@*1>Carreteros,Tucanes,Volcánicos
-GUA=CAM1>@*1>Quetzales,Xinca,Marimberos
-HON=CAM1>@*1>Lencas,Bananeros HN,Pinares
-SLV=CAM1>@*1>Pipiles,Torogoces,Izalcos
-PAN=CAM1>@*1>Canaleros,Molas,Portobelo Star
-NCA=CAM1>@*1>Lagunas,Masayos,Nicaraos
+ECU>Chimbo,Pasta,Azo,Guano,Tungu,Sangol,Pichi,Cotaca,Puela,Yanun+lagua,pamba,quí,gasí,rango,bug,paccha,huaico/Puerto,Boca de,Isla_Manglar,Garza,Carey,Cacao,Fragata/Valle,Río,Mirador_del Cóndor,Nublado,Colibrí,del Volcán,Sereno/San Isauro,Santa Domitila,La Floreana Sur,Los Capulíes,El Bananal,Los Tagüeros,Las Iguanas,La Chorrera Alta,El Palmital,Los Guayacanes,Nueva Costa,Bahía Mangle,Los Arrayanes Altos,Balsapamba Vieja>{} SC*5;Deportivo {}*5;Sport {}*1;Liga de {}*2;{} FC*3;Juventud {}*1;Atlético {}*2;{}*3;@*4>Bananeros,Camaroneros,Astilleros del Sur,Cóndor Andino,Nueve de Marzo,Mitad del Mundo,Colibríes,Manabas,Pescadores del Golfo,Sombrereros,Cacaoteros,Primero de Julio
+PER>Huayla,Chinchay,Pampa,Anta,Rumi,Vilca,Cotahua,Sayhua,Lampa,Ocro,Quilca+marca,bamba,pata,yoc,raccay,ccasa,huasi/Puerto,Caleta,Valle,Fundo_Chicama Viejo,Algarrobo,Lobos,Totora,Dorado,Pelícano/Alto,Cerro,Pueblo_Mirador Azul,Colorado,Cantuta,Retama/San Isauro,Santa Domitila,Las Vicuñas,Los Ficus,Los Algarrobos,La Totorilla,Huacachina Sur,El Molle,Los Geranios,San Hermenegildo,La Huaringa,Alto Selva>Sport {}*5;Deportivo {}*4;Alianza {}*1;Juventud {}*2;Academia {}*1;Cultural {}*2;Defensor {}*2;Unión {}*3;{} FC*2;Atlético {}*2;{}*3;@*4>Textiles,Los Caimanes del Norte,Sol de Oro,Hijos del Sol,Pescadores Unidos,Los Chasquis,Los Amautas,Cahuide,Deportivo Marinera,Azucareros,Sport Quinua,Los Tumis,Caballeros del Mar
+BOL>Achu,Callu,Tiwa,Copaca,Jach'a,Wari,Pacaj,Suri,Chuqui,Kala+marka,pampa,huma,uyu,qullu,jawira,pata/Villa,Valle,Laguna,Cerro_Kantuta,Colorada Sur,Totora,Imperial,Tunari Bajo,Plateada/Puerto,Estancia,Monte_Tajibo,Toborochi,Pirarucú,Motacú,Yacaré/San Isauro,Los Molles,Santa Domitila,San Hermenegildo,El Tajibal,Los Penocos,Tres Cruces Altas,Las Thakis,Salar Blanco,Quebrada Morena>Deportivo {}*5;Real {}*3;{} FC*3;Universitario de {}*1;Ferroviario {}*2;Club {}*2;Minero {}*2;Atlético {}*2;Unión {}*2;{}*3;@*4>Quirquinchos,Altiplano,Kantutas,Illimani Star,Totoreños,Tiahuanacos,Estañeros,Toborochis,Salineros,Diablada,Quebrachos
+CRC>San_Bosco,Gerardo Sur,Isidro Alto,Cayetano/Santa_Rafaela,Isidora,Teresita/Río,Valle,Alto,Playa_Tucán,Perezoso,Guaria,Cafetal,Turrubal,Quetzal,Guanacaste/Paraíso Verde,Los Yigüirros,La Guaria,Tierra Blanca Alta,Cerro Chompipe,Barva Vieja,Ojo de Agua Sur,Las Carretas,El Higuerón,La Fortuna Sur,Bajo Caliente,Curridaba,Tres Volcanes>Municipal {}*3;AD {}*4;Deportivo {}*3;{} FC*4;{}*4;Sporting {}*1;@*3>Carreteros,Tucanes,Volcánicos,Cafetaleros del Valle,Yigüirros,Boyeros
+GUA>Chichi,Totoni,Quetza,Momos,Chima,Ixta,Solo,Zacu,Xela+tenango,cají,tepeque,juyú,huapa,lapa/San_Cayetano Abaj,Tiburcio,Evaristo/Santa_Apolonia,Tecla Alta/Volcán,Lago,Valle_Azul,Quetzal,Jade,del Maíz/Los Izotes,El Jocotal,Las Marimbas,Barranca Honda,Monte Jade,La Ceiba Real,Los Barriletes>Deportivo {}*6;Municipal {}*3;{} FC*3;Atlético {}*2;{}*3;Juventud {}*1;@*3>Quetzales,Marimberos,Barrileteros,Tejedores,Jaguares de Jade,Cardamomo
+HON>Villa,Puerto,Valle,Cayo_Pinares,Lempira Sur,Esmeralda,Caoba,Garífuna,Guara Roja/San_Eleuterio,Zenón/Santa_Fidelia,Evarista/Oro,Gua,Tauca,Yama+maca,lancho,ranguila,maya,sagua/Los Ceibones,El Bananal,Las Champas,La Mosquitia,Minas Viejas,El Pinar,Monte Pacaya,Copán Nuevo,Bahía Estela,Las Guacamayas,El Junco,Tierra Olanchana>Real {}*4;Deportivo {}*4;{} FC*3;Atlético {}*2;Juventud {}*2;{}*3;Club {}*2;@*3>Lencas,Pinares,Guacamayos,Tolupanes,Estrella Garífuna,Tabacaleros,Bananeros del Norte
+SLV>Izal,Cojute,Zacate,Usu,Suchi,Tona,Ahua,Chala+tepec,luca,coluca,yutique,pango,cali/San_Dionisio,Alejo Alto/Santa_Elena Sur,Rafaela/Volcán,Lago,Playa,Cerro_del Torogoz,Coatepe,Bálsamo,Lava,Añil/Los Izotes,El Jocote,Las Pupusas,El Cafetalito,La Pedrera,El Espino,El Carbonal>CD {}*6;Atlético {}*3;{} FC*4;Juventud {}*2;Once {}*1;Real {}*2;{}*3;Fuerte {}*2;@*3>Torogoces,Izalcos,Añileros,Volcanes Unidos,Los Cuscatlos,Cafetaleros
+PAN>Puerto,Isla,Bahía,Río,Playa,Punta_Mola,Mangle,Guacamaya,Perlas,Congo,Coiba Norte,del Canal,Tamborito/San_Balbino,Ciriaco/Santa_Librada,Eulalia/Los Diques,Las Esclusas,El Marañal,Barrio Tranvía,El Mirador del Istmo,Cerro Azulejo,La Palizada,Arraiján Nuevo,Los Algarrobos,Las Garzas,Boca Brava Sur>{} FC*6;Atlético {}*2;CD {}*2;Sporting {}*2;Deportivo {}*3;{}*3;Unión {}*1;{} City*1;@*3>Canaleros,Molas,Istmeños,Tamboreros,Marineros del Istmo,Águilas Harpías
+NCA>Masa,Nindi,Jino,Mata,Este,Oco,Diria+tepe,galpa,lingalpa,guasca,zapa/Volcán,Laguna,Isla,Puerto_Momotó,Cocibol,Guardabarranco,Azul,Zanate/San_Fabián,Lázaro Sur/Santa_Emilia,Domitila/El Cacaotal,Los Madroños,La Marimba,El Trapiche,Los Chilamates,El Sacuanjoche>Real {}*4;Deportivo {}*5;{} FC*4;Atlético {}*2;Unión {}*2;{}*3;@*3>Lagunas,Volcanes,Nicaraos,Guardabarrancos,Alfareros,Peloteros
 DOM>Cayo,Batey,Villa,Playa_Coral,Tamarindo,Caoba,Bonita,Larimar/Los Flamboyanes,El Batey Alto,Boca Clara,Guayabal Sur>Atlético {}*3;{} FC*4;Deportivo {}*2;@>Taínos,Palmeros,Merengues SD
-MEX>Tepe,Xalo,Ahua,Izta,Coyo,Mazo,Zaca,Teco,Oco,Tonal,Chima,Nexa+tlán,calco,pango,huacán,zingo,titlán,yuca,milco/San_Epigmenio,Tarsicio,Jacobo,Refugio/Real,Valle,Puerto,Cerro_de Plata,Mezquite,Ocotillo,del Águila,Alacrán>Deportivo {}*4;Atlético {}*4;Club {}*3;{} FC*3;Real {}*2;@ de {}*7;{}*5;Unión {}*1;Universidad de {}*1;@*2>Potros,Coyotes,Halcones,Mineros,Cañeros,Alacranes,Charros,Mapaches,Jabalíes,Gavilanes,Ocelotes,Cenzontles,Henequeneros
+MEX>Tepe,Xalo,Ahua,Izta,Coyo,Mazo,Zaca,Teco,Ocoxo,Tonal,Chima,Nexa+tlán,calco,pango,huacán,zingo,titlán,yuca,milco/San_Epigmenio,Tarsicio,Jacobo,Refugio/Real,Valle,Puerto,Cerro_de Plata,Mezquite,Ocotillo,del Águila,Alacrán>Deportivo {}*4;Atlético {}*4;Club {}*3;{} FC*3;Real {}*2;@ de {}*7;{}*5;Unión {}*1;Universidad de {}*1;@*2>Potros,Coyotes,Halcones,Mineros,Cañeros,Alacranes,Charros,Mapaches,Jabalíes,Gavilanes,Ocelotes,Cenzontles,Henequeneros
 ESP>Valde,Villar,Torre,Fuente,Peña,Casar,Roble,Montes+mora,luna,rrubio,salina,serrano,cuervo,tomillo/Villa,Peña_Amparo,Brisa,Marina Alta,Ribera/Puerto,Campo_Almenara,Olivar,Romeral/San Lisardo,San Leandro del Mar,Santa Lucinda,Santa Basilia/Arrieta,Goikomendi,Urkola,Mendialde,Etxaurren,Iturralde/Vilafosca,Montserra,Puigbell,Castellroig,Riudolmo/As Fontes,Ribadouro,Costa Meiga,Monte Faro/Los Almendros,Azahar,Navarredonda Sur,Albariza,Almoradia,Cantarrana,Encinar Real,La Dehesa Alta,Miralrío,Aguaviva,Las Adelfas,La Almazara,Guadalmina Sur,Sierra Tejada,Las Salinas,Alcornocal,El Espinar Alto,Los Trigales>CD {}*7;UD {}*5;Real {}*3;Atlético {}*2;SD {}*4;CF {}*2;{}*9;Racing de {}*1;Deportivo {}*3;Cultural {}*1;Gimnástica {}*1;Unión {}*2;Recreativo {}*1;@>Alameda,Ferroviaria,Alfareros,Hispania,Numancios,Balompié del Sur
 BRA>Ribeirão,Campo,Porto,Morro,Rio_Dourado,do Sol,Sereno,das Araras,do Ipê,Formoso,do Cedro/Serra,Lagoa,Barra,Praia,Vila_Encantada,do Tucano,das Palmas,Dourada,da Mata,do Jacarandá/São_Valério,Leôncio,Cândido,Eustáquio/Santa_Quitéria,Eulália,Marcelina/Vargem Bonita,Pedra Lisa,Ouro Fino Velho,Boa Esperança do Mar,Cachoeirinha Alta,Mata Virgem,Bela Aurora,Riacho Fundo Sul,Passo das Tropas,Pinheirais,Coqueirais,Laranjal do Sul/Itapu,Ibira,Jacara,Guara,Tapiri,Para,Caju,Urua+runa,poranga,jara,tuba,mirim,eté,cema>{}*12;{} EC*4;{} FC*2;Atlético {}*3;Esporte {}*2;União {}*2;Operário {}*2;Ferroviário {}*1;Estrela de {}*1;Real {}*1;Nacional de {}*1;Comercial {}*1;@*4>Sete de Abril,Dois de Março,Bandeirantes do Sul,Seringueiros,Garimpeiros,Tropeiros,Jangadeiros,Vaqueiros,Carnaúba,Beija-Flor,Ipê Amarelo,Navegantes do Sul,Araucária,Sabiá,Boiadeiros,Mandacaru,Cruz de Prata,Lampião,Candeeiros
 POR>Vila,Ponte,Quinta,Serra,Foz,Ribeira_Serena,da Lua,Clara,do Moinho,das Vinhas,do Salgueiro,Velha/Monte,Vale,Cabo,Castelo_Sereno,do Mar,Pardo,do Lince,Alto/Alcaria,Almorim,Sobreiral,Oliveirinha,Carvalhosa,Pinhal Novo Sul,Azenha,Moinhos,Santa Benedita,São Romualdo>SC {}*4;CD {}*3;{}*7;FC {}*4;União de {}*2;Desportivo de {}*1;Estrela de {}*1;GD {}*3;@>Marinheiros,Lusos do Norte,Corticeiros,Caravelas,Moliceiros
-ANG1>Caso,Luba,Moxi,Quili,Benga,Catu,Huam,Nama,Zavu+ngo,mbala,nda,cuso,ndula,wane/Rio,Porto,Vale_Negro,do Leopardo,da Palmeira>{} FC*2;Desportivo {}*3;{}*2;Progresso {}*1;Ferroviário {}*1;@>Diamantes,Palancas,Petroleiros,Pescadores
 ITA>Monte,Castel,Rocca,Borgo,Pietra+falco,verna,sereno,brina,luna,rosso,merlo,fiora,spina/Porto_Corallo,Ulderico,Vitale/San_Bastiano,Ulderico,Vitale Mare/Valdora,Lunaria,Altavigna,Ripamonte,Sant'Orsola,Fiumebianco,Selvanera,Vallescura,Gardolino,Montalba,Porticello,Serravento,Ombrina,Acquadolce,Fontanara,Marisola,Cortenova,Vallombra,Solcara,Civitanera,Olivara,Brunese,Lagomare,Torrescura,Collefiore,Trebisana,Vignola Alta,Campodoro>{}*14;AC {}*3;US {}*4;AS {}*2;Virtus {}*3;Pro {}*3;Audace {}*2;Libertas {}*2;{} Calcio*2;Unione {}*1;Fortitudo {}*1;Real {}*1;@>Aurora Adriatica,Tirrenia,Vesuviana,Alpina,Robur et Mare,Aquila Nera
 FRA>Mont,Roche,Beau,Clair,Val,Font,Belle,Haut,Puy+fleury,vigne,morin,brune,sault,combe,courval,lieu,rive,joux/Saint-+Aubry,Gervin,Loubet,Mérande,Florac,Tréguier/Port,Bois,Clos_Ormeaux,Mistral,Doré,Lavande>{}*8;AS {}*4;FC {}*4;Olympique {}*2;Stade {}*2;US {}*3;RC {}*2;SC {}*3;AJ {}*1;Étoile {}*1;Racing {}*1;Entente {}*1;@>Les Corsaires,Forgerons,Girondelle,Cheminots
-MAG1>Sidi,Oued,Bab,Dar,Aïn,Bir,Ras,Borj_Marwan,Zitoun,Hamra,Salma,Nour,Yasmine,Chergui,Larbaa,Mimoun,Rihane,Touta,Zahra>AS {}*3;US {}*3;JS {}*3;MC {}*2;CR {}*2;ES {}*2;Olympique {}*1;Union {}*2;Club {}*1;{}*4;@*2>Nejma Sud,Étoile du Rif,Amal Atlas,Hilal Oasis,Fennecs,Gazelle Noire,Jasmin Club,Nassim,Dattiers
-ARA1>Wadi,Ras,Bir,Jabal,Tal,Umm,Ain,Qasr_Salma,Nour,Zayn,Hamra,Marwan,Luban,Yamam,Sidra,Rimal,Ghazal>{}*4;@*12;@ {}*1;{} Club*1>Al-Sadaf,Al-Marjan,Al-Rimal,Al-Qamar,Al-Rawabi,Al-Zawraq,Al-Bayraq,Al-Lulu,Al-Fanar,Al-Sindibad,Al-Safina,Al-Barq,Al-Raad,Al-Bustan,Al-Rabwa,Al-Majarra,Al-Nawras,Al-Jawad,Al-Asifa,Al-Haddaf,Al-Dalafin,Al-Mizan,Al-Miqdam,Al-Yasmin,Al-Zumurrud,Al-Bahhar,Al-Qindil,Al-Shiraa,Al-Najda,Al-Sarab,Al-Qurtas,Al-Anbar,Al-Fursan,Al-Baraka,Al-Ghaba,Al-Marsam,Al-Nakhla,Al-Burj,Al-Khayma,Al-Dallah,Al-Mawj,Al-Qafila,Al-Rukn,Al-Ufuq,Al-Waha,Al-Nahr,Al-Zaytun,Al-Suhail,Al-Jisr,Al-Sayf,Al-Rumh,Al-Thurayya,Al-Sahra,Al-Mahara,Al-Zuhur,Al-Ramz,Al-Asala,Al-Khuzama,Al-Bawaba,Al-Manzil,Al-Misk,Al-Hibr
 EGY>Kafr,Mit,Bir,Kom,Deir,Tal_El Nakhl,Salma,El Qamar,El Fanar,Hamada,El Warda,Zahra,El Berka>{}*4;@*6;@ {}*1;Misr {}*1;{} SC*3>El Nawras,El Marakby,El Safina,El Qotn,El Bardi,El Horus,El Fayrouz,El Lotus,El Sayadin,El Hadid SC,El Sakhra,El Wefaq SC,El Karnak,El Ghazl,El Rayan SC
 ENG>Ash,Brack,Thorn,Marl,Wyn,Fen,Raven,Pem,Kels,Hollo,Copper,Elder,Win,Lam,Stave,Mar,Hether,Col+wick,combe,mere,ley,stead,thorpe,den,bridge,worth,gate,mouth,ham,ton/North,South,East,West,Great,Little_Harrow,Marsden,Thornley,Alderby,Penwick,Holme/Port_Alder,Merrow,Oswin/Foxcombe,Sandbourne,Millhaven,Whitcliffe,Saltmarsh,Redcastle,Otterbridge,Swanmoor,Larkfield,Kingsmere,Hazelgrove,Bellingham Park,Silverdale Green,Eastmoor,Cobblestone>{} Town*9;{} United*7;{} City*6;{} Rovers*4;{} Athletic*3;{} Albion*2;{} Wanderers*3;{}*9;{} County*2;{} Rangers*1;{} Victoria*1
 SCO>Glen,Inver,Strath,Kil,Dal,Loch,Bal,Auchter,Craig+morran,brae,dour,lawie,carron,tarrow,nethan,garvie,muir,bannoch>{} Thistle*3;{} Athletic*3;{} Rovers*3;{} United*3;{}*6;{} City*1;{} FC*2;St. @*3>Fergan,Brennoch,Colmar,Drostan,Mungan
-USA>Port,Lake,Fort,New_Madison,Harmon,Granger,Carlow,Whitman,Delmar,Sheridan,Ashton,Marlow/Cedar,Silver,Pine,Golden,Copper,Eagle,Willow_Bay,Harbor,Ridge,Mesa,Springs,Falls,Point/Santa Paloma,Paloma Beach,Río Alto,Redstone,Bellmont,Clearbrook,Stonebridge,Summerfield,Lakemont,Riverton,Ashbury,Kingsley,Westmoor,Tamarack,Brookhollow,Fairmeadow,Hawthorne Bay,Millhaven,Juniper Hills,Santa Rosita,Tennebrook,Kanawa City,Ohanna,Shenando,Wabashaw>{} FC*6;{} SC*5;{} City*2;{} United*4;{} @*6;AC {}*1>Pioneers,Comets,Stallions,Ramblers,Owls,Riverhawks,Bisons,Voyagers,Forgers,Condors,Mustangs,Otters
+USA>Port,Lake,Fort,New_Madison,Harmon,Granger,Carlow,Whitman,Delmar,Sheridan,Ashton,Marlow/Cedar,Silver,Pine,Golden,Copper,Eagle,Willow_Bay,Harbor,Ridge,Mesa,Springs,Falls,Point/Santa Paloma,Paloma Beach,Río Alto,Redstone,Bellmont,Clearbrook,Stonebridge,Summerfield,Lakemont,Riverton,Ashbury,Kingsley,Westmoor,Tamarack,Brookhollow,Fairmeadow,Hawthorne Bay,Millhaven,Juniper Hills,Santa Rosita,Tennebrook,Ohanna,Shenando,Wabashaw>{} FC*6;{} SC*5;{} City*2;{} United*4;{} @*6;AC {}*1>Pioneers,Comets,Stallions,Ramblers,Owls,Riverhawks,Bisons,Voyagers,Forgers,Condors,Mustangs,Otters
 CAN>Maple,Moose,Caribou,Timber,Frost,Beaver,North_Bay,Harbour,Falls,Lake,Point,Rapids/Prairie Hills,Whitepine,Kettle Creek,Evergreen,Belle-Rivière,Granite Sound,Fort Kinsley>{} FC*4;{} United*3;{} SC*2;{} @*3>Voyageurs,Herons,Lynx,Trappers,Huskies,Polars
 AUS>Warra,Killa,Burra,Banda,Tooro,Mulla+goola,binga,mundi,wong,noora/Coral,Opal,Wattle,Banksia,Jarrah_Bay,Creek,Heads,Point,Plains>{} FC*3;{} United*3;{} City*2;{} Wanderers*1;{} @*4>Waves,Kookaburras,Sharks,Dingoes,Emus,Breakers
 NZL>Wai,Rangi,Whaka,Papa,Moa,Kowhai,Tara+roro,toru,kura,mata,puke,tahi>{} FC*3;{} United*3;{} City*2;{} Rovers*2;{} AFC*3;{} @*1>Tuis,Kauris,Kea
-CAR1>Coral,Palm,Mango,Sugar,Ginger,Pelican,Hibiscus,Conch,Lime_Bay,Town,Gardens,Hill,Cove,Point,Pen/St. Ambrose,St. Lucan,Old Harbour Bay,Port Clarence,Blue Lagoon,Runaway Hill,Spanish Gate,Morant Cove,Bamboo Walk,Long Lane,Pirates Bay,Turtle Beach,Windward Hill,Parrot Town,Breadfruit Tree,Silver Sands>{} FC*5;{} United*4;{} Stars*2;{} Rovers*1;{} SC*2;{}*2;{} @*1>Marlins,Tridents,Barracudas
 GER>Eich,Falken,Birken,Hirsch,Erlen,Grün,Hohen,Wolfs,Tannen,Silber,Eber,Mühl,Kron,Stern+bach,feld,hausen,burg,berg,stadt,heim,tal,rode,brück,see,hafen/Bad,Nieder,Ober_Arnsau,Quellheim,Reichau,Lohfeld>FC {}*5;SV {}*5;VfB {}*2;VfL {}*2;TSV {}*3;1. FC {}*3;SC {}*4;SpVgg {}*1;Eintracht {}*2;Fortuna {}*1;Viktoria {}*1;Germania {}*1;Concordia {}*1;{}*3;FSV {}*1
 AUT>Kogel,Gams,Donner,Adler,Stein,Föhren,Lärchen,Murm,Edel,Enzian,Hoch+kirchen,ach,dorf,berg,tal,stetten,alm,egg,see,wörth>SV {}*4;SK {}*3;FC {}*4;SC {}*4;Union {}*2;ATSV {}*1;{}*5;ASK {}*1
 NED>Oost,Zand,Molen,Duin,Veen,Linden,Water,Berken,Rijk,Koren,Zilver,Eiken,Vogel+dijk,hoven,meer,dam,veld,kerk,wijk,drecht,broek,haven,oord,beek>FC {}*4;SC {}*3;VV {}*3;{}*9;Excelsior {}*1;Quick {}*1;Fortuna {}*1;Concordia {}*1;{} Boys*1;@*2>De Valken,De Zwanen,Oranje Ster,Zeevogels,Blauwe Molen,De Kraaien,Hollandia Oost
-BEL=NED,FRA>KV {}*3;KFC {}*3;RFC {}*2;Royal {}*1;SK {}*1
-SUI=GER,FRA>FC {}*8;SC {}*3
+BEL>Lier,Wal,Ron,Oude,Hee,Meers,Zoute,Dender,Kapel,Lede,Heide+gem,degem,velde,beke,hout,brugge,laar,zele,kerke,dries/Mont,Fleur,Bois,Han,Roche,Houf,Marche,Char,Wau,Rive+igny,ville,court,emont,fays,lez,euse,neuve/Saint-+Lambin,Vaast-le-Vieux,Hubertin,Servais-Mont/Terre Noire,Val-de-Meuse,Zwarte Molen,Hoogdijk,De Panne Oost>KV {}*4;KFC {}*4;RFC {}*3;Royal {}*2;SK {}*3;{}*5;Union {}*2;RC {}*2;KSV {}*2;Olympic {}*1;@*1>Zwarte Leeuwen,Les Mineurs,Verriers,De Brouwers
+SUI>Wil,Alt,Ober,Rüti,Win,Mur,Brem,Lang,Diet,Hägg,Sar,Rohr+swil,ikon,matt,egg,bühl,ried,gen,nau,ingen,dorf/Mont,Cor,Cha,Vill,Yver,Cour,Pré,Roma+ens,vernay,igny,ollier,telon,mont,vaux/Ponte,Val,Bella_Verzasca,Leventa,Collina,Ceresio/Bad Quellheim,Steinalp,Edelmatt,Zwischenbach,La Côte Neuve,Lac Bleu,Seeblick>FC {}*10;SC {}*3;{}*3;Étoile {}*1;Stade {}*1;Concordia {}*1;US {}*1;AC {}*1>
 DEN>Sønder,Vester,Skov,Fugle,Hav,Birke,Ager,Lyng,Ravns,Klit,Egens,Mose,Elle,Sol+by,borg,strup,holm,lund,havn,bæk,rup,ager,sund>{} IF*4;{} BK*4;FC {}*3;{}*6;{} FC*1;{} fB*1
 NOR>Fjell,Elve,Bjørk,Stor,Lang,Ulve,Tind,Furu,Skar,Hval+dal,vik,nes,heim,fjord,øy,vang,foss,lien>{} IL*4;{}*7;{} FK*3;{} BK*2;SK {}*1
 SWE>Björk,Gran,Sten,Häst,Lind,Hög,Kungs,Älv,Vinter,Räv,Tall+vik,fors,hamn,ås,holm,torp,sund,valla,berga,näs>{} IF*4;{}*6;IFK {}*3;{} BK*3;{} FF*3;IK {}*1
@@ -45,15 +39,15 @@ FIN>Kivi,Honka,Lumi,Karhu,Kuusi,Halla,Susi+lahti,niemi,saari,mäki,ranta,vuori>F
 POL>Zielono,Nowo,Staro,Biało,Kamien,Brzozo,Wilko,Orlo,Lipo,Jasno+wice,grodno,pole,brzeg,wiec,góra,mosty>Stal {}*3;Górnik {}*2;Orzeł {}*3;Sokół {}*2;Unia {}*2;Polonia {}*1;Iskra {}*2;Olimpia {}*1;KS {}*4;{}*4;Błękitni {}*1;Kolejarz {}*1;Start {}*1;MKS {}*2
 CZE>Horní,Dolní,Starý,Bílý,Zlatý,Nový,Jelení,Vlčí_Potok,Mlýn,Kámen,Vrch,Hrad,Důl,Les/Lipo,Dubo,Bukov,Javor,Kamen+vice,nice,ány,ovec,ina>FK {}*5;SK {}*4;FC {}*4;Slovan {}*2;Baník {}*1;Viktoria {}*1;Sokol {}*2;Tatran {}*1;{}*5;Slavoj {}*1
 CRO>Novi,Donji,Gornji,Zlatni,Kameni,Orlov_Brod,Potok,Vrh,Most,Dol,Zaton,Otok/Jasen,Bukov,Lipov,Hrast,Kamen,Dubrav,Javor+ac,ica,ik,grad,njak>NK {}*7;HNK {}*2;{}*6;Mladost {}*1;Sloga {}*1;Primorac {}*1
-SVN=CRO>!NK {}*5;ND {}*2
-SRB=CRO>!{}*3;FK {}*8;Radnički {}*2;Mladost {}*2;Sloga {}*1;Borac {}*1;Železničar {}*1;Proleter {}*1;Omladinac {}*1
-BIH=CRO>!FK {}*8;Sloga {}
+SVN>Zgornji,Spodnji,Novi,Beli_Gaber,Hrast,Vrh,Potok,Log/Jasen,Lipov,Bukov,Hrib,Jezer+nica,ica,je,ovec,nik>NK {}*6;ND {}*2;NŠ {}*1;{}*2>
+SRB>Novo,Belo,Crno,Zlato,Stari,Velo,Dobro,Kraljo,Duna+brod,selo,grad,polje,vode,vica,žar/Bela,Stara,Gornja,Donja,Mala_Morava,Šuma,Dubica,Kruška,Palanka Nova,Reka/Banja Vrelo,Orlovac,Šljivik,Topolje,Jablanik,Vinogradi,Bukovik,Ravna Gorica,Lipov Dol,Kestenovac>FK {}*9;Radnički {}*2;Mladost {}*2;Sloga {}*2;Borac {}*2;Železničar {}*1;Proleter {}*1;{}*4;Omladinac {}*1;OFK {}*2;Metalac {}*1;Jedinstvo {}*1>
+BIH>Gornja,Donja,Bijela,Nova_Rijeka,Vrela,Stijena,Dubrava,Mahala/Jelov,Hrast,Kamen,Šehov,Bukov+ac,ići,ik,grad,ina>FK {}*7;NK {}*3;Sloga {}*1;Rudar {}*2;{}*2>
 BUL>Belo,Cherno,Zlato,Orlo,Vrano,Dubo+grad,gorets,polis,vrah,brod,rechie>Lokomotiv {}*1;Minyor {}*2;FC {}*3;{}*3;Spartak {}*1
 UKR>Zoloto,Bilo,Novo,Kamiano,Dubo,Sokolo,Vovcho,Stepo,Verbo+hirsk,pillia,var,hradiv,dar,brid,stav,liv>FC {}*6;Metalurh {}*1;Zirka {}*2;Lokomotyv {}*1;Avanhard {}*1;Nyva {}*1;{}*6;SC {}*2;Budivelnyk {}*1
 ROU>Valea,Poiana,Piatra,Dumbrava,Cetatea_Ursului,Lupului,Brazilor,Cerbului,Rece,Soarelui/Râul,Podul,Izvorul,Dealul_Alb,Vechi,Verde,Vulturului/Stejaru,Brădetu,Vadu Lung,Mesteacăn,Vișinești,Corbeni>FC {}*4;CS {}*3;ACS {}*2;Gloria {}*2;Unirea {}*2;Minerul {}*1;Progresul {}*1;{}*6;Recolta {}*1
 HUN>Kis,Nagy,Fehér,Zöld,Arany,Sár,Holló+vár,falva,halom,szeg,hegy,kút,erdő>{} FC*3;{} SE*2;{}*3;{} VSE*1
 GRE>Kali,Palio,Xero,Mavro,Chryso,Aspro,Lefko,Agrio+thea,kastro,neri,petra,limni,potamos,vouni,chora/Agios,Neos_Myron,Leandros,Pylonas,Akritas>AO {}*4;{}*7;Apollon {}*1;Doxa {}*2;Ethnikos {}*2;Niki {}*1;Keravnos {}*2;Ermis {}*1;PAS {}*1;AE {}*2
-CYP=GRE>AE {}*3;{}*2
+CYP>Agios,Kato,Pano_Mamas,Pylonas,Lefkos,Potamos,Akritas/Kala,Mavro,Asp,Troo,Chryso,Pera+vouni,dromo,petra,chorio,kampos>AE {}*3;{}*2;Doxa {}*2;Ethnikos {}*2;Digenis {}*1;Enosis {}*1;Olympias {}*1>
 TUR>Kara,Ak,Yeşil,Demir,Altın,Gök,Taş,Çam,Kızıl,Bey,Kurt,Çınar+dere,tepe,ova,pınar,kaya,hisar,su,yurt,köprü,burun>{}spor*14;Yeni {}spor*1;{} SK*2;{} FK*2;{}gücü*2
 AZE>Qara,Ağ,Yeni,Daş,Günəş+dağ,kənd,bulaq,qala,çay>{} FK*3;{}*2
 ALB>Guri,Mali,Ura,Fusha_e Bardhë,e Kuqe,e Gjatë,e Lumit>KF {}*3;{}*2
@@ -63,74 +57,71 @@ LTU>Ąžuol,Berž,Upy,Vilk+ynas,iškės,tė,aičiai>FK {}*3;{}*2
 LVA>Ozol,Kalna,Jūras,Bērz+ciems,muiža,pils,kalns>FK {}*3;{}*2
 KAZ>Aq,Qara,Altyn,Kök,Tas+dala,tau,bulaq,qalan,özen>FC {}*4;{}*3
 ISR>Kiryat,Ramat,Nahal,Tel,Givat_Oren,Tzur,Alon,Shaked,Eshel>Hapoel {}*3;{} FC*2;{}*2
-AND=ESP>!UE {}*3;FC {}*3
-GIB=CAR1>
-KSA=ARA1>
-QAT=ARA1>
-UAE=ARA1>
-IRQ=ARA1>
-JOR=ARA1>
-BHR=ARA1>
-OMA=ARA1>
-KUW=ARA1>
-LBN=ARA1>
-SYR=ARA1>
-LBY=ARA1>
-SDN=ARA1>
-MTN=MAG1>
-MAR=MAG1>
-ALG=MAG1>
-TUN=MAG1>
+AND>Sant,Santa_Climent,Eulària,Romà,Quirze Vell/Vall,Coll,Pic,Riu_Negre,Fosc,Blanc,del Cirerer,Alt>UE {}*4;FC {}*4;{}*1;Atlètic {}*1>
+GIB>Rock,Europa,Catalan,Windmill,Lighthouse,Harbour,Upper,Straits_Point,Bastion,Bay,Steps,Tower,Hill>{} FC*4;{} United*2;{} Athletic*1;{}*1>
+KSA>Wadi,Jabal,Qasr,Najd,Dirat,Raudat,Hafr,Ain,Umm_Al-Ghada,Salma,Al-Nakhil,Al-Rimal,Tuwaiq,Al-Arfaj,Al-Khuzam,Sidra/Al-Khuzama,Al-Rabwa,Al-Dirah,Al-Sarawat,Al-Nafud,Al-Buraida,Al-Kharjain,Al-Hafuf>{}*9;@*12;{} Club*2>Al-Sarab,Al-Sayf,Al-Bayraq,Al-Rimal,Al-Barq,Al-Raad,Al-Jawad,Al-Haddaf,Al-Miqdam,Al-Zumurrud,Al-Fursan,Al-Nakhla,Al-Qafila,Al-Rumh,Al-Sahra,Al-Asala,Al-Misk,Al-Thurayya,Al-Suhail,Al-Dallah,Al-Majarra,Al-Khayma,Al-Hisan,Al-Mahra,Al-Aridh,Al-Ghazal,Al-Nasim,Al-Qimma,Al-Rukn,Al-Humam
+QAT>Umm,Ras,Al,Bir,Rawdat,Dukhan_Al-Sadaf,Al-Dana,Al-Hamad,Al-Qurm,Shaqab,Lijmil>{}*4;@*10;{} SC*2>Al-Lulu,Al-Sadaf,Al-Marjan,Al-Bahhar,Al-Shiraa,Al-Dana,Al-Safina,Al-Nawras,Al-Mawj,Al-Hayrat,Al-Maha,Al-Sidra,Al-Ghaws,Al-Bidda
+UAE>Ras,Bur,Jumeirat,Khor,Wahat,Sih_Al-Falaj,Al-Ghaf,Al-Saqr,Al-Zafra,Al-Hajar,Al-Barari,Al-Mina>{}*4;@*9;{} Club*3>Al-Saqr,Al-Falaj,Al-Burj,Al-Fanar,Al-Hajin,Al-Qalaa,Al-Mina,Al-Ghaf,Al-Nakheel,Al-Waha,Al-Barza,Al-Sadu,Al-Majd,Al-Reeh
+IRQ>Tal,Bab,Nahr,Jisr,Shatt_Al-Rafid,Babil,Al-Nakhil,Sumer,Ashur>{}*3;@*6;{} SC*2>Al-Rafidayn,Al-Mashhuf,Al-Naft Al-Ahmar,Al-Sanasil,Al-Jisr,Sumer,Al-Tumur,Al-Khalij Al-Sharq,Al-Qithara
+JOR>Wadi,Tal,Ain,Jabal_Al-Ward,Al-Batra,Zaytun,Al-Shih,Ajlan,Al-Khazna>{}*4;@*5;{} SC*2>Al-Batra,Al-Khazna,Al-Anbat,Al-Sawsana,Al-Badiya,Al-Shomar
+BHR>Ras,Umm,Jazirat,Qalat_Al-Lulu,Dilmun,Al-Nakhla,Al-Dana,Al-Muhar>{}*4;@*5;{} Club*2>Dilmun,Al-Muhar,Al-Ghawas,Al-Dana,Al-Jazira Al-Hamra,Al-Ayn Al-Zarqa
+OMA>Wadi,Jabal,Falaj,Ras,Sur_Al-Luban,Al-Akhdar,Al-Khanjar,Al-Ward,Al-Dhow,Al-Sultanat>{}*4;@*5;{} Club*2>Al-Luban,Al-Khanjar,Al-Dhow,Al-Falaj,Al-Maha,Al-Bahhara,Al-Husn
+KUW>Umm,Ras,Bar,Jazirat_Al-Diwan,Al-Sadu,Al-Bum,Failak,Al-Arfaj,Al-Subiya>{}*3;@*6;{} SC*2>Al-Bum,Al-Diwaniya,Al-Sadu,Al-Nokhatha,Al-Arfaj,Al-Sanbuk,Al-Abraj
+LBN>Ain,Deir,Beit,Kfar,Wadi_Al-Arz,El Snoubar,Zeitoun,El Karm,Rihan>{}*4;@*4;{} SC*2;Riyadi {}*2>Al-Arz,Cedar Stars,Al-Snoubar,El Finiq,Al-Mina,Al-Sawt
+SYR>Tal,Bab,Qalat,Nahr,Wadi_Al-Yasmin,Tadmora,Al-Nawair,Al-Fustuq,Al-Ward,Al-Ghar>{}*4;@*5;{} SC*2>Al-Yasmin,Al-Nawair,Al-Nasr Al-Sharqi,Al-Fustuq,Al-Ghar,Al-Damashq
+LBY>Wadi,Ras,Bir,Ain,Jabal_Al-Lotus,Al-Nafusi,Al-Zaytun,Sirtica,Al-Ghibli,Al-Waha>{}*4;@*5;{} SC*2>Al-Ghibli,Al-Lotus,Al-Jamahir,Al-Qalaa,Al-Mukhtar,Al-Barari
+SDN>Umm,Wad,Kosti,Jebel,Hilla_Al-Neel,Al-Tundub,Al-Toub,Kush,Al-Sunut>{} SC*3;{}*3;@*6>Al-Neelain,Kush,Al-Sunut,Al-Shallal,Al-Tamasih,Al-Dahab
+MTN>Oued,Aïn,Adra,Ksar,Tichi,Chin_Tidjik,Nakhil,Zemour,Guidi,Safia,Oualat>FC {}*4;AS {}*3;{}*2;ASC {}*3;@*2>Nejma Sahel,Chameliers,Hilal Dunes
+MAR>Oued,Ksar,Aït,Tizi,Jebel,Dar,Bab,Riad,Bou_Zitoun,Argane,Safran,Tamazirt,Atlas,Chergui,Yasmine,Ourika Sud,Tifaout,Zellige/Tarou,Agou,Tamer,Imou,Ouar+zit,zagha,rirt,naghine,zate>Union {}*3;JS {}*2;AS {}*3;Olympique {}*2;Renaissance {}*2;Club {}*2;Chabab {}*3;{} AC*1;{}*3;@*4>Étoile du Rif,Amal Atlas,Lions du Désert,Najm Souss,Arganiers,Cigognes FC,Jasmin Club,Nahda Atlantique,Zelligeurs
+ALG>Aïn,Sidi,Oued,Bordj,Hammam,Beni,Ouled,Tizi,Ksar_Zitoun,Nour,Tassili,Rihane,Hoggar,Yasmina,El Kerma,Mimoun,Touta,Sebaou,Djurdjur>JS {}*4;MC {}*4;CR {}*3;USM {}*2;ES {}*3;AS {}*2;NC {}*2;WA {}*2;MO {}*1;{}*2;@*2>Fennecs,Amal Tassili,Hilal Oasis,Nejma Hoggar,Dattiers du Sud,Ittihad El Bahr
+TUN>Ras,Henchir,Ksar,Sidi,Bou,Menzel,Dar,Borj,Zaouiet_El Yasmine,El Bhar,Zarrouk,Jerid,Chaâbane,Ennour,Zembra,Hannon,Essalem>ES {}*3;CS {}*3;AS {}*3;US {}*3;Stade {}*2;Olympique {}*2;Avenir de {}*2;Espoir de {}*2;Club {}*2;{}*2;@*2>Jasmin Bleu,Dattiers,Corsaires du Cap,Étoile du Jérid,Hannibal FC,Oliviers du Sahel
 IRN>Gol,Zar,Mehr,Nil,Sang,Baran,Dasht,Simin,Tala,Pars+rud,estan,kuh,dasht,var,abad,shahr>{}*5;Sanat {}*2;Shahrdari {}*2;Setareh {}*2;@ {}*4;@*2;{} FC*2>Tondar,Simorgh,Oghab,Palang,Toofan,Rakhsh,Kaveh,Azarakhsh
 UZB>Yangi,Oq,Qora,Temir,Kumush,Olmos,Tosh,Oltin+obod,qala,tog,soy,kent,daryo,bulak>{}*7;FK {}*4;Metallurg {}*1;Paxtakash {}*1;@*1>Humo Star,Afrosiyob,Registon,Ipak Yoli
-TKM=UZB>FC {}*4
-TJK=UZB>FC {}*4
+TKM>Ahal,Mary,Garagum,Altyn,Köpet,Balkan,Daş+abat,depe,ýurt,kala,suw,jan>FK {}*3;{} FK*2;{}*3;@*2>Bedew,Ak Altyn,Garagumçy
+TJK>Pomir,Khat,Vakh,Zeraf,Qurgon,Hisor,Norak+obod,teppa,shahr,kul,dara,zamin>FC {}*4;{}*2;@*2>Pamir Eagles,Zarafshon,Sadoqat,Barqi Kuh
 JPN>Hoshi,Mina,Kage,Asa,Tsuru,Kiri,Yuki,Shira,Aka,Kuro,Haru,Mizu,Iwa,Hina,Kaze+kawa,hama,zaki,oka,mura,ura,sawa,moto,shima,hara>{} @*13;{} FC*4;{} SC*2;FC {}*2>Vento,Fenice,Astral,Marea,Gaviota,Selva,Cometa,Polaris,Garza,Lince,Tifone,Lumina,Aviaro,Zefiro,Nautica,Estela,Raiden,Kitsune,Orca,Brisa,Valor,Fiero,Tsubame,Aurora,Ondina,Corvo,Albatro,Hayate
 KOR>Hae,Seo,Geum,Eun,Baek,Han,Mu,Cheon,Yeon,Sol,Byeol+san,won,seong,nae,ho,ryeong,gang,hwa,rim>{} FC*5;{} United*2;{} City*3;{} @*6>Comets,Cranes,Herons,Otters,Panthers,Titans,Arrows,Falcons,Magpies,Whales,Storm,Bears
 CHN>Hai,Long,Jin,Yun,Qing,Lin,Ping,Bai,Hong,Feng+shan,he,ning,hu,cheng,gang,ling,feng,quan>{} @*10;{} FC*2>Feihu,Baima,Xuebao,Haiyan,Leiting,Qilin,Yunlong,Huolong,Hongyan,Tiema,Xingguang
-TPE=CHN>
+TPE>Tai,Hua,Ping,Hsin,Yun,Kao,Miao,Chia+lien,dong,shan,chuan,liao,nan,hai>{} City*3;{} Steel*2;{} FC*3;{} Leopard*1;{} AC*2;@*1>Formosa Bears,Jade Mountain,Blue Magpies FC
 HKG>Tsing,Pak,Lung,Wong,Hoi_Shek,Mun,Wan,Fung,Tin>{} FC*3;{} SA*2;{} Star*1
 THA>Khao,Wang,Bang,Nong,Don,Tha_Kaew,Thong,Luang,Saeng,Ngam,Chang,Dao>{} FC*5;{} United*4;{} City*1;@ {}*2>Phaya,Suea,Krut
 CAM>Prey,Phnom,Stung,Wat_Sor,Meas,Krahom,Thmei>{} FC*3;{} United*1
 MYA>Shwe,Nga,Ayar,Mya,Tha+myo,taung,wady,pyin,lay>{} FC*2;{} United*3
 VIE>Hà,Sông,Phú,Long,Thanh_Lâm,Hải,Vân,Sơn,Bạch>{} FC*4;{}*2;CLB {}*1
 MAS>Bukit,Karang,Muara,Tanjung,Gunung,Teluk_Intan Biru,Jati,Emas,Permata,Seri,Kenanga>{} FC*4;{} United*4;Bintang {}*2
-IDN=MAS>PS {}*3
-BRU=MAS>
-SGP=MAS>
-PHI>San Aurelio,Bahía Azul,Lawa,Mayon Sur,Tala,Bagumbay,Sampalok Norte>{} FC*4;{} United*2
+IDN>Suka,Tirta,Bumi,Karang,Gunung,Kali,Rawa,Tanjung,Wana,Sumber+jaya,sari,rejo,mulya,agung,baru,asri/Teluk,Pulau_Cendana,Komodo,Melati>PS {}*4;{} FC*3;{} United*3;Putra {}*2;@*2>Garuda Muda Jaya,Komodo Raya,Rajawali Timur,Harimau Jawa
+BRU>Kampong,Bukit,Muara,Sungai,Kuala_Kubah,Emas,Sultana,Damai,Borneo,Bakau>{} FC*4;{} SC*2;MS {}*2;{} United*1>
+SGP>Kampong,Tanjong,Bukit,Lion,Marina,Orchid,Changi_Bay Rovers,Merah,Bahru,Tiong,Seraya,Nanas,Bayu>{} FC*4;{} United*3;{} Rangers*2;{} Stars*1>
+PHI>San Aurelio,Bahía Azul,Lawa,Tala,Bagumbay,Sampalok Norte>{} FC*4;{} United*2
 IND>Chandra,Surya,Deva,Shiv,Amar,Sona,Indra,Nila,Megh,Kamal,Vijay+pur,nagar,garh,puram,kot,vati>{} FC*7;{} United*3;{} SC*2;{} @*2>Cobras,Falcons,Riders,Panthers
-BAN=IND>{} Sporting*1
+BAN>Padma,Meghna,Jamuna,Surma,Sundar,Rupsha,Karna+ganj,pur,khali,bari,nagar,hat>{} Sporting*3;{} SC*2;{} United*2;@*2>Bengal Tigers KC,Ilish Boys,Royal Shapla
 BHU>Druk,Tashi,Wang,Norbu_Dzong,Chhu,Gang>{} FC*3;{} United*1
 RSA>Thaba,Moro,Khaya,Lethu,Sebo,Mabo,Umzi,Nkanga+nong,langa,tseng,keng,leni,zane/Wit,Klip,Rooi,Blou,Groot+fontein,rivier,drift,kloof>{} FC*3;{} United*5;{} Stars*4;{} Rovers*1;{} City*2;@*2>Black Mambas,Golden Impalas,Royal Protea,Royal Hornbills,Cape Gannets,Highveld Rhinos,Bush Rangers
-ZAM=RSA>
+ZAM>Kaf,Mong,Chil,Kab,Luan,Solw,Ndo,Mpi,Chin+ula,ezi,anga,wema,ata,gola>{} FC*2;{} United*3;{} Rangers*2;{} Stars*2;@*3>Copper Eagles,Victoria Mist,Green Baobabs,Fish Eagles
 NGA>Oke,Umu,Isa,Oru,Ogbo,Igba,Eri,Alaro,Oba+dun,oko,rin,nta,shola,kpo,bere>{} United*5;{} Stars*4;{} FC*4;{} Warriors*2;{} City*2;{} Rovers*2;{} Lions*1
 GHA>Asu,Kwa,Nsu,Boa,Aku,Eko,Dwo,Mampo+benso,siman,tiako,kro,hene,domaso>{} FC*3;{} Stars*3;{} United*3;Great @*2;Royal @*2;{} Rovers*1>Akoma,Sankofa,Kente,Adinkra,Baobab
-AFO1>Kou,Sama,Dia,Nia,Tama,Fara,Kéni,Yama,Bou,Soko+kro,ndougou,kolo,ndé,fata,bara,léma,roko>AS {}*4;FC {}*4;Étoile de {}*2;US {}*3;Racing {}*1;Olympique {}*1;{}*3;AC {}*1;Stade {}*1;@ de {}*3>Lions,Aigles,Caïmans,Panthères,Renaissance,Espoir
-CIV=AFO1>
-SEN=AFO1>
-MLI=AFO1>
-GUI=AFO1>
-CMR=AFO1>
-TOG=AFO1>
-HAI=AFO1>
+CIV>Yamo,Bou,Daba,Gagni,Sassa,Abo,Tia,Korho,Zoua,Ada,Bondou,San+koro,kro,sou,bo,dougou,ssalé,noa,pleu/Port,Grand,Petit_Cocody Sud,Lagune,Banco,Akwaba,Ébrié>AS {}*3;FC {}*3;Stade {}*2;SO {}*2;Racing {}*1;{} FC*2;USC {}*2;{}*3;ES {}*2;@*3>Éléphanteaux,Cacaoyers,Lagune Star,Akwaba FC,Planteurs,Ivoire Académie
+SEN>Thiar,Kao,Mbou,Diour,Ngué,Louga,Sédh,Ndia,Podo,Rufi,Kébé,Tamba+lène,khole,mbel,kane,niaye,goune,wane/Guet,Keur,Pointe,Île_Ndar Sud,Téranga,Baobab,Massar Diop,Sérigne,Sarène>AS {}*3;US {}*3;ASC {}*5;{} FC*2;Stade {}*2;{}*2;Entente {}*2;@*3>Lionceaux,Téranga FC,Piroguiers,Baobabs,Pélicans du Fleuve,Génération Dakar Sud,Lutteurs
+MLI>Ban,Siko,Dji,Kou,Tom,Ségou,Mandé+koura,dougou,ba,tiala,la,koro>AS {}*3;Stade {}*2;FC {}*3;{}*2;USC {}*2;@*3>Étoiles du Mandé,Chasseurs,Balafon FC,Aiglons
+GUI>Kin,Foré,Lab,Kank,Bok,Mam,Nzé+dia,carou,ankan,ouna,éwa,oulé>AS {}*3;FC {}*3;{}*2;Étoile {}*2;@*3>Syli Stars,Fouta Djalo FC,Baobab Conakry Sud,Bauxitiers
+CMR>Yabas,Bafou,Mbal,Ebo,Doua,Ngaou,Nkong,Bamen,Mfou+si,lowa,mayo,dja,ndjock,kribi,samba>{} FC*2;Union {}*2;AS {}*2;{}*2;Racing {}*1;Aigle {}*2;Panthère {}*2;@*3>Lionceaux du Mfou,Sawa Star,Makossa FC,Grands Fauves
+TOG>Kpa,Atak,Sok,Ané,Dapa,Tsé,Not+limé,pamé,odé,hoé,ong,vié>AS {}*3;Étoile {}*2;{} FC*2;{}*2;Entente {}*2;@*3>Éperviers du Sud,Koutammakou FC,Agouti FC
+HAI>Morne,Anse,Port,Cap,Fond,Rivière,Belle_Flamboyant,Mapou,Hibiscus,Corail,à Vent,des Palmes,Soleil>{} FC*2;AS {}*3;Aigle {}*1;Étoile {}*2;Don {}*1;{}*2;Triomphe {}*1>
 COD>Lu,Ka,Mba,Kasa,Kin,Mo,Bu+bemba,longo,kasha,lengwe,mbuta,vanza,dimba>AS {}*4;FC {}*4;SC {}*2;OC {}*2;US {}*2;@ {}*2;Racing {}*1>Lualaba Star,Okapi,Zèbres,Dragons
-ANG=ANG1>
-MOZ=ANG1>
+ANG>Rio,Porto,Vale,Baía,Morro_Kwanzu,Palanca,Welwitsch,da Palmeira,do Imbondeiro,Negro/Lub,Benga,Huam,Malan,Cabi,Mox,Cuna+ango,bela,endo,ico,ende,anga>Desportivo {}*4;{} FC*2;Progresso {}*1;Atlético {}*2;{}*3;Académica {}*2;@*3>Diamantes,Palancas,Petroleiros,Imbondeiros,Semba FC
+MOZ>Maxi,Naca,Queli,Inham,Chimo,Pem,Mocu+xe,lane,bane,oio,ba,ngo/Baía,Costa,Ilha_do Coral,do Índico,dos Cajueiros,Tofo Sul>Ferroviário {}*2;Desportivo {}*3;{} FC*2;Clube {}*2;{}*2;@*2>Cajueiros,Marrabenta FC,Pescadores do Índico
 TAN>Mzi,Kili,Ndovu,Pemba,Zana,Ruva+bari,kuu,mwitu,zuri,ngoma>{} FC*4;{} United*2;{} Stars*2;{} City*1
-JAM=CAR1>
-TRI=CAR1>
-BLZ=CAR1>
-SUR=NED>!{}*2;SV {}*3
-ISL1>Vai,Nuku,Tau,Mana,Savu,Toa,Lau,Moto,Fale+lele,roa,mana,nui,loa,ura,tapu,sina>{} FC*4;{} United*3;{} Tigers*1;{}*2
-PNG=ISL1>
-SOL=ISL1>
-FIJ=ISL1>
-VAN=ISL1>
-ASA=ISL1>
-COK=ISL1>
-SAM=ISL1>
-TGA=ISL1>
-TAH=ISL1>AS {}*5
-NCL=ISL1>AS {}*5
-SVK=CZE>
+JAM>Coral,Mango,Sugar,Ginger,Pelican,Pimento,Ackee,Breadfruit,Bamboo,Lignum,Cedar,Cane_Town,Gardens,Hill,Walk,Pen,Valley,Bay,Hall,Spring/St. Ambrose,St. Lucan,Old Mill Bay,Blue Lagoon,Runaway Hill,Morant Cove,Long Lane,Doctor Bird Hill,Trench Lane,Maroon Town,Half Mile Tree,Constant Hill,Harbour Heights>{} FC*5;{} United*5;{}*2;{} SC*2;{} Rovers*1;{} Lions*1;@*2>Reggae Stars,Maroons United,Blue Mountain FC,Kingfish United,Doctor Birds
+TRI>Scarlet Ibis,Pitch Lake,Port Laventille,San Rafael Bay,Mayaro Point,Caroni Fields,Cocoa Valley,Steelpan Town,Maracas Hill,Humming Bay>{} FC*4;{} United*3;{} Rangers*2;AC {}*1;{} Strikers*2>
+BLZ>Toledo Cay,Jaguar Creek,Blue Hole Bay,San Pedrito Cay,Corozal Norte,Mahogany Town,Orange Creek,Placencia Point,Toucan Village,Garifuna Bay>{} FC*4;{} United*3;{} Bandits*2;{} Jaguars*1>
+SUR>Para,Coro,Maro,Wani,Boto,Sara,Bro+nie,wijne,pasi,kreek,condre,maka>SV {}*5;SC {}*2;{}*2;FC {}*2;SV @*2>Kolibrie,Kankantri,Jaguar,Faya Lobi
+PNG>Lae,Mora,Goro,Sepi,Madang,Wewa,Hagen,Kavi+tana,mata,eng,bari,ka,doro>{} FC*5;{} United*3;@*2>Cassowary FC,Paradise Birds,Highlands Kumuls Boys
+SOL>Hono,Mala,Auki,Guada,Kira,Savo,Gizo,Maki+lonu,ita,kanai,bona,vella,sola>{} FC*5;{} Warriors*1;{} United*2;@*1>Solwara Boys,Bonito FC,Lagoon Kings
+FIJ>Nadro,Laba,Ba,Suva,Rewa,Naus,Tavu,Sigo+sari,vatu,koro,levu,nua,lala>{} FC*6;{} United*3;@*1>Coral Coast Stars,Bula Boys
+VAN>Tafe,Malo,Porto,Ifi,Lena,Tana,Epi,Pele+mala,kula,sale,ra,voli,tuan>{} FC*5;{} United*2;AS {}*2;@*1>Nakamal Boys,Yasur FC,Wan Tok Stars
+ASA,SAM>Vai,Fale,Leau,Pago,Tafu,Sale,Aga,Mata+tele,lele,vaea,pule,moana,sina,utu>{} FC*4;{} SC*2;{} United*2;@*1>Manumea FC,Siva Tau
+COK>Tupa,Nika,Titi,Ava,Aro,Puai,Mata+ruā,kura,vera,rangi,tiki,nui>{} FC*5;{} United*2;{}*1;@*1>Tiare Maori,Vaka Boys
+TGA>Nuku,Hala,Vava,Lapa,Kolo,Ha'a,Mata+lofa,moana,motu,hau,nui,foou,tonga>{} FC*4;{} United*2;@*1>Kava Kings,Ika Moana,Lofa Stars
+TAH>Papa,Faa,Pue,Tara,Mahi,Moo,Tiare,Vai+vao,pahi,tea,rama,tua,noni,rea>AS {}*7;{}*2;Olympic {}*1;JS {}*2;@*1>Tiki Mana,AS Mana Moana,Pahoro Nui
+NCL>Nou,Kou,Hien,Poin,Lifo,Païta,Bour,Thio+méa,né,ghène,dimié,wé,ail,mou>AS {}*6;{} FC*1;JS {}*2;@*1>Cagou Sport,Nickel FC,AS Flamboyant
+SVK>Horná,Dolná,Nová,Stará,Biela_Lipa,Lúka,Studňa,Skala,Hora/Dubo,Lipo,Jas,Kamen,Javor,Orav+any,nica,ovce,nik,ina>FK {}*4;MŠK {}*4;FC {}*2;TJ {}*2;Tatran {}*1;ŠK {}*3;Baník {}*1>
