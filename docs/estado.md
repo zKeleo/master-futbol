@@ -2,12 +2,12 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (26/12/2026, versión publicada v65)
+## Empezar acá (26/12/2026, versión publicada v66)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 66 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 67 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
@@ -568,9 +568,9 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - Medido 24 años fichando: City 617 millones de caja como máximo, Real Madrid 513; Wanderers igual de justo. Las pruebas `t_merc*.py` ya hacen el segundo paso.
 - Para la 66: renovar los contratos propios y que otros paguen la cláusula de los tuyos (pantallas nuevas: mostrarlas dibujadas antes).
 
-## Contratos de los tuyos y cláusulas (para la v66, terminado en una copia, falta el ok del usuario)
+## Contratos de los tuyos y cláusulas (v66, publicada el 26/12, aprobada por el usuario)
 
-- `mirenueva.js` (reglas), `mirenueva_ui.js` (pantallas), `mirenueva.css` y `parche_renueva.py` (va después de `parche_sueldos.py`). **No está en `armar_todo.sh`**: se agrega cuando el usuario dé el ok. Para verlo: copiar `index.html` y correr `python3 parche_renueva.py copia.html`.
+- `mirenueva.js` (reglas), `mirenueva_ui.js` (pantallas), `mirenueva.css` y `parche_renueva.py` (va después de `parche_sueldos.py`).
 - Las tres pantallas salen de las imágenes de Nano Banana del 26/12 (`docs/pedidos-imagenes/8, 9 y 10`) y están en el lienzo, hoja "Contratos y cláusulas" (`lienzo27.py`). No se agregó una pestaña: Contratos es un botón arriba, al lado de Vender. La charla reusa la barra y los botones de los sueldos (`ui.mrcO` con `rn:1`).
 - Reglas: a los suplentes los renueva el club solo; los titulares, las promesas y los que superan el nivel del club (`rnImp`) los arregla el técnico, unos 3 por año. Se puede desde el año anterior, una vez por año. Desde la mitad del año otro club puede arreglar con ellos (`rn.sa`) y se van gratis.
 - La cláusula queda fija en plata al firmar (`S.mc.sl[k][2]`), en tres alturas (`RN_CL`); la alta se paga en el sueldo. Solo en España, Portugal, Brasil, Argentina y Uruguay.
