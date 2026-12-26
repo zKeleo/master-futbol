@@ -559,12 +559,13 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - Medido 24 años fichando: City 617 millones de caja como máximo, Real Madrid 513; Wanderers igual de justo. Las pruebas `t_merc*.py` ya hacen el segundo paso.
 - Para la 66: renovar los contratos propios y que otros paguen la cláusula de los tuyos (pantallas nuevas: mostrarlas dibujadas antes).
 
-## Contratos de los tuyos y cláusulas (para la v66, lógica hecha, SIN conectar y sin publicar)
+## Contratos de los tuyos y cláusulas (para la v66, terminado en una copia, falta el ok del usuario)
 
-- `mirenueva.js` y `parche_renueva.py` (va después de `parche_sueldos.py`). **Todavía no está en `armar_todo.sh`**: sin las pantallas, a los jugadores se les terminaría el contrato sin poder renovarles. Faltan tres pantallas, pedidas al usuario en Nano Banana el 26/12: Contratos, Renovar y Pagaron la cláusula.
-- Reglas: a los suplentes los renueva el club solo; los titulares y las promesas (`rnImp`) los arregla el técnico, unos 3 por año. Se puede desde el año anterior, una vez por año. Desde la mitad del año otro club puede arreglar con ellos (`rn.sa`) y se van gratis.
+- `mirenueva.js` (reglas), `mirenueva_ui.js` (pantallas), `mirenueva.css` y `parche_renueva.py` (va después de `parche_sueldos.py`). **No está en `armar_todo.sh`**: se agrega cuando el usuario dé el ok. Para verlo: copiar `index.html` y correr `python3 parche_renueva.py copia.html`.
+- Las tres pantallas salen de las imágenes de Nano Banana del 26/12 (`docs/pedidos-imagenes/8, 9 y 10`) y están en el lienzo, hoja "Contratos y cláusulas" (`lienzo27.py`). No se agregó una pestaña: Contratos es un botón arriba, al lado de Vender. La charla reusa la barra y los botones de los sueldos (`ui.mrcO` con `rn:1`).
+- Reglas: a los suplentes los renueva el club solo; los titulares, las promesas y los que superan el nivel del club (`rnImp`) los arregla el técnico, unos 3 por año. Se puede desde el año anterior, una vez por año. Desde la mitad del año otro club puede arreglar con ellos (`rn.sa`) y se van gratis.
 - La cláusula queda fija en plata al firmar (`S.mc.sl[k][2]`), en tres alturas (`RN_CL`); la alta se paga en el sueldo. Solo en España, Portugal, Brasil, Argentina y Uruguay.
 - Si pagan una (`rn.cp`), el club no puede negarse: `rnQueda()` intenta convencerlo con un 25 % más de sueldo, `rnVa()` lo deja ir. Si se juega la fecha sin contestar, se va.
 - Partidas viejas: el primer año no se le termina a nadie (`rn.g`).
-- Medido (`mide_renueva.py`, `ve_renueva.py`, 14 temporadas): renovando, Peñarol, Wanderers y River terminan con el mismo nivel y plata parecida que sin el cambio, con sueldos de 5 a 25 % más altos. Pagan una cláusula cada 4 o 5 años. Sin renovar a nadie, el club pierde de 3 a 10 puntos de nivel contra lo normal.
-- Mi jugador da igual (`t_igual_mj`). Reglas: `t_renueva.py`.
+- Medido (`mide_renueva.py`, `ve_renueva.py`, 14 temporadas, 3 veces cada club): renovando, Peñarol y Wanderers quedan con el mismo nivel y plata parecida que sin el cambio. Los sueldos suben hasta 12 %. Cláusulas pagadas: de 2 a 6 en 14 años. Sin renovar a nadie, el club pierde de 5 a 10 puntos de nivel.
+- Mi jugador da igual (`t_igual_mj`). Reglas y capturas: `t_renueva.py [index] ANCHOxALTO` (844x390, 740x360 y 1180x820).

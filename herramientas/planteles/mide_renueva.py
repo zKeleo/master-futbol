@@ -4,7 +4,7 @@ import t_mjug_base as B
 from playwright.async_api import async_playwright
 CL,PA=sys.argv[1:3];N=int(sys.argv[3]);MO=sys.argv[4];F=sys.argv[5] if len(sys.argv)>5 else '/home/claude/r66/index.html'
 ANIO=r"""mo=>{const M=S.mc,o={y:S.year,lv:S.teams[M.club].lv,n:mcL().length,lista:rnLista().map(([j,i])=>(i?'*':'')+apellidoJ(j[0],j[3])+' '+j[5]+' '+edadJ(j)+'a '+Math.round(rnPide(j).p/rnPide(j).c*100)+'% q'+rnQuiere(j).p.toFixed(2)),re:0,no:[],cp:null,sa:0};let n=0;
- const arregla=()=>{for(const[j,i]of rnLista()){if(!i&&mo!=='pelea')continue;for(let v=0;v<3;v++){if(!ui.rn&&!rnAbre(jk(j)))break;rnCierra();if(ui.rn.r)break;}if(ui.rn&&ui.rn.r)ui.rn.r.t==='si'?o.re++:o.no.push(apellidoJ(j[0],j[3])+' '+ui.rn.r.tx);ui.rn=null;}};
+ const arregla=()=>{for(const[j,i]of rnLista()){if(!i&&mo!=='pelea')continue;for(let v=0;v<3;v++){if(!(ui.mrcO&&ui.mrcO.k===jk(j))&&!rnAbre(jk(j)))break;rnCierra();if(!suEs())break;}if(ui.mrcO&&!suEs())ui.mrcO.r.t==='rsi'?o.re++:o.no.push(apellidoJ(j[0],j[3])+' '+ui.mrcO.r.tx);ui.mrcO=null;}};
  if(mo!=='nada')arregla();let mit=0;
  while(!S.se.fin&&n++<400){if(M.dec)decElige('mala');mcMejores();jugarFecha();const x=rnCp();if(x&&!o.cp){const j=mcJ(x.k),c=rnConv(x);o.cp=[j[0],j[5],S.teams[x.t].n,(x.m/1e6).toFixed(1)+'M',(x.m/valorJ(j,M.club)).toFixed(2)+'v',c.p.toFixed(2),c.tx];if(mo==='pelea')o.cp.push(rnQueda()?'se quedó':'se fue');}if(mo!=='nada'&&!mit&&ctMitad()){mit=1;arregla();}}
  o.sa=Object.keys(rnE().sa).length;o.veces=+suVeces().toFixed(3);o.plata=Math.round(M.plata/1e5)/10;o.pos=(h=>h&&h.pos)(M.his[M.his.length-1]);

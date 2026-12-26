@@ -7,19 +7,19 @@
 const rnE=()=>S.mc.rn=S.mc.rn||{no:{},dj:{},sa:{}},rnSl=j=>(S.mc.sl||{})[jk(j)];
 // en una partida empezada de antes, ese año no se le termina a nadie
 function rnFin(j){const x=rnSl(j),c=S.mc.club;if(x)return x[1];const a=ctFin(c,j);return a===S.year&&rnE().g===S.year?a+3+Math.floor(ctH(c,j)*3):a;}
-const rnImp=j=>mrcLugar(mcL(),j)===0||edadJ(j)<=22&&j[6]-j[5]>=4&&j[6]>=S.teams[S.mc.club].lv+2;
+const rnImp=j=>mrcLugar(mcL(),j)===0||j[5]>S.teams[S.mc.club].lv+1||edadJ(j)<=22&&j[6]-j[5]>=4&&j[6]>=S.teams[S.mc.club].lv+2;
 const rnToca=j=>!j[13]&&!bqSin(jk(j))&&rnFin(j)===S.year;
 const rnLista=()=>mcL().filter(rnToca).map(j=>[j,rnImp(j)]).sort((a,b)=>b[1]-a[1]||b[0][5]-a[0][5]);
 const rnAnios=j=>{const e=edadJ(j);return e>=35?1:e>=33?2:e>=31?3:4;};
 /* la cláusula: tres alturas, y la más alta la cobra en el sueldo. Solo donde todos los contratos la llevan */
-const RN_CL=[[1.5,1,'Baja'],[2.4,1.07,'Normal'],[3.6,1.18,'Alta']],rnHay=()=>CT_SI.test(S.teams[S.mc.club].p),rnMonto=(j,i)=>rnHay()?ctRed(valorJ(j,S.mc.club)*RN_CL[i][0]):0;
+const RN_CL=[[1.5,.94,'Baja'],[2.4,1,'Normal'],[3.6,1.12,'Alta']],rnHay=()=>CT_SI.test(S.teams[S.mc.club].p),rnMonto=(j,i)=>rnHay()?ctRed(valorJ(j,S.mc.club)*RN_CL[i][0]):0;
 function rnCl(j){const x=rnSl(j),c=S.mc.club;return x&&x[2]!=null?x[2]:ctCl(c,j,valorJ(j,c),mcL().filter(q=>q[5]>j[5]).length<2);}
 /* cuánto pide */
 const rnNorm=j=>{const c=S.mc.club;return ecAnual().base*suPe(j,c)/suSuma(c);};
 function rnPide(j,i=1){
   const k=jk(j),e=edadJ(j),m=rnNorm(j),x=rnSl(j),c=m*(x?x[0]:1),L=(j[10]||[]).filter(r=>r[0]<S.year).slice(-2),cae=L.length&&Math.max(...L.map(r=>r[4]))-j[5]>=2,sube=e<=25&&L.length&&j[5]-L[0][4]>=3,ex=j[5]-S.teams[S.mc.club].lv,su=mrcLugar(mcL(),j)>0;
-  let p=sube?Math.max(c*1.1,m*1.12):cae||e>=33?Math.min(c,m)*(e>=35?.75:.88):Math.max(m,(c+m)/2)*(1+Math.max(0,Math.min(.18,(ex-3)*.03)));if(su&&!sube)p*=.94;if(bqEs(k))p*=1.1;if(ctMitad())p*=1.06;
-  p=Math.min(p,Math.max(m*1.3,c*.95)); // los aumentos no se van sumando sin fin
+  let p=sube?Math.max(c*1.04,m*1.08):cae||e>=33?Math.min(c,m)*(e>=35?.75:.88):(c+m)/2*(1+Math.max(0,Math.min(.1,(ex-4)*.02)));if(su&&!sube)p*=.94;if(bqEs(k))p*=1.1;if(ctMitad())p*=1.06;
+  p=Math.min(p,Math.max(m*1.2,c*.92)); // los aumentos no se van sumando sin fin
   p=mrcRed(p*(.97+hash(k+S.year)%7/100)*(rnHay()?RN_CL[i][1]:1));
   return{p,c,m,piso:p*(cae||e>=33?.78:.86),tx:cae?'Sabe que no viene en su mejor momento':e>=33?'A su edad quiere seguir y no se pone difícil':sube?'Creció mucho y lo sabe':ex>=6?'Es la figura y quiere cobrar como tal':p>=c*1.08?'Quiere ganar más que ahora':'Está cómodo y pide parecido a lo que gana'};
 }
@@ -28,19 +28,19 @@ function rnQuiere(j){
   const k=jk(j),e=edadJ(j),Y=S.teams[S.mc.club],ex=j[5]-Y.lv,b=bqEs(k),F=[];if(rnE().sa[k])return{p:0,tx:'Ya arregló con otro club'};if(b===2)return{p:0,tx:'Pidió irse porque no juega'};
   if(b===1)F.push([-.4,'Quiere jugar más']);if(ex>6&&e<30)F.push([-Math.min(.6,(ex-6)*.06),'Quiere un club más grande']);
   if((S.mc.sal||[]).some(x=>x.k===k&&x.v==null))F.push([.08,'Se formó en el club']);if(j[3]===Y.p&&e>=30)F.push([.06,'Está en su casa']);if(mrcLugar(mcL(),j)===0)F.push([.04,'Es titular']);else if(e<=23)F.push([-.1,'Busca minutos']);
-  const p=Math.max(.04,Math.min(.97,F.reduce((s,x)=>s+x[0],.9))),o=F.sort((x,y)=>Math.abs(y[0])-Math.abs(x[0]));return{p,tx:o.length?o[0][1]:'Está cómodo acá',no:(o.find(x=>x[0]<0)||[0,'Quiere cambiar de aire'])[1]};
+  const p=Math.max(.04,Math.min(.97,F.reduce((s,x)=>s+x[0],.9))),o=F.sort((x,y)=>Math.abs(y[0])-Math.abs(x[0]));return{p,F:o,tx:o.length?o[0][1]:'Está cómodo acá',no:(o.find(x=>x[0]<0)||[0,'Quiere cambiar de aire'])[1]};
 }
 const rnPuede=j=>{const k=jk(j),R=rnE();return(rnSl(j)||[])[3]!==S.year&&rnFin(j)-S.year<=1&&!S.se.fin&&!R.sa[k]&&R.no[k]!==S.year+mrcVentana().id;};
 const rnDice=(O,j)=>{const q=rnQuiere(j).p;if(!q||O.s<O.piso)return 0;const g=O.s/O.pi;return g>=1?Math.min(.98,q+Math.min(.25,.35*Math.log2(g))):q*(.3+.7*(O.s-O.piso)/Math.max(1,O.pi-O.piso));};
-// O = {k, i: cláusula, s: lo que ofrecés, pi, piso, va: vueltas que quedan, dc}
-function rnAbre(k,i=1){const j=mcJ(k);if(!j||!rnPuede(j))return null;const x=rnPide(j,i);return ui.rn={k,i,s:x.p,pi:x.p,piso:x.piso,va:2,dc:x};}
-function rnCambia(i){const O=ui.rn,j=O&&mcJ(O.k);if(!j||O.i===i)return;const f=(rnHay()?RN_CL[i][1]/RN_CL[O.i][1]:1);O.i=i;O.pi=mrcRed(O.pi*f);O.piso*=f;O.s=mrcRed(O.s*f);}
+// la charla va en ui.mrcO, como un fichaje, con rn:1: así la barra y los botones son los mismos. i: cuál de las tres cláusulas
+function rnAbre(k,i=1){const j=mcJ(k);if(!j||!rnPuede(j))return null;const x=rnPide(j,i);return ui.mrcO={t:S.mc.club,k,rn:1,i,m:0,s:x.p,pi:x.p,piso:x.piso,va:2,dc:x,nu:1,r:{t:'habla'}};}
+function rnCambia(i){const O=ui.mrcO,j=O&&O.rn&&mcJ(O.k);if(!j||!suEs()||O.i===i)return;const f=(rnHay()?RN_CL[i][1]/RN_CL[O.i][1]:1);O.i=i;O.pi=mrcRed(O.pi*f);O.piso*=f;O.s=mrcRed(O.s*f);}
 function rnFirma(j,s,i,an){(S.mc.sl=S.mc.sl||{})[jk(j)]=[Math.round(s/rnNorm(j)*100)/100,S.year+an,rnMonto(j,i),S.year];const R=rnE();delete R.dj[jk(j)];}
 function rnCierra(){
-  const O=ui.rn,j=O&&mcJ(O.k);if(!j||O.r||!rnPuede(j))return;const p=rnDice(O,j);
-  if(Math.random()<p){const an=rnAnios(j);rnFirma(j,O.s,O.i,an);O.r={t:'si',y:S.year+an};}
-  else if(O.s<O.pi&&O.va>0){O.va--;O.no=O.s<O.piso?'Por esa plata ni lo piensa':'Le parece poco';if(O.s>=O.piso)O.pi=Math.max(O.s+mrcPasoDe(O.s),mrcRed(O.pi-(O.pi-O.s)*.4));}
-  else{rnE().no[O.k]=S.year+mrcVentana().id;O.r={t:'no',tx:O.s<O.pi?'Quería cobrar más':rnQuiere(j).no||rnQuiere(j).tx};}
+  const O=ui.mrcO,j=O&&O.rn&&mcJ(O.k);if(!j||!suEs()||!rnPuede(j))return;O.nu=1;const p=rnDice(O,j);
+  if(Math.random()<p){const an=rnAnios(j);rnFirma(j,O.s,O.i,an);O.r={t:'rsi',y:S.year+an};}
+  else if(O.s<O.pi&&O.va>0){O.va--;O.r.no=O.s<O.piso?'Por esa plata ni lo piensa':'Le parece poco';const p0=O.pi;if(O.s>=O.piso)O.pi=Math.min(p0,Math.max(O.s+mrcPasoDe(O.s),mrcRed(O.pi-(O.pi-O.s)*.4)));O.r.ig=O.pi===p0;}
+  else{rnE().no[O.k]=S.year+mrcVentana().id;O.r={t:'rno',tx:O.s<O.pi?'Quería cobrar más':rnQuiere(j).no||rnQuiere(j).tx};}
   guardar();
 }
 /* a qué club se iría: el mejor que lo quiera y no sea el rival de siempre */
@@ -50,8 +50,8 @@ function rnClub(j,m,ab=2){
 }
 /* después de cada fecha */
 function rnFecha(){
-  const M=S.mc;if(!M||S.mj)return;const R=rnE();if(R.cp&&R.cp.f<S.se.fecha)rnVa();
-  if(ctMitad())for(const[j,im]of rnLista()){const k=jk(j);if(!im||R.sa[k]||R.dj[k]||Math.random()>(edadJ(j)>=33?.02:.045))continue;const t=rnClub(j,0,6);if(t)R.sa[k]=t;}
+  const M=S.mc;if(!M||S.mj)return;const R=rnE();if(R.cp&&R.cp.f<S.se.fecha){const x=R.cp,j=mcJ(x.k);if(j&&rnVa())R.ido=[j[0],x.t,x.m,S.se.fecha];}
+  if(ctMitad())for(const[j,im]of rnLista()){const k=jk(j);if(!im||R.sa[k]||R.dj[k]||Math.random()>(edadJ(j)>=33?.02:.045))continue;const t=rnClub(j,0,6);if(t){R.sa[k]=t;R.saf=[k,S.se.fecha];}}
   rnPagan(.011);
 }
 /* pagan una cláusula: una por año como mucho, y solo si vale la pena */

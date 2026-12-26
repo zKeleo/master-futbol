@@ -20,15 +20,25 @@ async def m():
           // partida vieja: sin rn, el primer año no se le termina a nadie; al otro sí
           const v=JSON.parse(JSON.stringify(S));delete v.mc.rn;normalizar(v);o.vieja=v.mc.rn;const rn=M.rn;M.rn=v.mc.rn;o.viejaVencen=rnLista().length;M.rn=rn;o.nuevaVencen=rnLista().length;
           // renovar pagando lo que pide, bajar mucho la oferta, y lo que queda guardado
-          const [j]=rnLista()[0],k=jk(j);Math.random=()=>.5;rnAbre(k);const pi=ui.rn.pi;ui.rn.s=mrcRed(ui.rn.piso*.6);rnCierra();o.poco=[ui.rn.no,ui.rn.va,ui.rn.pi===pi];rnCambia(2);o.alta=ui.rn.pi>pi;ui.rn.s=ui.rn.pi;rnCierra();o.si=[ui.rn.r,M.sl[k],rnFin(j),plata(rnCl(j))];o.yaNo=rnPuede(j);ui.rn=null;
+          const [j]=rnLista()[0],k=jk(j);Math.random=()=>.5;rnAbre(k);const pi=ui.mrcO.pi;ui.mrcO.s=mrcRed(ui.mrcO.piso*.6);rnCierra();o.poco=[ui.mrcO.r.no,ui.mrcO.va,ui.mrcO.pi===pi];rnCambia(2);o.alta=ui.mrcO.pi>pi;ui.mrcO.s=ui.mrcO.pi;rnCierra();o.si=[ui.mrcO.r,M.sl[k],rnFin(j),plata(rnCl(j))];o.yaNo=rnPuede(j);ui.mrcO=null;
           // cláusula: se queda, y se va
           const t=rnClub(j,0);M.cx=0;rnE().cp={k,t,m:5e6,f:0};Math.random=()=>.01;o.queda=[rnQueda(),!!mcJ(k),rnCp(),M.sl[k]];rnE().cp={k,t,m:5e6,f:0};const p0=M.plata,n=mcL().length;Math.random=()=>.99;o.va=[rnQueda(),!!mcJ(k),M.plata-p0,n-mcL().length,S.jug[t].some(x=>jk(x)===k),rnCp()];Math.random=az;
           // guardar y volver a leer
           o.guarda=JSON.stringify(normalizar(JSON.parse(JSON.stringify(S)))||S).length>1000;return o}""")
         for k,v in R.items():print(k,v)
-        async def foto(n): await pg.wait_for_timeout(500);await pg.screenshot(path=f'/home/claude/r66/{n}.png')
-        await ev("()=>{ui.tab='mcSem';render()}");await foto('hoy-semana')
-        await ev("()=>{S.mc.plata=4e7;const x=mrcIdx().a.find(([j,t])=>{if(t===S.mc.club||j[5]>79)return 0;return mrcQuiere(t,j,mrcCtx()).p>.4});ui.tab='mcMerc';ui.mrcV=false;mrcAbrir(x[1],jk(x[0]));const O=ui.mrcO;suAbre(O,x[0],5e6);render()}");await foto('hoy-hablar')
-        await ev("()=>{ui.mrcO=null;ui.mrcV=true;ui.tab='mcMerc';render()}");await foto('hoy-lista')
+        async def foto(n):
+            await pg.wait_for_timeout(450);await pg.screenshot(path=f'/home/claude/r66/{n}{"" if W==844 else "-"+str(W)}.png');x=await pg.evaluate(B.MIRA);print('  foto',n,x or 'bien',await pg.evaluate("()=>document.documentElement.scrollHeight-innerHeight"))
+        await ev("()=>{ui.mrcO=ui.rnR=null;S.mc.rn={no:{},dj:{},sa:{}};ui.tab='mcSem';render()}");await foto('1-semana')
+        await pg.click('[data-act=rnVer]');await foto('2-contratos')
+        await ev("()=>{const L=rnLista().filter(x=>x[1]);rnE().sa[jk(L[1][0])]=rnClub(L[1][0],0,20);ui.rnS=jk(L[1][0]);render()}");await foto('2b-arreglo')
+        await ev("()=>{const L=rnLista().filter(x=>x[1]).sort((a,b)=>edadJ(a[0])-edadJ(b[0]));rnE().sa={};ui.rnS=jk(L[0][0]);render()}")
+        await pg.click('[data-act=rnHabla]');await foto('3-renovar')
+        await pg.click('[data-act=rnClau][data-v="2"]');await pg.click('[data-act=mrcPaso][data-v="-1"]');await ev("()=>{window.R0=Math.random;Math.random=()=>.999}");await pg.click('[data-act=suCierra]');await foto('3b-poco')
+        await ev("()=>{Math.random=()=>.01}");await pg.click('[data-act=suCierra]');await foto('3c-firmo');await pg.click('[data-act=mrcVolver]');await foto('3d-lista')
+        await ev("()=>{const L=mcL().filter(j=>j[5]>=72&&edadJ(j)<30&&j[2]!=='P').sort((a,b)=>b[5]-a[5]),j=L[0],t=Object.keys(S.teams).find(t=>S.teams[t].n==='Real Betis')||rnClub(j,0,20);rnE().cp={k:jk(j),t,m:rnCl(j)||6e6,f:0};ui.tab='mcSem';render()}");await foto('4-clausula')
+        await pg.click('[data-act=rnNoV]');await foto('4b-semana');await pg.click('[data-act=rnAbre]');await pg.wait_for_timeout(200)
+        c=await ev("()=>JSON.stringify(rnE().cp)");await pg.click('[data-act=rnQueda]');await foto('4c-se-queda');await pg.click('[data-act=rnSigue]')
+        await ev("c=>{rnE().cp=JSON.parse(c);ui.rnNo=null;Math.random=()=>.999;render()}",c);await pg.click('[data-act=rnQueda]');await foto('4d-se-va');await ev("()=>{Math.random=R0}")
+        await pg.click('[data-act=mrcReemp]');await foto('5-mercado')
         print('errores',err[:4]);await b.close()
 asyncio.run(m())
