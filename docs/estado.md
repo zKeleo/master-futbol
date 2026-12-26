@@ -528,10 +528,19 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - `t_igual_mj` da DISTINTO contra la v63 por ese cambio de orden del azar; desde la v64 vuelve a servir.
 - Pruebas: `t_pe.py`, `t_pemj.py pat|arq`.
 
-## Mundo inventado (a medias)
+## Mundo inventado (26/12: generador hecho y probado, falta el ok de los nombres y conectarlo)
 
-- `herramientas/planteles/mundo/arma_formatos.py` saca de los paquetes solo los formatos, sin nombres reales (`formatos.json`). Revisar: el control todavía encuentra "MLS" y "MTN". Falta el generador de nombres, colores, camisetas y jugadores.
-- Antes de sacar nada del juego base, guardar el paquete Mundo completo en un solo archivo.
+- `herramientas/planteles/mundo/mimundo.js`: `mmArma(semilla)` da un paquete entero (1.634 clubes, 227 torneos, 93 clásicos). No se edita a mano: sale de `mimundo_base.js`, `nombres.txt`, `jugadores.txt` y `formatos.json` (`arma_formatos.py`, `compacta.js`, `arma_mimundo.js`). `arma_juego.py` tiene los cambios al juego, base para `parche_mimundo.py`.
+- Controles: 300 mundos sin ningún club real; 0 futbolistas reales en 40.850; 12 temporadas con los mismos puntos y goles que el Mundo real. Suma 84 KB. Las listas de nombres reales para controlar (`famosos.txt`, `retirados.txt`) no se suben al repo.
+- Nombres a confirmar con el usuario: "Gran Copa de X", "Duelo de Campeones de X" (supercopas), "Copa de Clubes de Sudamérica", "Copa del Planeta". "Supercopa de España" y parecidos son nombres reales, por eso no se usan.
+- Falta: la pantalla de inicio sin paquetes (dibujarla antes), y guardar en cada partida vieja su camiseta y colores antes de sacar las tablas reales (sin eso quedan lisas).
+- Mejoras vistas: el escudito sale siempre a rayas aunque la camiseta sea lisa; los nombres de México y Centroamérica son muy rioplatenses; la Vitrina muestra copas de otro continente como "por ganar".
+
+## El paquete Mundo completo (26/12, guardado)
+
+- Un solo archivo de 13 MB con todo adentro, escudos incluidos, y una clave `extra` con lo que hoy vive en el juego (camisetas, colores, promedios). Se le mandó al usuario por el chat y se rehace con `mundo/completo/arma.py`. Importado por archivo da la misma partida que el Mundo de siempre.
+- Para que sirva en la versión nueva: botón de importar al elegir paquete, que Mi club y Mi jugador arranquen desde un archivo, y que el juego lea `extra` (cambio probado en `t_extra.py`).
+- **`mundo/completo/inventario.md`**: todo lo real que hay que sacar del juego base, dónde está y qué pasa si se saca.
 
 ## Nivel y techo a lo largo de las temporadas (v65, publicada el 25/12)
 

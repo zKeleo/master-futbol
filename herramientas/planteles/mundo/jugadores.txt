@@ -1,0 +1,34 @@
+MLI,GUI,CMR,TOG,HAI=FRW
+SDN,LBY,MTN,IRQ,JOR,LBN,SYR=ARN
+BHR,OMA,KUW=KSA
+ANG,MOZ=POR
+CYP=GRE
+SVK=CZE
+SVN=CRO
+BIH=SRB
+AND=ESP
+GIB=ENG
+TRI,BLZ=JAM
+SUR=NED
+HKG,TPE=CHN
+KAZ,TKM,TJK=UZB
+ZAM=RSA
+BRU,IDN,SGP=MAS
+PNG,SOL,FIJ,VAN,TAH,NCL,ASA,COK,SAM,TGA>Tavita,Sione,Manu,Tomasi,Semisi,Viliame,Penaia,Josua,Teva,Moana,Keoni,Ratu,Simione,Epeli,Maui,Teiva>Tamata,Vaka,Fonoti,Lautaha,Naivalu,Teriki,Matagi,Koroi,Tufuga,Palelei,Faleolo,Tuivasa,Manase,Ravouvou,Tehau,Kalo
+BUL>Georgi,Dimitar,Ivan,Nikolay,Petar,Hristo,Martin,Kiril,Todor,Stefan,Vasil,Radoslav,Borislav,Plamen,Yordan,Simeon>Ivanov,Georgiev,Dimitrov,Petrov,Nikolov,Hristov,Stoyanov,Todorov,Iliev,Vasilev,Atanasov,Angelov,Kolev,Marinov,Yankov,Stefanov
+HUN>Bence,Máté,Balázs,Gergő,Dávid,Ádám,Zsolt,Tamás,Péter,Norbert,Attila,Krisztián,Márk,László,Botond,Áron>Nagy,Kovács,Tóth,Szabó,Horváth,Varga,Kiss,Molnár,Németh,Farkas,Balogh,Papp,Lakatos,Takács,Juhász,Mészáros
+FIN>Mikko,Juha,Antti,Ville,Teemu,Eero,Aleksi,Joonas,Lauri,Matti,Niko,Onni,Sami,Jere,Otto,Tuomas>Korhonen,Virtanen,Mäkinen,Nieminen,Mäkelä,Hämäläinen,Laine,Heikkinen,Koskinen,Järvinen,Lehtonen,Saarinen,Salminen,Niemi,Heinonen,Kinnunen
+ISR>Omer,Itay,Yossi,Eran,Gil,Lior,Nir,Tomer,Roi,Idan,Shai,Amit,Dor,Guy,Noam,Eitan>Cohen,Levi,Mizrahi,Peretz,Biton,Dahan,Avraham,Friedman,Malka,Azulay,Katz,Yosef,Amar,Ohayon,Gabay,Shapira
+ARM>Armen,Tigran,Hayk,Gevorg,Karen,Narek,Artur,Vahan,Aram,Davit,Hovhannes,Edgar>Sargsyan,Harutyunyan,Grigoryan,Hovhannisyan,Petrosyan,Khachatryan,Karapetyan,Vardanyan,Gevorgyan,Hakobyan,Manukyan,Avetisyan
+GEO>Giorgi,Levan,Irakli,Nika,Luka,Zurab,Otar,Tornike,Saba,Davit,Lasha,Vakhtang>Beridze,Kapanadze,Gelashvili,Maisuradze,Giorgadze,Lomidze,Tsiklauri,Mchedlishvili,Bolkvadze,Nozadze,Khutsishvili,Abashidze
+LTU,LVA>Lukas,Tomas,Mantas,Andris,Jānis,Edgars,Rokas,Artūrs,Paulius,Mārtiņš,Karolis,Raivis>Kazlauskas,Bērziņš,Jankauskas,Ozols,Petrauskas,Kalniņš,Stankevičius,Liepiņš,Butkus,Krūmiņš,Žukauskas,Balodis
+ALB>Ardit,Erion,Klodian,Besnik,Ilir,Genti,Altin,Dritan,Endri,Fatos,Albi,Lorik>Hoxha,Shehu,Prifti,Kola,Marku,Dervishi,Gjoni,Leka,Hasani,Basha,Dushku,Çela
+AZE>Elvin,Rashad,Tural,Orxan,Kamran,Vüsal,Ramil,Emin,Araz,Elnur,Nicat,Samir>Məmmədov,Əliyev,Hüseynov,Quliyev,Həsənov,İsmayılov,Abbasov,Kərimov,Rzayev,Mustafayev,Cəfərov,Babayev
+VIE>Văn Hùng,Đức Minh,Quang Huy,Tuấn Anh,Hữu Phúc,Thành Long,Minh Khôi,Xuân Bắc,Công Danh,Hoàng Nam,Trọng Nghĩa,Bảo Sơn>Nguyễn,Trần,Lê,Phạm,Hoàng,Phan,Vũ,Đặng,Bùi,Đỗ,Hồ,Ngô
+MAS>Ahmad,Hafiz,Syafiq,Rizal,Farhan,Azlan,Iskandar,Budi,Agus,Rizky,Dimas,Irfan,Faisal,Zulkifli>Rahman,Abdullah,Ismail,Hidayat,Santoso,Wijaya,Nugroho,Hassan,Yusof,Saputra,Kurniawan,Osman,Ibrahim,Pratama
+MYA>Aung,Zaw,Kyaw,Min,Thiha,Nay,Htet,Ko,Win,Ye>Min Thu,Lin Htun,Zin Oo,Myat Naing,Moe Aung,Kyaw Swe,Htet Lwin,Naing Win,Thura Soe,Pyae Phyo
+CAM>Sokha,Vannak,Dara,Rithy,Bora,Samnang,Visal,Piseth,Chan,Kosal>Sok,Chea,Keo,Chhim,Prak,Heng,Mao,Nhem,Tep,Ouk
+TAN>Juma,Hamisi,Rashidi,Salum,Baraka,Shabani,Erasto,Daudi,Kelvin,Ramadhani,Yusufu,Ibada>Mwakyusa,Kapombe,Mushi,Mrisho,Mkude,Kimaro,Massawe,Msuya,Ngassa,Shayo,Mbwana,Lyimo
+PHI>Jose,Marvin,Paolo,Jericho,Rommel,Ariel,Dennis,Miguel,Ramil,Efren>Santos,Reyes,Cruz,Bautista,Dela Cruz,Villanueva,Mendoza,Aquino,Manalo,Salonga
+BAN>Rakib,Tariq,Sohel,Jamal,Mamun,Rasel,Arif,Imran,Sabbir,Topu,Nasir,Shahin>Hossain,Rahman,Islam,Ahmed,Miah,Uddin,Chowdhury,Sarkar,Khan,Karim,Alam,Mollah
+BHU>Tshering,Karma,Sonam,Pema,Kinley,Ugyen,Tenzin,Jigme,Dorji,Namgay>Dorji,Wangchuk,Tshering,Gyeltshen,Norbu,Tenzin,Penjor,Rinzin,Wangdi,Phuntsho
