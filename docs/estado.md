@@ -2,12 +2,12 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (24/12/2026, versión publicada v62)
+## Empezar acá (26/12/2026, versión publicada v65)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
 3. Probar: `bash probar.sh t_X.py` (las `t_*.py`). Para un cambio de partido: `t_pv.py 844x390`, `t_cam.py`, `t_todo.py`, `t_marco2.py`.
-4. Publicar: anotar acá y `bash pub.sh 63 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
+4. Publicar: anotar acá y `bash pub.sh 66 "mensaje"` (compara que en línea quede igual). Los `lienzo*.py` se copian a mano a `herramientas/planteles/`.
 5. El usuario prueba en iPhone, pero el juego sale solo en Android. Respuestas cortas y sin tecnicismos.
 
 ### Qué sigue
@@ -558,3 +558,13 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - El usuario no quiere el sueldo de cada jugador a la vista: aparece solo al hablar con él.
 - Medido 24 años fichando: City 617 millones de caja como máximo, Real Madrid 513; Wanderers igual de justo. Las pruebas `t_merc*.py` ya hacen el segundo paso.
 - Para la 66: renovar los contratos propios y que otros paguen la cláusula de los tuyos (pantallas nuevas: mostrarlas dibujadas antes).
+
+## Contratos de los tuyos y cláusulas (para la v66, lógica hecha, SIN conectar y sin publicar)
+
+- `mirenueva.js` y `parche_renueva.py` (va después de `parche_sueldos.py`). **Todavía no está en `armar_todo.sh`**: sin las pantallas, a los jugadores se les terminaría el contrato sin poder renovarles. Faltan tres pantallas, pedidas al usuario en Nano Banana el 26/12: Contratos, Renovar y Pagaron la cláusula.
+- Reglas: a los suplentes los renueva el club solo; los titulares y las promesas (`rnImp`) los arregla el técnico, unos 3 por año. Se puede desde el año anterior, una vez por año. Desde la mitad del año otro club puede arreglar con ellos (`rn.sa`) y se van gratis.
+- La cláusula queda fija en plata al firmar (`S.mc.sl[k][2]`), en tres alturas (`RN_CL`); la alta se paga en el sueldo. Solo en España, Portugal, Brasil, Argentina y Uruguay.
+- Si pagan una (`rn.cp`), el club no puede negarse: `rnQueda()` intenta convencerlo con un 25 % más de sueldo, `rnVa()` lo deja ir. Si se juega la fecha sin contestar, se va.
+- Partidas viejas: el primer año no se le termina a nadie (`rn.g`).
+- Medido (`mide_renueva.py`, `ve_renueva.py`, 14 temporadas): renovando, Peñarol, Wanderers y River terminan con el mismo nivel y plata parecida que sin el cambio, con sueldos de 5 a 25 % más altos. Pagan una cláusula cada 4 o 5 años. Sin renovar a nadie, el club pierde de 3 a 10 puntos de nivel contra lo normal.
+- Mi jugador da igual (`t_igual_mj`). Reglas: `t_renueva.py`.
