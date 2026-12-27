@@ -12,7 +12,7 @@ async def m():
         await pg.click('[data-act=paNueva]');await pg.wait_for_timeout(300);await pg.click('[data-act=nmModo][data-v=sim]');await pg.wait_for_selector('.bv-pk[data-v=mundo]');await pg.click('.bv-pk[data-v=mundo]');await pg.click('[data-act=bvBajar]')
         for _ in range(120):
             await pg.wait_for_timeout(500)
-            if await pg.evaluate("()=>{try{return __t('!!(S&&S.jug&&Object.keys(S.jug).length>600&&S.se)')}catch(e){return false}}"):break
+            if await pg.evaluate("()=>{try{return __t('!!(S&&!S.sinElegir&&S.jug&&Object.keys(S.jug).length>600&&S.se)')}catch(e){return false}}"):break
         ev=lambda q,a=None:pg.evaluate('([q,a])=>__t(q)(a)',[q,a])
         async def foto(n):
             await pg.wait_for_timeout(350);await pg.screenshot(path=f'/home/claude/ref/ct-{n}{"" if W==844 else "-"+str(W)}.png');x=await pg.evaluate(B.MIRA);print('  foto',n,x or 'bien')

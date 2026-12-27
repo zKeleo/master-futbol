@@ -52,7 +52,7 @@ function paqLimpia(o){
   for(const[k,v]of Mp){const n=T(o.paises[k],L.pais);if(!n)throw paqMal(`El país "${paqTx(k,12)}" no tiene nombre.`);pk.paises[v]=n;}
   if(Array.isArray(o.continentes)){const Z=o.continentes.slice(0,12).filter(Array.isArray).map(z=>[T(z[0],L.pais),[...new Set(paqLis(z[1],L.paises).map(p=>Mp.get(p)).filter(Boolean))]]).filter(z=>z[0]&&z[1].length);if(Z.length)pk.continentes=Z;}
   const F=paqObj(o.config),cf={};if(paqDe(F.sorpresas,['pocas','normal','muchas']))cf.sorpresas=F.sorpresas;if(paqDe(F.evolucion,['fijos','real','suave','movido']))cf.evolucion=F.evolucion;if(typeof F.localia==='boolean')cf.localia=F.localia;if(Object.keys(cf).length)pk.config=cf;
-  if(o.sinPlanteles===true)pk.sinPlanteles=true;
+  if(o.sinPlanteles===true)pk.sinPlanteles=true;if(o.inventado===1||o.inventado===true)pk.inventado=1;
   const X=paqObj(o.extra),ex=pk.extra={fijo:true},col=paqObj(X.colores_conocidos),kit=paqObj(X.camisetas),ki={};if(X.crecidos===true)ex.crecidos=true;
   // los clubes
   E0.forEach((t,i)=>{
@@ -60,7 +60,7 @@ function paqLimpia(o){
     const lv=paqN(t.lv,1,99,null,1);if(lv===null)throw paqMal(`El nivel del equipo ${q} tiene que ser un número de 1 a 99.`);
     const e={id,n,p,lv,c1:H(t.c1),c2:H(t.c2)},c=Object.prototype.hasOwnProperty.call(col,paqId(t))&&col[paqId(t)];if(!e.c1&&Array.isArray(c)&&H(c[0])){e.c1=c[0];e.c2=H(c[1]);}
     const k=typeof t.k==='string'&&/^([a-z])(?::#?([0-9a-f]{3}|[0-9a-f]{6}))?$/i.exec(t.k);if(k&&Object.prototype.hasOwnProperty.call(KIT_P,k[1]))e.k=k[1]+(k[2]?':'+k[2]:'');
-    const s=paqTx(t.s,3).toUpperCase();if(/^[\p{L}\p{N}]{1,3}$/u.test(s))e.s=s;
+    const s=paqTx(t.s,4).toUpperCase();if(/^[\p{L}\p{N}]{1,4}$/u.test(s))e.s=s;
     const v=Object.prototype.hasOwnProperty.call(kit,paqId(t))&&kit[paqId(t)];if(Array.isArray(v)&&typeof v[0]==='string'&&Object.prototype.hasOwnProperty.call(KIT_P,v[0]))ki[id]=[v[0],...[1,2,3,4,5,6].map(j=>typeof v[j]==='string'&&/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v[j])?v[j]:'')];
     if(typeof t.escudo==='string'&&t.escudo){if(/^data:image\//i.test(t.escudo))e.escudo=t.escudo;else if(/^\s*https?:/i.test(t.escudo))A.links++;else A.malas++;}
     const lo=paqN(t.loc,.3,2,null,1);if(lo!==null)e.loc=lo;const f=eq(t.filial);if(f&&f!==id)e.filial=f;
@@ -100,7 +100,7 @@ function paqLimpia(o){
   // los campeones de antes: [año, un club o un nombre]
   const cam={};let nc=0;for(const k of Object.keys(paqObj(o.campeones)).slice(0,L.torneos)){const z=Mc.get(k)||(paqClave(k)?k:null);if(!z||!Array.isArray(o.campeones[k]))continue;const v=o.campeones[k].slice(-250).filter(Array.isArray).map(r=>[paqN(r[0],1850,2200,0),eq(r[1])||T(r[1],L.club)]).filter(r=>r[0]&&r[1]);if(v.length){cam[z]=v;nc++;}}if(nc)pk.campeones=cam;
   // los puntos de las temporadas de antes, para los promedios del descenso: {liga:{año:{club:[puntos,partidos]}}}
-  const pv0=paqObj(X.promedios_previos||o.previas),pv={};for(const k of Object.keys(pv0).slice(0,L.torneos)){const l=co(k);if(!l||!li.has(l))continue;const y0=paqObj(pv0[k]);for(const y of Object.keys(y0).filter(y=>/^(19|20|21)\d\d$/.test(y)).slice(0,12)){const t0=paqObj(y0[y]);for(const t of Object.keys(t0).slice(0,200)){const e=eq(t),v=t0[t];if(!e||!Array.isArray(v))continue;const pj=paqN(v[1],0,400,0);((pv[l]=pv[l]||{})[y]=pv[l][y]||{})[e]=[paqN(v[0],0,pj*10,0),pj];}}}ex.promedios_previos=pv;
+  const pv0=paqObj(X.promedios_previos||o.previas),pv={};for(const k of Object.keys(pv0).slice(0,L.torneos)){const l=co(k);if(!l||!li.has(l))continue;const y0=paqObj(pv0[k]);for(const y of Object.keys(y0).filter(y=>/^(19|20|21)\d\d$/.test(y)).slice(0,12)){const t0=paqObj(y0[y]);for(const t of Object.keys(t0).slice(0,200)){const e=eq(t),v=t0[t];if(!e||!Array.isArray(v))continue;const pj=paqN(v[1],0,400,0);((pv[l]=pv[l]||{})[y]=pv[l][y]||{})[e]=[paqN(v[0],0,pj*10,0),pj];}}}pk.previas=pv;
   return{pk,A};
 }
 // dos con el mismo nombre y el mismo año en un club se confunden en el juego: al segundo se le corre un año
@@ -272,6 +272,7 @@ function paqPrev(pk,x){
     escudos:de.map(t=>{if(t.escudo)return t.escudo;const[a,b]=colores(t),k=pk.extra.camisetas&&pk.extra.camisetas[t.id];return['#'+figHex(a),'#'+figHex(b),D[(t.k||k&&k[0]||'l')[0]]||'l'];}),avisos:x.avisos||[],hu:x.hu,mio:false};
 }
 
+/* Drive: Google responde 403 a todo pedido que sale de una página web (lo ve en Sec-Fetch-Site), así que en la versión web no anda; en la app de Android, con CapacitorHttp prendido, el pedido sale del teléfono y sí. OneDrive: suele pedir cuenta */
 /* ---- bajar ----  solo https y solo sitios de internet: nunca una dirección de la casa ni del propio teléfono. No viajan ni la sesión ni desde dónde se pide */
 const PAQ_CERRADOS=/(^|\.)(mega\.(nz|io|co\.nz)|wetransfer\.com|we\.tl|mediafire\.com|icloud\.com|terabox\.com|1024tera\.com|whatsapp\.com|wa\.me|t\.me|telegram\.org|discord\.com|discordapp\.com|facebook\.com|instagram\.com|youtube\.com|youtu\.be)$/;
 function paqHostMalo(U){
@@ -282,7 +283,7 @@ function paqHostMalo(U){
 function paqLinkDirecto(t){
   t=String(t||'').trim().slice(0,4000);const m=/https?:\/\/\S+/i.exec(t);t=m?m[0]:/^[\w-]+(\.[\w-]+)+\/\S*$/.test(t)?'https://'+t:t;if(!t)return paqMalo('Pegá primero el link del paquete.');let U;try{U=new URL(t);}catch(e){return paqMalo('Ese link está mal escrito.');}
   const mal=paqHostMalo(U);if(mal)return paqMalo(mal);const h=U.hostname.toLowerCase().replace(/^www\./,''),p=U.pathname;let r=U,sitio='';
-  if(PAQ_CERRADOS.test(h))return paqMalo('Ese sitio no deja que el juego baje el archivo. Bajalo vos y abrilo con “Buscar un archivo”, o subilo a Drive o Dropbox.');
+  if(PAQ_CERRADOS.test(h))return paqMalo('Ese sitio no deja que el juego baje el archivo. Bajalo vos y abrilo con “Buscar un archivo”, o subilo a Dropbox o a GitHub.');
   if(h==='drive.google.com'||h==='docs.google.com'||h==='drive.usercontent.google.com'){sitio='Drive';if(/\/folders\//.test(p))return paqMalo('Ese link es de una carpeta de Drive. Tiene que ser el del archivo.');if(/^\/(document|spreadsheets|presentation|forms)\//.test(p))return paqMalo('Ese link es de un documento de Google, no de un paquete.');const i=(/\/d\/([\w-]{10,100})/.exec(p)||[])[1]||U.searchParams.get('id')||'';if(!/^[\w-]{10,100}$/.test(i))return paqMalo('Ese link de Drive no lleva a un archivo.');r=new URL('https://drive.usercontent.google.com/download');r.searchParams.set('id',i);r.searchParams.set('export','download');r.searchParams.set('confirm','t');const k=U.searchParams.get('resourcekey');if(k&&/^[\w-]{1,80}$/.test(k))r.searchParams.set('resourcekey',k);}
   else if(h==='dropbox.com'||h==='dl.dropbox.com'||h==='dl.dropboxusercontent.com'){sitio='Dropbox';if(/^\/(sh|scl\/fo)\//.test(p))return paqMalo('Ese link es de una carpeta de Dropbox. Tiene que ser el del archivo.');r=new URL(U.href);r.hostname='dl.dropboxusercontent.com';r.searchParams.delete('dl');r.searchParams.delete('raw');r.searchParams.delete('st');}
   else if(h==='1drv.ms'||h==='onedrive.live.com'){sitio='OneDrive';const b=btoa(String.fromCharCode(...new TextEncoder().encode(U.href))).replace(/=+$/,'').replace(/\//g,'_').replace(/\+/g,'-');r=new URL(`https://api.onedrive.com/v1.0/shares/u!${b}/root/content`);}
@@ -306,7 +307,7 @@ async function paqBaja(url,corte,tope,avance,cache){
 const paqParte=(f,a,b)=>f&&((p,x)=>f(a+p*(b-a),x));
 async function paqDeLink(url,avance,huella){
   const d=paqLinkDirecto(url);if(d.mal)return d;const corte=paqNuevoCorte();try{const u=await paqBaja(d.url,corte,PAQ_LIM.archivo,paqParte(avance,0,.6));return await paqEntra(u,corte,paqParte(avance,.6,1),huella);}
-  catch(e){if(corte.signal.aborted)return{mal:'Cancelado.',cancelado:true};if(d.sitio==='OneDrive')return paqMalo('OneDrive no dejó bajar ese archivo. Bajalo vos y abrilo con “Buscar un archivo”, o pedí que lo suban a Drive o Dropbox.');return paqDice(e);}
+  catch(e){if(corte.signal.aborted)return{mal:'Cancelado.',cancelado:true};if((d.sitio==='Drive'||d.sitio==='OneDrive')&&!/ya no hay nada|internet y probá|mejor internet|demasiado pesado/.test(e.message))return paqMalo(`${d.sitio} no dejó que el juego baje ese archivo. Bajalo vos y abrilo con “Buscar un archivo”.`);return paqDice(e);}
 }
 async function paqDeArchivo(f,avance){
   if(!f||typeof f.size!=='number')return paqMalo('No elegiste ningún archivo.');if(f.size>PAQ_LIM.archivo)return paqMalo(`El archivo pesa ${mbTxt(f.size)} MB. Puede pesar hasta ${Math.round(PAQ_LIM.archivo/1048576)} MB.`);const corte=paqNuevoCorte();
@@ -318,14 +319,11 @@ let paqDBp=null;
 function paqDB(){return paqDBp||(paqDBp=new Promise((ok,mal)=>{if(!window.indexedDB)return mal(new Error('sin base'));const r=indexedDB.open('master-futbol-paquetes',1);r.onupgradeneeded=()=>{r.result.createObjectStore('f');r.result.createObjectStore('d');};r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{d.close();paqDBp=null;};d.onclose=()=>{paqDBp=null;};ok(d);};r.onerror=()=>mal(r.error);r.onblocked=()=>mal(new Error('ocupada'));}).catch(e=>{paqDBp=null;throw e;}));}
 async function paqTrans(modo,fn){for(let i=0;;i++){try{const db=await paqDB();return await new Promise((ok,mal)=>{const tx=db.transaction(['f','d'],modo),q=fn(tx.objectStore('f'),tx.objectStore('d'));tx.oncomplete=()=>ok(q&&q.result);tx.onerror=tx.onabort=()=>mal(tx.error||new Error('cortada'));});}catch(e){if(i||!e||e.name!=='InvalidStateError')throw e;paqDBp=null;}}}
 const paqLugar=async()=>{try{const e=await navigator.storage.estimate();return{usado:e.usage||0,libre:Math.max(0,(e.quota||0)-(e.usage||0))};}catch(e){return{usado:0,libre:Infinity};}};
-// los tuyos (los del creador) y los guardados, los últimos primero. ocupado: lo que pesan en el teléfono los guardados
+// los guardados, los últimos primero (los propios son del creador: cdpLista). ocupado: lo que pesan en el teléfono
 async function paqLista(){
-  let F=[];try{F=await paqTrans('readonly',f=>f.getAll())||[];}catch(e){return paqMalo('No se pudieron leer tus paquetes guardados.');}F=F.filter(x=>x&&x.p&&!paqEsBloqueado(x.p.hu)).sort((a,b)=>b.t-a.t);let mios=[];
-  try{if(typeof cdpLista==='function')for(const x of await cdpLista())mios.push({id:x.id,nombre:x.nombre,autor:x.autor||'',descripcion:'',peso:await paqPesoMio(x),paises:x.paises,torneos:x.torneos,clubes:x.clubes,jugadores:0,escudos:(x.top||[]).map(t=>t.escudo||['#'+figHex(t.c1||'#2A3F70'),'#'+figHex(t.c2||t.c1||'#A7B2C8'),({l:'l',x:'b',z:'b',m:'m',a:'h',h:'h'})[(t.k||'l')[0]]||'f']),avisos:[],hu:'',mio:true});}catch(e){}
-  const l=await paqLugar();return{ok:true,lista:[...mios,...F.map(x=>x.p)],ocupado:F.reduce((s,x)=>s+(x.b||0),0),libre:l.libre};
+  let F=[];try{F=await paqTrans('readonly',f=>f.getAll())||[];}catch(e){return paqMalo('No se pudieron leer tus paquetes guardados.');}F=F.filter(x=>x&&x.p&&!paqEsBloqueado(x.p.hu)).sort((a,b)=>b.t-a.t);
+  return{ok:true,lista:F.map(x=>x.p),ocupado:F.reduce((s,x)=>s+(x.b||0),0),libre:(await paqLugar()).libre};
 }
-const PAQ_PM=new Map();
-async function paqPesoMio(x){const k=x.id+'|'+x.t;if(!PAQ_PM.has(k)){let n=0;try{const L=await cdpTrans('readonly',(p,d)=>d.getAll(IDBKeyRange.bound(x.id+'|',x.id+'|u')));for(const o of L)n+=JSON.stringify(o).length;}catch(e){}PAQ_PM.set(k,n);}return PAQ_PM.get(k);}
 async function paqGuarda(prev){
   const x=PAQ.pk;if(!prev||!x||x.id!==prev.id)return paqMalo('Ese paquete ya no está abierto. Cargalo de nuevo.');
   try{const K=await paqTrans('readonly',f=>f.getAllKeys());if(K.includes(x.id))return{ok:true,id:x.id,ya:true};if(K.length>=PAQ_LIM.biblioteca)return paqMalo(`Podés guardar hasta ${PAQ_LIM.biblioteca} paquetes. Borrá alguno que no uses.`);
@@ -334,14 +332,14 @@ async function paqGuarda(prev){
   catch(e){return paqMalo(e&&e.name==='QuotaExceededError'?'No queda lugar en el teléfono para guardar ese paquete. Borrá alguno que no uses.':'No se pudo guardar el paquete.');}
 }
 async function paqBorra(id){
-  if(typeof id!=='string'||!id)return paqMalo('Ese paquete ya no está.');if(id[0]==='c'&&typeof cdpBorra==='function')return cdpBorra(id);
+  if(typeof id!=='string'||!id)return paqMalo('Ese paquete ya no está.');
   try{await paqTrans('readwrite',(f,d)=>{f.delete(id);d.delete(id);});return{ok:true};}catch(e){return paqMalo('No se pudo borrar.');}
 }
 // el paquete entero, ya limpio: para jugarlo, editarlo (cdpNuevo('paquete',{pk})) o compartirlo. Lo guardado vuelve a pasar por la lista blanca
 async function paqTrae(id){
   if(PAQ.pk&&PAQ.pk.id===id)return{ok:true,pk:clone(PAQ.pk.pk)};
-  try{let o;if(id[0]==='c'&&typeof cdpAbre==='function'){const a=await cdpAbre(id);if(a.mal)return a;o=cdpPack();await cdpCierra();}else{const f=await paqTrans('readonly',f=>f.get(id));if(!f)return paqMalo('Ese paquete ya no está en el teléfono.');if(paqEsBloqueado(f.p.hu))return paqMalo('Ese paquete se sacó por un reporte y no se puede cargar.');const t=await paqTrans('readonly',(f,d)=>d.get(id));if(!t)return paqMalo('Ese paquete ya no está en el teléfono.');o=JSON.parse(t);}
-    const{pk}=paqLimpia(o),er=validarPack(pk);if(er.length)return paqMalo(er[0]);paqTopes(pk);for(const t of pk.equipos)if(t.escudo&&!(SEG_IMG.test(t.escudo)&&t.escudo.length<2e6))delete t.escudo;return{ok:true,pk};}
+  try{const f=await paqTrans('readonly',f=>f.get(id));if(!f)return paqMalo('Ese paquete ya no está en el teléfono.');if(paqEsBloqueado(f.p.hu))return paqMalo('Ese paquete se sacó por un reporte y no se puede cargar.');
+    const t=await paqTrans('readonly',(f,d)=>d.get(id));if(!t)return paqMalo('Ese paquete ya no está en el teléfono.');const{pk}=paqLimpia(JSON.parse(t)),er=validarPack(pk);if(er.length)return paqMalo(er[0]);paqTopes(pk);for(const t of pk.equipos)if(t.escudo&&!(SEG_IMG.test(t.escudo)&&t.escudo.length<2e6))delete t.escudo;return{ok:true,pk};}
   catch(e){return paqDice(e,'No se pudo abrir ese paquete. Borralo y cargalo de nuevo.');}
 }
 /* Empieza una partida nueva con el paquete, en el modo elegido (Simulador, Mi club o Mi jugador). La que estaba abierta queda guardada en su lugar; si algo falla, se vuelve a ella */
@@ -393,7 +391,7 @@ async function paqReporte(prev){
 
 /* ---- lo que el paquete exportado suma ----  camiseta de cada club, colores que el juego sabía por el nombre, y los puntos de antes: así al volver a cargarlo queda igual */
 function paqExtra(){
-  const ki={},co={},pv={},li=new Set(S.comps.filter(c=>c.type==='liga').map(c=>c.id)),V=S.previas||(/Sudam|Mundo/.test(S.pack.nombre)?PREVIAS:{});
+  const ki={},co={},pv={},li=new Set(S.comps.filter(c=>c.type==='liga').map(c=>c.id)),V=S.previas?{}:(/Sudam|Mundo/.test(S.pack.nombre)?PREVIAS:{});
   for(const t of Object.values(S.teams)){if(t.sel)continue;if(!t.k){const f=t.kit||KIT_T.get(t.p+t.n)||(FRANJAS.has(t.n)?['r']:null);if(f)ki[t.id]=[f[0],...[1,2,3,4,5,6].map(i=>t.ck?'':f[i]||'')];}if(!t.c1&&COLR[t.p+t.n])co[t.id]=COLR[t.p+t.n].slice();}
   for(const l in V)if(li.has(l)&&Object.keys(V[l]).length)pv[l]=clone(V[l]);const o={};if(Object.keys(ki).length)o.camisetas=ki;if(Object.keys(co).length)o.colores_conocidos=co;if(Object.keys(pv).length)o.promedios_previos=pv;if(S.jug&&S.cre)o.crecidos=true;return o;
 }

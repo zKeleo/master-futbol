@@ -78,9 +78,7 @@ Podés mandarlo directo por WhatsApp o por mail. Si querés un link, subilo a un
 
 **Google Drive**
 
-1. Subí el archivo.
-2. Tocá Compartir y, en acceso general, elegí "Cualquier persona con el enlace".
-3. Copiá el enlace.
+Sirve para pasar el archivo, pero no como link dentro del juego: Google no deja que otra página lo baje. Quien lo recibe tiene que descargarlo y cargarlo con **Buscar un archivo**. Para la lista "De la comunidad" usá Dropbox o GitHub.
 
 **Otro sitio**
 

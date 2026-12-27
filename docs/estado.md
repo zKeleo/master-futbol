@@ -2,7 +2,7 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (26/12/2026, versión publicada v67)
+## Empezar acá (27/12/2026, versión publicada v67; la v68 está armada y espera el ok del usuario)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
@@ -586,3 +586,21 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - **Paquetes y creador para la v68** (26/12, pantallas aprobadas, sin publicar): `micreador.js` (motor), `parche_creador.py`, `mipaqui.js` y `mipaqui.css`. Copia de prueba y capturas: `pendiente/arma.py` y `pendiente/fotos.py ANCHOxALTO`. Andan: elegir mundo, crear, clubes, torneos, clásicos, datos y compartir. "De la comunidad" está dibujada, sin estrellas, leyendo `ui.pk.comu`.
 - Falta: el importador (`mipaq.js`, apenas empezado, ver `pendiente/AVANCE.md`), conectar los botones Importar, Jugar, planilla, completar, foto y pegar jugadores, y la auditoría de seguridad. Los agentes se detuvieron el 26/12 a las 2:48.
 - La lista de la comunidad: un archivo chico con nombre, autor, link, peso y huella de cada paquete aprobado. La huella hace que nadie pueda cambiar el archivo después de aprobado; para sacarlo alcanza con borrar su renglón.
+
+## Mundo inventado, paquetes y creador (v68, armada el 27/12, SIN PUBLICAR: falta el ok)
+
+**Qué trae.** Al empezar, "¿Con qué mundo jugás?": Mundo Master (inventado, 128 países y 1.634 clubes, `mimundo.js`), Tus paquetes, De la comunidad, Importar (link o archivo) y Crear el mío. Los paquetes viejos ya no se ofrecen para partidas nuevas; las partidas empezadas siguen igual.
+
+**Orden de los parches**: … `parche_segu`, `parche_version`, `parche_mimundo`, `parche_creador`, `parche_paqui` (pantallas, `mipaqui.js` y `.css`), `parche_paq` (entrada segura, `mipaq.js`), `parche_audita`. `parche_csp.py` va último de todo, lo corre `pub.sh` después de poner el número: lleva la huella del código y si después se cambia una letra ese script no corre.
+
+**Revisión de seguridad**: `herramientas/planteles/auditoria/audita_segu.py CARPETA [largo]`. La corta (2 a 3 min) corre sola en `pub.sh` y frena la publicación si algo falla. Necesita `salida/partida-mc.json` y `-sim.json`: se hacen con `pruebas/genera.py CARPETA`. Un solo navegador a la vez.
+
+**Lista de la comunidad**: `comunidad.json`, al lado del juego. `python3 comunidad.py` con `sumar LINK`, `revisar`, `lista`, `sacar ID [--bloquear]`. Guarda la huella del archivo: si el autor lo cambia, no baja hasta aprobarlo de nuevo.
+
+**Links**: andan GitHub y Dropbox (este, sin probar con un archivo de verdad). Drive no, desde un navegador.
+
+**Pruebas viejas**: las que tocan `.bv-pk` y `bvBajar` esperan la pantalla anterior; para correrlas, en una copia cambiar `pkEntra();return vPk();` por `setTimeout(bvPreguntar);return vBienvenida();`. Las nuevas: `v68_flujo.py`, `v68_fotos.py`, `v68_afuera.py`, `v68_celu.py`.
+
+**Falta decidir (usuario)**: a dónde llegan los reportes y los paquetes para la lista (`PAQ_REPORTA` en `mipaq.js` y dos lugares en `guia.md`); la web con la guía (`herramientas/planteles/web`, el diseño primero en Nano Banana).
+
+**Volver atrás**: publicar lo viejo con un número más alto.

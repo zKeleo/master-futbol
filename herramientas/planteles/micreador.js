@@ -12,9 +12,13 @@ const CDP={p:null,q:null,arch:null,falla:'',pend:new Set(),creando:null,alFallar
 const CDP_KC='id type name p tier formato baja teams etapas campeon modelo puntos desempate descenso promTemp tit grupos pasan gruposIV llavesIV finalUnica cruces orden cuando fuentes efecto sin inicio cada'.split(' ');
 const cdpOk=x=>({ok:true,...x}),cdpMal=t=>({mal:t}),cdpAl=a=>a[Math.floor(Math.random()*a.length)],cdpEnt=(v,a,b,d)=>{v=Math.round(+v);return Number.isFinite(v)?Math.max(a,Math.min(b,v)):d;};
 // un texto escrito por alguien: sin código, sin letras invisibles ni las que dan vuelta el renglón, y con un largo máximo
-const cdpTx=(s,n=60)=>[...segTx(String(s??'').normalize('NFC')).replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\u00ad]/g,'').replace(/\s+/g,' ').trim()].slice(0,n).join('').trim();
+const CDP_NADA=/[\u00ad\u034f\u061c\u17b4\u17b5\u180b-\u180f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\ufff0-\ufffc\p{Cs}\u{e0000}-\u{e0fff}]/gu,CDP_HUECO=/[\u0080-\u009f\u115f\u1160\u2800\u3164\uffa0\s]+/g;
+// (casi todos los textos son letras comunes: esos pasan derecho)
+const CDP_COMUN=/^[ !#-;=?-_a-~\u00a1-\u00ac\u00ae-\u024f]*$/,cdpTx=(s,n=60)=>(s=String(s??'')).length<=n&&CDP_COMUN.test(s)?s.replace(/ {2,}/g,' ').trim():[...segTx(s.slice(0,4000).normalize('NFC')).replace(CDP_NADA,'').replace(CDP_HUECO,' ').replace(/(\p{M}{2})\p{M}+/gu,'$1').trim()].slice(0,n).join('').trim();
 const cdpN=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const cdpAire=()=>new Promise(ok=>{const m=new MessageChannel();m.port1.onmessage=()=>{m.port1.close();ok();};m.port2.postMessage(0);});
+// deja dibujar la pantalla antes de un trabajo que no se puede partir (con el juego en segundo plano no hay dibujo: por eso el tope)
+const cdpPinta=()=>new Promise(ok=>{const t=setTimeout(ok,120);requestAnimationFrame(()=>requestAnimationFrame(()=>{clearTimeout(t);ok();}));});
 // recorre una lista larga de a pedacitos, para que la pantalla no se trabe. av(0 a 1) avisa por dónde va
 async function cdpDeA(L,fn,av){let t=performance.now(),i=0;for(const x of L){fn(x,i++);if(performance.now()-t>10){if(av)av(i/L.length);await cdpAire();t=performance.now();}}if(av)av(1);}
 
@@ -22,14 +26,14 @@ async function cdpDeA(L,fn,av){let t=performance.now(),i=0;for(const x of L){fn(
 let cdpDBp=null;
 function cdpDB(){return cdpDBp||(cdpDBp=new Promise((ok,mal)=>{if(!window.indexedDB)return mal(new Error('sin lugar'));const r=indexedDB.open('master-futbol-creador',1);r.onupgradeneeded=()=>{r.result.createObjectStore('p');r.result.createObjectStore('d');};
   r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{d.close();cdpDBp=null;};d.onclose=()=>{cdpDBp=null;};ok(d);};r.onerror=()=>mal(r.error);r.onblocked=()=>mal(new Error('ocupada'));}).catch(e=>{cdpDBp=null;throw e;}));}
-async function cdpTrans(modo,fn){for(let i=0;;i++){try{const db=await cdpDB();return await new Promise((ok,mal)=>{const tx=db.transaction(['p','d'],modo),q=fn(tx.objectStore('p'),tx.objectStore('d'));tx.oncomplete=()=>ok(q&&q.result);tx.onerror=tx.onabort=()=>mal(tx.error);});}catch(e){if(i||!e||e.name!=='InvalidStateError')throw e;cdpDBp=null;}}}
+async function cdpTrans(modo,fn){for(let i=0;;i++){try{const db=await cdpDB();return await new Promise((ok,mal)=>{const tx=db.transaction(['p','d'],modo),q=fn(tx.objectStore('p'),tx.objectStore('d'));if(modo==='readwrite'&&tx.commit)tx.commit();tx.oncomplete=()=>ok(q&&q.result);tx.onerror=tx.onabort=()=>mal(tx.error);});}catch(e){if(i||!e||e.name!=='InvalidStateError')throw e;cdpDBp=null;}}}
 const cdpRango=k=>IDBKeyRange.bound(k,k+'\uffff');
 function cdpAnota(pr){CDP.pend.add(pr);pr.then(()=>{CDP.falla='';if(CDP.alGuardar)CDP.alGuardar();},e=>{CDP.falla=e&&e.name==='QuotaExceededError'?'No queda lugar en el teléfono: el último cambio no se guardó. Borrá algo o compartí el paquete ahora.':'No se pudo guardar el último cambio. Cerrá otras ventanas del juego y probá de nuevo.';if(CDP.alFallar)CDP.alFallar(CDP.falla);}).then(()=>CDP.pend.delete(pr));return pr;}
 // espera a que todo esté escrito (antes de cerrar o en las pruebas)
 const cdpEspera=async()=>{while(CDP.pend.size){await Promise.allSettled([...CDP.pend]);await null;}};
 // la tarjeta del proyecto en la lista: se rehace en cada guardado
 function cdpFicha(P){const l=cdpLigas(P)[0],L=(l?l.teams.map(i=>P.E.get(i)):[...P.E.values()].slice(0,20)).filter(Boolean).sort((a,b)=>b.lv-a.lv).slice(0,3);
-  return{id:P.id,listo:1,nombre:P.H.nombre,autor:P.H.autor,desde:P.H.desde,creado:P.H.creado,t:Date.now(),clubes:P.E.size,torneos:P.C.size,paises:Object.keys(P.H.paises).length,top:L.map(t=>({c1:t.c1||null,c2:t.c2||null,k:t.k||'l',escudo:t.escudo||null}))};}
+  return{id:P.id,listo:1,nombre:P.H.nombre,autor:P.H.autor,desde:P.H.desde,creado:P.H.creado,t:Date.now(),clubes:P.E.size,torneos:P.C.size,paises:Object.keys(P.H.paises).length,peso:cdpPesoArch(P),escudos:L.map(t=>{if(t.escudo)return t.escudo;const k=cdpKit(t);return[k.a,k.b,{r:'f',x:'b',z:'b',m:'m',a:'h',h:'h'}[k.e]||'l'];}),top:L.map(t=>({c1:t.c1||null,c2:t.c2||null,k:t.k||'l',escudo:t.escudo||null}))};}
 async function cdpGuarda(P,q,paso,saca){
   const D=P.debe;P.debe=null;if(D)q={e:{...D.e,...q.e},c:{...D.c,...q.c},h:{...D.h,...q.h}};try{await cdpGuarda1(P,q,paso,saca);}catch(e){const d=P.debe||{};P.debe={e:{...d.e,...q.e},c:{...d.c,...q.c},h:{...d.h,...q.h}};throw e;}
 }
@@ -39,8 +43,7 @@ async function cdpGuarda1(P,q,paso,saca){
   for(let i=300;i<eq.length;i+=300){await cdpAire();await cdpTrans('readwrite',(p,d)=>pon(d,eq.slice(i,i+300)));}
 }
 /* lo que se está escribiendo y todavía no se aceptó (una lista pegada a medias): se guarda letra por letra y vuelve al abrir */
-const CDP_BORR='master-futbol.creador';
-function cdpBorrador(k,v){let o={};try{o=JSON.parse(localStorage.getItem(CDP_BORR))||{};}catch(e){}if(!CDP.p)return'';if(o.id!==CDP.p.id)o={id:CDP.p.id,t:{}};if(v===undefined)return o.t[k]||'';if(v)o.t[k]=String(v).slice(0,2e5);else delete o.t[k];try{localStorage.setItem(CDP_BORR,JSON.stringify(o));}catch(e){}return v;}
+function cdpBorrador(k,v){const P=CDP.p;if(!P)return'';const o=P.bo||(P.bo={});if(v===undefined)return o[k]||'';if(v)o[k]=String(v).slice(0,2e5);else delete o[k];cdpAnota(cdpTrans('readwrite',(p,d)=>d.put({...o},P.id+'|b'))).catch(()=>{});return v;}
 
 /* ---- cambiar y deshacer ----  un paso q guarda cómo estaba cada cosa: null si no existía, {'*':todo} si se borró, o {campo: valor de antes} */
 function cdpHace(n,fn){
@@ -48,7 +51,7 @@ function cdpHace(n,fn){
   const q=CDP.q={n,e:{},c:{},h:{}};let r;try{r=fn(P);}catch(e){CDP.q=null;cdpVuelca(P,q);throw e;}CDP.q=null;
   if(r&&r.mal){cdpVuelca(P,q);return r;}
   if(!Object.keys(q.e).length&&!Object.keys(q.c).length&&!Object.keys(q.h).length)return r||cdpOk({nada:true});
-  const paso={k:'u|'+String(++P.us).padStart(7,'0'),n};P.un.push(paso);P.re=[];CDP.arch=null;const saca=[];while(P.un.length>CDP_LIM.pasos)saca.push(P.un.shift().k);
+  const paso={k:'u|'+String(++P.us).padStart(7,'0'),n,q};P.un.push(paso);P.re=[];CDP.arch=null;const saca=[];while(P.un.length>CDP_LIM.pasos)saca.push(P.un.shift().k);
   cdpAnota(cdpGuarda(P,q,{k:paso.k,q},saca)).catch(()=>{});return r||cdpOk();
 }
 const cdpIgual=(a,b)=>a===b||(typeof a==='object'&&typeof b==='object'&&JSON.stringify(a)===JSON.stringify(b));
@@ -64,10 +67,10 @@ function cdpVuelca(P,q){
   r.h=cam(P.H,q.h);return r;
 }
 async function cdpDeshacer(){
-  const P=CDP.p;if(!P||!P.un.length)return cdpMal('No hay nada para deshacer.');const u=P.un.pop(),q=await cdpTrans('readonly',(p,d)=>d.get(P.id+'|'+u.k)).catch(()=>null);if(!q)return cdpMal('No se pudo deshacer.');
+  const P=CDP.p;if(!P||!P.un.length)return cdpMal('No hay nada para deshacer.');const u=P.un.pop(),q=u.q||await cdpTrans('readonly',(p,d)=>d.get(P.id+'|'+u.k)).catch(()=>null);if(!q){if(!P.un.includes(u))P.un.push(u);return cdpMal('No se pudo deshacer.');}
   const r=cdpVuelca(P,q);P.re.push(r);CDP.arch=null;cdpAnota(cdpGuarda(P,r,null,[u.k])).catch(()=>{});return cdpOk({n:u.n});
 }
-function cdpRehacer(){const P=CDP.p;if(!P||!P.re.length)return cdpMal('No hay nada para rehacer.');const r=P.re.pop(),q=cdpVuelca(P,r),k='u|'+String(++P.us).padStart(7,'0');P.un.push({k,n:r.n});CDP.arch=null;cdpAnota(cdpGuarda(P,q,{k,q})).catch(()=>{});return cdpOk({n:r.n});}
+function cdpRehacer(){const P=CDP.p;if(!P||!P.re.length)return cdpMal('No hay nada para rehacer.');const r=P.re.pop(),q=cdpVuelca(P,r),k='u|'+String(++P.us).padStart(7,'0');P.un.push({k,n:r.n,q});CDP.arch=null;cdpAnota(cdpGuarda(P,q,{k,q})).catch(()=>{});return cdpOk({n:r.n});}
 
 /* ---- los proyectos ---- */
 async function cdpLista(){let L=[];try{L=await cdpTrans('readonly',p=>p.getAll())||[];}catch(e){}for(const x of L)if(!x.listo&&x.id!==CDP.creando)cdpBorra(x.id);return L.filter(x=>x.listo).sort((a,b)=>b.t-a.t);}
@@ -76,7 +79,7 @@ async function cdpCierra(){await cdpEspera();CDP.p=null;CDP.arch=null;}
 async function cdpAbre(id,av){
   await cdpEspera();const P={id,H:null,E:new Map(),C:new Map(),un:[],re:[],us:0},pre=id+'|';
   try{
-    const[h,C,us]=await Promise.all([cdpTrans('readonly',(p,d)=>d.get(pre+'h')),cdpTrans('readonly',(p,d)=>d.getAll(cdpRango(pre+'c|'))),cdpTrans('readonly',(p,d)=>d.getAllKeys(cdpRango(pre+'u|')))]);if(!h)return cdpMal('Ese paquete ya no está en el teléfono.');P.H=h;
+    const[h,C,us,bo]=await Promise.all([cdpTrans('readonly',(p,d)=>d.get(pre+'h')),cdpTrans('readonly',(p,d)=>d.getAll(cdpRango(pre+'c|'))),cdpTrans('readonly',(p,d)=>d.getAllKeys(cdpRango(pre+'u|'))),cdpTrans('readonly',(p,d)=>d.get(pre+'b'))]);if(!h)return cdpMal('Ese paquete ya no está en el teléfono.');P.H=h;P.bo=bo||{};
     const cs=new Map(C.map(c=>[c.id,c]));for(const i of h.oc)if(cs.has(i))P.C.set(i,cs.get(i));
     // los clubes, de a tandas: con 40.000 jugadores, leerlos de una traba la pantalla
     const es=new Map();let k=pre+'e|';for(;;){const L=await cdpTrans('readonly',(p,d)=>d.getAll(IDBKeyRange.bound(k,pre+'e|\uffff',es.size>0),120));for(const t of L)es.set(t.id,t);if(av)av(Math.min(1,es.size/h.oe.length));if(L.length<120)break;k=pre+'e|'+L[L.length-1].id;await cdpAire();}
@@ -88,17 +91,17 @@ async function cdpAbre(id,av){
 /* De dónde arranca. de: 'mundo' (el inventado entero), 'partida' (la que está abierta), 'paquete' (x.pk, uno importado), 'torneos' (los que armó en Crear torneos) o
    'cero' (x.liga, x.n, x.pais). Con x.zona (un continente) o x.paises (códigos) se queda solo con esa parte. av(0 a 1) avisa cuánto va */
 async function cdpNuevo(de,x={},av){
-  if((await cdpLista()).length>=CDP_LIM.proyectos)return cdpMal(`Podés tener hasta ${CDP_LIM.proyectos} paquetes. Borrá alguno que no uses.`);await cdpAire();let pk;
+  if((await cdpLista()).length>=CDP_LIM.proyectos)return cdpMal(`Podés tener hasta ${CDP_LIM.proyectos} paquetes. Borrá alguno que no uses.`);await cdpPinta();let pk;
   if(de==='mundo')pk=typeof mmArma==='function'?mmArma(x.semilla):packInventado();
   else if(de==='partida'){if(!S||S.sinElegir)return cdpMal('No tenés ninguna partida empezada.');pk=cdpDePartida();}
   else if(de==='paquete')pk=x.pk;
   else if(de==='torneos'){const u=ui.cr;ui.cr=x.cr||crCargar();try{if(!ui.cr.torneos.length)return cdpMal('Todavía no armaste ningún torneo.');pk=crPack();}finally{ui.cr=u;}}
   else if(de==='cero'){const u=ui.cr,n=cdpEnt(x.n,2,CDP_LIM.liga,8);ui.cr=crNuevo();try{crTorneo();const t=crSel();t.name=cdpTx(x.liga,CDP_LIM.torneo)||'Mi liga';crCantidad(t,n);if(x.modelo&&MODELOS.some(m=>m[0]===x.modelo&&n>=m[4]))ponerModelo(t,x.modelo);pk=crPack();}finally{ui.cr=u;}pk.paises.MIO=cdpTx(x.pais,CDP_LIM.pais)||'Mi país';pk.descripcion='';}
   else return cdpMal('No sé desde dónde arrancar.');
-  if(de==='paquete'){if(!pk||typeof pk!=='object')return cdpMal('Ese archivo no tiene un paquete adentro.');const{extra,...r}=pk;await cdpAire();pk=segLimpia(r);await cdpAire();const er=validarPack(pk);if(er.length)return cdpMal('Ese paquete no se puede usar. '+er.join(' '));}
+  if(de==='paquete'){if(!pk||typeof pk!=='object')return cdpMal('Ese archivo no tiene un paquete adentro.');const{extra,...r}=pk;await cdpAire();let er;try{pk=cdpSano(segLimpia(r));await cdpAire();er=validarPack(pk);}catch(e){er=[/^Hay un id/.test(e.message)?e.message:'Está mal escrito.'];}if(er.length)return cdpMal('Ese paquete no se puede usar. '+er.join(' '));}
   if(x.zona||x.paises){const ps=x.paises||((pk.continentes||[]).find(c=>c[0]===x.zona)||[0,[]])[1];pk=cdpRecorta(pk,ps);if(!pk.competiciones.some(c=>c.type==='liga'))return cdpMal('Ahí no hay ninguna liga.');}
   if(pk.equipos.length>CDP_LIM.equipos)return cdpMal('Ese paquete es demasiado grande para editarlo en el teléfono.');
-  const id='c'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36).padStart(2,'0'),P=await cdpDePack(pk,id,de,x.nombre);
+  const id='c'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36).padStart(2,'0'),P=await cdpDePack(pk,id,de,x.nombre).catch(()=>null);if(!P)return cdpMal('Ese paquete no se puede usar. Está mal escrito.');
   // primero las fichas y al final la tarjeta: si se corta a la mitad, no queda un proyecto por la mitad en la lista
   CDP.creando=id;
   try{await cdpTrans('readwrite',(p,d)=>{p.put({id,listo:0,t:Date.now()},id);d.put(P.H,id+'|h');for(const c of P.C.values())d.put(c,id+'|c|'+c.id);});const L=[...P.E.values()];
@@ -106,6 +109,21 @@ async function cdpNuevo(de,x={},av){
     await cdpTrans('readwrite',p=>p.put(cdpFicha(P),id));
   }catch(e){CDP.creando=null;cdpBorra(id);return cdpMal('No queda lugar en el teléfono para otro paquete.');}
   CDP.creando=null;CDP.p=P;CDP.arch=null;if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});return cdpOk({id});
+}
+/* Un paquete hecho a mano o con mala intención puede pedir un millón de ruedas o de grupos y dejar colgado el teléfono: cada número va a su medida,
+   y lo que no tiene la forma que corresponde se saca. No toca nada de un paquete bien hecho */
+function cdpSano(pk){
+  if(!pk||typeof pk!=='object'||Array.isArray(pk))return pk;const ob=x=>x&&typeof x==='object'&&!Array.isArray(x),li=x=>Array.isArray(x)?x:[],m=(o,k,a,b)=>{if(o[k]==null)return;const v=cdpEnt(o[k],a,b,null);if(v==null)delete o[k];else o[k]=v;},ran=f=>{m(f,'desde',1,999);m(f,'hasta',1,999);};
+  for(const t of li(pk.equipos))if(ob(t)){if(t.info!=null&&!ob(t.info))delete t.info;if(t.info&&t.info.tit!=null){if(!ob(t.info.tit))delete t.info.tit;else for(const k in t.info.tit)m(t.info.tit,k,0,999);}if(t.pl!=null){const L=li(t.pl).filter(j=>Array.isArray(j)&&typeof j[0]==='string'&&j[0].trim());if(L.length)t.pl=L;else delete t.pl;}}
+  for(const c of li(pk.competiciones))if(ob(c)){
+    m(c,'tier',1,9);m(c,'grupos',1,32);m(c,'pasan',1,16);m(c,'promTemp',1,10);if(c.cada!=null){if(ob(c.cada)){m(c.cada,'n',1,10);m(c.cada,'desde',1900,2200);}else delete c.cada;}if(ob(c.baja)){m(c.baja,'n',0,64);m(c.baja,'up',0,64);}if(ob(c.efecto))m(c.efecto,'plazas',0,64);if(c.puntos!=null&&!(Array.isArray(c.puntos)&&c.puntos.length===3&&c.puntos.every(x=>x>=0&&x<=10)))delete c.puntos;
+    for(const f of li(c.fuentes))if(ob(f)){ran(f);m(f,'cuantos',1,256);m(f,'tope',1,64);m(f,'ultimas',1,64);}
+    if(Array.isArray(c.etapas)){c.etapas=c.etapas.filter(ob).slice(0,24);for(const e of c.etapas){m(e,'vueltas',1,4);m(e,'zonas',1,32);m(e,'partidos',1,63);m(e,'extra',0,30);m(e,'total',0,256);m(e,'rondas',1,8);m(e,'mejor',1,7);m(e,'mejorF',1,7);
+      if(e.entran!=null){e.entran=li(e.entran).filter(ob);for(const x of e.entran){ran(x);m(x,'mejores',1,64);}if(!e.entran.length)delete e.entran;}if(e.directo!=null)e.directo=li(e.directo).filter(x=>typeof x==='string');
+      if(e.puestos!=null){e.puestos=li(e.puestos).filter(p=>Array.isArray(p)&&p.length===2&&p[0]>=1&&p[1]>=p[0]).map(p=>p.map(x=>cdpEnt(x,1,999,1)));if(!e.puestos.length)delete e.puestos;}for(const k of['fijos','regiones'])if(e[k]!=null&&!Array.isArray(e[k]))delete e[k];}}}
+  if(pk.continentes!=null)pk.continentes=li(pk.continentes).filter(c=>Array.isArray(c)&&typeof c[0]==='string'&&Array.isArray(c[1])).map(([n,p])=>[n,p.filter(x=>typeof x==='string')]);
+  if(pk.campeones!=null){if(!ob(pk.campeones))delete pk.campeones;else for(const k in pk.campeones){pk.campeones[k]=li(pk.campeones[k]).filter(Array.isArray);if(!pk.campeones[k].length)delete pk.campeones[k];}}for(const k of['previas','config'])if(pk[k]!=null&&!ob(pk[k]))delete pk[k];
+  if([...li(pk.equipos),...li(pk.competiciones)].some(x=>ob(x)&&typeof x.id==='string'&&x.id.length>60))throw new Error('Hay un id de más de 60 letras.');return pk;
 }
 async function cdpDuplica(){const P=CDP.p,pk=cdpPack();pk.nombre=cdpTx(P.H.nombre+' 2',CDP_LIM.nombre);return cdpNuevo('paquete',{pk,nombre:pk.nombre});}
 // los países y continentes para elegir, sin armar el mundo
@@ -268,11 +286,13 @@ function cdpNacDe(s){const P=CDP.p.H.paises,M={...(typeof mmPs==='function'?mmPs
 function cdpTabla(txt,sep){
   txt=String(txt).replace(/^\ufeff/,'').replace(/\r\n?/g,'\n');const m=/^sep=(.)\n/i.exec(txt);if(m){sep=m[1];txt=txt.slice(m[0].length);}
   if(!sep){const n={';':0,'\t':0,',':0,'|':0},L=txt.split('\n').filter(l=>l.trim()).slice(0,30);for(const l of L){const q=l.replace(/"(?:[^"]|"")*"/g,'');for(const k in n)if(q.includes(k))n[k]++;}sep=['\t',';','|',','].find(k=>n[k]&&n[k]>=L.length*.5)||Object.keys(n).sort((a,b)=>n[b]-n[a])[0];if(!n[sep])sep=null;}
-  const F=[];let f=[],c='',q=false,ln=1,l0=1;const fin=()=>{f.push(c);c='';if(f.some(x=>x.trim()))F.push({ln:l0,c:f.map(x=>x.trim().replace(/^'(?=[=+\-@])/,''))});f=[];};
+  const F=[];let f=[],c='',q=false,ln=1,l0=1;const fin=()=>{f.push(c);c='';if(f.some(x=>x.trim()))F.push({ln:l0,c:f.map(x=>x.trim().replace(/^'(?='*\s*[=+\-@＝＋－＠])/,''))});f=[];};
   for(let i=0;i<txt.length&&F.length<9000;i++){const x=txt[i];if(x==='\n')ln++;if(q){if(x==='"'){if(txt[i+1]==='"'){c+='"';i++;}else q=false;}else c+=x;}else if(x==='"'&&sep&&!c.trim())q=true;else if(x===sep)f.push(c),c='';else if(x==='\n'){fin();l0=ln;}else c+=x;}
   fin();return{sep,F};
 }
-const CDP_CAB={codigo:'cod',id:'cod',club:'club',equipo:'club',nombre:'nom',sigla:'s',siglas:'s',ciudad:'ciudad',estadio:'estadio','color 1':'c1',color1:'c1',color:'c1','color 2':'c2',color2:'c2','color 3':'c3',color3:'c3',camiseta:'e',estilo:'e',jugador:'jug',jugadores:'jug',puesto:'pu',posicion:'pu',pos:'pu',edad:'edad',anos:'edad',nacimiento:'edad',nivel:'lv',media:'lv',techo:'te',potencial:'te',numero:'num',dorsal:'num',camisa:'num',pais:'nac',nacionalidad:'nac'};
+const CDP_CAB={codigo:'cod',id:'cod',club:'club',equipo:'club',nombre:'nom',sigla:'s',siglas:'s',ciudad:'ciudad',estadio:'estadio','color 1':'c1',color1:'c1',color:'c1','color 2':'c2',color2:'c2','color 3':'c3',color3:'c3',camiseta:'e',estilo:'e',jugador:'jug',jugadores:'jug',puesto:'pu',posicion:'pu',pos:'pu',edad:'edad',anos:'edad',nacimiento:'edad',nivel:'lv',media:'lv',techo:'te',potencial:'te',numero:'num',dorsal:'num',camisa:'num',pais:'nac',nacionalidad:'nac',name:'nom',player:'jug',players:'jug',position:'pu',age:'edad',rating:'lv',overall:'lv',ovr:'lv',potential:'te',number:'num',nro:'num',no:'num',team:'club',city:'ciudad',stadium:'estadio',nationality:'nac',country:'nac','nombre del club':'club','nombre del jugador':'jug',valoracion:'lv',demarcacion:'pu'};
+// títulos que parten la lista por línea. Cada uno dice entre qué puestos se reparten los de abajo; null es que ya no se sabe
+const CDP_ENC=Object.fromEntries([['arqueros arqueras porteros porteras goleros goleras guardametas goleiros goalkeepers',[0]],['defensas defensores defensoras defenders zagueros zagueiros',[1,2,3]],['laterales',[1,3]],['centrales',[2]],['volantes mediocampistas mediocentros centrocampistas medios mediocampo midfielders',[4,5,6]],['extremos punteros',[7,8]],['delanteros delanteras atacantes puntas ataque forwards',[7,8,9]],['titulares suplentes banco plantel jugadores equipo otros reservas juveniles',null]].flatMap(([a,b])=>a.split(' ').map(x=>[x,b])));
 const cdpCab=c=>{const m=c.map(x=>CDP_CAB[cdpN(x)]||null),n=m.filter(Boolean).length;return n>=2||c.length===1&&n?m:null;};
 /* Un renglón a jugador. m: qué es cada celda, si la lista traía encabezado. Lo que no entiende lo dice en av */
 function cdpFila(c,m,av){
@@ -282,7 +302,7 @@ function cdpFila(c,m,av){
   const conNom=s=>{const eti=(re,f)=>{const q=re.exec(s);if(q){f(+q[1]);s=(s.slice(0,q.index)+' '+s.slice(q.index+q[0].length)).trim();}};
     eti(/(\d{2,4})\s*a(?:ñ|n)os?\b/i,edad);eti(/\bedad\s*:?\s*(\d{2})/i,edad);eti(/\b(?:nivel|niv|media)\.?\s*:?\s*(\d{1,3})/i,v=>niv('lv',v));eti(/\b(?:techo|pot|potencial)\.?\s*:?\s*(\d{1,3})/i,v=>niv('te',v));eti(/(?:#|\bn[º°]\s*|\bdorsal\s*:?\s*)(\d{1,2})\b/i,v=>o.num=v);return s.trim();};
   const suelta=(x,sin)=>{ // una celda sin saber qué es
-    let s=conNom(x);if(!s)return;if(/^\d{1,4}$/.test(s)){nu.push(+s);return;}
+    let s=conNom(x);if(!s||/^(c|cap|capit[aá]n)$/i.test(s))return;if(/^\d{1,2}[.,]\d$/.test(s))s=String(Math.round(+s.replace(',','.')));if(/^\d{1,4}$/.test(s)){nu.push(+s);return;}
     const p=pu(s);if(p!=null&&(o.pu==null)&&(o.n||sin||s.length<4||cdpN(s).split(' ').length<4&&!/^[A-Z][a-z]+ [A-Z]/.test(s))){o.pu=p;return;}
     const k=o.n&&cdpNacDe(s);if(k&&!o.nac){o.nac=k;return;}
     if(!o.n){const q=/^(\d{1,2})[\s.)\-]+(\D.*)$/.exec(s);if(q){o.num=+q[1];s=q[2].trim();}o.n=s;return;}
@@ -304,15 +324,19 @@ function cdpFila(c,m,av){
 // completa lo que la lista no dijo: si el jugador ya estaba en el club, con lo que tenía; si no, puesto según lo que falta, edad y nivel parecidos a los del club
 function cdpArmaPl(t,J){
   const an=CDP.p.H.anio,cu=Array(10).fill(0),cupo=[3,2,4,2,2,4,2,2,2,2];for(const o of J)if(o.pu)cu[+o.pu[0]]++;const r=rng(hash(t.id+t.n+J.length));let i=0;const L=[];
-  for(const o0 of J){const v=(t.pl||[]).find(x=>x[0]===o0.n),o=v?{pu:v[10],edad:an-v[4],lv:v[5],te:o0.lv?undefined:v[6],nac:v[3],num:v[1]||undefined,...o0}:o0,pu=o.pu||(()=>{let b=0,v=-9;cupo.forEach((q,k)=>{const x=(q-cu[k])/q+(k?0:cu[0]?0:J.length>10?1:-2);if(x>v){v=x;b=k;}});cu[b]++;return''+b;})(),e=o.edad||19+Math.floor(r()*14),lv=o.lv||cdpEnt(t.lv+(i<11?1.5:-3.5)-(i%11)*.15+r()*2-1,1,99);
+  for(const o0 of J){const v=(t.pl||[]).find(x=>x[0]===o0.n),o=v?{pu:v[10],edad:an-v[4],lv:v[5],te:o0.lv?undefined:v[6],nac:v[3],num:v[1]||undefined,...o0}:o0,pu=o.pu||(()=>{let b=o.en?o.en[0]:0,v=-9;cupo.forEach((q,k)=>{if(o.en&&!o.en.includes(k))return;const x=(q-cu[k])/q+(k?0:cu[0]?0:J.length>10?1:-2);if(x>v){v=x;b=k;}});cu[b]++;return''+b;})(),e=o.edad||19+Math.floor(r()*14),lv=o.lv||cdpEnt(t.lv+(i<11?1.5:-3.5)-(i%11)*.15+r()*2-1,1,99);
     L.push([o.n,o.num!=null&&!L.some(x=>x[1]===o.num)?cdpEnt(o.num,0,99,0):0,PU_L(+pu[0]),o.nac||t.p,an-e,lv,Math.max(lv,o.te||(e<27?Math.min(97,lv+Math.round((27-e)*r()*.9)):lv)),v?v[7]:0,v?v[8]:0,v?v[9]:null,pu]);i++;}
   for(const j of L)if(!j[1]&&!J.some(o=>o.num===0&&o.n===j[0]))j[1]=j[2]==='P'&&!L.some(x=>x[1]===1)?1:numLibre(L);return L;
 }
+// saca lo que las listas de los chats traen de adorno: negritas, viñetas, y las comas adentro de un paréntesis
+const cdpSuave=t=>String(t).replace(/\r\n?/g,'\n').split('\n').map(l=>/"/.test(l)?l:l.replace(/\*+([^*]+)\*+/g,'$1').replace(/^\s*[-*•·–▪►✓]+\s+/,'').replace(/\(([^)]*[,;][^)]*)\)/g,(m,x)=>', '+x+', ').replace(/(?:,\s*)+$/,'')).join('\n');
 /* Mira una lista de jugadores sin cambiar nada: {jug:[…], avisos:[{ln, tx, que}]}. Con cdpPega se pone: modo 'cambia' (saca a los de antes) o 'suma' */
 function cdpPegaVe(id,txt){
-  const t=cdpT(id);if(!t)return cdpMal('Ese club no está.');const{F}=cdpTabla(txt),avisos=[],J=[];let m=null,F2=F;if(F.length&&(m=cdpCab(F[0].c)))F2=F.slice(1);if(m&&!m.includes('jug')&&!m.includes('nom'))m=null;let sP=0,sN=0;
-  for(const f of F2){let c=f.c,k=m;if(c.length===1){const z=[';','\t','|',','].find(z=>c[0].includes(z));if(z)c=c[0].split(z).map(x=>x.trim());if(m&&m.length>1&&c.length<2||z&&c.length!==(m||c).length)k=null;}
-    const av=[],o=cdpFila(c,k,av),tx=cdpTx(f.c.join(', '),50);if(!o.n||!/[^\d\s.,\-]/.test(o.n)){avisos.push({ln:f.ln,tx,que:'no encontré el nombre, este renglón no entra'});continue;}if(J.some(x=>cdpN(x.n)===cdpN(o.n)&&(x.edad||0)===(o.edad||0))){avisos.push({ln:f.ln,tx,que:'está repetido, entra una sola vez'});continue;}if(J.length>=CDP_LIM.plantel){avisos.push({ln:f.ln,tx,que:`en un plantel entran hasta ${CDP_LIM.plantel}, este queda afuera`});continue;}if(!o.pu)sP++;if(!o.lv)sN++;J.push(o);for(const q of av)avisos.push({ln:f.ln,tx,que:q});}
+  const t=cdpT(id);if(!t)return cdpMal('Ese club no está.');const{F:F0}=cdpTabla(txt),avisos=[],J=[],F=F0.length&&cdpCab(F0[0].c)?F0:cdpTabla(cdpSuave(txt)).F;let m=null,F2=F,enc=null;if(F.length&&(m=cdpCab(F[0].c)))F2=F.slice(1);if(m&&!m.includes('jug')&&!m.includes('nom'))m=null;let sP=0,sN=0;
+  if(!m)F2=F.flatMap(f=>{const h=/^([\p{L} ]{3,}?)\s*(:|$)\s*(.*)$/u.exec(f.c[0]),q=h&&cdpN(h[1]),otras=f.c.slice(1).filter(Boolean),es=h&&(q in CDP_ENC&&(h[2]===':'||!otras.length)||q.length>3&&CDP_PUM.has(q)&&(h[2]===':'||!otras.length));if(!es)return[f];
+    const t={ln:f.ln,enc:q in CDP_ENC?CDP_ENC[q]:[CDP_PUM.get(q)]},R=[h[3],...otras].filter(Boolean);if(!R.length)return[t];if(R.slice(1).some(x=>/^\d/.test(x)))return[t,{ln:f.ln,c:R}];return[t,...R.flatMap(x=>x.split(/\s+y\s+/)).filter(x=>x.trim()).map(x=>({ln:f.ln,c:[x.trim()]}))];});
+  for(const f of F2){if('enc'in f){enc=f.enc;continue;}let c=f.c,k=m;if(c.length===1){const z=[';','\t','|',','].find(z=>c[0].includes(z));if(z)c=c[0].split(z).map(x=>x.trim());if(m&&m.length>1&&c.length<2||z&&c.length!==(m||c).length)k=null;}
+    const av=[],o=cdpFila(c,k,av),tx=cdpTx(f.c.join(', '),50);if(!o.n||!/[^\d\s.,\-]/.test(o.n)){avisos.push({ln:f.ln,tx,que:'no encontré el nombre, este renglón no entra'});continue;}if(J.some(x=>cdpN(x.n)===cdpN(o.n)&&(x.edad||0)===(o.edad||0))){avisos.push({ln:f.ln,tx,que:'está repetido, entra una sola vez'});continue;}if(J.length>=CDP_LIM.plantel){avisos.push({ln:f.ln,tx,que:`en un plantel entran hasta ${CDP_LIM.plantel}, este queda afuera`});continue;}if(!o.pu&&enc)o.en=enc;if(!o.pu&&!enc)sP++;if(!o.lv)sN++;J.push(o);for(const q of av)avisos.push({ln:f.ln,tx,que:q});}
   if(!J.length)return cdpMal('No encontré ningún jugador. Poné uno por renglón: nombre, puesto, edad, nivel.');if(sP)avisos.push({ln:0,tx:'',que:sP===1?'Uno no dice el puesto: le puse el que hacía falta':`${sP} no dicen el puesto: les puse los que hacían falta`});if(sN)avisos.push({ln:0,tx:'',que:sN===1?'Uno no dice el nivel: le puse uno parecido al del club':`${sN} no dicen el nivel: les puse uno parecido al del club`});
   return cdpOk({id,jug:cdpArmaPl(t,J),avisos});
 }
@@ -327,7 +351,7 @@ function cdpRenombraVe(liga,txt){
 function cdpRenombra(liga,v,agranda){if(typeof v==='string')v=cdpRenombraVe(liga,v);if(v.mal)return v;return cdpHace('Cambiar nombres',()=>{for(const[id,,n]of v.pares){const t=cdpT(id);if(t&&t.n!==n){cdpPE(t,'n',n);}}for(const[id,a,n]of v.pares)if(a!==n)cdpPE(cdpT(id),'s',cdpSigla(n,cdpT(id).p,id));if(agranda&&v.sobran.length){for(const n of v.sobran){const r=cdpClubMas(liga,{n},true);if(r.mal)return r;}cdpAjusta(cdpC(liga));}return cdpOk({n:v.pares.length+(agranda?v.sobran.length:0),avisos:v.avisos});});}
 
 /* ---- planillas ----  para Excel en español: punto y coma, con la marca que hace que se vean bien las tildes. Una celda que empieza con = + - @ sería una fórmula: va con ' adelante */
-const cdpCelda=v=>{let s=String(v??'').replace(/[\r\n\t]+/g,' ');if(/^\s*[=+\-@＝＋－＠]/.test(s))s="'"+s;return/[";,']|^\s|\s$/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+const cdpCelda=v=>{let s=String(v??'').replace(/[\r\n\t]+/g,' ');if(/^[\s']*[=+\-@＝＋－＠]/.test(s))s="'"+s;return/[";,']|^\s|\s$/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
 const cdpCsvTx=(F,sep)=>'\ufeff'+F.map(f=>f.map(cdpCelda).join(sep)).join('\r\n')+'\r\n',cdpEstN=k=>(CDP_EST.find(e=>e.k===k)||CDP_EST[0]).n;
 function cdpCsv(que,liga,sep=';'){
   const l=cdpC(liga),T=l.teams.map(cdpT).filter(Boolean);if(que==='clubes')return cdpCsvTx([['Codigo','Club','Sigla','Ciudad','Estadio','Color 1','Color 2','Color 3','Camiseta','Nivel'],...T.map(t=>{const I=t.info||{},[a,b]=colores({p:'~',n:t.n,c1:t.c1,c2:t.c2}),[e,c]=(t.k||'l').split(':');return[t.id,t.n,t.s||'',I.ciudad||'',I.estadio||'',t.c1?a:'',t.c1?b:'',c?'#'+c:'',cdpEstN(e),t.lv];})],sep);
@@ -391,6 +415,8 @@ function cdpVerClub(id){
 
 /* ---- control ----  lista de cosas para arreglar: {g:'mal' (no se puede jugar así) u 'ojo', t: texto, n: cuántos, a:{t:'datos|pais|liga|copa|club|jugador|clasico', id, campo, i}}. Lo repetido va una sola vez, con el primero */
 const cdpPriv=s=>{s=String(s||'').replace(/\b(19|20)\d\d\b/g,'');return/[\w.+-]+@[\w-]+\.\w{2,}/.test(s)?'un mail':/https?:|www\.|\.(com|net|org)\b/i.test(s)?'un link':/(?:\d[\s.\-]?){8,}/.test(s)?'un teléfono':/(^|\s)@\w{3,}/.test(s)?'un usuario de una red':'';};
+// cuánto va a pesar el archivo ya comprimido, más o menos
+function cdpPesoArch(P){let n=700;for(const t of P.E.values())n+=55+(t.escudo||'').length*.77+(t.pl||[]).length*13.4;for(const c of P.C.values())n+=60+(c.teams||[]).length*2;return Math.round(n);}
 function cdpPeso(){let n=3000;for(const t of CDP.p.E.values())n+=180+(t.escudo||'').length+(t.pl||[]).length*62;for(const c of CDP.p.C.values())n+=300+(c.teams||[]).length*7+(c.etapas||[]).length*90;return n;}
 async function cdpRevisa(av){
   const P=CDP.p;if(!P)return[];const M=new Map(),H=P.H,di=(k,g,t,a,ts)=>{const x=M.get(k);if(x){x.n++;if(ts)x.t=ts(x.n);}else M.set(k,{g,t,n:1,a});},ligs=cdpLigas(),en=new Map(),nm=new Map(),sg=new Map();
@@ -400,7 +426,7 @@ async function cdpRevisa(av){
   for(const l of ligs){const a={t:'liga',id:l.id},n=l.teams.length;if(!l.name)di('ln','mal','Hay una liga sin nombre',{...a,campo:'name'});if(n<2)di('l2'+l.id,'mal',`${l.name}: ${n?'tiene un solo club':'no tiene clubes'}`,{...a,campo:'teams'});else if(l.etapas)for(const e of revisarEtapas(l))di('le'+l.id,'mal',`${l.name}: ${e}`,{...a,campo:'etapas'});
     for(const i of l.teams){if(en.has(i))di('dos','mal',`${(cdpT(i)||{}).n} está en dos ligas`,{t:'club',id:i},n=>`${n} clubes están en dos ligas`);en.set(i,l.id);if(!P.E.has(i))di('fan','mal',`${l.name}: nombra un club que ya no está`,a);}
     if(l.baja){const u=P.C.get(l.baja.a);if(!u)di('lb'+l.id,'mal',`${l.name}: bajan a una liga que no está`,{...a,campo:'baja'});else{const pr=cdpCopas().some(c=>c.efecto&&(c.efecto.arriba===l.id||c.efecto.abajo===l.id));if(!pr&&l.baja.n!==(l.baja.up??l.baja.n))di('lu'+l.id,'ojo',`${l.name}: bajan ${l.baja.n} y suben ${l.baja.up}. La liga va a cambiar de tamaño todos los años`,{...a,campo:'baja'});if(l.baja.n>=n)di('lt'+l.id,'mal',`${l.name}: bajan más clubes de los que hay`,{...a,campo:'baja'});}}
-    const q=n?l.teams.map(i=>(cdpT(i)||{lv:0}).lv):[0];if(n>3&&Math.max(...q)-Math.min(...q)>55)di('lv'+l.id,'ojo',`${l.name}: hay clubes demasiado parejos o demasiado distintos. Con más de 55 de diferencia, siempre ganan los mismos`,{...a,campo:'nivel'});}
+    const q=n?l.teams.map(i=>(cdpT(i)||{lv:0}).lv):[0];if(n>3&&Math.max(...q)-Math.min(...q)>55)di('lv'+l.id,'ojo',`${l.name}: hay clubes con niveles demasiado distintos. Con más de 55 de diferencia, siempre ganan los mismos`,{...a,campo:'nivel'});}
   for(const c of cdpCopas()){const a={t:'copa',id:c.id},n=cdpCuantos(c);if(!c.name)di('cn','mal','Hay una copa sin nombre',{...a,campo:'name'});if(n<2)di('c2'+c.id,'mal',`${c.name}: no la juega nadie. Elegí de qué ligas salen los clubes`,{...a,campo:'fuentes'});else if(c.formato==='grupos'&&!c.etapas&&n<4)di('cg'+c.id,'ojo',`${c.name}: son ${n} clubes, muy pocos para hacer grupos`,{...a,campo:'formato'});}
   await cdpDeA([...P.E.values()],t=>{
     const a={t:'club',id:t.id};if(!t.n)di('en','mal','Hay un club sin nombre',{...a,campo:'n'},n=>`Hay ${n} clubes sin nombre`);const k=t.p+cdpN(t.n);if(nm.has(k)&&!t.filial)di('er','ojo',`Hay dos clubes que se llaman ${t.n}`,{...a,campo:'n'},n=>`Hay ${n} clubes con el nombre repetido`);nm.set(k,1);if([...t.n].length>CDP_LIM.largo)di('el','ojo',`${t.n}: el nombre es largo y se puede ver cortado`,{...a,campo:'n'},n=>`${n} clubes tienen un nombre largo que se puede ver cortado`);
