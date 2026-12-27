@@ -177,7 +177,8 @@ function vPkAjustes(){
 }
 // después de dibujar: la tira de camisetas queda en la elegida, y la lista donde estaba
 function pkTras(){const K=ui.pk;if(!K)return;const e=$('.pk-est'),b=e&&e.querySelector('[aria-pressed=true]'),l=$('.pk-cl .pk-li');if(b)e.scrollLeft=K.x!=null?K.x:b.offsetLeft-e.offsetLeft-60;if(e&&b&&(b.offsetLeft-e.offsetLeft<e.scrollLeft||b.offsetLeft-e.offsetLeft+60>e.scrollLeft+e.clientWidth))e.scrollLeft=b.offsetLeft-e.offsetLeft-60;K.x=null;if(l&&K.y)l.scrollTop=K.y;}
-const vPk=()=>(setTimeout(pkTras),{elegir:vPkElegir,ver:vPkVer,crear:vPkCrear,club:vPkClub}[ui.pk.v]||vPkElegir)();
+// si el paquete se cerró en el medio de un toque, se vuelve a la lista en vez de dibujar uno que ya no está
+const vPk=()=>(!CDP.p&&!['elegir','ver'].includes(ui.pk.v)&&(ui.pk={v:'elegir',lista:ui.pk.lista||[]},pkLista()),setTimeout(pkTras),{elegir:vPkElegir,ver:vPkVer,crear:vPkCrear,club:vPkClub}[ui.pk.v]||vPkElegir)();
 function pkAct(a,v){
   if(a==='pkAbre'){ui.cambiaPack=true;ui.tab='inicio';ui.panel=null;ui.mcModo=ui.mjModo=false;pkEntra();ui.pk.imp=true;return;}
   const K=ui.pk;if(!K)return;K.err='';if((K.v==='crear'||K.v==='club')&&!CDP.p){pkEntra();return;}
