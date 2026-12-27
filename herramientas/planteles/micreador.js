@@ -74,10 +74,11 @@ function cdpRehacer(){const P=CDP.p;if(!P||!P.re.length)return cdpMal('No hay na
 
 /* ---- los proyectos ---- */
 async function cdpLista(){let L=[];try{L=await cdpTrans('readonly',p=>p.getAll())||[];}catch(e){}for(const x of L)if(!x.listo&&x.id!==CDP.creando)cdpBorra(x.id);return L.filter(x=>x.listo).sort((a,b)=>b.t-a.t);}
-async function cdpBorra(id){await cdpEspera();if(CDP.p&&CDP.p.id===id)CDP.p=null;try{await cdpTrans('readwrite',(p,d)=>{p.delete(id);d.delete(cdpRango(id+'|'));});return cdpOk();}catch(e){return cdpMal('No se pudo borrar.');}}
+const CDP_FUERA=new Set(); // los que se están borrando: no se pueden abrir a medio borrar
+async function cdpBorra(id){CDP_FUERA.add(id);await cdpEspera();if(CDP.p&&CDP.p.id===id)CDP.p=null;try{await cdpTrans('readwrite',(p,d)=>{p.delete(id);d.delete(cdpRango(id+'|'));});if(CDP.p&&CDP.p.id===id)CDP.p=null;return cdpOk();}catch(e){CDP_FUERA.delete(id);return cdpMal('No se pudo borrar.');}}
 async function cdpCierra(){await cdpEspera();CDP.p=null;CDP.arch=null;}
 async function cdpAbre(id,av){
-  await cdpEspera();const P={id,H:null,E:new Map(),C:new Map(),un:[],re:[],us:0},pre=id+'|';
+  await cdpEspera();const NO='Ese paquete ya no está en el teléfono.';if(CDP_FUERA.has(id))return cdpMal(NO);const P={id,H:null,E:new Map(),C:new Map(),un:[],re:[],us:0},pre=id+'|';
   try{
     const[h,C,us,bo]=await Promise.all([cdpTrans('readonly',(p,d)=>d.get(pre+'h')),cdpTrans('readonly',(p,d)=>d.getAll(cdpRango(pre+'c|'))),cdpTrans('readonly',(p,d)=>d.getAllKeys(cdpRango(pre+'u|'))),cdpTrans('readonly',(p,d)=>d.get(pre+'b'))]);if(!h)return cdpMal('Ese paquete ya no está en el teléfono.');P.H=h;P.bo=bo||{};
     const cs=new Map(C.map(c=>[c.id,c]));for(const i of h.oc)if(cs.has(i))P.C.set(i,cs.get(i));
@@ -85,7 +86,10 @@ async function cdpAbre(id,av){
     const es=new Map();let k=pre+'e|';for(;;){const L=await cdpTrans('readonly',(p,d)=>d.getAll(IDBKeyRange.bound(k,pre+'e|\uffff',es.size>0),120));for(const t of L)es.set(t.id,t);if(av)av(Math.min(1,es.size/h.oe.length));if(L.length<120)break;k=pre+'e|'+L[L.length-1].id;await cdpAire();}
     for(const i of h.oe)if(es.has(i))P.E.set(i,es.get(i));
     for(const x of us){const u=x.slice(pre.length);P.un.push({k:u,n:''});P.us=Math.max(P.us,+u.slice(2));}
+    // si falta un club (se cortó a mitad de guardar), ninguna liga lo sigue nombrando
+    if(P.E.size<h.oe.length||P.C.size<h.oc.length){if(!P.E.size||!P.C.size)return cdpMal('Ese paquete está incompleto y no se pudo abrir.');h.oe=h.oe.filter(i=>P.E.has(i));h.oc=h.oc.filter(i=>P.C.has(i));for(const c of P.C.values())if(c.teams)c.teams=c.teams.filter(i=>P.E.has(i));}
   }catch(e){return cdpMal('No se pudo abrir el paquete.');}
+  if(CDP_FUERA.has(id))return cdpMal(NO);
   CDP.p=P;CDP.arch=null;return cdpOk({id});
 }
 /* De dónde arranca. de: 'mundo' (el inventado entero), 'partida' (la que está abierta), 'paquete' (x.pk, uno importado), 'torneos' (los que armó en Crear torneos) o
@@ -222,7 +226,7 @@ function cdpCompSaca(id,conClubes){return cdpHace('Sacar torneo',P=>{
   const o=cdpC(id);if(!o)return cdpMal('Ese torneo no está.');if(o.type==='liga'&&cdpLigas().length<2)return cdpMal('El paquete necesita al menos una liga.');if(conClubes&&o.teams)for(const t of o.teams.slice())cdpClubSaca(t);cdpMenosUno('c',o);
   for(const c of[...P.C.values()]){if(c.baja&&c.baja.a===id)cdpBaja(c,null);if(c.type!=='copa')continue;if(c.efecto&&(c.efecto.arriba===id||c.efecto.abajo===id)){cdpCompSaca(c.id);continue;}const F=c.fuentes.filter(f=>f.liga!==id&&f.copa!==id).map(f=>f.sino===id?{...f,sino:undefined}:f);if(!F.length){cdpCompSaca(c.id);continue;}cdpPC(c,'fuentes',clone(F));if(c.sin)cdpPC(c,'sin',c.sin.filter(x=>x!==id));}
   for(const k of['campeones','previas'])if(P.H[k]&&P.H[k][id]){const q={...P.H[k]};delete q[id];cdpPH(k,q);}});}
-function cdpCantidad(id,n,lv){return cdpHace('Cantidad de clubes',()=>{const l=cdpC(id);if(!l||!l.teams)return cdpMal('Esa liga no está.');n=cdpEnt(n,2,CDP_LIM.liga,l.teams.length);while(l.teams.length<n){const r=cdpClubMas(id,{lv:lv?cdpEnt(lv+Math.random()*12-6,1,99):undefined},true);if(r.mal)return r;}while(l.teams.length>n)cdpClubSaca(l.teams[l.teams.length-1],true);cdpAjusta(l);});}
+function cdpCantidad(id,n,lv){return cdpHace('Cantidad de clubes',()=>{const l=cdpC(id);if(!l||!l.teams)return cdpMal('Esa liga no está.');n=cdpEnt(n,2,CDP_LIM.liga,l.teams.length);while(l.teams.length<n){const r=cdpClubMas(id,{lv:lv?cdpEnt(lv+Math.random()*12-6,1,99):undefined},true);if(r.mal)return r;}while(l.teams.length>n){const q=l.teams.length;cdpClubSaca(l.teams[q-1],true);if(l.teams.length>=q)cdpPC(l,'teams',l.teams.slice(0,q-1));}cdpAjusta(l);});}
 
 /* ---- clubes ---- */
 function cdpNomClub(p){
