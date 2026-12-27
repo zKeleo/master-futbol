@@ -2,7 +2,7 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (27/12/2026, versión publicada v68; la v69 está armada y espera el ok)
+## Empezar acá (27/12/2026, versión publicada v69)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
@@ -605,7 +605,7 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 
 **Volver atrás**: publicar lo viejo con un número más alto.
 
-## Creador completo (v69, armada el 27/12, SIN PUBLICAR: falta el ok)
+## Creador completo (v69, publicada el 27/12, aprobada por el usuario)
 
 - **Pedido del usuario**: personalización total en los paquetes.
 - **Club, jugador, países, ajustes y clásicos**: `mipaqui.js`. **Torneos**: `mitorneos.js` (`parche_torneos.py`): quiénes entran a cada copa, tabla con zonas, grupos, etapas, promedios, repechajes, historia. **Datos nuevos**: `mimas.js` (`parche_mas.py`): suplente, tela con imagen, logo e importancia de torneos, bandera y selección de países, contratos, caras, técnico, instalaciones, cambios y mercado. Funciones y campos en `masdatos/FUNCIONES.md`.
