@@ -612,3 +612,11 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - **Orden**: … `parche_audita`, `parche_mas`, `parche_torneos`, y `parche_csp` en `pub.sh`.
 - **Pruebas**: `v69_club.py`, `v69_ropa.py`, `torneos/casos.py` y `mono.py`, `masdatos/`.
 - **Quedó afuera**: otras copas dibujadas (piden dibujo nuevo, pasa por Nano Banana), imagen del estadio (ninguna pantalla la muestra), cupo de extranjeros (el juego no tiene esa regla), fotos de jugadores.
+
+## Trofeos, vitrina, retiro e historial (pedido del 27/12, para la v70)
+
+- **Pedido del usuario**: que cada torneo lleve su trofeo en el paquete; una vitrina con las copas ganadas en la carrera; poder retirarse como técnico y como futbolista, con una pantalla que recorra la carrera; y un registro de todas las partidas jugadas, donde se puedan borrar o dejar. Fotos de jugadores: quedó en que no.
+- **Los trofeos nuestros son inventados.** No se dibujan ni se piden copias de trofeos reales; cada uno puede cargar su imagen en su paquete.
+- **Diseño**: cuatro pedidos de Nano Banana en `docs/pedidos-imagenes/pedidos-v70.md` (copas, vitrina, retiro, historial). Falta que el usuario mande las imágenes.
+- **Parte interna**: `mitrofeo.js` y `mihist.js`.
+
