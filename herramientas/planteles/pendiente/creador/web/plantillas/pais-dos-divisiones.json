@@ -1,0 +1,39 @@
+{
+  "formato": "master-futbol-pack",
+  "version": 1,
+  "nombre": "Islas Candela",
+  "autor": "",
+  "descripcion": "Plantilla: un país con dos divisiones, ascensos, descensos y una copa.",
+  "anio": 2027,
+  "paises": {"CDL": "Islas Candela"},
+  "equipos": [
+    {"id": "t1", "n": "Puerto Candela", "p": "CDL", "lv": 78, "c1": "#0b2a5c", "c2": "#f2c200", "k": "r"},
+    {"id": "t2", "n": "Bahía Trompo", "p": "CDL", "lv": 76, "c1": "#c8102e", "c2": "#ffffff", "k": "l"},
+    {"id": "t3", "n": "Unión Caracola", "p": "CDL", "lv": 74, "c1": "#12807a", "c2": "#ffffff", "k": "h"},
+    {"id": "t4", "n": "Cerro Tambor", "p": "CDL", "lv": 72, "c1": "#1c1c1c", "c2": "#ffffff", "k": "r"},
+    {"id": "t5", "n": "Los Barriletes", "p": "CDL", "lv": 71, "c1": "#7fc4ea", "c2": "#e8641b", "k": "x"},
+    {"id": "t6", "n": "Real Carozo", "p": "CDL", "lv": 70, "c1": "#5b2d8e", "c2": "#ffffff", "k": "m"},
+    {"id": "t7", "n": "Punta Linterna", "p": "CDL", "lv": 69, "c1": "#f2c200", "c2": "#1c1c1c", "k": "l"},
+    {"id": "t8", "n": "Villa Ciruelo", "p": "CDL", "lv": 68, "c1": "#7a1e3a", "c2": "#7fc4ea", "k": "a"},
+    {"id": "t9", "n": "Estrella de Sal", "p": "CDL", "lv": 66, "c1": "#ffffff", "c2": "#0b5fa5", "k": "l"},
+    {"id": "t10", "n": "Monte Avellana", "p": "CDL", "lv": 65, "c1": "#6b4226", "c2": "#ffffff", "k": "r"},
+    {"id": "t11", "n": "Arroyo Botón", "p": "CDL", "lv": 63, "c1": "#1d7a3e", "c2": "#ffffff", "k": "r"},
+    {"id": "t12", "n": "Deportivo Yunque", "p": "CDL", "lv": 62, "c1": "#8a8f98", "c2": "#1c1c1c", "k": "l"},
+    {"id": "t13", "n": "La Veleta", "p": "CDL", "lv": 60, "c1": "#e8641b", "c2": "#ffffff", "k": "x"},
+    {"id": "t14", "n": "Faro Chico", "p": "CDL", "lv": 59, "c1": "#0b5fa5", "c2": "#f2c200", "k": "h"},
+    {"id": "t15", "n": "Juventud Corcho", "p": "CDL", "lv": 58, "c1": "#c9a227", "c2": "#0b2a5c", "k": "l"},
+    {"id": "t16", "n": "Isla Perdiz", "p": "CDL", "lv": 56, "c1": "#0f5b3a", "c2": "#f2c200", "k": "m"},
+    {"id": "t17", "n": "Atlético Zócalo", "p": "CDL", "lv": 55, "c1": "#c8102e", "c2": "#1c1c1c", "k": "a"},
+    {"id": "t18", "n": "Sauce Torcido", "p": "CDL", "lv": 53, "c1": "#0b2a5c", "c2": "#ffffff", "k": "l"}
+  ],
+  "competiciones": [
+    {"id": "primera", "type": "liga", "name": "Primera de Candela", "p": "CDL", "tier": 1, "formato": "iv", "baja": {"a": "segunda", "n": 2, "up": 2}, "teams": ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10"]},
+    {"id": "segunda", "type": "liga", "name": "Segunda de Candela", "p": "CDL", "tier": 2, "formato": "iv", "baja": null, "teams": ["t11", "t12", "t13", "t14", "t15", "t16", "t17", "t18"]},
+    {"id": "copa", "type": "copa", "name": "Copa de las Islas", "p": "CDL", "cuando": "durante", "formato": "eliminacion", "llavesIV": false, "finalUnica": true, "cruces": "sorteo", "orden": "puesto", "tit": "copa", "efecto": null, "fuentes": [{"liga": "primera", "desde": 1, "hasta": 10}, {"liga": "segunda", "desde": 1, "hasta": 6}]}
+  ],
+  "clasicos": [
+    ["t1", "t2", "Clásico del Puerto"],
+    ["t4", "t5", "Clásico del Cerro"],
+    ["t11", "t14", "Clásico del Arroyo"]
+  ]
+}

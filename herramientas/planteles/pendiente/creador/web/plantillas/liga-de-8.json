@@ -1,0 +1,68 @@
+{
+  "formato": "master-futbol-pack",
+  "version": 1,
+  "nombre": "Liga de ocho",
+  "autor": "",
+  "descripcion": "Plantilla: una liga con ocho clubes. Cambiá lo que quieras.",
+  "anio": 2027,
+  "paises": {"TIZ": "Costa de Tiza"},
+  "equipos": [
+    {"id": "t1", "n": "Puerto Tiza", "p": "TIZ", "lv": 74, "c1": "#0b5fa5", "c2": "#ffffff", "k": "r", "s": "PTI", "info": {"ciudad": "Puerto Tiza", "estadio": "Muelle Blanco", "cap": 12000, "fund": 1931, "apodo": "Los tizeros"}, "pl": [
+      ["Bruno Tintero", 1, "P", "TIZ", 2003, 75, 76, 0, 0, null, "0"],
+      ["Nico Mandarina", 2, "P", "TIZ", 1994, 72, 72, 0, 0, null, "0"],
+      ["Tomás Bastidor", 3, "D", "TIZ", 1994, 76, 76, 0, 0, null, "2"],
+      ["Iván Botavara", 4, "D", "TIZ", 2000, 75, 75, 0, 0, null, "1"],
+      ["Leo Jazminero", 5, "D", "TIZ", 1991, 75, 75, 0, 0, null, "3"],
+      ["Dante Pizarra", 6, "D", "TIZ", 1994, 73, 73, 0, 0, null, "2"],
+      ["Gael Candelero", 7, "D", "TIZ", 1995, 71, 71, 0, 0, null, "2"],
+      ["Ciro Mirasol", 8, "D", "TIZ", 2007, 68, 71, 0, 0, null, "1"],
+      ["Lucio Guijarro", 9, "D", "TIZ", 2003, 68, 68, 0, 0, null, "3"],
+      ["Elías Lapacho", 10, "M", "TIZ", 1998, 75, 75, 0, 0, null, "5"],
+      ["Beto Nogal", 11, "M", "TIZ", 2000, 74, 74, 0, 0, null, "4"],
+      ["Fausto Damajuana", 12, "M", "TIZ", 1997, 74, 74, 0, 0, null, "6"],
+      ["Ramiro Estribo", 13, "M", "TIZ", 1998, 72, 72, 0, 0, null, "5"],
+      ["Simón Cascabel", 14, "M", "TIZ", 1992, 69, 69, 0, 0, null, "4"],
+      ["Vito Barrilete", 15, "M", "TIZ", 1997, 69, 69, 0, 0, null, "5"],
+      ["Teo Relojero", 16, "M", "TIZ", 2003, 67, 68, 0, 0, null, "6"],
+      ["Hugo Carretel", 17, "A", "TIZ", 1997, 75, 75, 0, 0, null, "9"],
+      ["Ulises Lentejuela", 18, "A", "TIZ", 1994, 74, 74, 0, 0, null, "7"],
+      ["Fermín Alpargata", 19, "A", "TIZ", 1995, 74, 74, 0, 0, null, "8"],
+      ["Octavio Membrillo", 20, "A", "TIZ", 2005, 71, 75, 0, 0, null, "9"]
+    ]},
+    {"id": "t2", "n": "Los Relojeros", "p": "TIZ", "lv": 72, "c1": "#1c1c1c", "c2": "#f2c200", "k": "l", "s": "REL", "info": {"ciudad": "Villa Péndulo", "estadio": "La Aguja", "cap": 9500, "fund": 1944}, "pl": [
+      ["Bruno Botavara", 1, "P", "TIZ", 1994, 73, 73, 0, 0, null, "0"],
+      ["Nico Jazminero", 2, "P", "TIZ", 1996, 70, 70, 0, 0, null, "0"],
+      ["Tomás Pizarra", 3, "D", "TIZ", 1996, 73, 73, 0, 0, null, "2"],
+      ["Iván Candelero", 4, "D", "TIZ", 2004, 73, 74, 0, 0, null, "1"],
+      ["Leo Mirasol", 5, "D", "TIZ", 1993, 72, 72, 0, 0, null, "3"],
+      ["Dante Guijarro", 6, "D", "TIZ", 1996, 70, 70, 0, 0, null, "2"],
+      ["Gael Lapacho", 7, "D", "TIZ", 1992, 68, 68, 0, 0, null, "2"],
+      ["Ciro Nogal", 8, "D", "TIZ", 1995, 67, 67, 0, 0, null, "1"],
+      ["Lucio Damajuana", 9, "D", "TIZ", 1996, 65, 65, 0, 0, null, "3"],
+      ["Elías Estribo", 10, "M", "TIZ", 1993, 73, 73, 0, 0, null, "5"],
+      ["Beto Cascabel", 11, "M", "TIZ", 1995, 72, 72, 0, 0, null, "4"],
+      ["Fausto Barrilete", 12, "M", "TIZ", 1999, 71, 71, 0, 0, null, "6"],
+      ["Ramiro Relojero", 13, "M", "TIZ", 1999, 70, 70, 0, 0, null, "5"],
+      ["Simón Carretel", 14, "M", "TIZ", 2006, 67, 69, 0, 0, null, "4"],
+      ["Vito Lentejuela", 15, "M", "TIZ", 2000, 67, 67, 0, 0, null, "5"],
+      ["Teo Alpargata", 16, "M", "TIZ", 1997, 66, 66, 0, 0, null, "6"],
+      ["Hugo Membrillo", 17, "A", "TIZ", 2003, 74, 77, 0, 0, null, "9"],
+      ["Ulises Alfajor", 18, "A", "TIZ", 1995, 73, 73, 0, 0, null, "7"],
+      ["Fermín Hormiguero", 19, "A", "TIZ", 2002, 71, 71, 0, 0, null, "8"],
+      ["Octavio Farolito", 20, "A", "TIZ", 1997, 70, 70, 0, 0, null, "9"]
+    ]},
+    {"id": "t3", "n": "Atlético Candil", "p": "TIZ", "lv": 70, "c1": "#c8102e", "c2": "#ffffff", "k": "x", "s": "CAN", "info": {"ciudad": "Candil", "estadio": "El Farolito", "cap": 8000, "fund": 1950}},
+    {"id": "t4", "n": "Nube Alta", "p": "TIZ", "lv": 68, "c1": "#7fc4ea", "c2": "#ffffff", "k": "m", "s": "NUB", "info": {"ciudad": "Nube Alta", "estadio": "Mirador del Norte", "cap": 7000, "fund": 1962}},
+    {"id": "t5", "n": "Molino Rojizo", "p": "TIZ", "lv": 67, "c1": "#7a1e3a", "c2": "#f2c200", "k": "h", "s": "MOL", "info": {"ciudad": "Molino Rojizo", "estadio": "Las Aspas", "cap": 6500, "fund": 1938}},
+    {"id": "t6", "n": "Unión Cardumen", "p": "TIZ", "lv": 65, "c1": "#12807a", "c2": "#ffffff", "k": "a", "s": "UCA", "info": {"ciudad": "Bahía Cardumen", "estadio": "La Red", "cap": 6000, "fund": 1957}},
+    {"id": "t7", "n": "Villa Farola", "p": "TIZ", "lv": 63, "c1": "#e8641b", "c2": "#1c1c1c", "k": "r", "s": "VFA", "info": {"ciudad": "Villa Farola", "estadio": "Parque Farola", "cap": 5000, "fund": 1971}},
+    {"id": "t8", "n": "Deportivo Brújula", "p": "TIZ", "lv": 61, "c1": "#1d7a3e", "c2": "#ffffff", "k": "l", "s": "BRU", "info": {"ciudad": "Cuatro Rumbos", "estadio": "El Compás", "cap": 4500, "fund": 1980}}
+  ],
+  "competiciones": [
+    {"id": "liga", "type": "liga", "name": "Liga de la Costa", "p": "TIZ", "tier": 1, "formato": "iv", "baja": null, "teams": ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"]}
+  ],
+  "clasicos": [
+    ["t1", "t2", "Clásico de la Costa"],
+    ["t3", "t7", "Clásico de las Luces"]
+  ]
+}
