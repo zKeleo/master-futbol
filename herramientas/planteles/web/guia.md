@@ -19,9 +19,16 @@ Un paquete cambia el mundo del juego: los países, las ligas, las copas, los clu
    - **Un solo país**: más chico y rápido de terminar.
    - **De cero**: una liga de 8 clubes.
    - **Mi partida**: los clubes y torneos que estás jugando.
-3. En **Clubes**, tocá uno para cambiarle el nombre, la sigla, la ciudad, los colores, la camiseta, el escudo y los jugadores.
-4. En **Torneos**, cambiá las ligas y las copas: cuántos clubes tienen, cómo se juegan y quién baja. Con **Nuevo torneo** sumás otro.
-5. En **Clásicos**, elegí dos clubes y ponele nombre al partido.
+3. En **Clubes**, tocá uno. Vas a ver varias solapas:
+   - **Club**: nombre, sigla, ciudad, colores, camiseta, escudo y jugadores.
+   - **Ropa**: la titular y la suplente, con mangas, pantalón y medias. También podés usar una imagen de la camiseta.
+   - **Ficha**: nombre completo, estadio, técnico, presidente, títulos y goleador histórico.
+   - **Arranque**: nivel, plata para fichar, socios e instalaciones.
+   - **Más**: mandarlo a otra liga, hacerlo filial, copiarlo o sacarlo.
+   
+   Tocá un jugador para cambiarle nombre, puesto, nivel, techo, edad y nacionalidad. En **Contrato y cara** están el pie, el sueldo, la cláusula, cuánto vale y su cara.
+4. En **Torneos**, elegí uno para cambiarle todo: cómo se juega, los puntos, los ascensos, quiénes entran a cada copa, los campeones de antes, el logo y la importancia. Desde una liga, en **Copas**, tocá un puesto de la tabla para decir a qué copa va. Con **Nuevo torneo** sumás otro.
+5. En **Países** está el nombre, el continente, la bandera y la selección. Podés inventar países. En **Clásicos** elegís dos clubes, aunque sean de países distintos. En **Ajustes** decidís cuántas sorpresas hay, cómo cambian los clubes, cuántos cambios se permiten y en qué año arranca.
 6. En **Datos**, poné el nombre del paquete, tu apodo y de qué se trata. Ahí mismo el juego te dice qué falta arreglar.
 7. Tocá **Probarlo** para ver una fecha jugada, y después **Jugar con él** si querés empezar una partida.
 

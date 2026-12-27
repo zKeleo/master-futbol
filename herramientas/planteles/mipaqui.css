@@ -49,3 +49,4 @@
 .pk-ban{display:flex;align-items:center;gap:14px}.pk-ban .bd{width:72px;height:54px;border-radius:5px}.pk-ban span{display:flex;flex-wrap:wrap;gap:8px}.pk-de>.pk-sg{display:flex}.pk-de>.pk-sg button{flex:1}
 .pk-sel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}.pk-sel>div{display:grid;gap:6px}.pk-car button{overflow:hidden;padding:0}
 .pk-de .pk-est{flex:none}
+.pk-f small{display:block;overflow:hidden;text-overflow:ellipsis}.pk-f b.dos+small{white-space:normal;line-height:1.2}

@@ -1,0 +1,5 @@
+/* logos de torneos y banderas con imagen (mimas.js) */
+.lg-c{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;margin-right:9px;vertical-align:-6px}.lg-c img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.lg-c.ch{width:20px;height:20px;margin-right:6px;vertical-align:-4px}.lg-c.md{width:26px;height:26px;margin-right:0;vertical-align:0}.elige-comp .lg-c.md{width:34px;height:34px;margin-right:-6px}
+.lg-c.ll-co{margin:0;display:grid}.bd.bi{background:none;overflow:hidden}.bd.bi img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.heroe-franjas .heroe-tag{display:flex;align-items:center}.heroe-franjas .heroe-tag .lg-c{position:static;width:20px;height:20px;margin:-3px 6px -3px 0;border-radius:0;background:none}

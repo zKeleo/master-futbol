@@ -235,6 +235,48 @@ Todas llevan `id` (sin repetir, y que no sea `anual` ni `entrada`), `n` (el nomb
 | `total` | `llave` | Completa con la tabla anual hasta ese número | 2 a 256 |
 | `directo` | `llave` | Etapas anteriores: si las ganó todas el mismo, gana sin jugar | |
 
+## Más datos, todos opcionales
+
+Si no están, el juego los calcula. Los colores van con `#` y seis cifras. Las imágenes van adentro del archivo, como el escudo.
+
+**Club** (`equipos[]`)
+| Campo | Qué es | Límite |
+|---|---|---|
+| `ropa` | `{m, sh, so}`: colores de mangas, pantalón y medias de la titular | |
+| `k2` | La suplente: `{c1, c2, k, m, sh, so}`. `c1` obligatorio; `k` como el `k` del club (`"r"`, `"t:112233"`) | |
+| `tela`, `tela2` | Imagen de la tela (titular y suplente), recortada por la silueta. Necesita igual los colores: las jugadas dibujadas usan los colores | como el escudo |
+| `info.dt`, `info.pres` | Técnico y presidente | 30 letras |
+| `info.socios` | Socios | 0 a 5.000.000 |
+| `info.hin` | Cuánta gente va a la cancha en un partido normal | 100 a 250.000 |
+| `info.plata` | Con cuánto arranca para fichar (US$) | 100.000 a 2.000.000.000 |
+| `info.ins` | Instalaciones `{pre, can, med, fis}`: predio, cantera, médicos, preparación física | 1 a 5 |
+
+**Jugador**: lugar 12 de la lista (opcional), un objeto:
+`{pie:'D'|'I'|'A', con: año en que termina el contrato, cl: cláusula en US$ (0 = no tiene), su: sueldo por año en US$, val: cuánto vale en US$, car: 0 a 15 (cara dibujada, per/f0.webp a f15.webp)}`
+
+**Torneo** (`competiciones[]`)
+| Campo | Qué es | Límite |
+|---|---|---|
+| `logo` | Imagen | como el escudo |
+| `col` | Color del torneo | |
+| `metal` | Color de la copa dibujada: `"oro"`, `"plata"`, `"bronce"` | |
+| `imp` | Importancia | 1 a 5 |
+| `tramo` | Copa "durante": en qué parte de la temporada se juega, `[0, 50]` = primera mitad | 0 a 100 |
+
+**Países**: `fichas`, al lado de `paises`: `{"TIZ": {…}}`
+| Campo | Qué es | Límite |
+|---|---|---|
+| `ban` | Bandera de tres colores: `{d:'h'` franjas acostadas `|'v'` paradas `|'d'` en diagonal`, c:[…]}` (2 o 3 colores) | |
+| `img` | Bandera con imagen (gana sobre `ban`) | como el escudo |
+| `c1, c2, k, m, sh, so` | Camiseta de la selección | |
+| `nom` | Código del país del que suenan los nombres de los inventados | |
+| `plata` | Cuánta plata mueve su fútbol | 1 a 5 (3 = un país mediano de Europa) |
+| `tal` | Cuántas figuras salen de su cantera | 1 a 5 |
+| `conf` | Continente donde juega la selección: `S` Sudamérica, `E` Europa, `N` Norte y Centroamérica, `F` África, `A` Asia, `O` Oceanía. Con esto un país inventado tiene selección, eliminatorias y Mundial | |
+| `nv` | Nivel de la selección | 40 a 95 |
+
+**Ajustes** (`config`): `cambios` (1 a 9, normal 5), `mercado` (`'normal'`, `'siempre'`, `'inicio'` = solo antes de la primera fecha).
+
 ## Un clásico
 
 Los `id` de los dos clubes y el nombre, de hasta 40 letras:
