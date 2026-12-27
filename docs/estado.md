@@ -620,3 +620,11 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 - **Diseño**: cuatro pedidos de Nano Banana en `docs/pedidos-imagenes/pedidos-v70.md` (copas, vitrina, retiro, historial). Falta que el usuario mande las imágenes.
 - **Parte interna**: `mitrofeo.js` y `mihist.js`.
 
+### v70, avance del 27/12
+
+Hecho y probado, sin publicar (falta el ok del usuario sobre el lienzo, página "Vitrina, retiro e historial"):
+
+- Trofeos: `mitrofeo.js`, `parche_trofeo.py`, lámina `per/copas*.webp` (12 modelos, de `docs/pedidos-imagenes/18-copas.jpg` con `alisa_copas.py` y `recorta_copas.py`). Cada torneo lleva un modelo o una imagen propia del paquete; el creador carga de a una o varias por nombre de archivo.
+- Retiro, vitrina e historial: `mihist.js`, `parche_hist.py`. Fichas en la base `master-futbol-historial`; no se borran al borrar la partida. El técnico se retira al terminar una temporada, a cualquier edad, y es obligatorio a los 75; el futbolista igual, obligatorio a los 39.
+- La despedida usa al futbolista del debut (`per/adios0-2.webp`) en el túnel (`per/tunel.webp`), con `adios_corta.py` y `adios_capas.py`.
+- Pruebas: `v70_igual.py` (misma suerte que la 69 en los dos modos), `v70_func.py`, `v70_crea.py`, `v70_ve.py`; auditoría corta 35 de 36 (la que falta es el número de versión, que pone `pub.sh`). Falta la auditoría larga antes de publicar.

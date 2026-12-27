@@ -1,0 +1,25 @@
+/* trofeos (mitrofeo.js): una caja del alto que se pide, sin recortar nunca el dibujo */
+.tr-d{flex:none;display:inline-block;height:var(--h);font-style:normal;vertical-align:middle;pointer-events:none}.tr-d.tr-m{aspect-ratio:1}.tr-d.tr-s{aspect-ratio:64/60}
+.tr-d.tr-m::before{content:'';display:block;height:100%;aspect-ratio:1;background:url(per/copas.webp) var(--x) 0/1200% 100% no-repeat}.tr-d.tr-ch::before{background-image:url(per/copas-m.webp)}
+.tr-d.tr-plata::before{filter:hue-rotate(175deg) saturate(.16) brightness(1.06)}.tr-d.tr-bronce::before{filter:hue-rotate(-17deg) saturate(1.1) brightness(.82)}
+.tr-d.tr-s svg{display:block;width:100%;height:100%;margin:0;filter:none;transform:none}.tr-d.tr-i img{display:block;width:auto;height:100%;max-width:calc(var(--h)*1.2);object-fit:contain;border-radius:0}
+.tr-d.tr-ap{filter:brightness(0) invert(1);opacity:.17}
+/* en las llaves el alto lo pone la pantalla */
+.tr-d.ll-co{display:grid;place-items:center;aspect-ratio:auto}.tr-d.ll-co.tr-m,.tr-d.ll-co.tr-i{grid-template-rows:100%}.ll-f>.tr-d.ll-co:not(.tr-s){width:62px;height:56px;margin-top:-5px}.tr-d.ll-co.tr-i img{width:100%;height:100%;max-width:none}
+/* donde ya salía la copa */
+.copa-camp .tr-d,.vit-item .tr-d,.tr-d.tr-34{width:34px;height:34px;aspect-ratio:auto;display:grid;place-items:center}.copa-camp .tr-d img,.vit-item .tr-d img,.tr-34 img{max-width:34px!important;height:34px;object-fit:contain}
+.copa-camp,.vit-item{gap:8px}.copa-camp .tr-d,.vit-item .tr-d{margin:0 -2px 0 -4px;align-self:center}
+.vit-item.falta:has(.tr-d){display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 8px;align-content:center}.vit-item.falta .tr-d{grid-row:1/3}.vit-item.falta .tr-d+span{align-self:end}
+.fc-tit b:has(.tr-d){display:flex;align-items:center;gap:8px}.elige-comp .tr-d{margin:0 -15px 0 -8px}.pt-item b .tr-d{margin:-3px 6px -2px 0}
+.ca-n>.tr-d{position:absolute;left:-13px;top:-15px;width:26px;height:26px;border-radius:0;background:none;display:grid;place-items:center;aspect-ratio:auto}.ca-n>.tr-d.tr-i img{max-width:26px;height:26px}.ca-n>.tr-d~b{bottom:15px}.ca-n.u>.tr-d~.nv{bottom:22px}
+.tr-fin{display:flex;align-items:center;gap:10px}.tr-fi{flex:none;display:flex;gap:2px;margin:-4px 0 -4px auto}.pt-f.tr-fin{color:var(--texto);font-weight:600}
+/* tu año: los trofeos y abajo sus nombres */
+.tr-an>i{display:flex;gap:6px;margin:0 0 4px -3px}.tr-an>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* el creador */
+.pkt-lg .tr-d.tr-gr{height:84px;aspect-ratio:auto;width:92px;display:grid;place-items:center}.pkt-lg .tr-gr.tr-m::before{width:84px;height:84px}.pkt-lg .tr-gr svg{width:84px;height:79px}.pkt-lg .tr-gr img{width:92px;height:84px;max-width:none}.pkt-lg .pk-no{margin:0}
+.tr-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.tr-g button{display:grid;place-items:center;min-height:54px;padding:3px 0;border:0;border-radius:8px;background:rgba(11,21,48,.55);cursor:pointer;transition:transform var(--rapida) var(--salida)}.tr-g button:active{transform:scale(.96)}.tr-g button[aria-pressed=true]{background:#2F4B8B;box-shadow:inset 0 0 0 2px #fff}.tr-g button:focus-visible{outline:2px solid var(--texto);outline-offset:2px}
+.tr-lo{display:flex;align-items:center;gap:10px}.tr-lo .lg{flex:none;display:grid;place-items:center;width:56px;height:48px;border-radius:8px;background:rgba(11,21,48,.55)}.tr-lo .lg img{max-width:46px;max-height:40px;object-fit:contain}.tr-lo small{font-size:12px;color:var(--texto2)}
+.pkt-s .tr-lo .btn.chico{align-self:center}.tr-ca b{font-weight:600}.tr-mas{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:rgba(11,21,48,.55)}
+.tr-x{min-height:46px;padding:4px 0}.tr-x small{display:block}.tr-x>span small{max-width:none;margin-top:1px;font-size:12.5px;color:var(--texto2);overflow:hidden;text-overflow:ellipsis}.tr-x>span small.mal{color:var(--baja)}
+@media(max-height:480px){.pkt-lg .tr-d.tr-gr{height:66px;width:72px}.pkt-lg .tr-gr.tr-m::before{width:66px;height:66px}.pkt-lg .tr-gr svg{width:66px;height:62px}.pkt-lg .tr-gr img{width:70px;height:66px}}
+@media(min-width:1000px) and (min-height:600px){.ll-f>.tr-d.ll-co:not(.tr-s){width:112px;height:102px}.tr-g{gap:10px}.tr-g button{min-height:76px}.tr-lo .lg{width:76px;height:66px}.tr-lo .lg img{max-width:62px;max-height:56px}.tr-mas{width:36px;height:36px}}

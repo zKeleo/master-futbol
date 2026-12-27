@@ -1,0 +1,17 @@
+import asyncio,json
+from base import corre
+async def a(pg,ev):
+    print('arranca solo:',await ev("async()=>{await new Promise(r=>setTimeout(r,1500));await hiCola;const L=await hisLista();return L.map(f=>[f.n,f.mo,f.est,f.ti.length,JSON.stringify(f).length])}"))
+    print('retiro obligatorio:',await ev("()=>{S.mc.dt.e+=40;ui.tab='mcSem';render();const t=document.querySelector('#top .acciones').textContent;S.mc.dt.e-=40;return [hiEdadDT(),t]}"))
+    print('confirmar:',await ev("async()=>{ui.tab='mcClub';ui.ecV='car';render();const b=()=>document.querySelector('#vista [data-act=hiRet]');b().click();const t=b().textContent;await new Promise(r=>setTimeout(r,900));b().click();await new Promise(r=>setTimeout(r,300));return[t,!!S.mc.ret,document.querySelector('.hi-gr h1').textContent]}"))
+    print('bloqueo:',await ev("()=>{const y=S.year;ui.hd=null;ui.tab='mcSem';render();const q=[...document.querySelectorAll('#top [data-act]')].map(b=>b.dataset.act);for(const a of['mcOtra','mcBuscar','nueva']){const b=document.createElement('button');b.dataset.act=a;document.querySelector('#vista').append(b);b.click();}return[q,S.year===y,S.mcN]}"))
+    print('todas las pestañas:',await ev("()=>{const o=[];for(const t of['mcSem','mcEq','mcMerc','ligas','copas','mcCan','mcClub','temporada','palmares','equipos','inicio'])try{ui.tab=t;render();o.push(t+document.querySelector('#vista').textContent.length)}catch(e){o.push(t+' MAL '+e)}return o}"))
+    await ev("()=>guardarYa()");await pg.reload();await pg.wait_for_timeout(3500)
+    print('sigue retirado:',await ev("async()=>{const L=await hisLista();return[!!S.mc.ret,L.map(f=>[f.est,f.id===S.hi.id])]}"))
+    print('borrar partida:',await ev("async()=>{const id=S.hi.id;await ptBorrar(S.gid||'p1');await hiCola;const L=await hisLista();return[L.length,L.map(f=>[f.n,f.est,f.id===id]),PT.l.length]}"))
+    print('borrar del historial:',await ev("async()=>{let L=await hisLista();ui.hd={ver:'lista',L,sel:L[0].id};hiAct('hiBorra');hiAct('hiBorra');await new Promise(r=>setTimeout(r,600));L=await hisLista();await hiArranca();return[L.length,(await hisLista()).length,!!document.querySelector('.hi-va')]}"))
+    print('sucia:',await ev("""async()=>{const X='"><img src=x onerror=window.__pw=1>';await hiTr('readwrite',c=>c.put({id:'hmala0001',mo:'mj',n:X,c:X,p:X,pn:X,est:X,cl:[{t:X,n:X,q:[X,X,X],i:'javascript:1'}],tr:[{c:99,d:X}],ti:[{y:X,n:X,f:{i:X}}],an:[{y:1,l:X,c:-4,b:X}],mm:[{y:X,x:X}],q:{pj:X,ti:X}}));await hiTr('readwrite',c=>c.put({id:'hmala0002',mo:'sim'}));await hiTr('readwrite',c=>c.put({id:'otra',mo:4}));const L=await hisLista();ui.hd={ver:'lista',L,f:''};render();for(const f of L){hiAct('hiSel',f.id);hiAct('hiVer');for(const k of['mom','an','vit','camp']){hiAct('hiHs',k);}hiAct('hiAtras');}await new Promise(r=>setTimeout(r,400));return[L.length,window.__pw,document.querySelectorAll('#vista img[src=x]').length]}"""))
+asyncio.run(corre('mc',a,partida=json.load(open('largo-mc.json'))['L']))
+async def s(pg,ev):
+    print(await ev("""async()=>{const st=inicial();ptPoner(st);S.gid='p1';armarTemporada();S.miPais='URU';delete S.sinElegir;usarMiPais();for(let i=0;i<6;i++){while(!S.se.fin)await jugarFecha();if(i<5)nuevaTemporada();}guardarYa();await new Promise(r=>setTimeout(r,800));await hiCola;ui.pf='perfil';ui.tab='inicio';hiAct('hiAbre');await new Promise(r=>setTimeout(r,800));const L=ui.hd.L;return JSON.stringify(L.map(f=>[f.n,f.mo,f.q,f.mm,f.cl.map(c=>c.n+c.k)]))}"""));await pg.screenshot(path='c-simreal.png')
+asyncio.run(corre(None,s))
