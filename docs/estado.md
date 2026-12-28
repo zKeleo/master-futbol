@@ -630,3 +630,8 @@ Publicado como v70:
 - Pruebas: `v70_igual.py` (misma suerte que la 69 en los dos modos), `v70_func.py`, `v70_crea.py`, `v70_ve.py`; auditoría corta 35 de 36 (la que falta es el número de versión, que pone `pub.sh`). Auditoría larga 84 de 85 (la misma).
 - Botón de retirarse: chico y rojo, solo en Mi carrera, con pregunta aparte ("Seguir jugando" es el botón lima). Pedido del usuario: que no quede cerca de los que hacen seguir.
 - Trofeos con nombre real: `trofeos.json` del repo de paquetes (78 ligas y copas, imágenes libres de Wikimedia Commons, créditos en `TROFEOS.md`). El juego lo baja con `trOficial()` para los paquetes de `ESC_PACK`, también en partidas ya empezadas; si un torneo ya tiene trofeo propio, lo respeta. Al cambiar el archivo, subir `TR_OFI`. Cómo se armó: `herramientas/planteles/copas/` (Wikimedia pide identificarse, ir de a un pedido y usar miniaturas de 250, 330, 500 o 960).
+
+### v71, 27/12: trofeos del paquete, todos dibujos
+
+- El usuario no quiere fotos en las copas de su paquete. `trofeos.json` tiene ahora los 227 torneos: 59 dibujos libres de Wikimedia y 168 diseños propios (`herramientas/planteles/copas/dibuja.py` las formas, `todos.py` el reparto por país). Los propios son inventados: no copian el trofeo real.
+- `TR_OFI=2`: las partidas que ya habían bajado los anteriores los cambian solas (`antes` en el archivo dice cuáles). Un trofeo cargado a mano se respeta.

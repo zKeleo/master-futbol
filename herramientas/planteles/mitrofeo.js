@@ -51,13 +51,13 @@ async function trMini(s){
   if(TR_M.size>800)TR_M.clear();TR_M.set(s,r);return r;
 }
 // las miniaturas de esta partida se hacen apenas entra, de a una: así trFoto contesta en el momento
-// los trofeos de los paquetes con nombres reales viajan aparte (trofeos.json, de imágenes libres; los créditos, en TROFEOS.md), así también llegan a las partidas ya empezadas. El que ya tenga uno propio se respeta
-let trOfi=0;const TR_OFI=1;
+// los trofeos de los paquetes con nombres reales viajan aparte (trofeos.json, de imágenes libres; los créditos, en TROFEOS.md), así también llegan a las partidas ya empezadas. El que ya tenga uno propio se respeta; `antes` dice el largo de los que se cambiaron en el archivo, para reemplazarlos
+let trOfi=0;const TR_OFI=2;
 async function trOficial(){
   const st=S,g=S.gid||'p1';if(trOfi||S.sinElegir||S.trV===TR_OFI||!ESC_PACK[S.pack&&S.pack.nombre]||g==='prueba')return;trOfi=1;
-  try{const r=await fetch(PAQUETES+'trofeos.json');if(!r.ok)return;const x=await r.text();if(x.length>4e6)return;const T=JSON.parse(x).trofeos,M={};
+  try{const r=await fetch(PAQUETES+'trofeos.json');if(!r.ok)return;const x=await r.text();if(x.length>6e6)return;const J=JSON.parse(x),T=J.trofeos,A=J.antes&&typeof J.antes==='object'?J.antes:{},M={};
     if(S!==st||!T||typeof T!=='object')return;
-    for(const c of st.comps){const q=Object.prototype.hasOwnProperty.call(T,c.id)&&T[c.id];if(!Array.isArray(q)||c.trofeo||typeof q[1]!=='string'||q[1].length>6e4||!SEG_IMG.test(q[1])||!trMide(q[1]))continue;M['r~'+c.id]=q[1];}
+    for(const c of st.comps){const q=Object.prototype.hasOwnProperty.call(T,c.id)&&T[c.id];if(!Array.isArray(q)||c.trofeo&&!(c.trofeo==='db'&&Object.prototype.hasOwnProperty.call(A,c.id)&&(ESC['r~'+c.id]||'').length===A[c.id])||typeof q[1]!=='string'||q[1].length>6e4||!SEG_IMG.test(q[1])||!trMide(q[1]))continue;M['r~'+c.id]=q[1];}
     for(const k in M)await dbPoner('e',g+'|'+k,M[k]);if(S!==st)return;
     for(const k in M){ESC[k]=M[k];comp(k.slice(2)).trofeo='db';}st.trV=TR_OFI;guardar();trOfi=0;await trPrepara();if(S===st)render();}catch(e){}finally{trOfi=0;}
 }
