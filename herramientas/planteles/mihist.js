@@ -94,10 +94,15 @@ async function hiAntesBorrar(gid){try{if(gid===(S.gid||'p1'))await hiGuarda();el
 function hiRetiraDT(){const m=S.mc;m.ret={y:S.year,e:hiEdadDT(),t:m.club};m.ofs=[];hiAdios();}
 function hiAdios(){ui.hd={ver:'adios'};guardarYa();hiGuarda();scrollTo(0,0);}
 const hiPuede=()=>S.mc&&S.se.fin&&!hiRet()&&!S.mcN&&!S.mjN;
-const hiBtRet=()=>hiPuede()?`<button class="btn" data-act="hiRet">${ui.conf==='hiRet'?'Tocá de nuevo para retirarte':'Retirarme'}</button>`:'';
+// retirarse a propósito: un botón chico y rojo, solo en Mi carrera y lejos de los que hacen seguir. Pregunta antes, y la pregunta no queda debajo del dedo
+const hiBtRet=()=>hiPuede()?'<button class="btn chico riesgo hi-br" data-act="hiRet">Retirarme</button>':'';
+const hiPreg=()=>{const n=esc(String((S.mj?S.mj.n:S.mc.dt.n)||'').trim().split(/\s+/)[0]);return`<div class="hi-pr" data-act="hiNoRet"><section class="mc-p" role="alertdialog" aria-label="Retirarse" data-act="hiNada"><h2>${n?`${n}, ¿te`:'¿Te'} retirás?</h2><p>Se termina la carrera y no se puede volver atrás. Todo lo que ganaste queda en tu historial.</p><footer><button class="btn chico riesgo" data-act="hiSiRet">Sí, retirarme</button><button class="btn prim" data-act="hiNoRet">Seguir jugando</button></footer></section></div>`;};
 function hiAct(a,v){
   const K=ui.hd||{};
-  if(a==='hiRet'){confirmar('hiRet',()=>{if(S.mj){mjRetiro();hiAdios();}else hiRetiraDT();});return;}
+  if(a==='hiNada')return;
+  if(a==='hiRet'){if(hiPuede())ui.hiP=1;return render();}
+  if(a==='hiNoRet'){ui.hiP=0;return render();}
+  if(a==='hiSiRet'){ui.hiP=0;if(hiPuede()){if(S.mj)mjRetiro();else hiRetiraDT();}return render();}
   if(a==='hiNueva'){ui.hd=null;ui.partidas=true;ui.tab='inicio';}
   else if(a==='hiAbre'){ui.hd={ver:'lista',f:'',de:ui.pf?'pf':'pa'};ui.partidas=false;hiCarga();}
   else if(a==='hiF'){K.f=v;K.sel=null;K.seg=0;K.y=0;}
@@ -120,7 +125,8 @@ const hiViva=()=>{try{return hiFicha(S.hi?S:Object.assign(S,{hi:{id:hiNuevoId()}
 const hiYs=Y=>Y.length>3?`${Y[0]} a ${Y[Y.length-1]}`:Y.length>1?Y.slice(0,-1).join(', ')+' y '+Y[Y.length-1]:String(Y[0]);
 const hiGrupos=f=>{const M=new Map();for(const t of f.ti){const g=M.get(t.n)||{n:t.n,k:t.k,f:t.f,Y:[]};g.Y.push(t.y);g.f=t.f;M.set(t.n,g);}const o={int:0,liga:1,copa:2,sup:3,asc:4};return[...M.values()].sort((a,b)=>(o[a.k]??2)-(o[b.k]??2)||b.Y.length-a.Y.length);};
 function hiVitrina(f,viva){
-  const G=hiGrupos(f),W=innerWidth,n=W>=1100?5:W>=800?4:3,X=G.map(g=>`<div class="hv-t"><span>${trDibDe(g.f,{alto:0,k:'hv-c'})}${g.Y.length>1?`<b class="num">x${g.Y.length}</b>`:''}</span><strong>${esc(g.n)}</strong><small class="num">${hiYs(g.Y)}</small></div>`);
+  const G=hiGrupos(f);if(viva)for(const g of G){const t=f.ti.find(x=>x.n===g.n);g.id=t&&trIdDe(t.y,f.cl[t.c].t,t.n);}
+  const W=innerWidth,n=W>=1100?5:W>=800?4:3,X=G.map(g=>`<div class="hv-t"><span>${g.id?trDib(g.id,{alto:0,k:'hv-c'}):trDibDe(g.f,{alto:0,k:'hv-c'})}${g.Y.length>1?`<b class="num">x${g.Y.length}</b>`:''}</span><strong>${esc(g.n)}</strong><small class="num">${hiYs(g.Y)}</small></div>`);
   if(viva){const p=(S.teams[S.mc.club]||{}).p,ya=new Set(G.map(g=>g.n)),co=contClub(p),F=S.comps.filter(c=>c.teams!==0&&!ya.has(c.name)&&(c.p===p||c.p==='INT'&&(c.fuentes||[]).some(x=>{const l=comp(x.liga);return l&&l.p===p;}))&&!c.efecto).sort((a,b)=>(a.type==='liga'?a.tier||1:a.p==='INT'?1.2:1.5)-(b.type==='liga'?b.tier||1:b.p==='INT'?1.2:1.5));
     const fa=Math.max(0,Math.max(2,Math.ceil(X.length/n))*n-X.length);for(const c of F.slice(0,fa))X.push(`<div class="hv-t no"><span>${trDib(c.id,{alto:0,k:'hv-c',apagado:true})}</span><strong>${esc(c.name)}</strong><small>Por ganar</small></div>`);}
   while(X.length%n||X.length<n*2)X.push('<div class="hv-t va"><span></span></div>');
@@ -174,4 +180,4 @@ function vHistorial(){
   return`<div class="inicio hi-p">${escenaEstadio()}<div class="bv-velo"></div><div class="pa">${cab}${!T?'<div class="mc-p hi-va"><h2>Buscando tus partidas</h2></div>':!f?vac(K.f?`Todavía no jugaste en ${HI_MO[K.f]}`:'Todavía no hay nada'):`<div class="hi-2"><section class="mc-p hi-l"><div class="hi-li">${L.map(fila).join('')}</div></section><section class="mc-p hi-d">${det(f)}</section></div>`}</div></div>`;
 }
 const vHi=()=>{const v=ui.hd.ver;return v==='adios'?vAdios():v==='historia'?vHistoria():vHistorial();};
-const hiTras=()=>{const l=$('.hi-li');if(l&&ui.hd&&ui.hd.y)l.scrollTop=ui.hd.y;};
+const hiTras=()=>{if(ui.hiP){if(hiPuede()&&!ui.hd&&/^(mjCar|mcClub)$/.test(ui.tab))$('#vista').insertAdjacentHTML('beforeend',hiPreg());else ui.hiP=0;}const l=$('.hi-li');if(l&&ui.hd&&ui.hd.y)l.scrollTop=ui.hd.y;};

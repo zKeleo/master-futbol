@@ -622,9 +622,11 @@ Energía de Mi club, antes y ahora: 90 minutos gastan 12 → 29 (mayores de 31, 
 
 ### v70, avance del 27/12
 
-Hecho y probado, sin publicar (falta el ok del usuario sobre el lienzo, página "Vitrina, retiro e historial"):
+Publicado como v70:
 
 - Trofeos: `mitrofeo.js`, `parche_trofeo.py`, lámina `per/copas*.webp` (12 modelos, de `docs/pedidos-imagenes/18-copas.jpg` con `alisa_copas.py` y `recorta_copas.py`). Cada torneo lleva un modelo o una imagen propia del paquete; el creador carga de a una o varias por nombre de archivo.
 - Retiro, vitrina e historial: `mihist.js`, `parche_hist.py`. Fichas en la base `master-futbol-historial`; no se borran al borrar la partida. El técnico se retira al terminar una temporada, a cualquier edad, y es obligatorio a los 75; el futbolista igual, obligatorio a los 39.
 - La despedida usa al futbolista del debut (`per/adios0-2.webp`) en el túnel (`per/tunel.webp`), con `adios_corta.py` y `adios_capas.py`.
-- Pruebas: `v70_igual.py` (misma suerte que la 69 en los dos modos), `v70_func.py`, `v70_crea.py`, `v70_ve.py`; auditoría corta 35 de 36 (la que falta es el número de versión, que pone `pub.sh`). Falta la auditoría larga antes de publicar.
+- Pruebas: `v70_igual.py` (misma suerte que la 69 en los dos modos), `v70_func.py`, `v70_crea.py`, `v70_ve.py`; auditoría corta 35 de 36 (la que falta es el número de versión, que pone `pub.sh`). Auditoría larga 84 de 85 (la misma).
+- Botón de retirarse: chico y rojo, solo en Mi carrera, con pregunta aparte ("Seguir jugando" es el botón lima). Pedido del usuario: que no quede cerca de los que hacen seguir.
+- Trofeos con nombre real: `trofeos.json` del repo de paquetes (78 ligas y copas, imágenes libres de Wikimedia Commons, créditos en `TROFEOS.md`). El juego lo baja con `trOficial()` para los paquetes de `ESC_PACK`, también en partidas ya empezadas; si un torneo ya tiene trofeo propio, lo respeta. Al cambiar el archivo, subir `TR_OFI`. Cómo se armó: `herramientas/planteles/copas/` (Wikimedia pide identificarse, ir de a un pedido y usar miniaturas de 250, 330, 500 o 960).

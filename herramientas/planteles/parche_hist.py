@@ -18,8 +18,13 @@ rep("ptAnotar();trPrepara();render();}}catch(e){}ptSana();}","ptAnotar();trPrepa
 # retirarse
 rep("M.of=null;ui.tab='mjCar';}","M.of=null;ui.tab='mjCar';hiAdios();}")
 rep("mjBoton('mjOtra','Nueva carrera')","(ui.tab==='mjCar'?mjBoton('hiAdiosVe','Ver la despedida','','btn'):'')+mjBoton('mjOtra','Nueva carrera')")
-rep(":se.fin?mjBoton('mjTemp','Ver tu año'):",":se.fin?(ui.tab==='mjCar'?hiBtRet():'')+mjBoton('mjTemp','Ver tu año'):")
-rep("  const b=se.fin?`${ui.tab!=='temporada'?","  const b=m.ret?`<button class=\"btn\" data-act=\"hiAdiosVe\">Ver la despedida</button><button class=\"btn prim\" data-act=\"hiNueva\">Nueva carrera</button>`:se.fin&&hiEdadDT()>=HI_DT?hiBtRet().replace('\"btn\"','\"btn prim\"'):se.fin?`${ui.tab==='temporada'&&hiEdadDT()>=HI_DT0?hiBtRet():ui.tab!=='temporada'?")
+# el futbolista: solo en Mi carrera, en la franja de abajo; se saca de las ofertas y del fin de temporada, donde quedaba pegado a "Seguir"
+rep("${slCarrera()||`<div class=\"ca-u\">","${hiBtRet()?`<div class=\"ca-r\">${hiBtRet()}</div>`:slCarrera()||`<div class=\"ca-u\">")
+rep("!N&&mjEdad()>=34?mjBoton('mjRet',ui.conf==='mjRet'?'Tocá de nuevo para retirarte':'Retirarme','','btn'):''","''")
+rep("${f&&F.e<39?mjBoton('mjRet',ui.conf==='mjRet'?'Tocá de nuevo para retirarte':'Retirarme','','btn'):''}","")
+rep(":slCarrera()?`${mjDin(M.ct.s)}",":slCarrera()||hiPuede()?`${mjDin(M.ct.s)}")
+rep("    case'mjRet':confirmar('mjRet',()=>{mjRetiro();guardarYa();});return false;\n","")
+rep("  const b=se.fin?`${ui.tab!=='temporada'?","  const b=m.ret?`<button class=\"btn\" data-act=\"hiAdiosVe\">Ver la despedida</button><button class=\"btn prim\" data-act=\"hiNueva\">Nueva carrera</button>`:se.fin&&hiEdadDT()>=HI_DT?'<button class=\"btn prim\" data-act=\"hiSiRet\">Retirarme</button>':se.fin?`${ui.tab!=='temporada'?")
 rep("    case'mcOtra':{const m=S.mc;","    case'mcOtra':{const m=S.mc;if(m.ret||hiEdadDT()>=HI_DT)break;")
 rep("    case'mcBuscar':","    case'mcBuscar':if(S.mc.ret||hiEdadDT()>=HI_DT)break;")
 rep("    case'nueva':","    case'nueva':if(S.mc&&hiRet())break;")

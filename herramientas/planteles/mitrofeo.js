@@ -51,7 +51,17 @@ async function trMini(s){
   if(TR_M.size>800)TR_M.clear();TR_M.set(s,r);return r;
 }
 // las miniaturas de esta partida se hacen apenas entra, de a una: así trFoto contesta en el momento
-async function trPrepara(){const st=S;for(const c of st.comps){const s=typeof c.trofeo==='string'&&msSrc(c.trofeo,'r~'+c.id);if(!s||TR_M.has(s))continue;await trMini(s);await paqAire();if(S!==st)return;}}
+// los trofeos de los paquetes con nombres reales viajan aparte (trofeos.json, de imágenes libres; los créditos, en TROFEOS.md), así también llegan a las partidas ya empezadas. El que ya tenga uno propio se respeta
+let trOfi=0;const TR_OFI=1;
+async function trOficial(){
+  const st=S,g=S.gid||'p1';if(trOfi||S.sinElegir||S.trV===TR_OFI||!ESC_PACK[S.pack&&S.pack.nombre]||g==='prueba')return;trOfi=1;
+  try{const r=await fetch(PAQUETES+'trofeos.json');if(!r.ok)return;const x=await r.text();if(x.length>4e6)return;const T=JSON.parse(x).trofeos,M={};
+    if(S!==st||!T||typeof T!=='object')return;
+    for(const c of st.comps){const q=Object.prototype.hasOwnProperty.call(T,c.id)&&T[c.id];if(!Array.isArray(q)||c.trofeo||typeof q[1]!=='string'||q[1].length>6e4||!SEG_IMG.test(q[1])||!trMide(q[1]))continue;M['r~'+c.id]=q[1];}
+    for(const k in M)await dbPoner('e',g+'|'+k,M[k]);if(S!==st)return;
+    for(const k in M){ESC[k]=M[k];comp(k.slice(2)).trofeo='db';}st.trV=TR_OFI;guardar();trOfi=0;await trPrepara();if(S===st)render();}catch(e){}finally{trOfi=0;}
+}
+async function trPrepara(){const st=S;if(!st)return;if(st.trV!==TR_OFI&&!trOfi)setTimeout(trOficial,1200);for(const c of st.comps){const s=typeof c.trofeo==='string'&&msSrc(c.trofeo,'r~'+c.id);if(!s||TR_M.has(s))continue;await trMini(s);await paqAire();if(S!==st)return;}}
 function trFoto(id){const c=comp(id),q=c?trQue(c,S.comps):trDeId(id);if(q.s){const r=TR_M.get(q.s);if(r)return{i:r};if(r==null)trMini(q.s);}return{m:q.m,t:q.t};}
 async function trFotoLista(id){const c=comp(id),s=c&&trQue(c,S.comps).s;if(s)await trMini(s);return trFoto(id);}
 // lo que ganó un club un año, por el nombre con que quedó anotado (Mi carrera guarda nombres): el id del torneo, o null

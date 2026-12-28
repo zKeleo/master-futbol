@@ -4,7 +4,7 @@
 .hv-e+.hv-e{border-top:1px solid rgba(11,21,48,.7)}
 .hv-t{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center;padding:0 4px 6px}
 .hv-t>span{position:relative;display:grid;place-items:end center;width:100%;height:var(--hv,78px);margin-bottom:9px}.hv-t>span::after{content:'';position:absolute;left:-4px;right:-4px;bottom:-5px;height:5px;background:linear-gradient(#5B7BC0 1px,#33508F 1px)}
-.hv-t.va>span{visibility:visible}.hv-t>span .hv-c{height:100%;width:100%;aspect-ratio:auto;display:grid;place-items:end center}.hv-c.tr-m::before{height:100%;width:auto}.hv-c.tr-s svg{width:auto;height:92%}.hv-c.tr-i img{max-width:92%;max-height:100%;width:auto;height:auto}
+.hv-t.va>span{visibility:visible}.hv-t>span .hv-c{height:100%;width:100%;aspect-ratio:auto;display:grid;place-items:end center}.hv-c.tr-m::before{height:100%;width:auto}.hv-c.tr-s svg{width:auto;height:92%}.hv-t>span .hv-c img{display:block;max-width:calc(var(--hv,78px)*1.2);max-height:calc(var(--hv,78px)*.97);width:auto;height:auto}
 .hv-t>span>b{position:absolute;left:calc(50% + var(--hv,78px)*.32);bottom:4px;font:800 19px/1 var(--tit);color:var(--texto)}
 .hv-t strong{font:700 15px/1.12 var(--tit);max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.hv-t small{font-size:12.5px;line-height:1.25;color:var(--texto2)}
 .hv-t.no strong{color:var(--texto2);font-weight:600}.hv-t.no small{color:#8FA0C2}
@@ -40,7 +40,11 @@
 .hi-f{min-height:74px;gap:14px;padding:9px 16px}.hi-f .dot{width:42px;height:48px}.hi-f b{font-size:21px}.hi-f small,.hi-f em{font-size:15px}.hi-d{gap:18px;padding:22px 24px!important}.hi-d header>i{width:86px;height:86px}.hi-d h2{font-size:34px!important}.hi-d p{font-size:16px}.hi-cl .dot{width:40px;height:46px}.hi-cl small{font-size:14px}.hi-n b{font-size:38px}.hi-n span{font-size:15px}.hi-2{gap:16px}
 .hi-m li{min-height:62px;grid-template-columns:54px 70px minmax(0,1fr)}.hi-m b{font-size:27px}.hi-m span{font-size:18px}.hi-t table{font-size:16px}.hi-t td{height:52px}
 .hi-ad{gap:20px;padding-top:24px;padding-bottom:24px}.hi-gr{padding:30px 34px!important}.hi-gr>p{font-size:19px}.hi-cm .dot{width:64px;height:73px}.hi-cm li+li::before{top:36px;left:calc(-50% + 46px);width:calc(100% - 92px)}.hi-cm b{font-size:22px}.hi-cm small{font-size:15px}.hi-gr .hi-n b{font-size:50px}.hi-gr .hi-n span{font-size:17px}.hi-gr q{font-size:18px}.hi-gr q b{font-size:24px}.hi-gr .hi-n{padding:18px 0}.hi-gr footer{margin-top:20px}}
-.hi-bh{margin-left:auto}.hi-rt{margin-top:10px}.hi-rt .btn{width:100%}
+.hi-bh{margin-left:auto}.hi-rt{display:flex;justify-content:flex-end;margin-top:12px}
+.hi-br{position:relative;font-weight:600}.hi-br::after{content:'';position:absolute;inset:-6px -4px}
+.ca-r{display:flex;align-items:center;padding:0 18px 0 14px}
+.hi-pr{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(6,11,26,.72);animation:hiV 140ms var(--salida)}.hi-pr section{width:min(400px,100%);padding:20px 22px 18px!important}.hi-pr h2{margin:0 0 6px!important;padding:0!important;background:none!important;color:var(--texto)!important;font:800 26px/1.1 var(--tit)!important}.hi-pr h2::before,.hi-pr h2::after{display:none!important}.hi-pr p{margin:0;font-size:14.5px;line-height:1.4;color:var(--texto2)}.hi-pr footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}@keyframes hiV{from{opacity:0}}@media(prefers-reduced-motion:reduce){.hi-pr{animation:none}}
+
 .hi-cl .dot,.hi-cm .dot{display:block}.hi-cl .dot{margin:0 auto}
 @media(min-width:1000px) and (min-height:600px){.hi-gr .hi-m{margin:0 0 14px}.hi-gr .hi-m li,.hi-d .hi-m li{min-height:50px}.hi-d .hi-m li{grid-template-columns:42px 56px minmax(0,1fr)}.hi-d .hi-m b{font-size:23px}.hi-d .hi-m span{font-size:16px}.hi-gr .hi-m{border-top:1px solid var(--linea)}}
 @media(max-height:375px){.hi-cm{padding:6px 0 4px}.hi-cm .dot{width:34px;height:39px}.hi-cm li+li::before{top:20px;left:calc(-50% + 27px);width:calc(100% - 54px)}.hi-cm b{font-size:14.5px}.hi-cm small{font-size:12px}.hi-gr .hi-n{padding:7px 0}.hi-gr .hi-n b{font-size:28px}.hi-gr footer{margin-top:9px}.hi-cl .dot{width:23px;height:26px}}
