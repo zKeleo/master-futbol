@@ -64,7 +64,7 @@ function figVest(tid){
   const T=S.teams[tid],[a,b]=colores(T),fr=FRANJAS.has(T.n),k='fv'+(++figN),A=figLum(a)<figLum(b),os=A?a:b,osc=figLum(os)<.12?'#2A2B2E':figLum(os)>.55?'#22345F':os,pl=(c,q)=>`<path d="${FIG_T[q]}" fill="${c}" fill-rule="evenodd"/>`;
   return`<svg class="esc-f" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><clipPath id="${k}"><path d="${FIG_T.vCam}" clip-rule="evenodd"/></clipPath></defs>${pl(a,'vCam')}${fr?`<g clip-path="url(#${k})">${figVFran(k,a,b)}</g>`:''}${pl(fr&&figLum(b)>figLum(a)?a:b,'vSho')}${pl(a,'vMed')}${pl(osc,'vBuz')}${pl('#2B3140','vPan')}${figI('vestuario',1344,756)}</svg>`;
 }
-const pvY=y=>y-1.5,pvLugP=f=>mcSlots(f).map(([p,x,y])=>{const c=y!==50&&Math.abs(y-50)<14;return[c&&p!=='A'?x-5:x,50+(y-50)*(c?1.14:.92)];}),pvAyud=()=>dtSvg([0,1,2,4,5,6,7].filter(c=>c!==S.mc.dt.c%FIG_DT)[S.mc.club.length%6||1],'#3D62B5','#A7B2C8','51 34 168 168');
+const pvY=y=>S.mj?y:y-1.5,pvLugP=f=>S.mj?pvLug(f):mcSlots(f).map(([p,x,y])=>{const c=y!==50&&Math.abs(y-50)<14;return[c&&p!=='A'?x-5:x,50+(y-50)*(c?1.14:.92)];}),pvAyud=()=>dtSvg([0,1,2,4,5,6,7].filter(c=>c!==S.mc.dt.c%FIG_DT)[S.mc.club.length%6||1],'#3D62B5','#A7B2C8','51 34 168 168');
 // la franja de la previa: una frase y, si querés, por dónde atacar
 const vPvAyuda=p=>`<div class="pt-ay"><i>${pvAyud()}</i><p>${esc(pvConsejo(p))}</p><div role="group" aria-label="Por dónde atacar">${['Por izquierda','Por el medio','Por derecha'].map((n,i)=>`<button data-act="pvLa" data-v="${i+1}" aria-pressed="${p.la===i+1}">${n}</button>`).join('')}</div></div>`;
 // el entretiempo

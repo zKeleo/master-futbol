@@ -2,7 +2,7 @@
 
 Hoja de traspaso para retomar el trabajo en un chat nuevo. Actualizada el 22/12/2026.
 
-## Empezar acá (27/12/2026, versión publicada v69)
+## Empezar acá (27/12/2026, versión publicada v72)
 
 1. Clonar en `/home/claude` los repos `zKeleo/master-futbol` y `zKeleo/master-futbol-paquetes` y correr `bash master-futbol/herramientas/preparar.sh`.
 2. **`index.html` no se edita a mano**: lo arma `scripts/armar_todo.sh`, aplicando los `parche_*.py` en orden sobre el commit `7b5bf26`. Los cambios van en `scripts/mi*.js`, `mi*.css` y `parche_*.py`. Los parches de después buscan textos exactos de los de antes: si se cambia una línea, puede haber que ajustar su `rep` más adelante.
@@ -635,3 +635,12 @@ Publicado como v70:
 
 - El usuario no quiere fotos en las copas de su paquete. `trofeos.json` tiene ahora los 227 torneos: 59 dibujos libres de Wikimedia y 168 diseños propios (`herramientas/planteles/copas/dibuja.py` las formas, `todos.py` el reparto por país). Los propios son inventados: no copian el trofeo real.
 - `TR_OFI=2`: las partidas que ya habían bajado los anteriores los cambian solas (`antes` en el archivo dice cuáles). Un trofeo cargado a mano se respeta.
+
+## v72: Mi jugador solo juega
+
+- El usuario avisó que en Mi jugador salían cosas de técnico. Eran de la v61: la franja del ayudante con "por dónde atacar" en la previa y el vestuario del entretiempo (charla, idea, formación y cambios). La idea, la formación y los cambios de verdad cambiaban el partido.
+- **Regla**: en Mi jugador no se elige nada del equipo. Todo lo nuevo de `vPvPre`, `vPv` y `pvAct` pregunta antes por `S.mj`. Además `pvAct` corta ahí los botones de técnico (`parche_tecnico.py`), aunque una pantalla los muestre por error.
+- El entretiempo de Mi jugador vuelve al de antes: el partido en pausa y "Segundo tiempo".
+- `t_mjsolo.py` recorre las pestañas, la previa, el partido, el entretiempo y el final buscando botones de técnico: correrla siempre que se agregue algo a Mi club. `t_igual_mj.py` da IGUAL.
+- `t_mjug_base.py` y `t_igual_mj.py` ahora arrancan con el mundo inventado (desde la v68 no hay paquete Sudamérica para elegir).
+- En un entorno nuevo, antes de `pub.sh`: `mkdir -p herramientas/planteles/auditoria/salida` y `python3 herramientas/planteles/auditoria/pruebas/genera.py /home/claude/master-futbol`. Usa el paquete Sudamérica, porque con el mundo inventado la partida va a IndexedDB y la revisión no probaría nada.

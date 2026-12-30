@@ -62,6 +62,6 @@ class Juego:
     async def ev(s,q,a=None):return await s.pg.evaluate('([q,a])=>__t(q)(a)',[q,a])
     async def empieza(s,modo='mc',pq='sudamerica'):
         pg=s.pg;await pg.evaluate("()=>__t('cargaLista')(true)");await pg.wait_for_timeout(500)
-        await pg.click('[data-act=paNueva]');await pg.click(f'[data-act=nmModo][data-v={modo}]');await pg.wait_for_selector(f'.bv-pk[data-v={pq}]');await pg.click(f'.bv-pk[data-v={pq}]');await pg.click('[data-act=bvBajar]')
+        await pg.click('[data-act=paNueva]');await pg.click(f'[data-act=nmModo][data-v={modo}]');await pg.wait_for_selector('[data-act=pkJugar]');await s.ev("async([pq,mo])=>{ui.modoOk=true;await bvPreguntar();ui.pq=pq;ui.mcModo=mo==='mc';ui.mjModo=mo==='mj';bvBajar();}",[pq,modo]) # desde la v68 ya no está en la lista. Con el mundo inventado la partida va a IndexedDB y estas pruebas la necesitan en localStorage
         await pg.wait_for_function("()=>!__t('S').sinElegir",timeout=90000);await pg.wait_for_timeout(200)
     async def cierra(s):await s.b.close()

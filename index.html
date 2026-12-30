@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zffycILxE/91S8zJIY1R02A66n0AhK8BmrSpd0oWwYs=' 'sha256-YqEX1ZxM29ECQ84paV3+cn0vgWW0Jko58ASqU05Baeg=' 'sha256-BnWb/Brlb8aiAuQzOWVT9g7uW18trP2yfhX/b/z+2WA=' 'sha256-seEi9YuFCpRE/jhbH6zRJp+n7DqYxm3QJP8OL03+Fro=' 'sha256-jl5IYox+XQy0p/3zxOkzfAw3GxGre7US1YvLOS7uO7k='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' data: blob:; connect-src 'self' https:; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zffycILxE/91S8zJIY1R02A66n0AhK8BmrSpd0oWwYs=' 'sha256-YqEX1ZxM29ECQ84paV3+cn0vgWW0Jko58ASqU05Baeg=' 'sha256-BnWb/Brlb8aiAuQzOWVT9g7uW18trP2yfhX/b/z+2WA=' 'sha256-DWRNdsu5GgTVvwp2bkdrAW5RB+qEU9ZgD12BcJwKDHA=' 'sha256-Q88QPpAO+QCwn0OAzjEbUxNYbhidKejMits65uHCz1I='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' data: blob:; connect-src 'self' https:; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Master Fútbol</title>
 <link rel="preload" as="image" href="estadio.webp">
@@ -4032,7 +4032,7 @@ function figVest(tid){
   const T=S.teams[tid],K=kitDe(tid),a=K.a,b=K.b,k='fv'+(++figN),A=figLum(a)<figLum(b),os=A?a:b,osc=figLum(os)<.12?'#2A2B2E':figLum(os)>.55?'#22345F':os,pl=(c,q)=>`<path d="${FIG_T[q]}" fill="${c}" fill-rule="evenodd"/>`;
   return`<svg class="esc-f" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><clipPath id="${k}"><path d="${FIG_T.vCam}" clip-rule="evenodd"/></clipPath></defs>${pl(a,'vCam')}<g clip-path="url(#${k})">${figVKit(k,K)}</g>${pl(K.sh,'vSho')}${pl(K.so,'vMed')}${pl(osc,'vBuz')}${pl('#2B3140','vPan')}${figI('vestuario',1344,756)}</svg>`;
 }
-const pvY=y=>y-1.5,pvLugP=f=>mcSlots(f).map(([p,x,y])=>{const c=y!==50&&Math.abs(y-50)<14;return[c&&p!=='A'?x-5:x,50+(y-50)*(c?1.14:.92)];}),pvAyud=()=>dtSvg([0,1,2,4,5,6,7].filter(c=>c!==S.mc.dt.c%FIG_DT)[S.mc.club.length%6||1],'#3D62B5','#A7B2C8','51 34 168 168');
+const pvY=y=>S.mj?y:y-1.5,pvLugP=f=>S.mj?pvLug(f):mcSlots(f).map(([p,x,y])=>{const c=y!==50&&Math.abs(y-50)<14;return[c&&p!=='A'?x-5:x,50+(y-50)*(c?1.14:.92)];}),pvAyud=()=>dtSvg([0,1,2,4,5,6,7].filter(c=>c!==S.mc.dt.c%FIG_DT)[S.mc.club.length%6||1],'#3D62B5','#A7B2C8','51 34 168 168');
 // la franja de la previa: una frase y, si querés, por dónde atacar
 const vPvAyuda=p=>`<div class="pt-ay"><i>${pvAyud()}</i><p>${esc(pvConsejo(p))}</p><div role="group" aria-label="Por dónde atacar">${['Por izquierda','Por el medio','Por derecha'].map((n,i)=>`<button data-act="pvLa" data-v="${i+1}" aria-pressed="${p.la===i+1}">${n}</button>`).join('')}</div></div>`;
 // el entretiempo
@@ -4322,12 +4322,12 @@ const pvJug=(t,j,x,y,w,ex='',at='')=>`<div class="ju pj${j[13]?' yo':''}" style=
 const pvEner=(p,k)=>{const e=pvPiernas(p,k);return`${enBar(e)}${p.am[k]?'<i class="ta"></i>':''}${p.les.includes(k)?'<i class="ta le">+</i>':''}`;};
 function vPv(){KH=pvKits(ui.pvf||pvA());try{return vPvK();}finally{KH=null;}}
 function vPvK(){
-  const p=ui.pvf||pvA(),t=p.loc?p.h:p.a;if(p.st==='fin')return tnVa()?vTanda(p):S.mj&&p.mj&&p.mj.fin?vMjFin(p,t):vPvFin(p,t);return pvCon(()=>p.mj&&p.mj.jg?vMjJug():p.st==='pre'?vPvPre(p,t):ui.pvc?vPvCam(p,t):p.ent&&p.pa?vPvEnt(p,t):vPvViv(p,t));
+  const p=ui.pvf||pvA(),t=p.loc?p.h:p.a;if(p.st==='fin')return tnVa()?vTanda(p):S.mj&&p.mj&&p.mj.fin?vMjFin(p,t):vPvFin(p,t);return pvCon(()=>p.mj&&p.mj.jg?vMjJug():p.st==='pre'?vPvPre(p,t):ui.pvc?vPvCam(p,t):p.ent&&p.pa&&!S.mj?vPvEnt(p,t):vPvViv(p,t));
 }
 function vPvPre(p,t){
   const L=pvLugP(p.fo),M=pvLugP(p.rf),sl=mcSlots(p.fo),sr=mcSlots(p.rf),lin=q=>{const a=[],b=p.ri.on.filter((o,i)=>sr[i]&&sr[i][0]===q).map(o=>o.j[5]);p.on.forEach((k,i)=>{if(k&&sl[i][0]===q)a.push(p.r0[i]);});const m=l=>l.length?Math.round(l.reduce((x,y)=>x+y,0)/l.length):0;return[m(a),m(b)];};
   return`<div class="ptd pre">${pvCab('pvSale',pvTit(p),pvBt('pvYa','Solo el resultado','<path d="M6 5l10 7-10 7zM19 5v14"/>'))}${pvMarca(p)}<div class="cancha">${CANCHA}${p.on.map((k,i)=>k&&mcJ(k)?pvJug(t,mcJ(k),p.loc?L[i][0]*.5+.5:99.5-L[i][0]*.5,pvY(p.loc?L[i][1]:100-L[i][1]),30,pvEner(p,k)):'').join('')}${p.ri.on.map((o,i)=>pvJug(p.r,o.j,p.loc?99.5-M[i][0]*.5:M[i][0]*.5+.5,pvY(p.loc?100-M[i][1]:M[i][1]),30)).join('')}</div>
-${vPvAyuda(p)}<footer class="pt-pie"><div class="pt-cs">${[['Arco','P'],['Defensa','D'],['Medio','M'],['Ataque','A']].map(([n,q])=>{const[a,b]=lin(q);return pvBar(p,n,a,b,'',Math.max(8,Math.min(92,50+(a-b)*2.2)),'pt-c');}).join('')}</div>${p.mj?mjVas(p):'<button class="btn" data-act="pvEq">Cambiar el equipo</button>'}<button class="btn prim" data-act="pvIr">Empezar el partido</button></footer></div>`;
+${S.mj?'':vPvAyuda(p)}<footer class="pt-pie"><div class="pt-cs">${[['Arco','P'],['Defensa','D'],['Medio','M'],['Ataque','A']].map(([n,q])=>{const[a,b]=lin(q);return pvBar(p,n,a,b,'',Math.max(8,Math.min(92,50+(a-b)*2.2)),'pt-c');}).join('')}</div>${p.mj?mjVas(p):'<button class="btn" data-act="pvEq">Cambiar el equipo</button>'}<button class="btn prim" data-act="pvIr">Empezar el partido</button></footer></div>`;
 }
 function vPvViv(p,t){
   const L=pvLug(p.fo),seg=(a,o,s)=>o.map(([v,n])=>`<button data-act="${a}" data-v="${v}" aria-pressed="${v===s}">${n}</button>`).join('');
@@ -4480,6 +4480,7 @@ function vPvFin(p,t){
 function pvAct(a,v){
   const p=pvA();
   sonCtx();if(a==='pvTn'){if(!ui.pvf&&p&&p.tj)tjCierra(p);const q=ui.pvf;if(q&&q.tn){q.tn.ok=1;if(!q.tn.so&&/^¡Campeones/.test(pvCopa(q))){son('campeon');sonCalla(10);}}return true;}if(a==='pvSeg'){pvSigue();mjTrasPartido();guardar();return true;}if(!p)return true;
+  if(S.mj&&/^pv(Eq|Act|Du|La|Ab|El|Ch|Cam|No|Des|S|E)$/.test(a))return true;
   switch(a){
     case'pvSale':delete S.mc.pv;ui.tab='mcSem';guardar();return true;
     case'pvEq':delete S.mc.pv;ui.tab='mcEq';ui.estT='once';ui.mcSel=null;guardar();return true;
@@ -11526,7 +11527,7 @@ else{
 
 </script>
 <script>
-const JUEGO_V=71;
+const JUEGO_V=72;
 if('serviceWorker' in navigator&&isSecureContext){
   const sw=navigator.serviceWorker,habia=!!sw.controller,t0=performance.now();let reg=null,toco=false,lista=false;
   addEventListener('pointerdown',()=>{toco=true;},{once:true,capture:true});

@@ -12,7 +12,7 @@ async def m():
             H=html
             async def idx(r): await r.fulfill(body=H.replace('let grande=false;','window.__t=c=>eval(c);let grande=false;'),content_type='text/html')
             await pg.unroute('**/index.html');await pg.route('**/index.html',idx);await pg.add_init_script("(()=>{let a=777;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};window.__sem=x=>{a=x}})()");await pg.reload();await pg.wait_for_selector('.in-bt')
-            await pg.click('[data-act=paNueva]');await pg.wait_for_timeout(300);await pg.click('[data-act=nmModo][data-v=mj]');await pg.wait_for_selector('.bv-pk[data-v=sudamerica]');await pg.click('.bv-pk[data-v=sudamerica]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.mj-cr',timeout=60000)
+            await pg.click('[data-act=paNueva]');await pg.wait_for_timeout(300);await pg.click('[data-act=nmModo][data-v=mj]');await pg.wait_for_selector('[data-act=pkJugar]');await pg.click('[data-act=pkJugar]');await pg.wait_for_selector('.mj-cr',timeout=60000)
             R.append(await pg.evaluate('c=>__t(c)',JS));print(R[-1],err[:2]);await b.close()
     print('IGUAL' if R[0]==R[1] else 'DISTINTO')
 asyncio.run(m())

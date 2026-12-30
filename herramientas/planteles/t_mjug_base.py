@@ -28,7 +28,7 @@ def corre(cuerpo,W=844,H=390,pq='sudamerica'):
                     x=await pg.evaluate(MIRA)
                     if x: print('  MIRAR',n,x)
             await pg.click('[data-act=paNueva]');await pg.wait_for_timeout(300);await foto('0modo');await pg.click('[data-act=nmModo][data-v=mj]')
-            await pg.wait_for_selector(f'.bv-pk[data-v={pq}]');await pg.click(f'.bv-pk[data-v={pq}]');await pg.click('[data-act=bvBajar]');await pg.wait_for_selector('.mj-cr',timeout=60000)
+            await pg.wait_for_selector('[data-act=pkJugar]');await pg.click('[data-act=pkJugar]');await pg.wait_for_selector('.mj-cr',timeout=60000) # desde la v68 se arranca con el mundo inventado
             try: await cuerpo(pg,ev,foto)
             finally:
                 print('errores',err[:6]);await b.close()
